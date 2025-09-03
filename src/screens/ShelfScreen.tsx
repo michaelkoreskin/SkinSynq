@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { View, Text, ScrollView, Pressable, TextInput, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
+import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import { useShelfStore } from "../state/shelfStore";
 import { ShelfProduct, ProductStep } from "../types";
+import { populateShelfWithMockData } from "../data/mockShelfData";
 
 const STEP_ICONS: Record<ProductStep, string> = {
   cleanser: "water",
@@ -21,6 +22,7 @@ const STEP_LABELS: Record<ProductStep, string> = {
 };
 
 export default function ShelfScreen() {
+  const navigation = useNavigation();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStep, setSelectedStep] = useState<ProductStep | "all">("all");
   
@@ -28,6 +30,14 @@ export default function ShelfScreen() {
   const deleteProduct = useShelfStore((state) => state.deleteProduct);
   const searchProducts = useShelfStore((state) => state.searchProducts);
   const getProductsByStep = useShelfStore((state) => state.getProductsByStep);
+  const addProduct = useShelfStore((state) => state.addProduct);
+
+  // Development helper - add mock data if shelf is empty
+  React.useEffect(() => {
+    if (__DEV__ && products.length === 0) {
+      populateShelfWithMockData(addProduct);
+    }
+  }, [products.length, addProduct]);
 
   const filteredProducts = React.useMemo(() => {
     let filtered = products;
@@ -59,8 +69,7 @@ export default function ShelfScreen() {
   };
 
   const handleEditProduct = (product: ShelfProduct) => {
-    // TODO: Navigate to edit product screen
-    console.log("Edit product:", product.name);
+    (navigation as any).navigate("EditProduct", { product });
   };
 
   const renderProduct = (product: ShelfProduct) => (
@@ -170,7 +179,7 @@ export default function ShelfScreen() {
             My Shelf
           </Text>
           <Pressable
-            onPress={() => console.log("Add product")}
+            onPress={() => (navigation as any).navigate("AddProduct")}
             className="w-10 h-10 bg-terracotta-400 rounded-full items-center justify-center"
           >
             <Ionicons name="add" size={24} color="white" />
@@ -248,7 +257,7 @@ export default function ShelfScreen() {
             </Text>
             {!searchQuery && (
               <Pressable
-                onPress={() => console.log("Add product")}
+                onPress={() => (navigation as any).navigate("AddProduct")}
                 className="bg-terracotta-400 rounded-xl px-6 py-3"
               >
                 <Text className="text-white font-medium">Add Product</Text>

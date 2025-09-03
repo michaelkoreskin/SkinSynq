@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, ScrollView, Pressable, TextInput, Switch, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { useShelfStore } from "../state/shelfStore";
@@ -38,6 +39,7 @@ interface AddProductScreenProps {
 }
 
 export default function AddProductScreen({ route }: AddProductScreenProps) {
+  const navigation = useNavigation();
   const existingProduct = route?.params?.product;
   const isEditing = !!existingProduct;
   
@@ -103,32 +105,34 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
 
     if (isEditing && existingProduct) {
       updateProduct(existingProduct.id, productData);
-      Alert.alert("Success", "Product updated successfully!");
+      Alert.alert("Success", "Product updated successfully!", [
+        { text: "OK", onPress: () => (navigation as any).goBack() }
+      ]);
     } else {
       addProduct(productData);
-      Alert.alert("Success", "Product added to your shelf!");
+      Alert.alert("Success", "Product added to your shelf!", [
+        { text: "OK", onPress: () => (navigation as any).goBack() }
+      ]);
     }
-
-    // Reset form
-    setBrand("");
-    setName("");
-    setSelectedStep("cleanser");
-    setSelectedActives([]);
-    setStrength("");
-    setFragranceFree(false);
-    setNonComedogenic(false);
-    setPregnancySafe(false);
-    setNotes("");
-    setImageUri("");
   };
 
   return (
     <SafeAreaView className="flex-1 bg-stone-50">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
-            {isEditing ? "Edit Product" : "Add Product"}
-          </Text>
+          <View className="flex-row items-center mb-6">
+            <Pressable
+              onPress={() => (navigation as any).goBack()}
+              className="w-10 h-10 items-center justify-center mr-4"
+            >
+              <Ionicons name="arrow-back" size={24} color="#78716c" />
+            </Pressable>
+            <View className="flex-1">
+              <Text className="text-3xl font-light text-stone-800">
+                {isEditing ? "Edit Product" : "Add Product"}
+              </Text>
+            </View>
+          </View>
           <Text className="text-base text-stone-600 mb-8">
             {isEditing ? "Update your product details" : "Add a new product to your shelf"}
           </Text>
