@@ -1,91 +1,113 @@
 import React from "react";
 import { View, Text } from "react-native";
-import Svg, { Circle } from "react-native-svg";
+import Svg, { Path, Defs, LinearGradient, Stop } from "react-native-svg";
 import { CyclePhase } from "../../types";
-import { PHASE_NAMES, getPhaseColor, PHASE_DESCRIPTIONS } from "../../utils/cycleCalculations";
 
 interface CycleDialProps {
   phase: CyclePhase;
   day: number;
-  progress: number; // 0-1
+  progress?: number; // 0-1 (optional, not used in this design)
   size?: number;
   showDescription?: boolean;
 }
 
-export function CycleDial({ phase, day, progress, size = 280, showDescription = true }: CycleDialProps) {
-  const radius = size / 2 - 30;
-  const strokeWidth = 4;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDasharray = circumference;
-  const strokeDashoffset = circumference * (1 - progress);
+export function CycleDial({ phase, day, size = 280, showDescription = true }: CycleDialProps) {
+  const center = size / 2;
+  const radius = size / 2 - 40;
+  const strokeWidth = 16;
   
-  const phaseColor = getPhaseColor(phase);
-  
-  // Phase positions around the circle (in degrees)
-  const phasePositions = {
-    menstrual: -90, // top
-    follicular: 0, // right
-    ovulatory: 90, // bottom
-    luteal: 180, // left
+  // Phase labels mapping to the new names
+  const phaseLabels = {
+    menstrual: "Reboot",
+    follicular: "Reset", 
+    ovulatory: "Radiance",
+    luteal: "Rescue"
   };
   
-  const getPhasePosition = (phaseKey: CyclePhase) => {
-    const angle = phasePositions[phaseKey];
-    const radian = (angle * Math.PI) / 180;
-    const labelRadius = radius + 25;
-    const x = size / 2 + labelRadius * Math.cos(radian);
-    const y = size / 2 + labelRadius * Math.sin(radian);
-    return { x, y };
+  // Create 4 equal arcs (90 degrees each)
+  const createArcPath = (startAngle: number, endAngle: number) => {
+    const startAngleRad = (startAngle - 90) * Math.PI / 180;
+    const endAngleRad = (endAngle - 90) * Math.PI / 180;
+    
+    const x1 = center + radius * Math.cos(startAngleRad);
+    const y1 = center + radius * Math.sin(startAngleRad);
+    const x2 = center + radius * Math.cos(endAngleRad);
+    const y2 = center + radius * Math.sin(endAngleRad);
+    
+    const largeArcFlag = endAngle - startAngle <= 180 ? "0" : "1";
+    
+    return `M ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2}`;
+  };
+  
+  // Phase arcs - each 90 degrees
+  const arcs = [
+    { phase: "menstrual", startAngle: 0, endAngle: 90 },
+    { phase: "follicular", startAngle: 90, endAngle: 180 },
+    { phase: "ovulatory", startAngle: 180, endAngle: 270 },
+    { phase: "luteal", startAngle: 270, endAngle: 360 }
+  ];
+  
+  // Get label position for each phase
+  const getLabelPosition = (startAngle: number, endAngle: number) => {
+    const midAngle = (startAngle + endAngle) / 2;
+    const labelRadius = radius + 35;
+    const angleRad = (midAngle - 90) * Math.PI / 180;
+    
+    return {
+      x: center + labelRadius * Math.cos(angleRad),
+      y: center + labelRadius * Math.sin(angleRad)
+    };
   };
   
   return (
-    <View className="items-center justify-center mb-8" style={{ width: size + 60, height: size + 60 }}>
-      {/* Background Circle */}
-      <Svg width={size + 60} height={size + 60} className="absolute">
-        <Circle
-          cx={(size + 60) / 2}
-          cy={(size + 60) / 2}
-          r={radius}
-          stroke="#e7e5e4"
-          strokeWidth={strokeWidth}
-          fill="transparent"
-        />
-        {/* Progress Circle */}
-        <Circle
-          cx={(size + 60) / 2}
-          cy={(size + 60) / 2}
-          r={radius}
-          stroke={phaseColor}
-          strokeWidth={strokeWidth}
-          fill="transparent"
-          strokeDasharray={strokeDasharray}
-          strokeDashoffset={strokeDashoffset}
-          strokeLinecap="round"
-          transform={`rotate(-90 ${(size + 60) / 2} ${(size + 60) / 2})`}
-        />
+    <View className="items-center justify-center mb-8" style={{ width: size + 80, height: size + 80 }}>
+      <Svg width={size + 80} height={size + 80} className="absolute">
+        <Defs>
+          <LinearGradient id="blushGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <Stop offset="0%" stopColor="#F8D9E1" />
+            <Stop offset="100%" stopColor="#FCEEEE" />
+          </LinearGradient>
+        </Defs>
+        
+        {/* Render each arc */}
+        {arcs.map((arc) => {
+          const isCurrentPhase = arc.phase === phase;
+          const arcPath = createArcPath(arc.startAngle, arc.endAngle);
+          
+          return (
+            <Path
+              key={arc.phase}
+              d={arcPath}
+              stroke={isCurrentPhase ? "url(#blushGradient)" : "#F5E6EA"}
+              strokeWidth={strokeWidth}
+              strokeLinecap="round"
+              fill="transparent"
+            />
+          );
+        })}
       </Svg>
       
       {/* Phase Labels */}
-      {Object.keys(phasePositions).map((phaseKey) => {
-        const pos = getPhasePosition(phaseKey as CyclePhase);
-        const isCurrentPhase = phaseKey === phase;
+      {arcs.map((arc) => {
+        const pos = getLabelPosition(arc.startAngle, arc.endAngle);
+        const isCurrentPhase = arc.phase === phase;
+        
         return (
           <View
-            key={phaseKey}
+            key={arc.phase}
             className="absolute items-center"
             style={{
-              left: pos.x - 25,
+              left: pos.x - 30,
               top: pos.y - 10,
-              width: 50,
+              width: 60,
             }}
           >
             <Text 
-              className={`text-xs font-medium text-center ${
+              className={`text-sm font-medium text-center ${
                 isCurrentPhase ? 'text-stone-800' : 'text-stone-500'
               }`}
-              style={isCurrentPhase ? { color: phaseColor } : {}}
             >
-              {PHASE_NAMES[phaseKey as CyclePhase]}
+              {phaseLabels[arc.phase as CyclePhase]}
             </Text>
           </View>
         );
@@ -94,12 +116,12 @@ export function CycleDial({ phase, day, progress, size = 280, showDescription = 
       {/* Center Content */}
       <View className="items-center justify-center px-8">
         <Text className="text-lg font-medium text-stone-800 mb-2">
-          {PHASE_NAMES[phase]} Phase - Day {day}
+          Day {day}
         </Text>
         
         {showDescription && (
           <Text className="text-base text-stone-600 text-center leading-6 max-w-[200px]">
-            {PHASE_DESCRIPTIONS[phase]}
+            {phaseLabels[phase]} Phase
           </Text>
         )}
       </View>

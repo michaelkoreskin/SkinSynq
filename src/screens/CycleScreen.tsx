@@ -4,7 +4,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Ionicons } from "@expo/vector-icons";
 import { addMonths, subMonths, format } from "date-fns";
 import { useUserStore } from "../state/userStore";
-import { CycleCalendar, PhaseKitBuilder } from "../components/ui";
+import { CycleCalendar, PhaseKitBuilder, CycleDial } from "../components/ui";
 
 import { calculateCycleInfo, PHASE_DESCRIPTIONS, getDaysUntilPeriod } from "../utils/cycleCalculations";
 
@@ -64,6 +64,18 @@ export default function CycleScreen() {
             köre
           </Text>
         </View>
+
+        {/* Cycle Dial */}
+        {cycleInfo && (
+          <View className="items-center mb-8">
+            <CycleDial
+              phase={cycleInfo.phase}
+              day={cycleInfo.day}
+              size={280}
+              showDescription={false}
+            />
+          </View>
+        )}
 
         {/* Welcome Message */}
         {showWelcomeMessage && (
