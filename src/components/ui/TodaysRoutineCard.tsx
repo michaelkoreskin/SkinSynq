@@ -3,6 +3,7 @@ import { View, Text } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useShelfStore } from "../../state/shelfStore";
 import { ProductStep } from "../../types";
+import { PrimaryButton } from "./PrimaryButton";
 
 interface TodaysRoutineCardProps {
   className?: string;
@@ -141,13 +142,18 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
     </View>
   );
 
+  const handleMarkComplete = () => {
+    // TODO: Implement routine completion logic
+    console.log("Routine marked as complete");
+  };
+
   return (
     <View className={`bg-white rounded-2xl p-6 shadow-elevated ${className}`}>
       <Text className="text-xl font-medium text-stone-800 mb-6">
         Today's Skincare Routine
       </Text>
       
-      <View className="flex-row space-x-6">
+      <View className="flex-row space-x-6 mb-6">
         {renderRoutineColumn("Morning", morningSteps)}
         
         {/* Divider */}
@@ -155,6 +161,11 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
         
         {renderRoutineColumn("Night", nightSteps)}
       </View>
+
+      <PrimaryButton
+        title="Mark as Complete"
+        onPress={handleMarkComplete}
+      />
     </View>
   );
 }

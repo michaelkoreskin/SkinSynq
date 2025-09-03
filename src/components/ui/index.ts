@@ -1,5 +1,6 @@
 export { Card } from "./Card";
 export { Button } from "./Button";
+export { PrimaryButton } from "./PrimaryButton";
 export { DropletIcon } from "./DropletIcon";
 export { PhaseIndicator } from "./PhaseIndicator";
 export { CycleDial } from "./CycleDial";
