@@ -41,6 +41,22 @@ export type BreakoutSeverity = "mild" | "moderate" | "severe";
 
 export type FitzpatrickType = "I" | "II" | "III" | "IV" | "V" | "VI";
 
+export type RetinoidTolerance = "new" | "tolerant" | "irritated";
+
+export type AcidFrequency = "new" | "1_2_weekly" | "3_4_weekly";
+
+export type ProductCategory = 
+  | "cleanser"
+  | "vitamin_c"
+  | "niacinamide"
+  | "aha"
+  | "bha"
+  | "bpo"
+  | "retinoid"
+  | "sulfur"
+  | "ceramide_moisturizer"
+  | "mineral_spf";
+
 export type SkinCondition = "clear" | "breakout" | "dry" | "oily" | "sensitive" | "irritated";
 
 export type MoodLevel = 1 | 2 | 3 | 4 | 5;
@@ -66,6 +82,9 @@ export interface UserProfile {
   breakoutLocation?: BreakoutLocation;
   breakoutSeverity?: BreakoutSeverity;
   fitzpatrickType?: FitzpatrickType;
+  retinoidTolerance?: RetinoidTolerance;
+  acidFrequency?: AcidFrequency;
+  ownedProducts?: ProductCategory[];
   // Legacy fields for backward compatibility
   skinConcerns: SkinConcern[];
   hasCompletedOnboarding: boolean;

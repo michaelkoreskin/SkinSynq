@@ -54,11 +54,11 @@ export default function FitzpatrickTypeScreen() {
     if (selectedType) {
       updateProfile({ fitzpatrickType: selectedType });
     }
-    navigation.navigate("NotificationSetup" as never);
+    navigation.navigate("ActivesTolerance" as never);
   };
 
   const handleSkip = () => {
-    navigation.navigate("NotificationSetup" as never);
+    navigation.navigate("ActivesTolerance" as never);
   };
 
   const getProgressDots = () => {

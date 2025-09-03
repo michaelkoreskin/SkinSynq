@@ -10,6 +10,8 @@ import HormoneContextScreen from "../screens/onboarding/HormoneContextScreen";
 import SensitivitySafetyScreen from "../screens/onboarding/SensitivitySafetyScreen";
 import BreakoutPatternScreen from "../screens/onboarding/BreakoutPatternScreen";
 import FitzpatrickTypeScreen from "../screens/onboarding/FitzpatrickTypeScreen";
+import ActivesToleranceScreen from "../screens/onboarding/ActivesToleranceScreen";
+import ShelfIntakeScreen from "../screens/onboarding/ShelfIntakeScreen";
 import NotificationSetupScreen from "../screens/onboarding/NotificationSetupScreen";
 import CompleteProfileScreen from "../screens/onboarding/CompleteProfileScreen";
 
@@ -31,6 +33,8 @@ export default function OnboardingNavigator() {
       <Stack.Screen name="SensitivitySafety" component={SensitivitySafetyScreen} />
       <Stack.Screen name="BreakoutPattern" component={BreakoutPatternScreen} />
       <Stack.Screen name="FitzpatrickType" component={FitzpatrickTypeScreen} />
+      <Stack.Screen name="ActivesTolerance" component={ActivesToleranceScreen} />
+      <Stack.Screen name="ShelfIntake" component={ShelfIntakeScreen} />
       <Stack.Screen name="NotificationSetup" component={NotificationSetupScreen} />
       <Stack.Screen name="CompleteProfile" component={CompleteProfileScreen} />
     </Stack.Navigator>
