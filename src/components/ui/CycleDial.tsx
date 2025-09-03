@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, Dimensions } from "react-native";
-import Svg, { Path, Defs, LinearGradient, Stop, Circle } from "react-native-svg";
+import Svg, { Path, Defs, LinearGradient, Stop, Circle, Text as SvgText, TextPath } from "react-native-svg";
 import { CyclePhase } from "../../types";
 
 interface CycleDialProps {
@@ -115,6 +115,26 @@ export function CycleDial({ day, size = 380, showDescription = true }: CycleDial
   
 
   
+  // Create curved text paths for each phase label
+  const createCurvedTextPath = (startAngle: number, endAngle: number) => {
+    const textRadius = radius + 35;
+    const midAngle = (startAngle + endAngle) / 2;
+    
+    // Create a small arc for the text to follow
+    const textStartAngle = midAngle - 20; // 40 degree arc for text
+    const textEndAngle = midAngle + 20;
+    
+    const startAngleRad = (textStartAngle - 90) * Math.PI / 180;
+    const endAngleRad = (textEndAngle - 90) * Math.PI / 180;
+    
+    const x1 = center + textRadius * Math.cos(startAngleRad);
+    const y1 = center + textRadius * Math.sin(startAngleRad);
+    const x2 = center + textRadius * Math.cos(endAngleRad);
+    const y2 = center + textRadius * Math.sin(endAngleRad);
+    
+    return `M ${x1} ${y1} A ${textRadius} ${textRadius} 0 0 1 ${x2} ${y2}`;
+  };
+
   return (
     <View className="items-center justify-center" style={{ width: svgSize, height: svgSize }}>
       <Svg width={svgSize} height={svgSize}>
@@ -128,6 +148,16 @@ export function CycleDial({ day, size = 380, showDescription = true }: CycleDial
             <Stop offset="0%" stopColor="#F5E6EA" />
             <Stop offset="100%" stopColor="#FCEEEE" />
           </LinearGradient>
+          
+          {/* Define curved paths for text */}
+          {arcs.map((arc) => (
+            <Path
+              key={`textPath-${arc.phase}`}
+              id={`textPath-${arc.phase}`}
+              d={createCurvedTextPath(arc.startAngle, arc.endAngle)}
+              fill="transparent"
+            />
+          ))}
         </Defs>
         
         {/* Render each arc */}
@@ -147,6 +177,25 @@ export function CycleDial({ day, size = 380, showDescription = true }: CycleDial
           );
         })}
         
+        {/* Curved text labels */}
+        {arcs.map((arc) => {
+          const isCurrentPhase = arc.phase === currentPhase;
+          
+          return (
+            <SvgText
+              key={`label-${arc.phase}`}
+              fontSize="16"
+              fontWeight="500"
+              fill={isCurrentPhase ? "#292524" : "#78716c"}
+              textAnchor="middle"
+            >
+              <TextPath href={`#textPath-${arc.phase}`} startOffset="50%">
+                {phaseLabels[arc.phase as CyclePhase]}
+              </TextPath>
+            </SvgText>
+          );
+        })}
+        
         {/* Progress mark within current phase */}
         {(() => {
           const markPos = getProgressMarkPosition();
@@ -162,38 +211,6 @@ export function CycleDial({ day, size = 380, showDescription = true }: CycleDial
           );
         })()}
       </Svg>
-      
-      {/* Phase Labels - Positioned around the dial */}
-      {arcs.map((arc) => {
-        const isCurrentPhase = arc.phase === currentPhase;
-        const labelAngle = arc.labelAngle;
-        const labelRadius = radius + 50;
-        
-        // Calculate position for text
-        const angleRad = (labelAngle - 90) * Math.PI / 180;
-        const x = center + labelRadius * Math.cos(angleRad);
-        const y = center + labelRadius * Math.sin(angleRad);
-        
-        return (
-          <View
-            key={arc.phase}
-            className="absolute"
-            style={{
-              left: x - 35,
-              top: y - 14,
-              width: 70,
-            }}
-          >
-            <Text 
-              className={`text-base font-medium text-center ${
-                isCurrentPhase ? 'text-stone-800' : 'text-stone-500'
-              }`}
-            >
-              {phaseLabels[arc.phase as CyclePhase]}
-            </Text>
-          </View>
-        );
-      })}
       
       {/* Center Content */}
       <View 

@@ -51,7 +51,7 @@ export default function CycleScreen() {
     <SafeAreaView className="flex-1 bg-stone-50">
       <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
         {/* Top Wordmark */}
-        <View className="py-8 items-center">
+        <View className="pt-4 pb-2 items-center">
           <Text 
             style={{
               fontFamily: 'serif',
@@ -67,7 +67,7 @@ export default function CycleScreen() {
 
         {/* Cycle Dial */}
         {cycleInfo && (
-          <View className="items-center justify-center mb-4">
+          <View className="items-center justify-center mb-2">
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}
