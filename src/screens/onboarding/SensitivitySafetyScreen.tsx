@@ -40,11 +40,11 @@ export default function SensitivitySafetyScreen() {
       allergies: allergies.trim()
     });
     setActivesToAvoid(selectedActives);
-    navigation.navigate("NotificationSetup" as never);
+    navigation.navigate("BreakoutPattern" as never);
   };
 
   const getProgressDots = () => {
-    return Array.from({ length: 7 }, (_, i) => (
+    return Array.from({ length: 9 }, (_, i) => (
       <View
         key={i}
         className={`w-2 h-2 rounded-full mx-1 ${

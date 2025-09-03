@@ -35,6 +35,12 @@ export type SkinConcern =
   | "oiliness"
   | "rosacea";
 
+export type BreakoutLocation = "jawline_chin" | "t_zone" | "cheeks" | "rarely";
+
+export type BreakoutSeverity = "mild" | "moderate" | "severe";
+
+export type FitzpatrickType = "I" | "II" | "III" | "IV" | "V" | "VI";
+
 export type SkinCondition = "clear" | "breakout" | "dry" | "oily" | "sensitive" | "irritated";
 
 export type MoodLevel = 1 | 2 | 3 | 4 | 5;
@@ -56,6 +62,10 @@ export interface UserProfile {
   pregnancySafeMode: boolean;
   activesToAvoid: ActiveToAvoid[];
   allergies: string;
+  // Advanced onboarding fields (optional)
+  breakoutLocation?: BreakoutLocation;
+  breakoutSeverity?: BreakoutSeverity;
+  fitzpatrickType?: FitzpatrickType;
   // Legacy fields for backward compatibility
   skinConcerns: SkinConcern[];
   hasCompletedOnboarding: boolean;

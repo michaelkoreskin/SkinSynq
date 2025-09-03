@@ -50,11 +50,11 @@ export default function NotificationSetupScreen() {
   };
 
   const getProgressDots = () => {
-    return Array.from({ length: 7 }, (_, i) => (
+    return Array.from({ length: 9 }, (_, i) => (
       <View
         key={i}
         className={`w-2 h-2 rounded-full mx-1 ${
-          i <= 5 ? "bg-terracotta-400" : "bg-stone-300"
+          i <= 7 ? "bg-terracotta-400" : "bg-stone-300"
         }`}
       />
     ));

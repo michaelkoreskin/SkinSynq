@@ -146,10 +146,12 @@ export default function CompleteProfileScreen() {
 
         {/* Progress Indicator */}
         <View className="flex-row justify-center mb-8">
-          <View className="w-2 h-2 bg-blush-400 rounded-full mx-1" />
-          <View className="w-2 h-2 bg-blush-400 rounded-full mx-1" />
-          <View className="w-2 h-2 bg-blush-400 rounded-full mx-1" />
-          <View className="w-2 h-2 bg-blush-400 rounded-full mx-1" />
+          {Array.from({ length: 9 }, (_, i) => (
+            <View
+              key={i}
+              className="w-2 h-2 bg-blush-400 rounded-full mx-1"
+            />
+          ))}
         </View>
 
         {/* Complete Button */}
