@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { addMonths, subMonths, format } from "date-fns";
 import { useUserStore } from "../state/userStore";
 import { CycleCalendar } from "../components/ui/CycleCalendar";
-import { PhaseIndicator } from "../components/ui/PhaseIndicator";
+
 import { calculateCycleInfo, PHASE_DESCRIPTIONS, getDaysUntilPeriod } from "../utils/cycleCalculations";
 
 export default function CycleScreen() {
@@ -35,43 +35,39 @@ export default function CycleScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-pearl-50">
+    <SafeAreaView className="flex-1 bg-stone-50">
       <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
         <View className="py-6">
-          <Text className="text-3xl font-bold text-pearl-800 mb-2">
+          <Text className="text-3xl font-light text-stone-800 mb-2">
             Your Cycle
           </Text>
-          <Text className="text-base text-pearl-600">
+          <Text className="text-base text-stone-600">
             Track and understand your menstrual cycle
           </Text>
         </View>
 
         {/* Current Phase Info */}
         {cycleInfo && (
-          <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-            <View className="items-center mb-4">
-              <PhaseIndicator phase={cycleInfo.phase} size="lg" />
-            </View>
-            
-            <Text className="text-center text-pearl-600 mb-4 leading-6">
+          <View className="bg-sand-50 rounded-2xl p-6 mb-6">
+            <Text className="text-center text-stone-600 mb-4 leading-6">
               {PHASE_DESCRIPTIONS[cycleInfo.phase]}
             </Text>
             
-            <View className="flex-row justify-between items-center bg-pearl-50 rounded-2xl p-4">
+            <View className="flex-row justify-between items-center bg-white rounded-xl p-4">
               <View className="items-center flex-1">
-                <Text className="text-2xl font-bold text-pearl-800">
+                <Text className="text-2xl font-medium text-stone-800">
                   {cycleInfo.day}
                 </Text>
-                <Text className="text-xs text-pearl-600 text-center">
+                <Text className="text-xs text-stone-600 text-center">
                   cycle day
                 </Text>
               </View>
-              <View className="w-px h-8 bg-pearl-300" />
+              <View className="w-px h-8 bg-stone-300" />
               <View className="items-center flex-1">
-                <Text className="text-2xl font-bold text-pearl-800">
+                <Text className="text-2xl font-medium text-stone-800">
                   {daysUntilPeriod}
                 </Text>
-                <Text className="text-xs text-pearl-600 text-center">
+                <Text className="text-xs text-stone-600 text-center">
                   days until period
                 </Text>
               </View>
@@ -113,31 +109,31 @@ export default function CycleScreen() {
         )}
 
         {/* Cycle Insights */}
-        <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-          <Text className="text-lg font-semibold text-pearl-800 mb-4">
+        <View className="bg-sand-50 rounded-2xl p-6 mb-6">
+          <Text className="text-xl font-medium text-stone-800 mb-4">
             Cycle Insights
           </Text>
           
           <View className="space-y-4">
             <View className="flex-row items-center">
-              <View className="w-8 h-8 bg-blush-100 rounded-full items-center justify-center mr-3">
-                <Ionicons name="calendar" size={16} color="#f472b6" />
+              <View className="w-6 h-6 bg-sand-200 rounded-full items-center justify-center mr-3">
+                <Ionicons name="calendar" size={12} color="#78716c" />
               </View>
               <View className="flex-1">
-                <Text className="text-pearl-800 font-medium">Average Cycle</Text>
-                <Text className="text-pearl-600 text-sm">
+                <Text className="text-stone-800 font-medium">Average Cycle</Text>
+                <Text className="text-stone-600 text-sm">
                   {profile?.averageCycleLength || 28} days
                 </Text>
               </View>
             </View>
             
             <View className="flex-row items-center">
-              <View className="w-8 h-8 bg-blush-100 rounded-full items-center justify-center mr-3">
-                <Ionicons name="water" size={16} color="#f472b6" />
+              <View className="w-6 h-6 bg-sand-200 rounded-full items-center justify-center mr-3">
+                <Ionicons name="water" size={12} color="#78716c" />
               </View>
               <View className="flex-1">
-                <Text className="text-pearl-800 font-medium">Last Period</Text>
-                <Text className="text-pearl-600 text-sm">
+                <Text className="text-stone-800 font-medium">Last Period</Text>
+                <Text className="text-stone-600 text-sm">
                   {profile?.lastPeriodDate 
                     ? format(new Date(profile.lastPeriodDate), "MMM d, yyyy")
                     : "Not set"
@@ -147,12 +143,12 @@ export default function CycleScreen() {
             </View>
             
             <View className="flex-row items-center">
-              <View className="w-8 h-8 bg-blush-100 rounded-full items-center justify-center mr-3">
-                <Ionicons name="trending-up" size={16} color="#f472b6" />
+              <View className="w-6 h-6 bg-sand-200 rounded-full items-center justify-center mr-3">
+                <Ionicons name="trending-up" size={12} color="#78716c" />
               </View>
               <View className="flex-1">
-                <Text className="text-pearl-800 font-medium">Phase Progress</Text>
-                <Text className="text-pearl-600 text-sm">
+                <Text className="text-stone-800 font-medium">Phase Progress</Text>
+                <Text className="text-stone-600 text-sm">
                   {cycleInfo ? Math.round(cycleInfo.phaseProgress * 100) : 0}% through current phase
                 </Text>
               </View>

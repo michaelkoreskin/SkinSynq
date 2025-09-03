@@ -81,8 +81,8 @@ export default function TrackScreen() {
   };
 
   const renderSkinConditionSelector = () => (
-    <View className="bg-white rounded-2xl p-6 mb-6 shadow-card">
-      <Text className="text-xl font-bold text-warm-800 mb-5">
+    <View className="bg-sand-50 rounded-2xl p-6 mb-6">
+      <Text className="text-xl font-medium text-stone-800 mb-5">
         How's your skin today?
       </Text>
       
@@ -93,20 +93,20 @@ export default function TrackScreen() {
             <Pressable
               key={condition.id}
               onPress={() => handleSkinConditionSelect(condition.id)}
-              className={`flex-1 min-w-[100px] p-5 rounded-xl border-2 items-center min-h-[88px] justify-center ${
+              className={`flex-1 min-w-[100px] p-4 rounded-xl border items-center min-h-[80px] justify-center ${
                 isSelected 
-                  ? "border-blush-400 bg-blush-50" 
-                  : "border-pearl-300 bg-white"
+                  ? "border-terracotta-400 bg-terracotta-50" 
+                  : "border-stone-300 bg-white"
               }`}
             >
               <View 
-                className="w-12 h-12 rounded-xl items-center justify-center mb-3"
-                style={{ backgroundColor: condition.color }}
+                className="w-8 h-8 rounded-full items-center justify-center mb-2"
+                style={{ backgroundColor: isSelected ? condition.color : '#d6d3d1' }}
               >
-                <Ionicons name={condition.icon as any} size={24} color="white" />
+                <Ionicons name={condition.icon as any} size={16} color="white" />
               </View>
-              <Text className={`text-sm font-bold ${
-                isSelected ? "text-blush-600" : "text-warm-700"
+              <Text className={`text-sm font-medium ${
+                isSelected ? "text-terracotta-600" : "text-stone-700"
               }`}>
                 {condition.label}
               </Text>
@@ -118,8 +118,8 @@ export default function TrackScreen() {
   );
 
   const renderMoodSelector = () => (
-    <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-      <Text className="text-lg font-semibold text-pearl-800 mb-4">
+    <View className="bg-sand-50 rounded-2xl p-6 mb-6">
+      <Text className="text-xl font-medium text-stone-800 mb-4">
         How are you feeling?
       </Text>
       
@@ -130,17 +130,17 @@ export default function TrackScreen() {
             <Pressable
               key={mood.level}
               onPress={() => handleMoodSelect(mood.level)}
-              className={`w-16 h-16 rounded-full border-2 items-center justify-center ${
+              className={`w-14 h-14 rounded-full border items-center justify-center ${
                 isSelected 
-                  ? "border-blush-400 bg-blush-50" 
-                  : "border-pearl-300 bg-white"
+                  ? "border-terracotta-400 bg-terracotta-50" 
+                  : "border-stone-300 bg-white"
               }`}
             >
               <View 
-                className="w-8 h-8 rounded-full items-center justify-center"
-                style={{ backgroundColor: mood.color }}
+                className="w-6 h-6 rounded-full items-center justify-center"
+                style={{ backgroundColor: isSelected ? mood.color : '#d6d3d1' }}
               >
-                <Ionicons name={mood.icon as any} size={16} color="white" />
+                <Ionicons name={mood.icon as any} size={12} color="white" />
               </View>
             </Pressable>
           );
@@ -149,7 +149,7 @@ export default function TrackScreen() {
       
       <View className="flex-row justify-between mt-2">
         {moodLevels.map((mood) => (
-          <Text key={mood.level} className="text-xs text-pearl-600 text-center w-16">
+          <Text key={mood.level} className="text-xs text-stone-600 text-center w-14">
             {mood.label}
           </Text>
         ))}
@@ -158,8 +158,8 @@ export default function TrackScreen() {
   );
 
   const renderFlowSelector = () => (
-    <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-      <Text className="text-lg font-semibold text-pearl-800 mb-4">
+    <View className="bg-sand-50 rounded-2xl p-6 mb-6">
+      <Text className="text-xl font-medium text-stone-800 mb-4">
         Period flow today?
       </Text>
       
@@ -170,10 +170,10 @@ export default function TrackScreen() {
             <Pressable
               key={flow.id}
               onPress={() => handleFlowSelect(flow.id)}
-              className={`flex-row items-center p-4 rounded-2xl border-2 ${
+              className={`flex-row items-center p-4 rounded-xl border ${
                 isSelected 
-                  ? "border-blush-400 bg-blush-50" 
-                  : "border-pearl-300 bg-white"
+                  ? "border-terracotta-400 bg-terracotta-50" 
+                  : "border-stone-300 bg-white"
               }`}
             >
               <View className="flex-row mr-4">
@@ -182,13 +182,13 @@ export default function TrackScreen() {
                     key={i}
                     className="w-2 h-2 rounded-full mr-1"
                     style={{
-                      backgroundColor: i < flow.dots ? flow.color : "#e5e7eb"
+                      backgroundColor: i < flow.dots ? (isSelected ? flow.color : '#d6d3d1') : "#e7e5e4"
                     }}
                   />
                 ))}
               </View>
               <Text className={`font-medium ${
-                isSelected ? "text-blush-600" : "text-pearl-700"
+                isSelected ? "text-terracotta-600" : "text-stone-700"
               }`}>
                 {flow.label}
               </Text>
@@ -200,8 +200,8 @@ export default function TrackScreen() {
   );
 
   const renderNotesSection = () => (
-    <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-      <Text className="text-lg font-semibold text-pearl-800 mb-4">
+    <View className="bg-sand-50 rounded-2xl p-6 mb-6">
+      <Text className="text-xl font-medium text-stone-800 mb-4">
         Notes & Observations
       </Text>
       
@@ -209,28 +209,28 @@ export default function TrackScreen() {
         value={notes}
         onChangeText={setNotes}
         placeholder="How did your skin feel today? Any changes you noticed?"
-        placeholderTextColor="#9e9e9e"
+        placeholderTextColor="#a8a29e"
         multiline
         numberOfLines={4}
-        className="bg-pearl-50 rounded-2xl p-4 text-pearl-800 mb-4"
+        className="bg-white rounded-xl p-4 text-stone-800 mb-4 border border-stone-200"
         textAlignVertical="top"
       />
       
       {todayEntry?.notes && (
-        <View className="bg-pearl-50 rounded-2xl p-4 mb-4">
-          <Text className="text-pearl-700">{todayEntry.notes}</Text>
+        <View className="bg-white rounded-xl p-4 mb-4 border border-stone-200">
+          <Text className="text-stone-700">{todayEntry.notes}</Text>
         </View>
       )}
       
       <Pressable
         onPress={handleSaveNotes}
         disabled={!notes.trim()}
-        className={`rounded-2xl px-6 py-3 items-center ${
-          notes.trim() ? "bg-blush-400" : "bg-pearl-300"
+        className={`rounded-xl px-6 py-3 items-center ${
+          notes.trim() ? "bg-terracotta-400" : "bg-stone-300"
         }`}
       >
         <Text className={`font-medium ${
-          notes.trim() ? "text-white" : "text-pearl-500"
+          notes.trim() ? "text-white" : "text-stone-500"
         }`}>
           Save Notes
         </Text>
@@ -239,13 +239,13 @@ export default function TrackScreen() {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-pearl-50">
+    <SafeAreaView className="flex-1 bg-stone-50">
       <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
         <View className="py-6">
-          <Text className="text-4xl font-bold text-warm-800 mb-3">
+          <Text className="text-3xl font-light text-stone-800 mb-3">
             Daily Check-in
           </Text>
-          <Text className="text-lg text-warm-600 font-medium">
+          <Text className="text-base text-stone-600">
             {format(new Date(), "EEEE, MMMM d")}
           </Text>
         </View>

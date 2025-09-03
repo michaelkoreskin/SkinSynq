@@ -44,39 +44,39 @@ export default function ProfileScreen() {
   };
 
   const renderProfileSection = () => (
-    <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-      <Text className="text-lg font-semibold text-pearl-800 mb-4">
+    <View className="bg-sand-50 rounded-2xl p-6 mb-6">
+      <Text className="text-xl font-medium text-stone-800 mb-4">
         Your Profile
       </Text>
       
       <View className="space-y-4">
         <View className="flex-row items-center">
-          <View className="w-10 h-10 bg-blush-100 rounded-full items-center justify-center mr-4">
-            <Ionicons name="person" size={20} color="#f472b6" />
+          <View className="w-8 h-8 bg-sand-200 rounded-full items-center justify-center mr-4">
+            <Ionicons name="person" size={16} color="#78716c" />
           </View>
           <View className="flex-1">
-            <Text className="text-pearl-800 font-medium">Name</Text>
-            <Text className="text-pearl-600">{profile?.name || "Not set"}</Text>
+            <Text className="text-stone-800 font-medium">Name</Text>
+            <Text className="text-stone-600">{profile?.name || "Not set"}</Text>
           </View>
         </View>
         
         <View className="flex-row items-center">
-          <View className="w-10 h-10 bg-blush-100 rounded-full items-center justify-center mr-4">
-            <Ionicons name="calendar" size={20} color="#f472b6" />
+          <View className="w-8 h-8 bg-sand-200 rounded-full items-center justify-center mr-4">
+            <Ionicons name="calendar" size={16} color="#78716c" />
           </View>
           <View className="flex-1">
-            <Text className="text-pearl-800 font-medium">Cycle Length</Text>
-            <Text className="text-pearl-600">{profile?.averageCycleLength || 28} days</Text>
+            <Text className="text-stone-800 font-medium">Cycle Length</Text>
+            <Text className="text-stone-600">{profile?.averageCycleLength || 28} days</Text>
           </View>
         </View>
         
         <View className="flex-row items-center">
-          <View className="w-10 h-10 bg-blush-100 rounded-full items-center justify-center mr-4">
-            <Ionicons name="water" size={20} color="#f472b6" />
+          <View className="w-8 h-8 bg-sand-200 rounded-full items-center justify-center mr-4">
+            <Ionicons name="water" size={16} color="#78716c" />
           </View>
           <View className="flex-1">
-            <Text className="text-pearl-800 font-medium">Last Period</Text>
-            <Text className="text-pearl-600">
+            <Text className="text-stone-800 font-medium">Last Period</Text>
+            <Text className="text-stone-600">
               {profile?.lastPeriodDate 
                 ? format(new Date(profile.lastPeriodDate), "MMM d, yyyy")
                 : "Not set"
@@ -86,12 +86,12 @@ export default function ProfileScreen() {
         </View>
         
         <View className="flex-row items-center">
-          <View className="w-10 h-10 bg-blush-100 rounded-full items-center justify-center mr-4">
-            <Ionicons name="medical" size={20} color="#f472b6" />
+          <View className="w-8 h-8 bg-sand-200 rounded-full items-center justify-center mr-4">
+            <Ionicons name="medical" size={16} color="#78716c" />
           </View>
           <View className="flex-1">
-            <Text className="text-pearl-800 font-medium">Skin Concerns</Text>
-            <Text className="text-pearl-600">
+            <Text className="text-stone-800 font-medium">Skin Concerns</Text>
+            <Text className="text-stone-600">
               {profile?.skinConcerns?.length 
                 ? `${profile.skinConcerns.length} selected`
                 : "None selected"
@@ -104,54 +104,54 @@ export default function ProfileScreen() {
   );
 
   const renderNotificationSettings = () => (
-    <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-      <Text className="text-lg font-semibold text-pearl-800 mb-4">
+    <View className="bg-sand-50 rounded-2xl p-6 mb-6">
+      <Text className="text-xl font-medium text-stone-800 mb-4">
         Notifications
       </Text>
       
       <View className="space-y-4">
         <View className="flex-row items-center justify-between">
           <View className="flex-1">
-            <Text className="text-pearl-800 font-medium">Morning Routine</Text>
-            <Text className="text-pearl-600 text-sm">
+            <Text className="text-stone-800 font-medium">Morning Routine</Text>
+            <Text className="text-stone-600 text-sm">
               Daily reminder at {notifications.morningRoutineTime}
             </Text>
           </View>
           <Switch
             value={notifications.morningRoutineEnabled}
             onValueChange={(value) => handleNotificationToggle("morningRoutineEnabled", value)}
-            trackColor={{ false: "#e5e7eb", true: "#fce7f3" }}
-            thumbColor={notifications.morningRoutineEnabled ? "#f472b6" : "#9ca3af"}
+            trackColor={{ false: "#e7e5e4", true: "#fef7f3" }}
+            thumbColor={notifications.morningRoutineEnabled ? "#e07a5f" : "#a8a29e"}
           />
         </View>
         
         <View className="flex-row items-center justify-between">
           <View className="flex-1">
-            <Text className="text-pearl-800 font-medium">Evening Routine</Text>
-            <Text className="text-pearl-600 text-sm">
+            <Text className="text-stone-800 font-medium">Evening Routine</Text>
+            <Text className="text-stone-600 text-sm">
               Daily reminder at {notifications.eveningRoutineTime}
             </Text>
           </View>
           <Switch
             value={notifications.eveningRoutineEnabled}
             onValueChange={(value) => handleNotificationToggle("eveningRoutineEnabled", value)}
-            trackColor={{ false: "#e5e7eb", true: "#fce7f3" }}
-            thumbColor={notifications.eveningRoutineEnabled ? "#f472b6" : "#9ca3af"}
+            trackColor={{ false: "#e7e5e4", true: "#fef7f3" }}
+            thumbColor={notifications.eveningRoutineEnabled ? "#e07a5f" : "#a8a29e"}
           />
         </View>
         
         <View className="flex-row items-center justify-between">
           <View className="flex-1">
-            <Text className="text-pearl-800 font-medium">Phase Changes</Text>
-            <Text className="text-pearl-600 text-sm">
+            <Text className="text-stone-800 font-medium">Phase Changes</Text>
+            <Text className="text-stone-600 text-sm">
               Notify when entering a new cycle phase
             </Text>
           </View>
           <Switch
             value={notifications.phaseChangeEnabled}
             onValueChange={(value) => handleNotificationToggle("phaseChangeEnabled", value)}
-            trackColor={{ false: "#e5e7eb", true: "#fce7f3" }}
-            thumbColor={notifications.phaseChangeEnabled ? "#f472b6" : "#9ca3af"}
+            trackColor={{ false: "#e7e5e4", true: "#fef7f3" }}
+            thumbColor={notifications.phaseChangeEnabled ? "#e07a5f" : "#a8a29e"}
           />
         </View>
       </View>
@@ -224,13 +224,13 @@ export default function ProfileScreen() {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-pearl-50">
+    <SafeAreaView className="flex-1 bg-stone-50">
       <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
         <View className="py-6">
-          <Text className="text-3xl font-bold text-pearl-800 mb-2">
+          <Text className="text-3xl font-light text-stone-800 mb-2">
             Profile
           </Text>
-          <Text className="text-base text-pearl-600">
+          <Text className="text-base text-stone-600">
             Manage your settings and preferences
           </Text>
         </View>

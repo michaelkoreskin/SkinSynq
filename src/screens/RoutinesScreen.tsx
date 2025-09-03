@@ -1,16 +1,15 @@
 import React from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
 import { useUserStore } from "../state/userStore";
 import { useRoutineStore } from "../state/routineStore";
-import { PhaseIndicator } from "../components/ui/PhaseIndicator";
+import { ProductIcon } from "../components/ui";
 import { calculateCycleInfo, PHASE_NAMES } from "../utils/cycleCalculations";
 
 export default function RoutinesScreen() {
   const insets = useSafeAreaInsets();
   const profile = useUserStore((state) => state.profile);
-  const { getRoutineForPhase, toggleStepCompletion, getCompletionRate } = useRoutineStore();
+  const { getRoutineForPhase, toggleStepCompletion } = useRoutineStore();
 
   const cycleInfo = profile?.lastPeriodDate && profile?.averageCycleLength
     ? calculateCycleInfo(profile.lastPeriodDate, profile.averageCycleLength)
@@ -19,124 +18,136 @@ export default function RoutinesScreen() {
   const morningRoutine = cycleInfo ? getRoutineForPhase(cycleInfo.phase, "morning") : null;
   const eveningRoutine = cycleInfo ? getRoutineForPhase(cycleInfo.phase, "evening") : null;
 
-  const morningCompletion = morningRoutine ? getCompletionRate(morningRoutine.id) : 0;
-  const eveningCompletion = eveningRoutine ? getCompletionRate(eveningRoutine.id) : 0;
-
   const handleStepToggle = (routineId: string, stepId: string) => {
     toggleStepCompletion(routineId, stepId);
   };
 
-  const renderRoutine = (routine: any, type: "morning" | "evening", completion: number) => {
-    if (!routine) return null;
-
-    const icon = type === "morning" ? "sunny" : "moon";
-    const timeLabel = type === "morning" ? "Morning" : "Evening";
-
-    return (
-      <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-        <View className="flex-row items-center justify-between mb-4">
-          <View className="flex-row items-center">
-            <View className="w-10 h-10 bg-blush-100 rounded-full items-center justify-center mr-3">
-              <Ionicons name={icon} size={20} color="#f472b6" />
-            </View>
-            <View>
-              <Text className="text-lg font-semibold text-pearl-800">
-                {timeLabel} Routine
-              </Text>
-              <Text className="text-sm text-pearl-600">
-                {completion}% complete
-              </Text>
-            </View>
-          </View>
-          <View className={`w-8 h-8 rounded-full border-2 ${
-            completion === 100 
-              ? "bg-blush-400 border-blush-400" 
-              : "border-pearl-300"
-          } items-center justify-center`}>
-            {completion === 100 && (
-              <Ionicons name="checkmark" size={16} color="white" />
-            )}
-          </View>
-        </View>
-
-        {/* Rationale */}
-        <View className="bg-pearl-50 rounded-2xl p-4 mb-4">
-          <Text className="text-pearl-700 text-sm leading-5">
-            {routine.rationale}
-          </Text>
-        </View>
-
-        {/* Steps */}
-        <View className="space-y-3">
-          {routine.steps.map((step: any, index: number) => (
-            <Pressable
-              key={step.id}
-              onPress={() => handleStepToggle(routine.id, step.id)}
-              className="flex-row items-center p-3 rounded-2xl bg-pearl-50"
-            >
-              <View className={`w-6 h-6 rounded-full border-2 mr-4 items-center justify-center ${
-                step.completed 
-                  ? "bg-blush-400 border-blush-400" 
-                  : "border-pearl-400"
-              }`}>
-                {step.completed && (
-                  <Ionicons name="checkmark" size={12} color="white" />
-                )}
-              </View>
-              
-              <View className="flex-1">
-                <Text className={`font-medium ${
-                  step.completed ? "text-pearl-600 line-through" : "text-pearl-800"
-                }`}>
-                  {index + 1}. {step.product.name}
-                </Text>
-                <Text className="text-sm text-pearl-600">
-                  {step.product.brand} • {step.product.description}
-                </Text>
-              </View>
-            </Pressable>
-          ))}
-        </View>
-      </View>
-    );
-  };
-
   return (
-    <SafeAreaView className="flex-1 bg-pearl-50">
-      <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
-        <View className="py-6">
-          <Text className="text-3xl font-bold text-pearl-800 mb-2">
+    <SafeAreaView className="flex-1 bg-stone-50">
+      <ScrollView className="flex-1" style={{ paddingTop: insets.top }}>
+        {/* Header */}
+        <View className="px-6 py-6">
+          <Text className="text-3xl font-light text-stone-800 mb-2">
             Routines
           </Text>
-          <Text className="text-base text-pearl-600">
+          <Text className="text-base text-stone-600">
             Phase-specific skincare routines
           </Text>
         </View>
 
         {/* Current Phase Info */}
         {cycleInfo && (
-          <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-            <View className="items-center">
-              <PhaseIndicator phase={cycleInfo.phase} size="md" />
-              <Text className="text-center text-pearl-600 mt-3 leading-5">
+          <View className="px-6 mb-8">
+            <View className="bg-sand-50 rounded-2xl p-6">
+              <Text className="text-center text-stone-600 leading-6">
                 Your routines are optimized for the {PHASE_NAMES[cycleInfo.phase]} phase
               </Text>
             </View>
           </View>
         )}
         
-        {/* Morning Routine */}
-        {renderRoutine(morningRoutine, "morning", morningCompletion)}
-
-        {/* Evening Routine */}
-        {renderRoutine(eveningRoutine, "evening", eveningCompletion)}
+        {/* Routines Display */}
+        <View className="px-6 mb-8">
+          <View className="bg-sand-50 rounded-2xl p-6">
+            <Text className="text-xl font-medium text-stone-800 mb-6">
+              Today's Skincare Routine
+            </Text>
+            
+            <View className="flex-row">
+              {/* Morning Column */}
+              <View className="flex-1 pr-4">
+                <Text className="text-lg font-medium text-stone-800 mb-4">Morning</Text>
+                {morningRoutine?.steps.map((step) => (
+                  <Pressable 
+                    key={step.id} 
+                    onPress={() => handleStepToggle(morningRoutine.id, step.id)}
+                    className="flex-row items-center mb-3"
+                  >
+                    <View className={`w-4 h-4 rounded-full border mr-3 ${
+                      step.completed ? 'bg-terracotta-400 border-terracotta-400' : 'border-stone-400'
+                    }`}>
+                      {step.completed && (
+                        <View className="w-2 h-2 bg-white rounded-full self-center mt-0.5" />
+                      )}
+                    </View>
+                    <ProductIcon 
+                      category={step.product.category} 
+                      size={18} 
+                      color="#d4c4b0" 
+                    />
+                    <View className="ml-3 flex-1">
+                      <Text className={`text-sm font-medium ${
+                        step.completed ? 'text-stone-500 line-through' : 'text-stone-800'
+                      }`}>
+                        {step.product.brand}
+                      </Text>
+                      <Text className={`text-sm ${
+                        step.completed ? 'text-stone-400 line-through' : 'text-stone-600'
+                      }`}>
+                        {step.product.name}
+                      </Text>
+                    </View>
+                  </Pressable>
+                ))}
+              </View>
+              
+              {/* Night Column */}
+              <View className="flex-1 pl-4">
+                <Text className="text-lg font-medium text-stone-800 mb-4">Night</Text>
+                {eveningRoutine?.steps.map((step) => (
+                  <Pressable 
+                    key={step.id} 
+                    onPress={() => handleStepToggle(eveningRoutine.id, step.id)}
+                    className="flex-row items-center mb-3"
+                  >
+                    <View className={`w-4 h-4 rounded-full border mr-3 ${
+                      step.completed ? 'bg-terracotta-400 border-terracotta-400' : 'border-stone-400'
+                    }`}>
+                      {step.completed && (
+                        <View className="w-2 h-2 bg-white rounded-full self-center mt-0.5" />
+                      )}
+                    </View>
+                    <ProductIcon 
+                      category={step.product.category} 
+                      size={18} 
+                      color="#d4c4b0" 
+                    />
+                    <View className="ml-3 flex-1">
+                      <Text className={`text-sm font-medium ${
+                        step.completed ? 'text-stone-500 line-through' : 'text-stone-800'
+                      }`}>
+                        {step.product.brand}
+                      </Text>
+                      <Text className={`text-sm ${
+                        step.completed ? 'text-stone-400 line-through' : 'text-stone-600'
+                      }`}>
+                        {step.product.name}
+                      </Text>
+                    </View>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+            
+            {/* Rationale */}
+            {morningRoutine && (
+              <View className="mt-6 pt-6 border-t border-stone-200">
+                <Text className="text-sm text-stone-600 leading-6">
+                  {morningRoutine.rationale}
+                </Text>
+              </View>
+            )}
+          </View>
+        </View>
 
         {/* Reset Progress Button */}
-        <Pressable className="bg-pearl-200 rounded-3xl p-4 mb-6 items-center">
-          <Text className="text-pearl-700 font-medium">
-            Reset Daily Progress
-          </Text>
-        </Pressable>
+        <View className="px-6 mb-8">
+          <Pressable className="bg-sand-200 rounded-xl py-3 items-center">
+            <Text className="text-stone-700 font-medium">
+              Reset Daily Progress
+            </Text>
+          </Pressable>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );

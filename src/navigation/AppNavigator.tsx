@@ -38,23 +38,23 @@ function MainTabNavigator() {
 
           return <Ionicons name={iconName} size={size} color={color} />;
         },
-        tabBarActiveTintColor: "#f472b6", // blush-400
-        tabBarInactiveTintColor: "#78716c", // warm-500
+        tabBarActiveTintColor: "#e07a5f", // terracotta-400
+        tabBarInactiveTintColor: "#a8a29e", // stone-400
         tabBarStyle: {
-          backgroundColor: "#fefefe", // pearl-50
-          borderTopColor: "#e7e5e4", // warm-200
-          paddingTop: 12,
-          paddingBottom: 12,
-          height: 92,
+          backgroundColor: "#fafaf9", // stone-50
+          borderTopColor: "#e7e5e4", // stone-200
+          paddingTop: 8,
+          paddingBottom: 8,
+          height: 80,
           shadowColor: "#000",
           shadowOffset: { width: 0, height: -1 },
-          shadowOpacity: 0.05,
-          shadowRadius: 8,
-          elevation: 8,
+          shadowOpacity: 0.03,
+          shadowRadius: 4,
+          elevation: 4,
         },
         tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: "600",
+          fontSize: 11,
+          fontWeight: "500",
           fontFamily: "Inter",
         },
         headerShown: false,

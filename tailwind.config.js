@@ -15,32 +15,70 @@ module.exports = {
         'display': ['Inter', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // köre brand colors - blush to pearl gradient palette
+        // Minimalist neutral palette - sand and stone tones
+        sand: {
+          50: "#fdfcfa",
+          100: "#f9f7f4",
+          200: "#f5f1eb",
+          300: "#e8e0d6",
+          400: "#d4c4b0",
+          500: "#c4a484",
+          600: "#b08968",
+          700: "#8b6f47",
+          800: "#6b5b3d",
+          900: "#4a3f2a",
+        },
+        stone: {
+          50: "#fafaf9",
+          100: "#f5f5f4",
+          200: "#e7e5e4",
+          300: "#d6d3d1",
+          400: "#a8a29e",
+          500: "#78716c",
+          600: "#57534e",
+          700: "#44403c",
+          800: "#292524",
+          900: "#1c1917",
+        },
+        // Muted terracotta accent
+        terracotta: {
+          50: "#fef7f3",
+          100: "#fdeee6",
+          200: "#f9d5c2",
+          300: "#f4b896",
+          400: "#e07a5f",
+          500: "#d4633a",
+          600: "#b85c38",
+          700: "#9a4a2e",
+          800: "#7d3c26",
+          900: "#5f2e1d",
+        },
+        // Legacy colors for backward compatibility (mapped to new palette)
         blush: {
-          50: "#fdf2f8",
-          100: "#fce7f3", 
-          200: "#fbcfe8",
-          300: "#f9a8d4",
-          400: "#f472b6",
-          500: "#ec4899",
-          600: "#db2777",
-          700: "#be185d",
-          800: "#9d174d",
-          900: "#831843",
+          50: "#fef7f3",
+          100: "#fdeee6", 
+          200: "#f9d5c2",
+          300: "#f4b896",
+          400: "#e07a5f",
+          500: "#d4633a",
+          600: "#b85c38",
+          700: "#9a4a2e",
+          800: "#7d3c26",
+          900: "#5f2e1d",
         },
         pearl: {
-          50: "#fefefe",
-          100: "#fdfdfd",
-          200: "#fafafa",
-          300: "#f5f5f5",
-          400: "#eeeeee",
-          500: "#e0e0e0",
-          600: "#bdbdbd",
-          700: "#9e9e9e",
-          800: "#757575",
-          900: "#616161",
+          50: "#fafaf9",
+          100: "#f5f5f4",
+          200: "#e7e5e4",
+          300: "#d6d3d1",
+          400: "#a8a29e",
+          500: "#78716c",
+          600: "#57534e",
+          700: "#44403c",
+          800: "#292524",
+          900: "#1c1917",
         },
-        // Muted evergreen accents
+        // Muted evergreen accents (kept for compatibility)
         evergreen: {
           50: "#f8faf9",
           100: "#f1f5f2",
@@ -53,7 +91,7 @@ module.exports = {
           800: "#425248",
           900: "#38453d",
         },
-        // Warm neutrals for text
+        // Warm neutrals for text (updated to stone)
         warm: {
           50: "#fafaf9",
           100: "#f5f5f4",
@@ -66,30 +104,31 @@ module.exports = {
           800: "#292524",
           900: "#1c1917",
         },
-        // Refined cycle phase colors (more muted)
-        menstrual: "#dc2626", // red-600
-        follicular: "#059669", // emerald-600 (more muted green)
-        ovulatory: "#d97706", // amber-600 (warmer yellow)
-        luteal: "#7c3aed", // violet-600
-        // Skin condition colors
-        clear: "#10b981", // emerald-500
-        breakout: "#ef4444", // red-500
-        dry: "#f59e0b", // amber-500
-        sensitive: "#f97316", // orange-500
+        // Minimalist cycle phase colors
+        menstrual: "#e07a5f", // soft terracotta
+        follicular: "#d4c4b0", // warm beige
+        ovulatory: "#f2cc8f", // light terracotta
+        luteal: "#a8a29e", // muted stone
+        // Skin condition colors (muted)
+        clear: "#7a9584", // muted green
+        breakout: "#d4633a", // muted terracotta
+        dry: "#c4a484", // sand
+        sensitive: "#e07a5f", // terracotta
       },
       fontSize: {
-        xs: ["10px", { lineHeight: "14px", fontWeight: "500" }],
-        sm: ["12px", { lineHeight: "16px", fontWeight: "400" }],
-        base: ["14px", { lineHeight: "20px", fontWeight: "400" }],
-        lg: ["16px", { lineHeight: "24px", fontWeight: "400" }],
-        xl: ["18px", { lineHeight: "28px", fontWeight: "500" }],
-        "2xl": ["20px", { lineHeight: "28px", fontWeight: "600" }],
-        "3xl": ["24px", { lineHeight: "32px", fontWeight: "700" }],
-        "4xl": ["32px", { lineHeight: "40px", fontWeight: "700" }],
-        "5xl": ["40px", { lineHeight: "48px", fontWeight: "700" }],
-        "6xl": ["48px", { lineHeight: "56px", fontWeight: "700" }],
+        xs: ["10px", { lineHeight: "16px", fontWeight: "400" }],
+        sm: ["12px", { lineHeight: "18px", fontWeight: "400" }],
+        base: ["14px", { lineHeight: "22px", fontWeight: "400" }],
+        lg: ["16px", { lineHeight: "26px", fontWeight: "400" }],
+        xl: ["18px", { lineHeight: "30px", fontWeight: "400" }],
+        "2xl": ["20px", { lineHeight: "32px", fontWeight: "500" }],
+        "3xl": ["24px", { lineHeight: "36px", fontWeight: "500" }],
+        "4xl": ["32px", { lineHeight: "44px", fontWeight: "500" }],
+        "5xl": ["40px", { lineHeight: "52px", fontWeight: "500" }],
+        "6xl": ["48px", { lineHeight: "60px", fontWeight: "500" }],
       },
       fontWeight: {
+        light: "300",
         normal: "400",
         medium: "500", 
         semibold: "600",
@@ -109,12 +148,12 @@ module.exports = {
         '5xl': '32px',
       },
       backgroundImage: {
-        "blush-pearl": "linear-gradient(135deg, #f9a8d4 0%, #fefefe 100%)",
-        "blush-pearl-soft": "linear-gradient(135deg, #fce7f3 0%, #fafafa 100%)",
-        "phase-menstrual": "linear-gradient(135deg, #fecaca 0%, #dc2626 100%)",
-        "phase-follicular": "linear-gradient(135deg, #a7f3d0 0%, #059669 100%)",
-        "phase-ovulatory": "linear-gradient(135deg, #fed7aa 0%, #d97706 100%)",
-        "phase-luteal": "linear-gradient(135deg, #ddd6fe 0%, #7c3aed 100%)",
+        "sand-gradient": "linear-gradient(135deg, #f5f1eb 0%, #fafaf9 100%)",
+        "terracotta-soft": "linear-gradient(135deg, #fef7f3 0%, #fafaf9 100%)",
+        "phase-menstrual": "linear-gradient(135deg, #fef7f3 0%, #e07a5f 100%)",
+        "phase-follicular": "linear-gradient(135deg, #f9f7f4 0%, #d4c4b0 100%)",
+        "phase-ovulatory": "linear-gradient(135deg, #fef7f3 0%, #f2cc8f 100%)",
+        "phase-luteal": "linear-gradient(135deg, #f5f5f4 0%, #a8a29e 100%)",
       },
       boxShadow: {
         'card': '0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04)',

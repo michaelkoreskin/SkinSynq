@@ -106,10 +106,10 @@ export function getDaysUntilPeriod(lastPeriodDate: string, cycleLength: number =
 
 export function getPhaseColor(phase: CyclePhase): string {
   const colors = {
-    menstrual: "#dc2626", // red-600
-    follicular: "#059669", // emerald-600 (more muted)
-    ovulatory: "#d97706", // amber-600 (warmer)
-    luteal: "#7c3aed", // violet-600
+    menstrual: "#e07a5f", // soft terracotta
+    follicular: "#d4c4b0", // warm beige
+    ovulatory: "#f2cc8f", // light terracotta
+    luteal: "#a8a29e", // muted stone
   };
   return colors[phase];
 }
@@ -122,4 +122,14 @@ export function getPhaseGradient(phase: CyclePhase): string {
     luteal: "bg-phase-luteal",
   };
   return gradients[phase];
+}
+
+export function getPhaseBackgroundColor(phase: CyclePhase): string {
+  const backgrounds = {
+    menstrual: "#fef7f3", // terracotta-50
+    follicular: "#f9f7f4", // sand-100
+    ovulatory: "#fef7f3", // terracotta-50
+    luteal: "#f5f5f4", // stone-100
+  };
+  return backgrounds[phase];
 }
