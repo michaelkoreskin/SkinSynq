@@ -50,12 +50,18 @@ export default function CycleScreen() {
   return (
     <SafeAreaView className="flex-1 bg-stone-50">
       <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
-        <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
-            Your Cycle
-          </Text>
-          <Text className="text-base text-stone-600">
-            Track and understand your menstrual cycle
+        {/* Top Wordmark */}
+        <View className="py-8 items-center">
+          <Text 
+            style={{
+              fontFamily: 'serif',
+              fontSize: 30,
+              letterSpacing: -0.5,
+              color: '#292524',
+              textAlign: 'center'
+            }}
+          >
+            köre
           </Text>
         </View>
 

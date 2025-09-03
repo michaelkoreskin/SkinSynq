@@ -13,8 +13,25 @@ module.exports = {
       fontFamily: {
         'sans': ['Inter', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
         'display': ['Inter', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+        'serif': ['Noto Serif Display', 'Georgia', 'serif'],
+        'wordmark': ['Noto Serif Display', 'Georgia', 'serif'],
       },
       colors: {
+        // Primary blush gradient palette
+        blush: {
+          50: "#FCEEEE",  // Gradient end
+          100: "#F8D9E1", // Gradient start
+          200: "#F5C2D1",
+          300: "#F1A8C0",
+          400: "#E7A8B6", // Accent color for icons/CTA
+          500: "#D4633A",
+          600: "#B85C38",
+          700: "#9A4A2E",
+          800: "#7D3C26",
+          900: "#5F2E1D",
+        },
+        // Accent color
+        accent: "#E7A8B6",
         // Minimalist neutral palette - sand and stone tones
         sand: {
           50: "#fdfcfa",
@@ -40,23 +57,10 @@ module.exports = {
           800: "#292524",
           900: "#1c1917",
         },
-        // Muted terracotta accent
+        // Muted terracotta accent (legacy)
         terracotta: {
           50: "#fef7f3",
           100: "#fdeee6",
-          200: "#f9d5c2",
-          300: "#f4b896",
-          400: "#e07a5f",
-          500: "#d4633a",
-          600: "#b85c38",
-          700: "#9a4a2e",
-          800: "#7d3c26",
-          900: "#5f2e1d",
-        },
-        // Legacy colors for backward compatibility (mapped to new palette)
-        blush: {
-          50: "#fef7f3",
-          100: "#fdeee6", 
           200: "#f9d5c2",
           300: "#f4b896",
           400: "#e07a5f",
