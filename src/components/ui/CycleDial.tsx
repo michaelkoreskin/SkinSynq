@@ -12,14 +12,14 @@ interface CycleDialProps {
   cycleLength?: number; // Total cycle length for positioning
 }
 
-export function CycleDial({ day, size = 380, showDescription = true }: CycleDialProps) {
+export function CycleDial({ day, size = 420, showDescription = true }: CycleDialProps) {
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('window').height;
-  const dialSize = Math.min(size, screenWidth - 20, screenHeight * 0.7); // Take up more screen space
-  const svgSize = dialSize + 100; // Reduce extra space for labels
+  const dialSize = Math.min(size, screenWidth - 10, screenHeight * 0.55); // Maximize screen usage
+  const svgSize = dialSize + 80; // Minimal extra space
   const center = svgSize / 2;
-  const radius = dialSize / 2 - 5;
-  const strokeWidth = 24;
+  const radius = dialSize / 2;
+  const strokeWidth = 26;
   
   // Phase labels mapping to the new names
   const phaseLabels = {
@@ -115,24 +115,43 @@ export function CycleDial({ day, size = 380, showDescription = true }: CycleDial
   
 
   
-  // Create curved text paths for each phase label
-  const createCurvedTextPath = (startAngle: number, endAngle: number) => {
-    const textRadius = radius + 25; // Bring text closer to dial
+  // Create curved text paths for each phase label - ensuring readability
+  const createCurvedTextPath = (startAngle: number, endAngle: number, phaseName: string) => {
+    const textRadius = radius + 30;
     const midAngle = (startAngle + endAngle) / 2;
     
-    // Create a small arc for the text to follow
-    const textStartAngle = midAngle - 15; // Smaller arc for text
-    const textEndAngle = midAngle + 15;
+    // For bottom labels (Rescue and Radiance), reverse the path to keep text readable
+    const isBottomLabel = phaseName === "luteal" || phaseName === "ovulatory";
     
-    const startAngleRad = (textStartAngle - 90) * Math.PI / 180;
-    const endAngleRad = (textEndAngle - 90) * Math.PI / 180;
-    
-    const x1 = center + textRadius * Math.cos(startAngleRad);
-    const y1 = center + textRadius * Math.sin(startAngleRad);
-    const x2 = center + textRadius * Math.cos(endAngleRad);
-    const y2 = center + textRadius * Math.sin(endAngleRad);
-    
-    return `M ${x1} ${y1} A ${textRadius} ${textRadius} 0 0 1 ${x2} ${y2}`;
+    if (isBottomLabel) {
+      // Create reversed arc for bottom text to remain upright
+      const textStartAngle = midAngle + 25;
+      const textEndAngle = midAngle - 25;
+      
+      const startAngleRad = (textStartAngle - 90) * Math.PI / 180;
+      const endAngleRad = (textEndAngle - 90) * Math.PI / 180;
+      
+      const x1 = center + textRadius * Math.cos(startAngleRad);
+      const y1 = center + textRadius * Math.sin(startAngleRad);
+      const x2 = center + textRadius * Math.cos(endAngleRad);
+      const y2 = center + textRadius * Math.sin(endAngleRad);
+      
+      return `M ${x1} ${y1} A ${textRadius} ${textRadius} 0 0 0 ${x2} ${y2}`;
+    } else {
+      // Normal arc for top text
+      const textStartAngle = midAngle - 25;
+      const textEndAngle = midAngle + 25;
+      
+      const startAngleRad = (textStartAngle - 90) * Math.PI / 180;
+      const endAngleRad = (textEndAngle - 90) * Math.PI / 180;
+      
+      const x1 = center + textRadius * Math.cos(startAngleRad);
+      const y1 = center + textRadius * Math.sin(startAngleRad);
+      const x2 = center + textRadius * Math.cos(endAngleRad);
+      const y2 = center + textRadius * Math.sin(endAngleRad);
+      
+      return `M ${x1} ${y1} A ${textRadius} ${textRadius} 0 0 1 ${x2} ${y2}`;
+    }
   };
 
   return (
@@ -154,7 +173,7 @@ export function CycleDial({ day, size = 380, showDescription = true }: CycleDial
             <Path
               key={`textPath-${arc.phase}`}
               id={`textPath-${arc.phase}`}
-              d={createCurvedTextPath(arc.startAngle, arc.endAngle)}
+              d={createCurvedTextPath(arc.startAngle, arc.endAngle, arc.phase)}
               fill="transparent"
             />
           ))}

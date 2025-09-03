@@ -49,9 +49,9 @@ export default function CycleScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-stone-50">
-      <ScrollView className="flex-1 px-4" style={{ paddingTop: insets.top + 10 }}>
+      <ScrollView className="flex-1" style={{ paddingTop: insets.top }}>
         {/* Top Wordmark */}
-        <View className="pb-1 items-center">
+        <View className="items-center" style={{ paddingTop: 4, paddingBottom: 2 }}>
           <Text 
             style={{
               fontFamily: 'serif',
@@ -65,13 +65,13 @@ export default function CycleScreen() {
           </Text>
         </View>
 
-        {/* Cycle Dial */}
+        {/* Cycle Dial - Large and centered */}
         {cycleInfo && (
-          <View className="items-center justify-center -mt-2">
+          <View className="items-center justify-center" style={{ minHeight: 450 }}>
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}
-              size={380}
+              size={420}
               showDescription={true}
               cycleLength={profile?.averageCycleLength || 28}
             />
@@ -79,7 +79,7 @@ export default function CycleScreen() {
         )}
 
         {/* Today's Skincare Routine */}
-        <View className="mb-8">
+        <View className="px-6 mb-6">
           <TodaysRoutineCard />
         </View>
 
@@ -87,7 +87,7 @@ export default function CycleScreen() {
         {cycleInfo && (
           <PhaseProductsCarousel 
             phase={cycleInfo.phase}
-            className="mb-8"
+            className="mb-6"
           />
         )}
 
