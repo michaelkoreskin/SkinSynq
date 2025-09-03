@@ -49,13 +49,13 @@ export default function CycleScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-stone-50">
-      <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
+      <ScrollView className="flex-1 px-4" style={{ paddingTop: insets.top + 10 }}>
         {/* Top Wordmark */}
-        <View className="pt-4 pb-2 items-center">
+        <View className="pb-1 items-center">
           <Text 
             style={{
               fontFamily: 'serif',
-              fontSize: 30,
+              fontSize: 28,
               letterSpacing: -0.5,
               color: '#292524',
               textAlign: 'center'
@@ -67,7 +67,7 @@ export default function CycleScreen() {
 
         {/* Cycle Dial */}
         {cycleInfo && (
-          <View className="items-center justify-center mb-2">
+          <View className="items-center justify-center -mt-2">
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}

@@ -15,10 +15,10 @@ interface CycleDialProps {
 export function CycleDial({ day, size = 380, showDescription = true }: CycleDialProps) {
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('window').height;
-  const dialSize = Math.min(size, screenWidth - 30, screenHeight * 0.6); // Take up even more screen space
-  const svgSize = dialSize + 160; // Extra space for labels
+  const dialSize = Math.min(size, screenWidth - 20, screenHeight * 0.7); // Take up more screen space
+  const svgSize = dialSize + 100; // Reduce extra space for labels
   const center = svgSize / 2;
-  const radius = dialSize / 2 - 10;
+  const radius = dialSize / 2 - 5;
   const strokeWidth = 24;
   
   // Phase labels mapping to the new names
@@ -117,12 +117,12 @@ export function CycleDial({ day, size = 380, showDescription = true }: CycleDial
   
   // Create curved text paths for each phase label
   const createCurvedTextPath = (startAngle: number, endAngle: number) => {
-    const textRadius = radius + 35;
+    const textRadius = radius + 25; // Bring text closer to dial
     const midAngle = (startAngle + endAngle) / 2;
     
     // Create a small arc for the text to follow
-    const textStartAngle = midAngle - 20; // 40 degree arc for text
-    const textEndAngle = midAngle + 20;
+    const textStartAngle = midAngle - 15; // Smaller arc for text
+    const textEndAngle = midAngle + 15;
     
     const startAngleRad = (textStartAngle - 90) * Math.PI / 180;
     const endAngleRad = (textEndAngle - 90) * Math.PI / 180;
