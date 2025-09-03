@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, Pressable, TextInput, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../../state/userStore";
 import { useCycleStore } from "../../state/cycleStore";
 import { useRoutineStore } from "../../state/routineStore";
@@ -11,6 +12,7 @@ export default function CompleteProfileScreen() {
   const [name, setName] = useState("");
   const [isCompleting, setIsCompleting] = useState(false);
   
+  const navigation = useNavigation();
   const { profile, updateProfile, completeOnboarding } = useUserStore();
   const { setCycleData } = useCycleStore();
   const { setRoutines } = useRoutineStore();
@@ -77,6 +79,12 @@ export default function CompleteProfileScreen() {
 
       // Complete onboarding
       completeOnboarding();
+      
+      // Navigate to main app (Cycle screen)
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'Main' as never }],
+      });
       
     } catch (error) {
       console.error("Error completing profile:", error);

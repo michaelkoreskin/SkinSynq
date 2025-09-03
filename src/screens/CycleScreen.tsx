@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -11,7 +11,20 @@ import { calculateCycleInfo, PHASE_DESCRIPTIONS, getDaysUntilPeriod } from "../u
 export default function CycleScreen() {
   const insets = useSafeAreaInsets();
   const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [showWelcomeMessage, setShowWelcomeMessage] = useState(false);
   const profile = useUserStore((state) => state.profile);
+
+  // Show welcome message for new users who just completed onboarding
+  useEffect(() => {
+    if (profile?.hasCompletedOnboarding) {
+      setShowWelcomeMessage(true);
+      // Auto-hide after 5 seconds
+      const timer = setTimeout(() => {
+        setShowWelcomeMessage(false);
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [profile?.hasCompletedOnboarding]);
 
   const cycleInfo = profile?.lastPeriodDate && profile?.averageCycleLength
     ? calculateCycleInfo(profile.lastPeriodDate, profile.averageCycleLength)
@@ -45,6 +58,23 @@ export default function CycleScreen() {
             Track and understand your menstrual cycle
           </Text>
         </View>
+
+        {/* Welcome Message */}
+        {showWelcomeMessage && (
+          <View className="bg-terracotta-50 border border-terracotta-200 rounded-2xl p-4 mb-6">
+            <View className="flex-row items-center mb-2">
+              <View className="w-8 h-8 bg-terracotta-400 rounded-full items-center justify-center mr-3">
+                <Ionicons name="checkmark" size={16} color="white" />
+              </View>
+              <Text className="text-terracotta-800 font-medium text-lg">
+                Your phase kit is ready! 🎉
+              </Text>
+            </View>
+            <Text className="text-terracotta-700 text-sm leading-5">
+              Welcome to your personalized cycle tracking. Your skincare routine will now adapt to your hormonal phases.
+            </Text>
+          </View>
+        )}
 
         {/* Current Phase Info */}
         {cycleInfo && (
