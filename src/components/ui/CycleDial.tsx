@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text } from "react-native";
-import Svg, { Path, Defs, LinearGradient, Stop } from "react-native-svg";
+import Svg, { Path, Defs, LinearGradient, Stop, Circle } from "react-native-svg";
 import { CyclePhase } from "../../types";
 
 interface CycleDialProps {
@@ -9,9 +9,10 @@ interface CycleDialProps {
   progress?: number; // 0-1 (optional, not used in this design)
   size?: number;
   showDescription?: boolean;
+  cycleLength?: number; // Total cycle length for tick positioning
 }
 
-export function CycleDial({ phase, day, size = 280, showDescription = true }: CycleDialProps) {
+export function CycleDial({ phase, day, size = 280, showDescription = true, cycleLength = 28 }: CycleDialProps) {
   const center = size / 2;
   const radius = size / 2 - 40;
   const strokeWidth = 16;
@@ -22,6 +23,14 @@ export function CycleDial({ phase, day, size = 280, showDescription = true }: Cy
     follicular: "Reset", 
     ovulatory: "Radiance",
     luteal: "Rescue"
+  };
+
+  // Phase descriptions for skin-focused content
+  const phaseDescriptions = {
+    menstrual: "Your skin is sensitive & needs gentle care 🌙",
+    follicular: "Your skin is bright, resilient & ready for actives ✨",
+    ovulatory: "Your skin is glowing & at its strongest 💫",
+    luteal: "Your skin needs extra hydration & protection 🛡️"
   };
   
   // Create 4 equal arcs (90 degrees each)
@@ -46,6 +55,18 @@ export function CycleDial({ phase, day, size = 280, showDescription = true }: Cy
     { phase: "ovulatory", startAngle: 180, endAngle: 270 },
     { phase: "luteal", startAngle: 270, endAngle: 360 }
   ];
+  
+  // Calculate tick position based on current day
+  const getTickPosition = () => {
+    const dayAngle = (day / cycleLength) * 360;
+    const tickAngleRad = (dayAngle - 90) * Math.PI / 180;
+    const tickRadius = radius + strokeWidth / 2 + 8;
+    
+    return {
+      x: center + tickRadius * Math.cos(tickAngleRad),
+      y: center + tickRadius * Math.sin(tickAngleRad)
+    };
+  };
   
   // Get label position for each phase
   const getLabelPosition = (startAngle: number, endAngle: number) => {
@@ -85,6 +106,19 @@ export function CycleDial({ phase, day, size = 280, showDescription = true }: Cy
             />
           );
         })}
+        
+        {/* Current day tick */}
+        {(() => {
+          const tickPos = getTickPosition();
+          return (
+            <Circle
+              cx={tickPos.x}
+              cy={tickPos.y}
+              r={4}
+              fill="#292524"
+            />
+          );
+        })()}
       </Svg>
       
       {/* Phase Labels */}
@@ -116,12 +150,12 @@ export function CycleDial({ phase, day, size = 280, showDescription = true }: Cy
       {/* Center Content */}
       <View className="items-center justify-center px-8">
         <Text className="text-lg font-medium text-stone-800 mb-2">
-          Day {day}
+          {phaseLabels[phase]} Phase – Day {day}
         </Text>
         
         {showDescription && (
           <Text className="text-base text-stone-600 text-center leading-6 max-w-[200px]">
-            {phaseLabels[phase]} Phase
+            {phaseDescriptions[phase]}
           </Text>
         )}
       </View>

@@ -72,7 +72,8 @@ export default function CycleScreen() {
               phase={cycleInfo.phase}
               day={cycleInfo.day}
               size={280}
-              showDescription={false}
+              showDescription={true}
+              cycleLength={profile?.averageCycleLength || 28}
             />
           </View>
         )}
