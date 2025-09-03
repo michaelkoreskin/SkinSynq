@@ -4,7 +4,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Ionicons } from "@expo/vector-icons";
 import { addMonths, subMonths, format } from "date-fns";
 import { useUserStore } from "../state/userStore";
-import { CycleCalendar } from "../components/ui/CycleCalendar";
+import { CycleCalendar, PhaseKitBuilder } from "../components/ui";
 
 import { calculateCycleInfo, PHASE_DESCRIPTIONS, getDaysUntilPeriod } from "../utils/cycleCalculations";
 
@@ -134,6 +134,19 @@ export default function CycleScreen() {
               lastPeriodDate={profile.lastPeriodDate}
               cycleLength={profile.averageCycleLength}
               onDatePress={handleDatePress}
+            />
+          </View>
+        )}
+
+        {/* Phase Kit Builder */}
+        {cycleInfo && (
+          <View className="mb-6">
+            <PhaseKitBuilder 
+              phase={cycleInfo.phase}
+              onProductSelect={(productId) => {
+                console.log("Selected product:", productId);
+                // TODO: Navigate to product details or add to shelf
+              }}
             />
           </View>
         )}
