@@ -1,8 +1,11 @@
+import React, { useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { NavigationContainer } from "@react-navigation/native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import AppNavigator from "./src/navigation/AppNavigator";
+import { useRoutineStore } from "./src/state/routineStore";
+import { generateMockRoutines } from "./src/data/mockRoutines";
 
 /*
 IMPORTANT NOTICE: DO NOT REMOVE
@@ -26,6 +29,16 @@ const openai_api_key = Constants.expoConfig.extra.apikey;
 */
 
 export default function App() {
+  const { routines, setRoutines } = useRoutineStore();
+
+  useEffect(() => {
+    // Initialize mock routines if none exist
+    if (routines.length === 0) {
+      const mockRoutines = generateMockRoutines();
+      setRoutines(mockRoutines);
+    }
+  }, [routines.length, setRoutines]);
+
   return (
     <GestureHandlerRootView className="flex-1">
       <SafeAreaProvider>

@@ -22,7 +22,15 @@
           "color": "#f9a8d4",
           "sounds": []
         }
-      ]
+      ],
+      "expo-asset",
+      "expo-build-properties",
+      "expo-font",
+      "expo-mail-composer",
+      "expo-secure-store",
+      "expo-sqlite",
+      "expo-video",
+      "expo-web-browser"
     ],
     "ios": {
       "supportsTablet": true,
