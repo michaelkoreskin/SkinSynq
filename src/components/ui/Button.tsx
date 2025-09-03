@@ -1,9 +1,10 @@
 import React from "react";
-import { Pressable, Text, PressableProps } from "react-native";
+import { Text, PressableProps } from "react-native";
 import { cn } from "../../utils/cn";
+import { ScalePress } from "./AnimatedPressable";
 
 interface ButtonProps extends PressableProps {
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "evergreen";
   size?: "sm" | "md" | "lg";
   children: React.ReactNode;
 }
@@ -16,24 +17,26 @@ export function Button({
   disabled,
   ...props 
 }: ButtonProps) {
-  const baseClasses = "rounded-2xl items-center justify-center";
+  const baseClasses = "rounded-xl items-center justify-center transition-all duration-120";
   
   const variantClasses = {
-    primary: "bg-blush-400 active:bg-blush-500",
-    secondary: "bg-pearl-100 border border-pearl-200 active:bg-pearl-200",
-    ghost: "active:bg-blush-50",
+    primary: "bg-blush-400 shadow-card",
+    secondary: "bg-pearl-50 border border-pearl-200 shadow-card",
+    ghost: "bg-transparent",
+    evergreen: "bg-evergreen-500 shadow-card",
   };
 
   const sizeClasses = {
-    sm: "px-4 py-2 min-h-[36px]",
-    md: "px-6 py-3 min-h-[44px]",
-    lg: "px-8 py-4 min-h-[52px]",
+    sm: "px-4 py-2.5 min-h-[40px]",
+    md: "px-6 py-3.5 min-h-[48px]",
+    lg: "px-8 py-4 min-h-[56px]",
   };
 
   const textVariantClasses = {
     primary: "text-white font-semibold",
-    secondary: "text-pearl-800 font-medium",
+    secondary: "text-warm-800 font-medium",
     ghost: "text-blush-600 font-medium",
+    evergreen: "text-white font-semibold",
   };
 
   const textSizeClasses = {
@@ -42,10 +45,10 @@ export function Button({
     lg: "text-lg",
   };
 
-  const disabledClasses = disabled ? "opacity-50" : "";
+  const disabledClasses = disabled ? "opacity-40" : "";
 
   return (
-    <Pressable 
+    <ScalePress 
       className={cn(
         baseClasses, 
         variantClasses[variant], 
@@ -59,6 +62,6 @@ export function Button({
       <Text className={cn(textVariantClasses[variant], textSizeClasses[size])}>
         {children}
       </Text>
-    </Pressable>
+    </ScalePress>
   );
 }

@@ -49,19 +49,19 @@ export function CycleDial({ phase, day, progress, size = 200 }: CycleDialProps) 
       
       {/* Center Content */}
       <View className="items-center justify-center">
-        <Text className="text-4xl font-bold text-pearl-800 mb-1">
+        <Text className="text-5xl font-bold text-warm-800 mb-1">
           {day}
         </Text>
-        <Text className="text-sm text-pearl-600 mb-2">
+        <Text className="text-sm text-warm-600 mb-3 font-medium">
           Day {day}
         </Text>
         <Text 
-          className="text-lg font-semibold mb-1"
+          className="text-xl font-bold mb-2"
           style={{ color: phaseColor }}
         >
           {PHASE_NAMES[phase]}
         </Text>
-        <Text className="text-xs text-pearl-500 text-center">
+        <Text className="text-xs text-warm-500 text-center font-medium">
           {Math.round(progress * 100)}% complete
         </Text>
       </View>

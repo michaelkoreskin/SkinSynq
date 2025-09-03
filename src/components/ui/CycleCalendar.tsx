@@ -76,8 +76,8 @@ export function CycleCalendar({
         }}
       >
         <Text
-          className={`text-sm font-medium ${
-            isCurrentMonth ? "text-pearl-800" : "text-pearl-400"
+          className={`text-sm font-semibold ${
+            isCurrentMonth ? "text-warm-800" : "text-warm-400"
           }`}
         >
           {dayNumber}
@@ -95,8 +95,8 @@ export function CycleCalendar({
   const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <View className="bg-white rounded-3xl p-6">
-      <Text className="text-xl font-bold text-pearl-800 mb-4 text-center">
+    <View className="bg-white rounded-2xl p-6 shadow-card">
+      <Text className="text-2xl font-bold text-warm-800 mb-6 text-center">
         {format(currentDate, "MMMM yyyy")}
       </Text>
       
@@ -104,7 +104,7 @@ export function CycleCalendar({
       <View className="flex-row justify-between mb-4">
         {weekDays.map((day) => (
           <View key={day} className="w-10 items-center">
-            <Text className="text-xs font-medium text-pearl-600">{day}</Text>
+            <Text className="text-xs font-semibold text-warm-600">{day}</Text>
           </View>
         ))}
       </View>
@@ -121,24 +121,24 @@ export function CycleCalendar({
       </View>
       
       {/* Legend */}
-      <View className="mt-6 space-y-2">
-        <Text className="text-sm font-semibold text-pearl-800 mb-2">Phase Legend</Text>
+      <View className="mt-6 space-y-3">
+        <Text className="text-base font-bold text-warm-800 mb-2">Phase Legend</Text>
         <View className="flex-row flex-wrap gap-4">
           <View className="flex-row items-center">
             <View className="w-3 h-3 rounded-full bg-menstrual mr-2" />
-            <Text className="text-xs text-pearl-600">Reboot</Text>
+            <Text className="text-sm text-warm-600 font-medium">Reboot</Text>
           </View>
           <View className="flex-row items-center">
             <View className="w-3 h-3 rounded-full bg-follicular mr-2" />
-            <Text className="text-xs text-pearl-600">Reset</Text>
+            <Text className="text-sm text-warm-600 font-medium">Reset</Text>
           </View>
           <View className="flex-row items-center">
             <View className="w-3 h-3 rounded-full bg-ovulatory mr-2" />
-            <Text className="text-xs text-pearl-600">Radiance</Text>
+            <Text className="text-sm text-warm-600 font-medium">Radiance</Text>
           </View>
           <View className="flex-row items-center">
             <View className="w-3 h-3 rounded-full bg-luteal mr-2" />
-            <Text className="text-xs text-pearl-600">Rescue</Text>
+            <Text className="text-sm text-warm-600 font-medium">Rescue</Text>
           </View>
         </View>
       </View>

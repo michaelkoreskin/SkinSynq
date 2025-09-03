@@ -42,17 +42,17 @@ export default function HomeScreen() {
     <SafeAreaView className="flex-1 bg-pearl-50">
       <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
         <View className="py-6">
-          <Text className="text-3xl font-bold text-pearl-800 mb-2">
+          <Text className="text-4xl font-bold text-warm-800 mb-2">
             {greeting()}{profile?.name ? `, ${profile.name}` : ""}
           </Text>
-          <Text className="text-base text-pearl-600">
+          <Text className="text-lg text-warm-600 font-medium">
             {format(new Date(), "EEEE, MMMM d")}
           </Text>
         </View>
         
         {/* Cycle Overview Card */}
         {cycleInfo && (
-          <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
+          <View className="bg-white rounded-2xl p-6 mb-6 shadow-card">
             <View className="items-center mb-6">
               <CycleDial
                 phase={cycleInfo.phase}
@@ -62,25 +62,25 @@ export default function HomeScreen() {
               />
             </View>
             
-            <Text className="text-center text-pearl-600 mb-4 leading-6">
+            <Text className="text-center text-warm-600 mb-6 leading-6 font-medium">
               {PHASE_DESCRIPTIONS[cycleInfo.phase]}
             </Text>
             
-            <View className="flex-row justify-between items-center bg-pearl-50 rounded-2xl p-4">
+            <View className="flex-row justify-between items-center bg-pearl-50 rounded-xl p-5">
               <View className="items-center flex-1">
-                <Text className="text-2xl font-bold text-pearl-800">
+                <Text className="text-3xl font-bold text-warm-800">
                   {cycleInfo.daysUntilNextPhase}
                 </Text>
-                <Text className="text-xs text-pearl-600 text-center">
+                <Text className="text-sm text-warm-600 text-center font-medium mt-1">
                   days until {cycleInfo.nextPhase}
                 </Text>
               </View>
-              <View className="w-px h-8 bg-pearl-300" />
+              <View className="w-px h-10 bg-pearl-300" />
               <View className="items-center flex-1">
-                <Text className="text-2xl font-bold text-pearl-800">
+                <Text className="text-3xl font-bold text-warm-800">
                   {daysUntilPeriod}
                 </Text>
-                <Text className="text-xs text-pearl-600 text-center">
+                <Text className="text-sm text-warm-600 text-center font-medium mt-1">
                   days until period
                 </Text>
               </View>
@@ -89,56 +89,56 @@ export default function HomeScreen() {
         )}
 
         {/* Today's Routine Preview */}
-        <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-          <View className="flex-row items-center justify-between mb-4">
-            <Text className="text-lg font-semibold text-pearl-800">
+        <View className="bg-white rounded-2xl p-6 mb-6 shadow-card">
+          <View className="flex-row items-center justify-between mb-5">
+            <Text className="text-xl font-bold text-warm-800">
               Today's Routine
             </Text>
             <Pressable className="flex-row items-center">
-              <Text className="text-blush-500 font-medium mr-1">View All</Text>
+              <Text className="text-blush-500 font-semibold mr-1">View All</Text>
               <Ionicons name="chevron-forward" size={16} color="#f472b6" />
             </Pressable>
           </View>
           
-          <View className="space-y-3">
+          <View className="space-y-4">
             <View className="flex-row items-center">
-              <View className="w-8 h-8 bg-blush-100 rounded-full items-center justify-center mr-3">
-                <Ionicons name="sunny" size={16} color="#f472b6" />
+              <View className="w-10 h-10 bg-blush-100 rounded-xl items-center justify-center mr-4">
+                <Ionicons name="sunny" size={20} color="#f472b6" />
               </View>
               <View className="flex-1">
-                <Text className="text-pearl-800 font-medium">Morning Routine</Text>
-                <Text className="text-pearl-600 text-sm">
+                <Text className="text-warm-800 font-bold">Morning Routine</Text>
+                <Text className="text-warm-600 text-sm font-medium">
                   {morningRoutine?.steps.length || 0} steps • {morningCompletion}% complete
                 </Text>
               </View>
-              <View className={`w-6 h-6 rounded-full border-2 ${
+              <View className={`w-7 h-7 rounded-full border-2 ${
                 morningCompletion === 100 
                   ? "bg-blush-400 border-blush-400" 
                   : "border-pearl-300"
               } items-center justify-center`}>
                 {morningCompletion === 100 && (
-                  <Ionicons name="checkmark" size={12} color="white" />
+                  <Ionicons name="checkmark" size={14} color="white" />
                 )}
               </View>
             </View>
             
             <View className="flex-row items-center">
-              <View className="w-8 h-8 bg-blush-100 rounded-full items-center justify-center mr-3">
-                <Ionicons name="moon" size={16} color="#f472b6" />
+              <View className="w-10 h-10 bg-blush-100 rounded-xl items-center justify-center mr-4">
+                <Ionicons name="moon" size={20} color="#f472b6" />
               </View>
               <View className="flex-1">
-                <Text className="text-pearl-800 font-medium">Evening Routine</Text>
-                <Text className="text-pearl-600 text-sm">
+                <Text className="text-warm-800 font-bold">Evening Routine</Text>
+                <Text className="text-warm-600 text-sm font-medium">
                   {eveningRoutine?.steps.length || 0} steps • {eveningCompletion}% complete
                 </Text>
               </View>
-              <View className={`w-6 h-6 rounded-full border-2 ${
+              <View className={`w-7 h-7 rounded-full border-2 ${
                 eveningCompletion === 100 
                   ? "bg-blush-400 border-blush-400" 
                   : "border-pearl-300"
               } items-center justify-center`}>
                 {eveningCompletion === 100 && (
-                  <Ionicons name="checkmark" size={12} color="white" />
+                  <Ionicons name="checkmark" size={14} color="white" />
                 )}
               </View>
             </View>
@@ -146,48 +146,48 @@ export default function HomeScreen() {
         </View>
 
         {/* Quick Actions */}
-        <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-          <Text className="text-lg font-semibold text-pearl-800 mb-4">
+        <View className="bg-white rounded-2xl p-6 mb-6 shadow-card">
+          <Text className="text-xl font-bold text-warm-800 mb-5">
             Quick Log
           </Text>
           
-          <View className="flex-row space-x-3">
-            <Pressable className="flex-1 bg-pearl-50 rounded-2xl p-4 items-center">
-              <View className="w-10 h-10 bg-clear rounded-full items-center justify-center mb-2">
-                <Ionicons name="happy" size={20} color="white" />
+          <View className="flex-row space-x-4">
+            <Pressable className="flex-1 bg-pearl-50 rounded-xl p-5 items-center min-h-[80px] justify-center">
+              <View className="w-12 h-12 bg-clear rounded-xl items-center justify-center mb-3">
+                <Ionicons name="happy-outline" size={24} color="white" />
               </View>
-              <Text className="text-pearl-700 font-medium text-sm">Skin</Text>
+              <Text className="text-warm-700 font-bold text-sm">Skin</Text>
             </Pressable>
             
-            <Pressable className="flex-1 bg-pearl-50 rounded-2xl p-4 items-center">
-              <View className="w-10 h-10 bg-blush-400 rounded-full items-center justify-center mb-2">
-                <Ionicons name="heart" size={20} color="white" />
+            <Pressable className="flex-1 bg-pearl-50 rounded-xl p-5 items-center min-h-[80px] justify-center">
+              <View className="w-12 h-12 bg-blush-400 rounded-xl items-center justify-center mb-3">
+                <Ionicons name="heart-outline" size={24} color="white" />
               </View>
-              <Text className="text-pearl-700 font-medium text-sm">Mood</Text>
+              <Text className="text-warm-700 font-bold text-sm">Mood</Text>
             </Pressable>
             
-            <Pressable className="flex-1 bg-pearl-50 rounded-2xl p-4 items-center">
-              <View className="w-10 h-10 bg-menstrual rounded-full items-center justify-center mb-2">
-                <Ionicons name="water" size={20} color="white" />
+            <Pressable className="flex-1 bg-pearl-50 rounded-xl p-5 items-center min-h-[80px] justify-center">
+              <View className="w-12 h-12 bg-menstrual rounded-xl items-center justify-center mb-3">
+                <Ionicons name="water-outline" size={24} color="white" />
               </View>
-              <Text className="text-pearl-700 font-medium text-sm">Flow</Text>
+              <Text className="text-warm-700 font-bold text-sm">Flow</Text>
             </Pressable>
           </View>
         </View>
 
         {/* Learn More Section */}
-        <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-          <Text className="text-lg font-semibold text-pearl-800 mb-4">
+        <View className="bg-white rounded-2xl p-6 mb-6 shadow-card">
+          <Text className="text-xl font-bold text-warm-800 mb-4">
             Learn About Your Cycle
           </Text>
-          <Text className="text-pearl-600 mb-4 leading-5">
+          <Text className="text-warm-600 mb-6 leading-6 font-medium">
             Understand how your hormones affect your skin and discover tips for each phase.
           </Text>
           <Pressable
             onPress={() => setShowLearnModal(true)}
-            className="bg-blush-400 rounded-2xl px-6 py-3 items-center active:bg-blush-500"
+            className="bg-evergreen-500 rounded-xl px-6 py-4 items-center active:bg-evergreen-600 shadow-card"
           >
-            <Text className="text-white font-medium">
+            <Text className="text-white font-bold">
               Explore Learning Center
             </Text>
           </Pressable>

@@ -39,17 +39,23 @@ function MainTabNavigator() {
           return <Ionicons name={iconName} size={size} color={color} />;
         },
         tabBarActiveTintColor: "#f472b6", // blush-400
-        tabBarInactiveTintColor: "#9e9e9e", // pearl-700
+        tabBarInactiveTintColor: "#78716c", // warm-500
         tabBarStyle: {
           backgroundColor: "#fefefe", // pearl-50
-          borderTopColor: "#f5f5f5", // pearl-300
-          paddingTop: 8,
-          paddingBottom: 8,
-          height: 88,
+          borderTopColor: "#e7e5e4", // warm-200
+          paddingTop: 12,
+          paddingBottom: 12,
+          height: 92,
+          shadowColor: "#000",
+          shadowOffset: { width: 0, height: -1 },
+          shadowOpacity: 0.05,
+          shadowRadius: 8,
+          elevation: 8,
         },
         tabBarLabelStyle: {
           fontSize: 12,
-          fontWeight: "500",
+          fontWeight: "600",
+          fontFamily: "Inter",
         },
         headerShown: false,
       })}

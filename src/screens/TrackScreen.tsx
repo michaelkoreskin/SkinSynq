@@ -81,8 +81,8 @@ export default function TrackScreen() {
   };
 
   const renderSkinConditionSelector = () => (
-    <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-      <Text className="text-lg font-semibold text-pearl-800 mb-4">
+    <View className="bg-white rounded-2xl p-6 mb-6 shadow-card">
+      <Text className="text-xl font-bold text-warm-800 mb-5">
         How's your skin today?
       </Text>
       
@@ -93,20 +93,20 @@ export default function TrackScreen() {
             <Pressable
               key={condition.id}
               onPress={() => handleSkinConditionSelect(condition.id)}
-              className={`flex-1 min-w-[100px] p-4 rounded-2xl border-2 items-center ${
+              className={`flex-1 min-w-[100px] p-5 rounded-xl border-2 items-center min-h-[88px] justify-center ${
                 isSelected 
                   ? "border-blush-400 bg-blush-50" 
                   : "border-pearl-300 bg-white"
               }`}
             >
               <View 
-                className="w-10 h-10 rounded-full items-center justify-center mb-2"
+                className="w-12 h-12 rounded-xl items-center justify-center mb-3"
                 style={{ backgroundColor: condition.color }}
               >
-                <Ionicons name={condition.icon as any} size={20} color="white" />
+                <Ionicons name={condition.icon as any} size={24} color="white" />
               </View>
-              <Text className={`text-sm font-medium ${
-                isSelected ? "text-blush-600" : "text-pearl-700"
+              <Text className={`text-sm font-bold ${
+                isSelected ? "text-blush-600" : "text-warm-700"
               }`}>
                 {condition.label}
               </Text>
@@ -242,10 +242,10 @@ export default function TrackScreen() {
     <SafeAreaView className="flex-1 bg-pearl-50">
       <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
         <View className="py-6">
-          <Text className="text-3xl font-bold text-pearl-800 mb-2">
+          <Text className="text-4xl font-bold text-warm-800 mb-3">
             Daily Check-in
           </Text>
-          <Text className="text-base text-pearl-600">
+          <Text className="text-lg text-warm-600 font-medium">
             {format(new Date(), "EEEE, MMMM d")}
           </Text>
         </View>

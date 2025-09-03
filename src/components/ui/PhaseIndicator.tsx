@@ -49,10 +49,10 @@ export function PhaseIndicator({
       <DropletIcon size={size} color="phase" phase={phase} />
       {showLabel && (
         <View>
-          <Text className={cn("font-semibold text-pearl-800", textSizeClasses[size])}>
+          <Text className={cn("font-bold text-warm-800", textSizeClasses[size])}>
             {phaseLabels[phase]}
           </Text>
-          <Text className={cn("text-pearl-600", textSizeClasses[size])}>
+          <Text className={cn("text-warm-600 font-medium", textSizeClasses[size])}>
             {phaseDescriptions[phase]}
           </Text>
         </View>

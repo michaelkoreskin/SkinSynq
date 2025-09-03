@@ -17,20 +17,20 @@ export default function WelcomeScreen() {
             <DropletIcon size="md" color="pearl" className="mr-2" />
             <DropletIcon size="sm" color="blush" />
           </View>
-          <Text className="text-4xl font-bold text-pearl-800 mb-2">
+          <Text className="text-5xl font-bold text-warm-800 mb-3">
             köre
           </Text>
-          <Text className="text-lg text-pearl-600 text-center">
+          <Text className="text-xl text-warm-600 text-center font-medium">
             Hormone-synced skincare
           </Text>
         </View>
 
         {/* Welcome Message */}
         <View className="mb-12">
-          <Text className="text-2xl font-semibold text-pearl-800 text-center mb-4">
+          <Text className="text-3xl font-bold text-warm-800 text-center mb-6">
             Welcome to your cycle-aware skincare journey
           </Text>
-          <Text className="text-base text-pearl-600 text-center leading-6">
+          <Text className="text-lg text-warm-600 text-center leading-7 font-medium">
             Köre helps you understand how your skin changes with your hormones, 
             so your skincare can change too. Get personalized routines that adapt 
             to your menstrual cycle.
@@ -39,30 +39,30 @@ export default function WelcomeScreen() {
 
         {/* Features Preview */}
         <View className="mb-12 w-full">
-          <View className="flex-row items-center mb-4">
-            <View className="w-2 h-2 bg-blush-400 rounded-full mr-3" />
-            <Text className="text-pearl-700">Track your cycle phases</Text>
+          <View className="flex-row items-center mb-5">
+            <View className="w-3 h-3 bg-blush-400 rounded-full mr-4" />
+            <Text className="text-warm-700 font-semibold">Track your cycle phases</Text>
           </View>
-          <View className="flex-row items-center mb-4">
-            <View className="w-2 h-2 bg-blush-400 rounded-full mr-3" />
-            <Text className="text-pearl-700">Get phase-specific routines</Text>
+          <View className="flex-row items-center mb-5">
+            <View className="w-3 h-3 bg-blush-400 rounded-full mr-4" />
+            <Text className="text-warm-700 font-semibold">Get phase-specific routines</Text>
           </View>
-          <View className="flex-row items-center mb-4">
-            <View className="w-2 h-2 bg-blush-400 rounded-full mr-3" />
-            <Text className="text-pearl-700">Log skin changes and moods</Text>
+          <View className="flex-row items-center mb-5">
+            <View className="w-3 h-3 bg-blush-400 rounded-full mr-4" />
+            <Text className="text-warm-700 font-semibold">Log skin changes and moods</Text>
           </View>
           <View className="flex-row items-center">
-            <View className="w-2 h-2 bg-blush-400 rounded-full mr-3" />
-            <Text className="text-pearl-700">Receive smart reminders</Text>
+            <View className="w-3 h-3 bg-blush-400 rounded-full mr-4" />
+            <Text className="text-warm-700 font-semibold">Receive smart reminders</Text>
           </View>
         </View>
 
         {/* Get Started Button */}
         <Pressable
           onPress={() => navigation.navigate("SkinConcerns" as never)}
-          className="bg-blush-400 rounded-full px-8 py-4 w-full items-center active:bg-blush-500"
+          className="bg-blush-400 rounded-xl px-8 py-5 w-full items-center active:bg-blush-500 shadow-card min-h-[56px]"
         >
-          <Text className="text-white font-semibold text-lg">
+          <Text className="text-white font-bold text-lg">
             Get Started
           </Text>
         </Pressable>
