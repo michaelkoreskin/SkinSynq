@@ -71,7 +71,7 @@ export default function CycleScreen() {
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}
-              size={280}
+              size={320}
               showDescription={true}
               cycleLength={profile?.averageCycleLength || 28}
             />

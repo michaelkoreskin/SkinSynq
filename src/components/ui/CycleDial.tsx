@@ -12,13 +12,14 @@ interface CycleDialProps {
   cycleLength?: number; // Total cycle length for positioning
 }
 
-export function CycleDial({ day, size = 300, showDescription = true }: CycleDialProps) {
+export function CycleDial({ day, size = 320, showDescription = true }: CycleDialProps) {
   const screenWidth = Dimensions.get('window').width;
-  const dialSize = Math.min(size, screenWidth - 60); // Ensure it fits with padding
-  const svgSize = dialSize + 120; // Extra space for labels
+  const screenHeight = Dimensions.get('window').height;
+  const dialSize = Math.min(size, screenWidth - 40, screenHeight * 0.5); // Take up more screen space
+  const svgSize = dialSize + 140; // Extra space for labels
   const center = svgSize / 2;
-  const radius = dialSize / 2 - 20;
-  const strokeWidth = 20;
+  const radius = dialSize / 2 - 15;
+  const strokeWidth = 22;
   
   // Phase labels mapping to the new names
   const phaseLabels = {
@@ -196,20 +197,20 @@ export function CycleDial({ day, size = 300, showDescription = true }: CycleDial
       
       {/* Center Content */}
       <View 
-        className="absolute items-center justify-center px-8" 
+        className="absolute items-center justify-center px-6" 
         style={{ 
-          left: center - radius * 0.7,
-          top: center - radius * 0.4,
-          width: radius * 1.4,
-          height: radius * 0.8
+          left: center - radius * 0.75,
+          top: center - radius * 0.5,
+          width: radius * 1.5,
+          height: radius * 1.0
         }}
       >
-        <Text className="text-lg font-medium text-stone-800 mb-2 text-center">
+        <Text className="text-xl font-medium text-stone-800 mb-3 text-center">
           {phaseLabels[currentPhase]} Phase – Day {day}
         </Text>
         
         {showDescription && (
-          <Text className="text-sm text-stone-600 text-center leading-5">
+          <Text className="text-base text-stone-600 text-center leading-6">
             {phaseDescriptions[currentPhase]}
           </Text>
         )}
