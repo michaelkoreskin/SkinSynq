@@ -12,6 +12,8 @@ import BreakoutPatternScreen from "../screens/onboarding/BreakoutPatternScreen";
 import FitzpatrickTypeScreen from "../screens/onboarding/FitzpatrickTypeScreen";
 import ActivesToleranceScreen from "../screens/onboarding/ActivesToleranceScreen";
 import ShelfIntakeScreen from "../screens/onboarding/ShelfIntakeScreen";
+import PreferencesScreen from "../screens/onboarding/PreferencesScreen";
+import PrivacyConsentScreen from "../screens/onboarding/PrivacyConsentScreen";
 import NotificationSetupScreen from "../screens/onboarding/NotificationSetupScreen";
 import CompleteProfileScreen from "../screens/onboarding/CompleteProfileScreen";
 
@@ -35,6 +37,8 @@ export default function OnboardingNavigator() {
       <Stack.Screen name="FitzpatrickType" component={FitzpatrickTypeScreen} />
       <Stack.Screen name="ActivesTolerance" component={ActivesToleranceScreen} />
       <Stack.Screen name="ShelfIntake" component={ShelfIntakeScreen} />
+      <Stack.Screen name="Preferences" component={PreferencesScreen} />
+      <Stack.Screen name="PrivacyConsent" component={PrivacyConsentScreen} />
       <Stack.Screen name="NotificationSetup" component={NotificationSetupScreen} />
       <Stack.Screen name="CompleteProfile" component={CompleteProfileScreen} />
     </Stack.Navigator>

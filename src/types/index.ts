@@ -57,6 +57,8 @@ export type ProductCategory =
   | "ceramide_moisturizer"
   | "mineral_spf";
 
+export type BudgetLane = "drugstore" | "mid" | "luxe";
+
 export type SkinCondition = "clear" | "breakout" | "dry" | "oily" | "sensitive" | "irritated";
 
 export type MoodLevel = 1 | 2 | 3 | 4 | 5;
@@ -85,6 +87,10 @@ export interface UserProfile {
   retinoidTolerance?: RetinoidTolerance;
   acidFrequency?: AcidFrequency;
   ownedProducts?: ProductCategory[];
+  budgetLane?: BudgetLane;
+  veganOnly?: boolean;
+  nonComedogenicOnly?: boolean;
+  hasConsentedToData?: boolean;
   // Legacy fields for backward compatibility
   skinConcerns: SkinConcern[];
   hasCompletedOnboarding: boolean;

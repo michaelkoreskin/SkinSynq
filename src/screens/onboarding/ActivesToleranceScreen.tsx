@@ -37,7 +37,7 @@ export default function ActivesToleranceScreen() {
   };
 
   const getProgressDots = () => {
-    return Array.from({ length: 11 }, (_, i) => (
+    return Array.from({ length: 13 }, (_, i) => (
       <View
         key={i}
         className={`w-2 h-2 rounded-full mx-1 ${
