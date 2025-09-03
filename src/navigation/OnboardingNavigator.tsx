@@ -3,9 +3,12 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 // Import onboarding screens
 import WelcomeScreen from "../screens/onboarding/WelcomeScreen";
-import SkinConcernsScreen from "../screens/onboarding/SkinConcernsScreen";
-import PeriodSetupScreen from "../screens/onboarding/PeriodSetupScreen";
-import NotificationPermissionScreen from "../screens/onboarding/NotificationPermissionScreen";
+import GoalsScreen from "../screens/onboarding/GoalsScreen";
+import SkinTypeScreen from "../screens/onboarding/SkinTypeScreen";
+import CycleBasicsScreen from "../screens/onboarding/CycleBasicsScreen";
+import HormoneContextScreen from "../screens/onboarding/HormoneContextScreen";
+import SensitivitySafetyScreen from "../screens/onboarding/SensitivitySafetyScreen";
+import NotificationSetupScreen from "../screens/onboarding/NotificationSetupScreen";
 import CompleteProfileScreen from "../screens/onboarding/CompleteProfileScreen";
 
 const Stack = createNativeStackNavigator();
@@ -19,9 +22,12 @@ export default function OnboardingNavigator() {
       }}
     >
       <Stack.Screen name="Welcome" component={WelcomeScreen} />
-      <Stack.Screen name="SkinConcerns" component={SkinConcernsScreen} />
-      <Stack.Screen name="PeriodSetup" component={PeriodSetupScreen} />
-      <Stack.Screen name="NotificationPermission" component={NotificationPermissionScreen} />
+      <Stack.Screen name="Goals" component={GoalsScreen} />
+      <Stack.Screen name="SkinType" component={SkinTypeScreen} />
+      <Stack.Screen name="CycleBasics" component={CycleBasicsScreen} />
+      <Stack.Screen name="HormoneContext" component={HormoneContextScreen} />
+      <Stack.Screen name="SensitivitySafety" component={SensitivitySafetyScreen} />
+      <Stack.Screen name="NotificationSetup" component={NotificationSetupScreen} />
       <Stack.Screen name="CompleteProfile" component={CompleteProfileScreen} />
     </Stack.Navigator>
   );

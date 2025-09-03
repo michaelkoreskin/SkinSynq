@@ -1,5 +1,31 @@
 export type CyclePhase = "menstrual" | "follicular" | "ovulatory" | "luteal";
 
+export type SkinGoal = 
+  | "clear_breakouts"
+  | "calm_redness" 
+  | "more_glow"
+  | "even_tone"
+  | "hydrate_barrier"
+  | "oil_control";
+
+export type SkinType = "dry" | "normal" | "combination" | "oily" | "sensitive";
+
+export type HormoneContext = 
+  | "none"
+  | "pill_patch_ring"
+  | "hormonal_iud"
+  | "implant_shot"
+  | "postpartum_lactating";
+
+export type ActiveToAvoid = 
+  | "retinoid"
+  | "aha"
+  | "bha"
+  | "bpo"
+  | "vitamin_c"
+  | "hydroquinone"
+  | "tretinoin";
+
 export type SkinConcern = 
   | "acne" 
   | "dryness" 
@@ -17,9 +43,21 @@ export type FlowLevel = "light" | "medium" | "heavy" | "spotting";
 
 export interface UserProfile {
   name: string;
-  skinConcerns: SkinConcern[];
+  // New onboarding fields
+  skinGoals: SkinGoal[];
+  skinType: SkinType;
   lastPeriodDate: string; // ISO date string
   averageCycleLength: number; // days
+  averagePeriodLength: number; // days
+  isRegularCycle: boolean;
+  hormoneContext: HormoneContext;
+  steadyHormoneMode: boolean;
+  fragranceFreePreferred: boolean;
+  pregnancySafeMode: boolean;
+  activesToAvoid: ActiveToAvoid[];
+  allergies: string;
+  // Legacy fields for backward compatibility
+  skinConcerns: SkinConcern[];
   hasCompletedOnboarding: boolean;
 }
 
