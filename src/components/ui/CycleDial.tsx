@@ -9,13 +9,13 @@ interface CycleDialProps {
   progress?: number; // 0-1 (optional, not used in this design)
   size?: number;
   showDescription?: boolean;
-  cycleLength?: number; // Total cycle length for tick positioning
+  cycleLength?: number; // Total cycle length for positioning
 }
 
-export function CycleDial({ phase, day, size = 280, showDescription = true, cycleLength = 28 }: CycleDialProps) {
+export function CycleDial({ day, size = 280, showDescription = true }: CycleDialProps) {
   const center = size / 2;
   const radius = size / 2 - 40;
-  const strokeWidth = 16;
+  const strokeWidth = 20;
   
   // Phase labels mapping to the new names
   const phaseLabels = {
@@ -32,8 +32,45 @@ export function CycleDial({ phase, day, size = 280, showDescription = true, cycl
     ovulatory: "Your skin is glowing & at its strongest 💫",
     luteal: "Your skin needs extra hydration & protection 🛡️"
   };
+
+  // Phase durations (approximate days for each phase)
+  const phaseDurations = {
+    menstrual: 5,    // Days 1-5
+    follicular: 9,   // Days 6-14  
+    ovulatory: 5,    // Days 15-19
+    luteal: 9        // Days 20-28
+  };
+
+  // Calculate which phase the current day falls into and progress within that phase
+  const getCurrentPhaseInfo = () => {
+    let currentPhase: CyclePhase = "menstrual";
+    let phaseProgress = 0;
+    let dayInPhase = day;
+
+    if (day <= 5) {
+      currentPhase = "menstrual";
+      phaseProgress = (day - 1) / (phaseDurations.menstrual - 1);
+      dayInPhase = day;
+    } else if (day <= 14) {
+      currentPhase = "follicular";
+      phaseProgress = (day - 6) / (phaseDurations.follicular - 1);
+      dayInPhase = day - 5;
+    } else if (day <= 19) {
+      currentPhase = "ovulatory";
+      phaseProgress = (day - 15) / (phaseDurations.ovulatory - 1);
+      dayInPhase = day - 14;
+    } else {
+      currentPhase = "luteal";
+      phaseProgress = (day - 20) / (phaseDurations.luteal - 1);
+      dayInPhase = day - 19;
+    }
+
+    return { currentPhase, phaseProgress: Math.min(phaseProgress, 1), dayInPhase };
+  };
+
+  const { currentPhase, phaseProgress } = getCurrentPhaseInfo();
   
-  // Create 4 equal arcs (90 degrees each)
+  // Create arc path
   const createArcPath = (startAngle: number, endAngle: number) => {
     const startAngleRad = (startAngle - 90) * Math.PI / 180;
     const endAngleRad = (endAngle - 90) * Math.PI / 180;
@@ -48,31 +85,34 @@ export function CycleDial({ phase, day, size = 280, showDescription = true, cycl
     return `M ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2}`;
   };
   
-  // Phase arcs - each 90 degrees
+  // Phase arcs with proper positioning to match inspiration
   const arcs = [
-    { phase: "menstrual", startAngle: 0, endAngle: 90 },
-    { phase: "follicular", startAngle: 90, endAngle: 180 },
-    { phase: "ovulatory", startAngle: 180, endAngle: 270 },
-    { phase: "luteal", startAngle: 270, endAngle: 360 }
+    { phase: "menstrual", startAngle: 270, endAngle: 360, labelAngle: 315 }, // Top-left
+    { phase: "follicular", startAngle: 0, endAngle: 90, labelAngle: 45 },     // Top-right  
+    { phase: "ovulatory", startAngle: 90, endAngle: 180, labelAngle: 135 },   // Bottom-right
+    { phase: "luteal", startAngle: 180, endAngle: 270, labelAngle: 225 }      // Bottom-left
   ];
   
-  // Calculate tick position based on current day
-  const getTickPosition = () => {
-    const dayAngle = (day / cycleLength) * 360;
-    const tickAngleRad = (dayAngle - 90) * Math.PI / 180;
-    const tickRadius = radius + strokeWidth / 2 + 8;
+  // Calculate progress mark position within current phase
+  const getProgressMarkPosition = () => {
+    const currentArc = arcs.find(arc => arc.phase === currentPhase);
+    if (!currentArc) return { x: center, y: center };
+    
+    const phaseAngleRange = currentArc.endAngle - currentArc.startAngle;
+    const progressAngle = currentArc.startAngle + (phaseProgress * phaseAngleRange);
+    const markAngleRad = (progressAngle - 90) * Math.PI / 180;
+    const markRadius = radius;
     
     return {
-      x: center + tickRadius * Math.cos(tickAngleRad),
-      y: center + tickRadius * Math.sin(tickAngleRad)
+      x: center + markRadius * Math.cos(markAngleRad),
+      y: center + markRadius * Math.sin(markAngleRad)
     };
   };
   
   // Get label position for each phase
-  const getLabelPosition = (startAngle: number, endAngle: number) => {
-    const midAngle = (startAngle + endAngle) / 2;
-    const labelRadius = radius + 35;
-    const angleRad = (midAngle - 90) * Math.PI / 180;
+  const getLabelPosition = (labelAngle: number) => {
+    const labelRadius = radius + 45;
+    const angleRad = (labelAngle - 90) * Math.PI / 180;
     
     return {
       x: center + labelRadius * Math.cos(angleRad),
@@ -85,21 +125,26 @@ export function CycleDial({ phase, day, size = 280, showDescription = true, cycl
       <Svg width={size + 80} height={size + 80} className="absolute">
         <Defs>
           <LinearGradient id="blushGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <Stop offset="0%" stopColor="#F8D9E1" />
+            <Stop offset="0%" stopColor="#F1A8C0" />
+            <Stop offset="50%" stopColor="#F8D9E1" />
+            <Stop offset="100%" stopColor="#FCEEEE" />
+          </LinearGradient>
+          <LinearGradient id="lightBlushGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <Stop offset="0%" stopColor="#F5E6EA" />
             <Stop offset="100%" stopColor="#FCEEEE" />
           </LinearGradient>
         </Defs>
         
         {/* Render each arc */}
         {arcs.map((arc) => {
-          const isCurrentPhase = arc.phase === phase;
+          const isCurrentPhase = arc.phase === currentPhase;
           const arcPath = createArcPath(arc.startAngle, arc.endAngle);
           
           return (
             <Path
               key={arc.phase}
               d={arcPath}
-              stroke={isCurrentPhase ? "url(#blushGradient)" : "#F5E6EA"}
+              stroke={isCurrentPhase ? "url(#blushGradient)" : "url(#lightBlushGradient)"}
               strokeWidth={strokeWidth}
               strokeLinecap="round"
               fill="transparent"
@@ -107,15 +152,17 @@ export function CycleDial({ phase, day, size = 280, showDescription = true, cycl
           );
         })}
         
-        {/* Current day tick */}
+        {/* Progress mark within current phase */}
         {(() => {
-          const tickPos = getTickPosition();
+          const markPos = getProgressMarkPosition();
           return (
             <Circle
-              cx={tickPos.x}
-              cy={tickPos.y}
-              r={4}
-              fill="#292524"
+              cx={markPos.x}
+              cy={markPos.y}
+              r={6}
+              fill="#E7A8B6"
+              stroke="#FFFFFF"
+              strokeWidth="2"
             />
           );
         })()}
@@ -123,8 +170,8 @@ export function CycleDial({ phase, day, size = 280, showDescription = true, cycl
       
       {/* Phase Labels */}
       {arcs.map((arc) => {
-        const pos = getLabelPosition(arc.startAngle, arc.endAngle);
-        const isCurrentPhase = arc.phase === phase;
+        const pos = getLabelPosition(arc.labelAngle);
+        const isCurrentPhase = arc.phase === currentPhase;
         
         return (
           <View
@@ -150,12 +197,12 @@ export function CycleDial({ phase, day, size = 280, showDescription = true, cycl
       {/* Center Content */}
       <View className="items-center justify-center px-8">
         <Text className="text-lg font-medium text-stone-800 mb-2">
-          {phaseLabels[phase]} Phase – Day {day}
+          {phaseLabels[currentPhase]} Phase – Day {day}
         </Text>
         
         {showDescription && (
           <Text className="text-base text-stone-600 text-center leading-6 max-w-[200px]">
-            {phaseDescriptions[phase]}
+            {phaseDescriptions[currentPhase]}
           </Text>
         )}
       </View>
