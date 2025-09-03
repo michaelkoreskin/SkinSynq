@@ -118,6 +118,39 @@ export interface TrackingEntry {
   notes?: string;
 }
 
+export type ProductStep = "cleanser" | "treatment" | "moisturizer" | "spf";
+
+export type ActiveIngredient = 
+  | "retinoid"
+  | "aha" 
+  | "bha"
+  | "azelaic"
+  | "niacinamide"
+  | "bpo"
+  | "sulfur"
+  | "vitc"
+  | "peptides"
+  | "ceramides"
+  | "squalane"
+  | "zinc_pca"
+  | "licorice";
+
+export interface ShelfProduct {
+  id: string;
+  brand: string;
+  name: string;
+  step: ProductStep;
+  actives: ActiveIngredient[];
+  strength?: string;
+  fragranceFree: boolean;
+  nonComedogenic: boolean;
+  pregnancySafe: boolean;
+  notes?: string;
+  imageUri?: string;
+  dateAdded: string;
+  lastUsed?: string;
+}
+
 export interface Product {
   id: string;
   name: string;
