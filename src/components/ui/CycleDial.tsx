@@ -12,10 +12,10 @@ interface CycleDialProps {
   cycleLength?: number; // Total cycle length for positioning
 }
 
-export function CycleDial({ day, size = 280, showDescription = true }: CycleDialProps) {
+export function CycleDial({ day, size = 320, showDescription = true }: CycleDialProps) {
   const center = size / 2;
-  const radius = size / 2 - 40;
-  const strokeWidth = 20;
+  const radius = size / 2 - 50;
+  const strokeWidth = 24;
   
   // Phase labels mapping to the new names
   const phaseLabels = {
@@ -87,10 +87,10 @@ export function CycleDial({ day, size = 280, showDescription = true }: CycleDial
   
   // Phase arcs with proper positioning to match inspiration
   const arcs = [
-    { phase: "menstrual", startAngle: 270, endAngle: 360, labelAngle: 315 }, // Top-left
-    { phase: "follicular", startAngle: 0, endAngle: 90, labelAngle: 45 },     // Top-right  
-    { phase: "ovulatory", startAngle: 90, endAngle: 180, labelAngle: 135 },   // Bottom-right
-    { phase: "luteal", startAngle: 180, endAngle: 270, labelAngle: 225 }      // Bottom-left
+    { phase: "menstrual", startAngle: 270, endAngle: 360, labelAngle: 315, labelRadius: radius + 35 }, // Top-left
+    { phase: "follicular", startAngle: 0, endAngle: 90, labelAngle: 45, labelRadius: radius + 35 },     // Top-right  
+    { phase: "ovulatory", startAngle: 90, endAngle: 180, labelAngle: 135, labelRadius: radius + 35 },   // Bottom-right
+    { phase: "luteal", startAngle: 180, endAngle: 270, labelAngle: 225, labelRadius: radius + 35 }      // Bottom-left
   ];
   
   // Calculate progress mark position within current phase
@@ -109,20 +109,11 @@ export function CycleDial({ day, size = 280, showDescription = true }: CycleDial
     };
   };
   
-  // Get label position for each phase
-  const getLabelPosition = (labelAngle: number) => {
-    const labelRadius = radius + 45;
-    const angleRad = (labelAngle - 90) * Math.PI / 180;
-    
-    return {
-      x: center + labelRadius * Math.cos(angleRad),
-      y: center + labelRadius * Math.sin(angleRad)
-    };
-  };
+
   
   return (
-    <View className="items-center justify-center mb-8" style={{ width: size + 80, height: size + 80 }}>
-      <Svg width={size + 80} height={size + 80} className="absolute">
+    <View className="items-center justify-center mb-8" style={{ width: size + 100, height: size + 100 }}>
+      <Svg width={size + 100} height={size + 100} className="absolute">
         <Defs>
           <LinearGradient id="blushGradient" x1="0%" y1="0%" x2="100%" y2="100%">
             <Stop offset="0%" stopColor="#F1A8C0" />
@@ -159,34 +150,47 @@ export function CycleDial({ day, size = 280, showDescription = true }: CycleDial
             <Circle
               cx={markPos.x}
               cy={markPos.y}
-              r={6}
+              r={8}
               fill="#E7A8B6"
               stroke="#FFFFFF"
-              strokeWidth="2"
+              strokeWidth="3"
             />
           );
         })()}
       </Svg>
       
-      {/* Phase Labels */}
+      {/* Phase Labels - Curved along the dial */}
       {arcs.map((arc) => {
-        const pos = getLabelPosition(arc.labelAngle);
         const isCurrentPhase = arc.phase === currentPhase;
+        const labelAngle = arc.labelAngle;
+        const labelRadius = radius + 45;
+        
+        // Calculate position for curved text
+        const angleRad = (labelAngle - 90) * Math.PI / 180;
+        const x = center + 50 + labelRadius * Math.cos(angleRad);
+        const y = center + 50 + labelRadius * Math.sin(angleRad);
+        
+        // Calculate rotation for text to follow curve
+        const rotation = labelAngle > 90 && labelAngle < 270 ? labelAngle + 180 : labelAngle;
         
         return (
           <View
             key={arc.phase}
-            className="absolute items-center"
+            className="absolute"
             style={{
-              left: pos.x - 30,
-              top: pos.y - 10,
-              width: 60,
+              left: x - 35,
+              top: y - 10,
+              width: 70,
+              transform: [{ rotate: `${rotation - 90}deg` }],
             }}
           >
             <Text 
               className={`text-sm font-medium text-center ${
                 isCurrentPhase ? 'text-stone-800' : 'text-stone-500'
               }`}
+              style={{
+                transform: labelAngle > 90 && labelAngle < 270 ? [{ rotate: '180deg' }] : [],
+              }}
             >
               {phaseLabels[arc.phase as CyclePhase]}
             </Text>
@@ -194,14 +198,14 @@ export function CycleDial({ day, size = 280, showDescription = true }: CycleDial
         );
       })}
       
-      {/* Center Content */}
-      <View className="items-center justify-center px-8">
-        <Text className="text-lg font-medium text-stone-800 mb-2">
+      {/* Center Content - Larger area */}
+      <View className="items-center justify-center px-12" style={{ maxWidth: radius * 1.4 }}>
+        <Text className="text-xl font-medium text-stone-800 mb-3 text-center">
           {phaseLabels[currentPhase]} Phase – Day {day}
         </Text>
         
         {showDescription && (
-          <Text className="text-base text-stone-600 text-center leading-6 max-w-[200px]">
+          <Text className="text-base text-stone-600 text-center leading-6">
             {phaseDescriptions[currentPhase]}
           </Text>
         )}
