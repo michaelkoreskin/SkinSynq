@@ -5,5 +5,6 @@ export { PhaseIndicator } from "./PhaseIndicator";
 export { CycleDial } from "./CycleDial";
 export { CycleCalendar } from "./CycleCalendar";
 export { ProductIcon } from "./ProductIcon";
+export { PeriodTracker } from "./PeriodTracker";
 export { ScalePress, FadeIn, SlideUp } from "./AnimatedPressable";
 export type { CyclePhase } from "./PhaseIndicator";

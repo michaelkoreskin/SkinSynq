@@ -2,12 +2,15 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { CycleData, CyclePhase, CycleEntry } from "../types";
+import { calculateCycleInfo, logNewPeriod, shouldUpdateCycleLength } from "../utils/cycleCalculations";
 
 interface CycleState {
   cycleData: CycleData | null;
   setCycleData: (data: CycleData) => void;
   updateCurrentPhase: (phase: CyclePhase, day: number) => void;
   addCycleEntry: (entry: CycleEntry) => void;
+  logPeriodStart: (periodDate: string, cycleLength: number, updateUserCycleLength: (newLength: number) => void) => void;
+  recomputePhases: (lastPeriodDate: string, cycleLength: number) => void;
   getCycleHistory: () => CycleEntry[];
   resetCycleData: () => void;
 }
@@ -48,6 +51,53 @@ export const useCycleStore = create<CycleState>()(
       getCycleHistory: () => {
         const currentData = get().cycleData;
         return currentData?.cycleHistory || [];
+      },
+      
+      logPeriodStart: (periodDate, cycleLength, updateUserCycleLength) => {
+        const currentData = get().cycleData;
+        if (currentData) {
+          // Calculate new cycle length based on actual period timing
+          const { actualCycleLength, adjustedCycleLength } = logNewPeriod(
+            periodDate,
+            currentData.nextPeriodDate, // Use previous expected date as reference
+            cycleLength
+          );
+          
+          // Update user's average cycle length if significantly different
+          if (shouldUpdateCycleLength(actualCycleLength, cycleLength)) {
+            updateUserCycleLength(adjustedCycleLength);
+          }
+          
+          // Recompute phases with new period start
+          get().recomputePhases(periodDate, adjustedCycleLength);
+        }
+      },
+      
+      recomputePhases: (lastPeriodDate, cycleLength) => {
+        const cycleInfo = calculateCycleInfo(lastPeriodDate, cycleLength);
+        
+        // Calculate next period date
+        const nextPeriodDate = new Date(lastPeriodDate);
+        nextPeriodDate.setDate(nextPeriodDate.getDate() + cycleLength);
+        
+        // Create new cycle entry
+        const newEntry: CycleEntry = {
+          date: new Date().toISOString(),
+          phase: cycleInfo.phase,
+          day: cycleInfo.day,
+        };
+        
+        const currentData = get().cycleData;
+        const updatedHistory = currentData ? [...currentData.cycleHistory, newEntry] : [newEntry];
+        
+        set({
+          cycleData: {
+            currentPhase: cycleInfo.phase,
+            currentDay: cycleInfo.day,
+            nextPeriodDate: nextPeriodDate.toISOString(),
+            cycleHistory: updatedHistory,
+          }
+        });
       },
       
       resetCycleData: () => set({ cycleData: null }),

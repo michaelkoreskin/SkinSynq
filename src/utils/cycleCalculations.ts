@@ -29,6 +29,31 @@ export const PHASE_DURATIONS = {
   luteal: 12,      // Days 17-28
 } as const;
 
+export interface PhaseWindows {
+  menstrual: { start: number; end: number };
+  follicular: { start: number; end: number };
+  ovulatory: { start: number; end: number };
+  luteal: { start: number; end: number };
+}
+
+export function calculatePhaseWindows(cycleLength: number): PhaseWindows {
+  // Scale phase windows based on cycle length
+  // Base windows: Menstrual 1-5, Follicular 6-13, Ovulatory 14-16, Luteal 17-end
+  
+  const menstrualEnd = 5; // Fixed 5 days
+  const ovulatoryStart = Math.round(cycleLength * 0.5); // Around mid-cycle
+  const ovulatoryEnd = ovulatoryStart + 2; // 3-day window
+  const follicularEnd = ovulatoryStart - 1;
+  const lutealStart = ovulatoryEnd + 1;
+  
+  return {
+    menstrual: { start: 1, end: menstrualEnd },
+    follicular: { start: menstrualEnd + 1, end: follicularEnd },
+    ovulatory: { start: ovulatoryStart, end: ovulatoryEnd },
+    luteal: { start: lutealStart, end: cycleLength }
+  };
+}
+
 export function calculateCycleInfo(
   lastPeriodDate: string,
   cycleLength: number = 28
@@ -44,35 +69,39 @@ export function calculateCycleInfo(
   // Calculate current cycle day (1-based)
   const cycleDay = (daysSinceLastPeriod % cycleLength) + 1;
   
-  // Determine current phase based on cycle day
+  // Get scaled phase windows for this cycle length
+  const windows = calculatePhaseWindows(cycleLength);
+  
+  // Determine current phase based on scaled windows
   let phase: CyclePhase;
   let phaseStartDay: number;
-  let phaseDuration: number;
+  let phaseEndDay: number;
   
-  if (cycleDay <= 5) {
+  if (cycleDay >= windows.menstrual.start && cycleDay <= windows.menstrual.end) {
     phase = "menstrual";
-    phaseStartDay = 1;
-    phaseDuration = PHASE_DURATIONS.menstrual;
-  } else if (cycleDay <= 13) {
+    phaseStartDay = windows.menstrual.start;
+    phaseEndDay = windows.menstrual.end;
+  } else if (cycleDay >= windows.follicular.start && cycleDay <= windows.follicular.end) {
     phase = "follicular";
-    phaseStartDay = 6;
-    phaseDuration = PHASE_DURATIONS.follicular;
-  } else if (cycleDay <= 16) {
+    phaseStartDay = windows.follicular.start;
+    phaseEndDay = windows.follicular.end;
+  } else if (cycleDay >= windows.ovulatory.start && cycleDay <= windows.ovulatory.end) {
     phase = "ovulatory";
-    phaseStartDay = 14;
-    phaseDuration = PHASE_DURATIONS.ovulatory;
+    phaseStartDay = windows.ovulatory.start;
+    phaseEndDay = windows.ovulatory.end;
   } else {
     phase = "luteal";
-    phaseStartDay = 17;
-    phaseDuration = PHASE_DURATIONS.luteal;
+    phaseStartDay = windows.luteal.start;
+    phaseEndDay = windows.luteal.end;
   }
   
   // Calculate progress within current phase (0-1)
+  const phaseDuration = phaseEndDay - phaseStartDay + 1;
   const dayInPhase = cycleDay - phaseStartDay + 1;
   const phaseProgress = Math.min(dayInPhase / phaseDuration, 1);
   
   // Calculate days until next phase
-  const daysUntilNextPhase = phaseDuration - dayInPhase + 1;
+  const daysUntilNextPhase = phaseEndDay - cycleDay + 1;
   
   // Determine next phase
   const nextPhase: CyclePhase = 
@@ -132,4 +161,34 @@ export function getPhaseBackgroundColor(phase: CyclePhase): string {
     luteal: "#f5f5f4", // stone-100
   };
   return backgrounds[phase];
+}
+
+export function logNewPeriod(
+  newPeriodDate: string,
+  previousLastPeriodDate: string,
+  cycleLength: number
+): { actualCycleLength: number; adjustedCycleLength: number } {
+  const previousPeriod = new Date(previousLastPeriodDate);
+  const newPeriod = new Date(newPeriodDate);
+  
+  // Calculate actual cycle length from this period
+  const actualCycleLength = Math.floor(
+    (newPeriod.getTime() - previousPeriod.getTime()) / (1000 * 60 * 60 * 24)
+  );
+  
+  // Adjust average cycle length (weighted average with previous)
+  const adjustedCycleLength = Math.round((cycleLength * 0.7) + (actualCycleLength * 0.3));
+  
+  return {
+    actualCycleLength,
+    adjustedCycleLength: Math.max(21, Math.min(35, adjustedCycleLength)) // Keep within reasonable bounds
+  };
+}
+
+export function shouldUpdateCycleLength(
+  actualLength: number,
+  currentAverage: number,
+  tolerance: number = 3
+): boolean {
+  return Math.abs(actualLength - currentAverage) > tolerance;
 }
