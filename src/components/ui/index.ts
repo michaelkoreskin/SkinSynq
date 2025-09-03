@@ -7,5 +7,6 @@ export { CycleCalendar } from "./CycleCalendar";
 export { ProductIcon } from "./ProductIcon";
 export { PeriodTracker } from "./PeriodTracker";
 export { PhaseKitBuilder } from "./PhaseKitBuilder";
+export { TodaysRoutineCard } from "./TodaysRoutineCard";
 export { ScalePress, FadeIn, SlideUp } from "./AnimatedPressable";
 export type { CyclePhase } from "./PhaseIndicator";

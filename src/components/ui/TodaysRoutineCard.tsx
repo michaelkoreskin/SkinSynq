@@ -1,0 +1,160 @@
+import React from "react";
+import { View, Text } from "react-native";
+import Svg, { Path } from "react-native-svg";
+import { useShelfStore } from "../../state/shelfStore";
+import { ProductStep } from "../../types";
+
+interface TodaysRoutineCardProps {
+  className?: string;
+}
+
+// Tiny bottle/jar SVG icons
+const BottleIcon = ({ size = 16 }: { size?: number }) => (
+  <Svg width={size} height={size} viewBox="0 0 16 16">
+    <Path
+      d="M5 2h6v1.5c0 .5.5 1 1 1.5v8c0 1-1 2-2 2H6c-1 0-2-1-2-2V5c.5-.5 1-1 1-1.5V2z"
+      fill="#78716c"
+      stroke="#57534e"
+      strokeWidth="0.5"
+    />
+    <Path
+      d="M6 1h4v1H6V1z"
+      fill="#57534e"
+    />
+  </Svg>
+);
+
+const JarIcon = ({ size = 16 }: { size?: number }) => (
+  <Svg width={size} height={size} viewBox="0 0 16 16">
+    <Path
+      d="M3 5h10v7c0 1-1 2-2 2H5c-1 0-2-1-2-2V5z"
+      fill="#78716c"
+      stroke="#57534e"
+      strokeWidth="0.5"
+    />
+    <Path
+      d="M2 4h12v1H2V4z"
+      fill="#57534e"
+    />
+    <Path
+      d="M4 3h8v1H4V3z"
+      fill="#a8a29e"
+    />
+  </Svg>
+);
+
+const TubeIcon = ({ size = 16 }: { size?: number }) => (
+  <Svg width={size} height={size} viewBox="0 0 16 16">
+    <Path
+      d="M4 3h8v9c0 1-1 2-2 2H6c-1 0-2-1-2-2V3z"
+      fill="#78716c"
+      stroke="#57534e"
+      strokeWidth="0.5"
+    />
+    <Path
+      d="M5 1h6v2H5V1z"
+      fill="#57534e"
+    />
+  </Svg>
+);
+
+export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
+  const getProductsByStep = useShelfStore((state) => state.getProductsByStep);
+  
+  const getStepIcon = (step: ProductStep) => {
+    switch (step) {
+      case "cleanser":
+        return <TubeIcon />;
+      case "treatment":
+        return <BottleIcon />;
+      case "moisturizer":
+        return <JarIcon />;
+      case "spf":
+        return <TubeIcon />;
+      default:
+        return <BottleIcon />;
+    }
+  };
+
+  const getStepName = (step: ProductStep) => {
+    switch (step) {
+      case "cleanser":
+        return "Cleanser";
+      case "treatment":
+        return "Treat";
+      case "moisturizer":
+        return "Moisturizer";
+      case "spf":
+        return "SPF";
+      default:
+        return step;
+    }
+  };
+
+  const getProductText = (step: ProductStep) => {
+    const products = getProductsByStep(step);
+    if (products.length > 0) {
+      const product = products[0]; // Use first product for this step
+      return `${product.brand} ${product.name}`;
+    }
+    
+    // Placeholder text based on step
+    switch (step) {
+      case "cleanser":
+        return "Gentle daily cleanser";
+      case "treatment":
+        return "Phase-appropriate serum";
+      case "moisturizer":
+        return "Hydrating moisturizer";
+      case "spf":
+        return "Broad spectrum SPF 30+";
+      default:
+        return "Product placeholder";
+    }
+  };
+
+  const morningSteps: ProductStep[] = ["cleanser", "treatment", "spf"];
+  const nightSteps: ProductStep[] = ["cleanser", "treatment", "moisturizer"];
+
+  const renderRoutineColumn = (title: string, steps: ProductStep[]) => (
+    <View className="flex-1">
+      <Text className="text-base font-medium text-stone-800 mb-4 text-center">
+        {title}
+      </Text>
+      <View className="space-y-4">
+        {steps.map((step) => (
+          <View key={step} className="flex-row items-center">
+            <View className="mr-3">
+              {getStepIcon(step)}
+            </View>
+            <View className="flex-1">
+              <Text className="text-sm font-medium text-stone-800">
+                {getStepName(step)}
+              </Text>
+              <Text className="text-xs text-stone-600 leading-4">
+                {getProductText(step)}
+              </Text>
+            </View>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+
+  return (
+    <View className={`bg-white rounded-2xl p-6 shadow-elevated ${className}`}>
+      <Text className="text-xl font-medium text-stone-800 mb-6">
+        Today's Skincare Routine
+      </Text>
+      
+      <View className="flex-row space-x-6">
+        {renderRoutineColumn("Morning", morningSteps)}
+        
+        {/* Divider */}
+        <View className="w-px bg-stone-200" style={{ height: 120 }} />
+        
+        {renderRoutineColumn("Night", nightSteps)}
+      </View>
+    </View>
+  );
+}
