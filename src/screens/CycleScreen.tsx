@@ -67,11 +67,11 @@ export default function CycleScreen() {
 
         {/* Cycle Dial */}
         {cycleInfo && (
-          <View className="items-center justify-center mb-6">
+          <View className="items-center justify-center mb-4">
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}
-              size={320}
+              size={380}
               showDescription={true}
               cycleLength={profile?.averageCycleLength || 28}
             />

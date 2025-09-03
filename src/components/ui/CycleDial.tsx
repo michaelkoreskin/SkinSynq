@@ -12,14 +12,14 @@ interface CycleDialProps {
   cycleLength?: number; // Total cycle length for positioning
 }
 
-export function CycleDial({ day, size = 320, showDescription = true }: CycleDialProps) {
+export function CycleDial({ day, size = 380, showDescription = true }: CycleDialProps) {
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('window').height;
-  const dialSize = Math.min(size, screenWidth - 40, screenHeight * 0.5); // Take up more screen space
-  const svgSize = dialSize + 140; // Extra space for labels
+  const dialSize = Math.min(size, screenWidth - 30, screenHeight * 0.6); // Take up even more screen space
+  const svgSize = dialSize + 160; // Extra space for labels
   const center = svgSize / 2;
-  const radius = dialSize / 2 - 15;
-  const strokeWidth = 22;
+  const radius = dialSize / 2 - 10;
+  const strokeWidth = 24;
   
   // Phase labels mapping to the new names
   const phaseLabels = {
@@ -167,7 +167,7 @@ export function CycleDial({ day, size = 320, showDescription = true }: CycleDial
       {arcs.map((arc) => {
         const isCurrentPhase = arc.phase === currentPhase;
         const labelAngle = arc.labelAngle;
-        const labelRadius = radius + 40;
+        const labelRadius = radius + 50;
         
         // Calculate position for text
         const angleRad = (labelAngle - 90) * Math.PI / 180;
@@ -179,13 +179,13 @@ export function CycleDial({ day, size = 320, showDescription = true }: CycleDial
             key={arc.phase}
             className="absolute"
             style={{
-              left: x - 30,
-              top: y - 12,
-              width: 60,
+              left: x - 35,
+              top: y - 14,
+              width: 70,
             }}
           >
             <Text 
-              className={`text-sm font-medium text-center ${
+              className={`text-base font-medium text-center ${
                 isCurrentPhase ? 'text-stone-800' : 'text-stone-500'
               }`}
             >
@@ -197,20 +197,20 @@ export function CycleDial({ day, size = 320, showDescription = true }: CycleDial
       
       {/* Center Content */}
       <View 
-        className="absolute items-center justify-center px-6" 
+        className="absolute items-center justify-center px-8" 
         style={{ 
-          left: center - radius * 0.75,
-          top: center - radius * 0.5,
-          width: radius * 1.5,
-          height: radius * 1.0
+          left: center - radius * 0.8,
+          top: center - radius * 0.6,
+          width: radius * 1.6,
+          height: radius * 1.2
         }}
       >
-        <Text className="text-xl font-medium text-stone-800 mb-3 text-center">
+        <Text className="text-2xl font-medium text-stone-800 mb-4 text-center">
           {phaseLabels[currentPhase]} Phase – Day {day}
         </Text>
         
         {showDescription && (
-          <Text className="text-base text-stone-600 text-center leading-6">
+          <Text className="text-lg text-stone-600 text-center leading-7">
             {phaseDescriptions[currentPhase]}
           </Text>
         )}
