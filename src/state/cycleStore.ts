@@ -2,7 +2,8 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { CycleData, CyclePhase, CycleEntry } from "../types";
-import { calculateCycleInfo, logNewPeriod, shouldUpdateCycleLength } from "../utils/cycleCalculations";
+import { calculateCycleInfo, logNewPeriod, shouldUpdateCycleLength, PHASE_NAMES } from "../utils/cycleCalculations";
+import { NotificationService } from "../services/notificationService";
 
 interface CycleState {
   cycleData: CycleData | null;
@@ -98,6 +99,20 @@ export const useCycleStore = create<CycleState>()(
             cycleHistory: updatedHistory,
           }
         });
+
+        // Schedule phase change notification if there's a next phase change
+        try {
+          if (cycleInfo.daysUntilNextPhase > 0) {
+            const nextPhaseName = PHASE_NAMES[cycleInfo.nextPhase];
+            NotificationService.schedulePhaseChangeNotification(
+              nextPhaseName,
+              cycleInfo.daysUntilNextPhase,
+              true // This should come from settings, but defaulting to true
+            );
+          }
+        } catch (error) {
+          console.error("Error scheduling phase change notification:", error);
+        }
       },
       
       resetCycleData: () => set({ cycleData: null }),

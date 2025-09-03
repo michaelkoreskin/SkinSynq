@@ -141,3 +141,32 @@ export async function updateRoutineNotifications(settings: {
     settings.eveningRoutineEnabled
   );
 }
+
+// Deep-linking handler for notification taps
+export function handleNotificationResponse(response: Notifications.NotificationResponse, navigation: any) {
+  const { data } = response.notification.request.content;
+  
+  if (data?.type === "routine") {
+    // Navigate to Routines tab
+    navigation.navigate("Main", {
+      screen: "Routines",
+      params: { routineType: data.routineType }
+    });
+  } else if (data?.type === "phase-change") {
+    // Navigate to Cycle tab
+    navigation.navigate("Main", {
+      screen: "Cycle",
+      params: { highlightPhase: data.phase }
+    });
+  }
+}
+
+// Set up notification response listener
+export function setupNotificationListeners(navigation: any) {
+  // Handle notification taps when app is running
+  const subscription = Notifications.addNotificationResponseReceivedListener(response => {
+    handleNotificationResponse(response, navigation);
+  });
+
+  return subscription;
+}

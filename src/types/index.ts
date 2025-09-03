@@ -190,6 +190,7 @@ export interface NotificationSettings {
   eveningRoutineEnabled: boolean;
   eveningRoutineTime: string; // HH:MM format
   phaseChangeEnabled: boolean;
+  permissionGranted?: boolean;
 }
 
 export interface ProgressData {

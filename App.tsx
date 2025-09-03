@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { NavigationContainer } from "@react-navigation/native";
@@ -6,6 +6,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import AppNavigator from "./src/navigation/AppNavigator";
 import { useRoutineStore } from "./src/state/routineStore";
 import { generateMockRoutines } from "./src/data/mockRoutines";
+import { setupNotificationListeners } from "./src/services/notificationService";
 
 /*
 IMPORTANT NOTICE: DO NOT REMOVE
@@ -30,6 +31,7 @@ const openai_api_key = Constants.expoConfig.extra.apikey;
 
 export default function App() {
   const { routines, setRoutines } = useRoutineStore();
+  const navigationRef = useRef(null);
 
   useEffect(() => {
     // Initialize mock routines if none exist
@@ -39,10 +41,23 @@ export default function App() {
     }
   }, [routines.length, setRoutines]);
 
+  useEffect(() => {
+    // Set up notification listeners
+    let subscription: any;
+    
+    if (navigationRef.current) {
+      subscription = setupNotificationListeners(navigationRef.current);
+    }
+
+    return () => {
+      subscription?.remove();
+    };
+  }, []);
+
   return (
     <GestureHandlerRootView className="flex-1">
       <SafeAreaProvider>
-        <NavigationContainer>
+        <NavigationContainer ref={navigationRef}>
           <AppNavigator />
           <StatusBar style="auto" />
         </NavigationContainer>

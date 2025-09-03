@@ -5,8 +5,10 @@ import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../../state/userStore";
 import { useCycleStore } from "../../state/cycleStore";
 import { useRoutineStore } from "../../state/routineStore";
+import { useSettingsStore } from "../../state/settingsStore";
 import { Ionicons } from "@expo/vector-icons";
 import { generateMockRoutines } from "../../data/mockRoutines";
+import { NotificationService } from "../../services/notificationService";
 
 export default function CompleteProfileScreen() {
   const [name, setName] = useState("");
@@ -16,6 +18,7 @@ export default function CompleteProfileScreen() {
   const { profile, updateProfile, completeOnboarding } = useUserStore();
   const { setCycleData } = useCycleStore();
   const { setRoutines } = useRoutineStore();
+  const { updateNotificationSettings } = useSettingsStore();
 
   const calculateCurrentPhase = () => {
     if (!profile?.lastPeriodDate || !profile?.averageCycleLength) {
@@ -79,6 +82,22 @@ export default function CompleteProfileScreen() {
 
       // Complete onboarding
       completeOnboarding();
+      
+      // Request notification permissions
+      try {
+        const permissionGranted = await NotificationService.requestPermissions();
+        await updateNotificationSettings({ permissionGranted });
+        
+        if (permissionGranted) {
+          // Schedule default evening routine reminder
+          await updateNotificationSettings({
+            eveningRoutineEnabled: true,
+            eveningRoutineTime: "19:30" // 7:30 PM default
+          });
+        }
+      } catch (error) {
+        console.error("Error setting up notifications:", error);
+      }
       
       // Navigate to main app (Cycle screen)
       navigation.reset({
