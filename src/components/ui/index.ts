@@ -9,5 +9,6 @@ export { ProductIcon } from "./ProductIcon";
 export { PeriodTracker } from "./PeriodTracker";
 export { PhaseKitBuilder } from "./PhaseKitBuilder";
 export { TodaysRoutineCard } from "./TodaysRoutineCard";
+export { PhaseProductsCarousel } from "./PhaseProductsCarousel";
 export { ScalePress, FadeIn, SlideUp } from "./AnimatedPressable";
 export type { CyclePhase } from "./PhaseIndicator";
