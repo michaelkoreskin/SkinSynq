@@ -55,7 +55,7 @@ export default function App() {
   }, []);
 
   return (
-    <GestureHandlerRootView className="flex-1">
+    <GestureHandlerRootView className="flex-1 bg-ivory">
       <SafeAreaProvider>
         <NavigationContainer ref={navigationRef}>
           <AppNavigator />

@@ -17,6 +17,7 @@ module.exports = {
         'wordmark': ['Noto Serif Display', 'Georgia', 'serif'],
       },
       colors: {
+        ivory: "#FFFFF0",
         // Primary blush gradient palette
         blush: {
           50: "#FCEEEE",  // Gradient end
@@ -29,7 +30,7 @@ module.exports = {
           700: "#9A4A2E",
           800: "#7D3C26",
           900: "#5F2E1D",
-        },
+      },
         // Accent color
         accent: "#E7A8B6",
         // Minimalist neutral palette - sand and stone tones
