@@ -29,21 +29,14 @@ export default function HomeScreen() {
   return (
     <SafeAreaView className="flex-1 bg-ivory">
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
-        {/* Header with Menu */}
-        <View className="px-6 pt-2 pb-3 flex-row items-center justify-between">
-          <View className="flex-1" />
-          <View className="flex-1 items-end">
-            <Pressable 
-              onPress={() => (navigation as any).navigate("ProfileMenu")}
-              className="p-2"
-            >
-              <Ionicons name="menu" size={24} color="#78716c" />
-            </Pressable>
-          </View>
-        </View>
-
-        {/* Date and Brand Logo */}
-        <View className="items-center mb-6">
+        {/* Date and Brand Logo with Menu */}
+        <View className="items-center mb-6 px-6">
+          <Pressable 
+            onPress={() => (navigation as any).navigate("ProfileMenu")}
+            className="p-2 absolute right-4 top-0"
+          >
+            <Ionicons name="menu" size={24} color="#78716c" />
+          </Pressable>
           <Text className="text-base text-stone-600 mb-2">
             {format(new Date(), "EEEE, MMMM d, yyyy")}
           </Text>
