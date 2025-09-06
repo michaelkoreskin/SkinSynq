@@ -48,13 +48,50 @@ export default function RoutinesScreen() {
           </Text>
         </View>
 
-        {/* Current Phase Info */}
+        {/* Routine Analysis */}
         {cycleInfo && (
           <View className="px-6 mb-8">
-            <View className="bg-sand-50 rounded-2xl p-6">
-              <Text className="text-center text-stone-600 leading-6">
-                Your routines are optimized for the {PHASE_NAMES[cycleInfo.phase]} phase
-              </Text>
+            <View className="bg-blush-50 rounded-2xl p-6 border border-blush-100">
+              <View className="flex-row items-center mb-4">
+                <Ionicons name="analytics-outline" size={24} color="#e07a5f" />
+                <Text className="text-lg font-semibold text-stone-800 ml-3">
+                  Routine Analysis
+                </Text>
+              </View>
+              
+              <View className="mb-4">
+                <Text className="text-stone-600 leading-6 mb-3">
+                  Your routines are optimized for the {PHASE_NAMES[cycleInfo.phase]} phase
+                </Text>
+                
+                {/* Completion Stats */}
+                <View className="bg-white rounded-xl p-4">
+                  <View className="flex-row justify-between items-center mb-2">
+                    <Text className="text-sm font-medium text-stone-700">This Week's Completion</Text>
+                    <Text className="text-sm font-semibold text-terracotta-600">85%</Text>
+                  </View>
+                  <View className="w-full bg-stone-200 rounded-full h-2">
+                    <View className="bg-terracotta-400 h-2 rounded-full" style={{ width: '85%' }} />
+                  </View>
+                </View>
+              </View>
+
+              {/* Phase Recommendations */}
+              <View className="bg-white rounded-xl p-4">
+                <Text className="text-sm font-semibold text-stone-800 mb-2">
+                  Phase Recommendations
+                </Text>
+                <Text className="text-sm text-stone-600 leading-5">
+                  {cycleInfo.phase === "menstrual" 
+                    ? "Focus on gentle, soothing products. Your skin is more sensitive during this phase."
+                    : cycleInfo.phase === "follicular"
+                    ? "Great time for actives! Your skin can handle stronger treatments now."
+                    : cycleInfo.phase === "ovulatory"
+                    ? "Maintain your glow with hydrating and protective products."
+                    : "Oil control is key. Use products that help prevent breakouts."
+                  }
+                </Text>
+              </View>
             </View>
           </View>
         )}

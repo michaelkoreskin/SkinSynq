@@ -2,8 +2,11 @@ import React, { useState } from "react";
 import { View, Text, ScrollView, Pressable, Modal } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
 import { educationalContent, getContentByCategory } from "../data/educationalContent";
 import { LearnCard } from "../types";
+import { useUserStore } from "../state/userStore";
+import { calculateCycleInfo } from "../utils/cycleCalculations";
 
 interface LearnScreenProps {
   visible?: boolean;
@@ -11,8 +14,15 @@ interface LearnScreenProps {
 }
 
 export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
+  const navigation = useNavigation();
+  const profile = useUserStore((state) => state.profile);
   const [selectedCard, setSelectedCard] = useState<LearnCard | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+
+  // Get current cycle info to show relevant content first
+  const cycleInfo = profile?.lastPeriodDate && profile?.averageCycleLength
+    ? calculateCycleInfo(profile.lastPeriodDate, profile.averageCycleLength)
+    : null;
 
   const categories = [
     { id: "all", label: "All", icon: "library" },
@@ -154,16 +164,41 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
   );
 
   const content = (
-    <SafeAreaView className="flex-1 bg-pearl-50">
+    <SafeAreaView className="flex-1 bg-ivory">
       <View className="flex-row items-center justify-between p-6">
         {onClose && (
           <Pressable onPress={onClose}>
             <Ionicons name="close" size={24} color="#757575" />
           </Pressable>
         )}
-        <Text className="text-3xl font-bold text-pearl-800">Learn</Text>
-        <View className="w-6" />
+        <Text className="text-3xl font-bold text-stone-800">Learn</Text>
+        {!onClose && (
+          <Pressable 
+            onPress={() => (navigation as any).navigate("ProfileMenu")}
+            className="p-2"
+          >
+            <Ionicons name="menu" size={24} color="#78716c" />
+          </Pressable>
+        )}
+        {onClose && <View className="w-6" />}
       </View>
+
+      {/* Current Phase Highlight */}
+      {cycleInfo && !onClose && (
+        <View className="px-6 mb-6">
+          <View className="bg-blush-50 rounded-2xl p-6 border border-blush-100">
+            <View className="flex-row items-center mb-3">
+              <Ionicons name="bulb-outline" size={20} color="#e07a5f" />
+              <Text className="text-lg font-semibold text-stone-800 ml-2">
+                Your {cycleInfo.phase.charAt(0).toUpperCase() + cycleInfo.phase.slice(1)} Phase
+              </Text>
+            </View>
+            <Text className="text-stone-600 leading-6">
+              Learn about what's happening in your body during the {cycleInfo.phase} phase and how to optimize your skincare routine.
+            </Text>
+          </View>
+        </View>
+      )}
       
       {renderCategoryTabs()}
       

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { View, Text, ScrollView, Pressable, TextInput } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
 import { format } from "date-fns";
 import { useTrackingStore } from "../state/trackingStore";
 import { SkinCondition, MoodLevel, FlowLevel } from "../types";
@@ -31,6 +32,7 @@ const flowLevels: { id: FlowLevel; label: string; color: string; dots: number }[
 ];
 
 export default function TrackScreen() {
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const today = format(new Date(), "yyyy-MM-dd");
   
@@ -242,9 +244,19 @@ export default function TrackScreen() {
     <SafeAreaView className="flex-1 bg-stone-50">
       <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
         <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-3">
-            Daily Check-in
-          </Text>
+          <View className="flex-row items-center justify-between mb-3">
+            <View className="flex-1">
+              <Text className="text-3xl font-light text-stone-800">
+                Daily Check-in
+              </Text>
+            </View>
+            <Pressable 
+              onPress={() => (navigation as any).navigate("ProfileMenu")}
+              className="p-2"
+            >
+              <Ionicons name="menu" size={24} color="#78716c" />
+            </Pressable>
+          </View>
           <Text className="text-base text-stone-600">
             {format(new Date(), "EEEE, MMMM d")}
           </Text>
