@@ -55,6 +55,21 @@ export default function CycleScreen() {
         {/* Header with Menu */}
         <View className="flex-row items-center justify-between px-6 py-2">
           <View className="flex-1" />
+          <View className="flex-1 items-end">
+            <Pressable 
+              onPress={() => (navigation as any).navigate("ProfileMenu")}
+              className="p-2"
+            >
+              <Ionicons name="menu" size={24} color="#78716c" />
+            </Pressable>
+          </View>
+        </View>
+
+        {/* Date and Brand Logo */}
+        <View className="items-center mb-6 px-6">
+          <Text className="text-base text-stone-600 mb-2">
+            {format(new Date(), "EEEE, MMMM d, yyyy")}
+          </Text>
           <Text 
             style={{
               fontFamily: 'serif',
@@ -66,24 +81,16 @@ export default function CycleScreen() {
           >
             köre
           </Text>
-          <View className="flex-1 items-end">
-            <Pressable 
-              onPress={() => (navigation as any).navigate("ProfileMenu")}
-              className="p-2"
-            >
-              <Ionicons name="menu" size={24} color="#78716c" />
-            </Pressable>
-          </View>
         </View>
 
-        {/* Cycle Dial - Large and centered */}
+        {/* Cycle Dial - Scaled down */}
         {cycleInfo && (
-          <View className="items-center justify-center" style={{ minHeight: 450 }}>
+          <View className="items-center mb-6">
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}
-              size={420}
-              showDescription={true}
+              size={200}
+              showDescription={false}
               cycleLength={profile?.averageCycleLength || 28}
             />
           </View>
