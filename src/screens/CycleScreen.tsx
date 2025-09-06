@@ -3,12 +3,14 @@ import { View, Text, ScrollView, Pressable } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { addMonths, subMonths, format } from "date-fns";
+import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { CycleCalendar, PhaseKitBuilder, CycleDial, TodaysRoutineCard, PhaseProductsCarousel } from "../components/ui";
 
 import { calculateCycleInfo, PHASE_DESCRIPTIONS, getDaysUntilPeriod } from "../utils/cycleCalculations";
 
 export default function CycleScreen() {
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [showWelcomeMessage, setShowWelcomeMessage] = useState(false);
@@ -50,8 +52,9 @@ export default function CycleScreen() {
   return (
     <SafeAreaView className="flex-1 bg-stone-50">
       <ScrollView className="flex-1" style={{ paddingTop: insets.top }}>
-        {/* Top Wordmark */}
-        <View className="items-center" style={{ paddingTop: 4, paddingBottom: 2 }}>
+        {/* Header with Menu */}
+        <View className="flex-row items-center justify-between px-6 py-2">
+          <View className="flex-1" />
           <Text 
             style={{
               fontFamily: 'serif',
@@ -63,6 +66,14 @@ export default function CycleScreen() {
           >
             köre
           </Text>
+          <View className="flex-1 items-end">
+            <Pressable 
+              onPress={() => (navigation as any).navigate("ProfileMenu")}
+              className="p-2"
+            >
+              <Ionicons name="menu" size={24} color="#78716c" />
+            </Pressable>
+          </View>
         </View>
 
         {/* Cycle Dial - Large and centered */}

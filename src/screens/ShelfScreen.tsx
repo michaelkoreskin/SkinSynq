@@ -178,12 +178,20 @@ export default function ShelfScreen() {
           <Text className="text-3xl font-light text-stone-800">
             My Shelf
           </Text>
-          <Pressable
-            onPress={() => (navigation as any).navigate("AddProduct")}
-            className="w-10 h-10 bg-terracotta-400 rounded-full items-center justify-center"
-          >
-            <Ionicons name="add" size={24} color="white" />
-          </Pressable>
+          <View className="flex-row items-center">
+            <Pressable
+              onPress={() => (navigation as any).navigate("AddProduct")}
+              className="w-10 h-10 bg-terracotta-400 rounded-full items-center justify-center mr-3"
+            >
+              <Ionicons name="add" size={24} color="white" />
+            </Pressable>
+            <Pressable 
+              onPress={() => (navigation as any).navigate("ProfileMenu")}
+              className="p-2"
+            >
+              <Ionicons name="menu" size={24} color="#78716c" />
+            </Pressable>
+          </View>
         </View>
         
         {/* Search Bar */}

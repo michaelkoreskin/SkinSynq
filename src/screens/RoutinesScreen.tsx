@@ -1,12 +1,15 @@
 import React from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { useRoutineStore } from "../state/routineStore";
 import { ProductIcon } from "../components/ui";
 import { calculateCycleInfo, PHASE_NAMES } from "../utils/cycleCalculations";
 
 export default function RoutinesScreen() {
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const profile = useUserStore((state) => state.profile);
   const { getRoutineForPhase, toggleStepCompletion } = useRoutineStore();
@@ -27,9 +30,19 @@ export default function RoutinesScreen() {
       <ScrollView className="flex-1" style={{ paddingTop: insets.top }}>
         {/* Header */}
         <View className="px-6 py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
-            Routines
-          </Text>
+          <View className="flex-row items-center justify-between mb-2">
+            <View className="flex-1">
+              <Text className="text-3xl font-light text-stone-800">
+                Routines
+              </Text>
+            </View>
+            <Pressable 
+              onPress={() => (navigation as any).navigate("ProfileMenu")}
+              className="p-2"
+            >
+              <Ionicons name="menu" size={24} color="#78716c" />
+            </Pressable>
+          </View>
           <Text className="text-base text-stone-600">
             Phase-specific skincare routines
           </Text>

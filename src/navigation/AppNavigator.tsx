@@ -11,7 +11,7 @@ import CycleScreen from "../screens/CycleScreen";
 import RoutinesScreen from "../screens/RoutinesScreen";
 import ShelfScreen from "../screens/ShelfScreen";
 import AddProductScreen from "../screens/AddProductScreen";
-import ProfileScreen from "../screens/ProfileScreen";
+import ProfileMenuScreen from "../screens/ProfileMenuScreen";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -42,8 +42,6 @@ function MainTabNavigator() {
             iconName = focused ? "list" : "list-outline";
           } else if (route.name === "Shelf") {
             iconName = focused ? "cube" : "cube-outline";
-          } else if (route.name === "Profile") {
-            iconName = focused ? "person" : "person-outline";
           } else {
             iconName = "help-outline";
           }
@@ -76,7 +74,6 @@ function MainTabNavigator() {
       <Tab.Screen name="Cycle" component={CycleScreen} />
       <Tab.Screen name="Routines" component={RoutinesScreen} />
       <Tab.Screen name="Shelf" component={ShelfNavigator} />
-      <Tab.Screen name="Profile" component={ProfileScreen} />
     </Tab.Navigator>
   );
 }
@@ -90,7 +87,14 @@ export default function AppNavigator() {
       {!hasCompletedOnboarding ? (
         <Stack.Screen name="Onboarding" component={OnboardingNavigator} />
       ) : (
-        <Stack.Screen name="Main" component={MainTabNavigator} />
+        <>
+          <Stack.Screen name="Main" component={MainTabNavigator} />
+          <Stack.Screen 
+            name="ProfileMenu" 
+            component={ProfileMenuScreen}
+            options={{ presentation: "modal" }}
+          />
+        </>
       )}
     </Stack.Navigator>
   );

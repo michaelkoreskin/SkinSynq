@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Pressable } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { format } from "date-fns";
+import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { useRoutineStore } from "../state/routineStore";
 import { CycleDial, ProductIcon } from "../components/ui";
@@ -10,6 +11,7 @@ import { calculateCycleInfo } from "../utils/cycleCalculations";
 import LearnScreen from "./LearnScreen";
 
 export default function HomeScreen() {
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const [showLearnModal, setShowLearnModal] = useState(false);
   const profile = useUserStore((state) => state.profile);
@@ -27,11 +29,20 @@ export default function HomeScreen() {
   return (
     <SafeAreaView className="flex-1 bg-ivory">
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
-        {/* Header Date */}
-        <View className="px-6 pt-2 pb-3 items-center">
+        {/* Header Date and Menu */}
+        <View className="px-6 pt-2 pb-3 flex-row items-center justify-between">
+          <View className="flex-1" />
           <Text className="text-base text-stone-600">
             {format(new Date(), "EEEE, MMMM d")}
           </Text>
+          <View className="flex-1 items-end">
+            <Pressable 
+              onPress={() => (navigation as any).navigate("ProfileMenu")}
+              className="p-2"
+            >
+              <Ionicons name="menu" size={24} color="#78716c" />
+            </Pressable>
+          </View>
         </View>
 
         {/* Brand Logo */}
