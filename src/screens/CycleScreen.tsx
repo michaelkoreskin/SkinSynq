@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, ScrollView, Pressable } from "react-native";
+import { View, Text, ScrollView, Pressable, Dimensions } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { addMonths, subMonths, format } from "date-fns";
@@ -12,6 +12,8 @@ import { calculateCycleInfo, PHASE_DESCRIPTIONS, getDaysUntilPeriod } from "../u
 export default function CycleScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
+  const width = Dimensions.get("window").width;
+  const dialSize = Math.round(width * 0.5);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [showWelcomeMessage, setShowWelcomeMessage] = useState(false);
   const profile = useUserStore((state) => state.profile);
@@ -50,7 +52,7 @@ export default function CycleScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-stone-50">
+    <SafeAreaView className="flex-1 bg-ivory">
       <ScrollView className="flex-1" style={{ paddingTop: insets.top }}>
         {/* Header with Menu */}
         <View className="flex-row items-center justify-between px-6 py-2">
@@ -83,13 +85,13 @@ export default function CycleScreen() {
           </Text>
         </View>
 
-        {/* Cycle Dial - Scaled down */}
+        {/* Cycle Dial - Scaled down and centered (50% width) */}
         {cycleInfo && (
-          <View className="items-center mb-6">
+          <View className="items-center justify-center mb-6" style={{ minHeight: Math.round(width * 0.7) }}>
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}
-              size={200}
+              size={dialSize}
               showDescription={false}
               cycleLength={profile?.averageCycleLength || 28}
             />
