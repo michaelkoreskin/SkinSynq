@@ -117,7 +117,7 @@ export function CycleDial({ day, size = 420, showDescription = true }: CycleDial
   
   // Create curved text paths for each phase label - ensuring readability
   const createCurvedTextPath = (startAngle: number, endAngle: number, phaseName: string) => {
-    const textRadius = radius + 30;
+    const textRadius = radius + 35; // Increased from 30 to 35 for more consistent spacing
     const midAngle = (startAngle + endAngle) / 2;
     
     // For bottom labels (Rescue and Radiance), reverse the path to keep text readable
