@@ -1,9 +1,10 @@
 import React, { useEffect, useRef } from "react";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { NavigationContainer } from "@react-navigation/native";
+import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import AppNavigator from "./src/navigation/AppNavigator";
+import { setBackgroundColorAsync } from "expo-system-ui";
 import { useRoutineStore } from "./src/state/routineStore";
 import { generateMockRoutines } from "./src/data/mockRoutines";
 import { setupNotificationListeners } from "./src/services/notificationService";
@@ -54,10 +55,15 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    // Ensure system background matches app canvas
+    try { setBackgroundColorAsync("#F2EFDE"); } catch {}
+  }, []);
+
   return (
     <GestureHandlerRootView className="flex-1 bg-ivory">
       <SafeAreaProvider>
-        <NavigationContainer ref={navigationRef}>
+        <NavigationContainer ref={navigationRef} theme={{ ...DefaultTheme, colors: { ...DefaultTheme.colors, background: "#F2EFDE" } }}>
           <AppNavigator />
           <StatusBar style="auto" />
         </NavigationContainer>

@@ -48,7 +48,7 @@ export default function ActivesToleranceScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-stone-50">
+    <SafeAreaView className="flex-1 bg-ivory">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
           <View className="flex-row items-center justify-between mb-4">

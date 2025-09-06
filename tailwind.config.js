@@ -17,7 +17,7 @@ module.exports = {
         'wordmark': ['Noto Serif Display', 'Georgia', 'serif'],
       },
       colors: {
-        ivory: "#FFFFF0",
+        ivory: "#F2EFDE",
         // Primary blush gradient palette
         blush: {
           50: "#FCEEEE",  // Gradient end

@@ -117,7 +117,7 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-stone-50">
+    <SafeAreaView className="flex-1 bg-ivory">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
           <View className="flex-row items-center mb-6">
