@@ -29,12 +29,9 @@ export default function HomeScreen() {
   return (
     <SafeAreaView className="flex-1 bg-ivory">
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
-        {/* Header Date and Menu */}
+        {/* Header with Menu */}
         <View className="px-6 pt-2 pb-3 flex-row items-center justify-between">
           <View className="flex-1" />
-          <Text className="text-base text-stone-600">
-            {format(new Date(), "EEEE, MMMM d")}
-          </Text>
           <View className="flex-1 items-end">
             <Pressable 
               onPress={() => (navigation as any).navigate("ProfileMenu")}
@@ -45,8 +42,11 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* Brand Logo */}
-        <View className="items-center mb-8">
+        {/* Date and Brand Logo */}
+        <View className="items-center mb-6">
+          <Text className="text-base text-stone-600 mb-2">
+            {format(new Date(), "EEEE, MMMM d, yyyy")}
+          </Text>
           <Text className="text-4xl font-light text-stone-800 tracking-wide">
             köre
           </Text>
@@ -54,13 +54,13 @@ export default function HomeScreen() {
         
         {/* Cycle Dial */}
         {cycleInfo && (
-          <View className="items-center mb-8">
+          <View className="items-center mb-6">
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}
               progress={cycleInfo.phaseProgress}
-              size={180}
-              showDescription={true}
+              size={120}
+              showDescription={false}
             />
           </View>
         )}
