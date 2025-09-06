@@ -54,12 +54,12 @@ export default function HomeScreen() {
         
         {/* Cycle Dial */}
         {cycleInfo && (
-          <View className="items-center mb-12">
+          <View className="items-center mb-8">
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}
               progress={cycleInfo.phaseProgress}
-              size={240}
+              size={180}
               showDescription={true}
             />
           </View>
