@@ -25,15 +25,15 @@ export default function HomeScreen() {
   const eveningRoutine = cycleInfo ? getRoutineForPhase(cycleInfo.phase, "evening") : null;
 
   return (
-    <SafeAreaView className="flex-1 bg-stone-50">
-      <ScrollView className="flex-1" style={{ paddingTop: insets.top }}>
-        {/* Header */}
-        <View className="px-6 py-4 flex-row justify-between items-center">
-          <Text className="text-lg font-medium text-stone-800">
-            {format(new Date(), "EEE")}
+    <SafeAreaView className="flex-1 bg-ivory">
+      <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
+        {/* Header Date */}
+        <View className="px-6 pt-2 pb-3 items-center">
+          <Text className="text-base text-stone-600">
+            {format(new Date(), "EEEE, MMMM d")}
           </Text>
         </View>
-        
+
         {/* Brand Logo */}
         <View className="items-center mb-8">
           <Text className="text-4xl font-light text-stone-800 tracking-wide">
