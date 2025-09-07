@@ -120,7 +120,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
       animationType="slide"
       presentationStyle="pageSheet"
     >
-      <SafeAreaView className="flex-1 bg-pearl-50">
+      <SafeAreaView className="flex-1 bg-ivory">
         <View className="flex-row items-center justify-between p-6 border-b border-pearl-200">
           <Pressable onPress={() => setSelectedCard(null)}>
             <Ionicons name="close" size={24} color="#757575" />

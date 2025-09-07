@@ -8,7 +8,7 @@ export default function WelcomeScreen() {
   const navigation = useNavigation();
 
   return (
-    <SafeAreaView className="flex-1 bg-gradient-to-b from-blush-50 to-pearl-50">
+    <SafeAreaView className="flex-1 bg-ivory">
       <View className="flex-1 px-6 justify-center items-center">
         {/* Logo/Brand */}
         <View className="items-center mb-12">

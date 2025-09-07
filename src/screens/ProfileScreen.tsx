@@ -165,7 +165,7 @@ export default function ProfileScreen() {
       </Text>
       
       <View className="space-y-4">
-        <Pressable className="flex-row items-center p-4 rounded-2xl bg-pearl-50">
+        <Pressable className="flex-row items-center p-4 rounded-2xl bg-ivory">
           <View className="w-10 h-10 bg-blush-100 rounded-full items-center justify-center mr-4">
             <Ionicons name="download" size={20} color="#f472b6" />
           </View>

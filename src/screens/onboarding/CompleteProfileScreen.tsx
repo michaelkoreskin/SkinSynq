@@ -114,7 +114,7 @@ export default function CompleteProfileScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-pearl-50">
+    <SafeAreaView className="flex-1 bg-ivory">
       <View className="flex-1 px-6 justify-center">
         {/* Success Icon */}
         <View className="items-center mb-8">
