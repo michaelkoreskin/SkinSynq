@@ -13,7 +13,7 @@ export default function CycleScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const width = Dimensions.get("window").width;
-  const dialSize = Math.round(width * 0.85); // Increased from 0.5 to 0.85 for larger dial
+  const dialSize = Math.round(width * 0.5); // Back to original 50% width
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [showWelcomeMessage, setShowWelcomeMessage] = useState(false);
   const profile = useUserStore((state) => state.profile);
@@ -78,9 +78,9 @@ export default function CycleScreen() {
           </Text>
         </View>
 
-        {/* Large Cycle Dial - Front and Center */}
+        {/* Cycle Dial - Scaled down and centered (50% width) */}
         {cycleInfo && (
-          <View className="items-center justify-center mb-8" style={{ minHeight: Math.round(width * 0.9) }}>
+          <View className="items-center justify-center mb-6" style={{ minHeight: Math.round(width * 0.7) }}>
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}

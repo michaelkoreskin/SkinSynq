@@ -31,10 +31,10 @@ export function CycleDial({ day, size = 420, showDescription = true }: CycleDial
 
   // Phase descriptions for skin-focused content
   const phaseDescriptions = {
-    menstrual: "Your skin needs gentle care & soothing",
-    follicular: "Perfect time for active treatments & renewal",
-    ovulatory: "Maintain your glow with protection & hydration",
-    luteal: "Your skin needs extra hydration & protection"
+    menstrual: "Your skin needs gentle care & soothing 🌙",
+    follicular: "Perfect time for active treatments & renewal ✨",
+    ovulatory: "Maintain your glow with protection & hydration 💫",
+    luteal: "Your skin needs extra hydration & protection 🛡️"
   };
 
   // Phase durations (approximate days for each phase)
