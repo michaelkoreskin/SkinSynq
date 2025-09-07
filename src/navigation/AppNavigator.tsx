@@ -49,7 +49,7 @@ function MainTabNavigator() {
               </View>
             );
           } else if (route.name === "Products") {
-            iconName = focused ? "cube" : "cube-outline";
+            iconName = focused ? "flask" : "flask-outline";
           } else if (route.name === "Learn") {
             iconName = focused ? "book" : "book-outline";
           } else {
