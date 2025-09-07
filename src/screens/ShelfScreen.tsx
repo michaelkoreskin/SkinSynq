@@ -189,7 +189,7 @@ export default function ShelfScreen() {
               onPress={() => (navigation as any).navigate("ProfileMenu")}
               className="p-2"
             >
-              <Ionicons name="menu" size={24} color="#78716c" />
+              <Ionicons name="remove" size={24} color="#78716c" />
             </Pressable>
           </View>
         </View>
