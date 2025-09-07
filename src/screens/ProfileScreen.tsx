@@ -8,6 +8,7 @@ import { useSettingsStore } from "../state/settingsStore";
 import { useRoutineStore } from "../state/routineStore";
 import { useTrackingStore } from "../state/trackingStore";
 import { useCycleStore } from "../state/cycleStore";
+import { AuraBackground } from "../components/ui";
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
@@ -224,22 +225,24 @@ export default function ProfileScreen() {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
-      <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
-        <View className="py-6">
-          <Text className="text-3xl font-bold text-stone-800 mb-2">
-            Profile
-          </Text>
-          <Text className="text-base text-stone-600">
-            Manage your settings and preferences
-          </Text>
-        </View>
-        
-        {renderProfileSection()}
-        {renderNotificationSettings()}
-        {renderDataSection()}
-        {renderAboutSection()}
-      </ScrollView>
-    </SafeAreaView>
+    <AuraBackground variant="soft">
+      <SafeAreaView className="flex-1">
+        <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
+          <View className="py-6">
+            <Text className="aura-title text-3xl mb-2">
+              Profile
+            </Text>
+            <Text className="aura-subtitle">
+              Manage your settings and preferences
+            </Text>
+          </View>
+          
+          {renderProfileSection()}
+          {renderNotificationSettings()}
+          {renderDataSection()}
+          {renderAboutSection()}
+        </ScrollView>
+      </SafeAreaView>
+    </AuraBackground>
   );
 }

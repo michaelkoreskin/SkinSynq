@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { addMonths, subMonths, format } from "date-fns";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
-import { CycleCalendar, PhaseKitBuilder, CycleDial, SkincareInsightsCard, PhaseProductsCarousel } from "../components/ui";
+import { CycleCalendar, PhaseKitBuilder, CycleDial, SkincareInsightsCard, PhaseProductsCarousel, AuraBackground } from "../components/ui";
 
 import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculations";
 
@@ -52,31 +52,24 @@ export default function CycleScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
-      <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
-        {/* Date and Brand Logo with Menu */}
-        <View className="items-center mb-6 px-6">
-          <Pressable 
-            onPress={() => (navigation as any).navigate("ProfileMenu")}
-            className="p-2 absolute right-4 top-0"
-          >
-            <Ionicons name="reorder-two-outline" size={24} color="#78716c" />
-          </Pressable>
-          <Text className="text-base text-stone-600 mb-2">
-            {format(new Date(), "EEEE, MMMM d, yyyy")}
-          </Text>
-          <Text 
-            style={{
-              fontFamily: 'serif',
-              fontSize: 28,
-              letterSpacing: -0.5,
-              color: '#292524',
-              textAlign: 'center'
-            }}
-          >
-            köre
-          </Text>
-        </View>
+    <AuraBackground variant="soft">
+      <SafeAreaView className="flex-1">
+        <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
+          {/* Date and Brand Logo with Menu */}
+          <View className="items-center mb-6 px-6">
+            <Pressable 
+              onPress={() => (navigation as any).navigate("ProfileMenu")}
+              className="p-2 absolute right-4 top-0"
+            >
+              <Ionicons name="reorder-two-outline" size={24} color="#7c3aed" />
+            </Pressable>
+            <Text className="aura-subtitle mb-2">
+              {format(new Date(), "EEEE, MMMM d, yyyy")}
+            </Text>
+            <Text className="aura-title">
+              köre
+            </Text>
+          </View>
 
         {/* Cycle Dial - Optimized size for text readability */}
         {cycleInfo && (
@@ -236,5 +229,6 @@ export default function CycleScreen() {
         </View>
       </ScrollView>
     </SafeAreaView>
+    </AuraBackground>
   );
 }

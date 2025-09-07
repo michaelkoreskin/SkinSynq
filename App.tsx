@@ -57,13 +57,13 @@ export default function App() {
 
   useEffect(() => {
     // Ensure system background matches app canvas
-    try { setBackgroundColorAsync("#F2EFDE"); } catch {}
+    try { setBackgroundColorAsync("#fdf2f8"); } catch {}
   }, []);
 
   return (
-    <GestureHandlerRootView className="flex-1 bg-ivory">
+    <GestureHandlerRootView className="flex-1 bg-aura-50">
       <SafeAreaProvider>
-        <NavigationContainer ref={navigationRef} theme={{ ...DefaultTheme, colors: { ...DefaultTheme.colors, background: "#F2EFDE" } }}>
+        <NavigationContainer ref={navigationRef} theme={{ ...DefaultTheme, colors: { ...DefaultTheme.colors, background: "#fdf2f8" } }}>
           <AppNavigator />
           <StatusBar style="auto" />
         </NavigationContainer>

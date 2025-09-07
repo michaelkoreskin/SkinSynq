@@ -6,7 +6,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { useRoutineStore } from "../state/routineStore";
 import { useShelfStore } from "../state/shelfStore";
-import { ProductIcon, RoutineAnalyticsCard } from "../components/ui";
+import { ProductIcon, RoutineAnalyticsCard, AuraBackground } from "../components/ui";
 import { calculateCycleInfo, PHASE_NAMES } from "../utils/cycleCalculations";
 
 export default function RoutinesScreen() {
@@ -27,7 +27,8 @@ export default function RoutinesScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <AuraBackground variant="soft">
+      <SafeAreaView className="flex-1">
       <ScrollView className="flex-1" style={{ paddingTop: insets.top }}>
         {/* Header */}
         <View className="px-6 py-6">
@@ -211,5 +212,6 @@ export default function RoutinesScreen() {
         </View>
       </ScrollView>
     </SafeAreaView>
+    </AuraBackground>
   );
 }

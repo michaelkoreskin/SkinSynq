@@ -26,6 +26,8 @@ const defaultProfile: UserProfile = {
   lastPeriodDate: "",
   averageCycleLength: 28,
   averagePeriodLength: 5,
+  typicalFlow: "medium",
+  pmsSymptoms: [],
   isRegularCycle: true,
   hormoneContext: "none",
   steadyHormoneMode: false,

@@ -7,7 +7,7 @@ import { useShelfStore } from "../state/shelfStore";
 import { useUserStore } from "../state/userStore";
 import { ShelfProduct, ProductStep } from "../types";
 import { populateShelfWithMockData } from "../data/mockShelfData";
-import { ProductCompatibilityCard, RoutineAnalyticsCard } from "../components/ui";
+import { ProductCompatibilityCard, RoutineAnalyticsCard, AuraBackground } from "../components/ui";
 
 const STEP_ICONS: Record<ProductStep, string> = {
   cleanser: "water",
@@ -174,26 +174,27 @@ export default function ShelfScreen() {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
-      <View className="px-6 py-4">
-        <View className="flex-row items-center justify-between mb-6">
-          <Text className="text-3xl font-bold text-stone-800">
-            My Products
-          </Text>
-          <View className="flex-row items-center">
-            <Pressable
-              onPress={() => (navigation as any).navigate("AddProduct")}
-              className="w-10 h-10 bg-terracotta-400 rounded-full items-center justify-center mr-3"
-            >
-              <Ionicons name="add" size={24} color="white" />
-            </Pressable>
-            <Pressable 
-              onPress={() => (navigation as any).navigate("ProfileMenu")}
-              className="p-2"
-            >
-              <Ionicons name="reorder-two-outline" size={24} color="#78716c" />
-            </Pressable>
-          </View>
+    <AuraBackground variant="soft">
+      <SafeAreaView className="flex-1">
+        <View className="px-6 py-4">
+          <View className="flex-row items-center justify-between mb-6">
+            <Text className="aura-title text-3xl">
+              My Products
+            </Text>
+            <View className="flex-row items-center">
+              <Pressable
+                onPress={() => (navigation as any).navigate("AddProduct")}
+                className="w-10 h-10 bg-aura-400 rounded-full items-center justify-center mr-3"
+              >
+                <Ionicons name="add" size={24} color="white" />
+              </Pressable>
+              <Pressable 
+                onPress={() => (navigation as any).navigate("ProfileMenu")}
+                className="p-2"
+              >
+                <Ionicons name="reorder-two-outline" size={24} color="#7c3aed" />
+              </Pressable>
+            </View>
         </View>
         
         {/* Search Bar */}
@@ -299,5 +300,6 @@ export default function ShelfScreen() {
         )}
       </ScrollView>
     </SafeAreaView>
+    </AuraBackground>
   );
 }

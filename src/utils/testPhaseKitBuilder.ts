@@ -13,6 +13,8 @@ export function testPhaseKitBuilder() {
     lastPeriodDate: "2024-01-01T00:00:00.000Z",
     averageCycleLength: 28,
     averagePeriodLength: 5,
+    typicalFlow: "medium",
+    pmsSymptoms: [],
     isRegularCycle: true,
     hormoneContext: "none",
     steadyHormoneMode: false,

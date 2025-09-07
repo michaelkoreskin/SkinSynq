@@ -6,7 +6,7 @@ import { useNavigation } from "@react-navigation/native";
 import { format } from "date-fns";
 import { useTrackingStore } from "../state/trackingStore";
 import { SkinCondition, MoodLevel, FlowLevel } from "../types";
-import { TrackingAnalyticsCard } from "../components/ui";
+import { TrackingAnalyticsCard, AuraBackground } from "../components/ui";
 
 const skinConditions: { id: SkinCondition; label: string; color: string; emoji: string }[] = [
   { id: "clear", label: "Clear", color: "#10b981", emoji: "✨" },
@@ -84,7 +84,7 @@ export default function TrackScreen() {
   };
 
   const renderSkinConditionSelector = () => (
-    <View className="bg-blush-50 rounded-2xl p-6 mb-8">
+    <View className="aura-card mb-8">
       <Text className="text-xl font-semibold text-stone-800 mb-6">
         How's your skin today? 🌟
       </Text>
@@ -98,8 +98,8 @@ export default function TrackScreen() {
               onPress={() => handleSkinConditionSelect(condition.id)}
               className={`flex-1 min-w-[100px] p-4 rounded-2xl border-2 items-center min-h-[90px] justify-center ${
                 isSelected 
-                  ? "border-blush-400 bg-white shadow-lg" 
-                  : "border-stone-200 bg-white"
+                  ? "border-aura-400 bg-white shadow-lg" 
+                  : "border-mystic-200 bg-white"
               }`}
             >
               <Text className="text-2xl mb-2">
@@ -118,7 +118,7 @@ export default function TrackScreen() {
   );
 
   const renderMoodSelector = () => (
-    <View className="bg-blush-50 rounded-2xl p-6 mb-8">
+    <View className="aura-card mb-8">
       <Text className="text-xl font-semibold text-stone-800 mb-6">
         How are you feeling? 💭
       </Text>
@@ -132,8 +132,8 @@ export default function TrackScreen() {
               onPress={() => handleMoodSelect(mood.level)}
               className={`w-16 h-16 rounded-2xl border-2 items-center justify-center ${
                 isSelected 
-                  ? "border-blush-400 bg-white shadow-lg" 
-                  : "border-stone-200 bg-white"
+                  ? "border-aura-400 bg-white shadow-lg" 
+                  : "border-mystic-200 bg-white"
               }`}
             >
               <Text className="text-2xl">
@@ -155,7 +155,7 @@ export default function TrackScreen() {
   );
 
   const renderFlowSelector = () => (
-    <View className="bg-blush-50 rounded-2xl p-6 mb-8">
+    <View className="aura-card mb-8">
       <Text className="text-xl font-semibold text-stone-800 mb-6">
         Period flow today? 🩸
       </Text>
@@ -169,8 +169,8 @@ export default function TrackScreen() {
               onPress={() => handleFlowSelect(flow.id)}
               className={`flex-row items-center p-4 rounded-2xl border-2 ${
                 isSelected 
-                  ? "border-blush-400 bg-white shadow-lg" 
-                  : "border-stone-200 bg-white"
+                  ? "border-aura-400 bg-white shadow-lg" 
+                  : "border-mystic-200 bg-white"
               }`}
             >
               <View className="flex-row mr-4">
@@ -197,7 +197,7 @@ export default function TrackScreen() {
   );
 
   const renderNotesSection = () => (
-    <View className="bg-blush-50 rounded-2xl p-6 mb-8">
+    <View className="aura-card mb-8">
       <Text className="text-xl font-semibold text-stone-800 mb-6">
         Notes & Observations 📝
       </Text>
@@ -209,12 +209,12 @@ export default function TrackScreen() {
         placeholderTextColor="#a8a29e"
         multiline
         numberOfLines={4}
-        className="bg-white rounded-2xl p-4 text-stone-800 mb-4 border-2 border-stone-200 text-base"
+        className="bg-white rounded-2xl p-4 text-mystic-800 mb-4 border-2 border-mystic-200 text-base"
         textAlignVertical="top"
       />
       
       {todayEntry?.notes && (
-        <View className="bg-white rounded-2xl p-4 mb-4 border-2 border-stone-200">
+        <View className="bg-white rounded-2xl p-4 mb-4 border-2 border-mystic-200">
           <Text className="text-stone-700 leading-6">{todayEntry.notes}</Text>
         </View>
       )}
@@ -223,7 +223,7 @@ export default function TrackScreen() {
         onPress={handleSaveNotes}
         disabled={!notes.trim()}
         className={`rounded-2xl px-6 py-4 items-center ${
-          notes.trim() ? "bg-blush-400 shadow-lg" : "bg-stone-300"
+          notes.trim() ? "bg-aura-400 shadow-lg" : "bg-mystic-300"
         }`}
       >
         <Text className={`font-semibold text-base ${
@@ -236,26 +236,27 @@ export default function TrackScreen() {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
-      <ScrollView 
-        className="flex-1 px-6" 
-        style={{ paddingTop: insets.top }}
-        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
-        showsVerticalScrollIndicator={false}
-      >
-        <View className="py-6">
-          <View className="flex-row items-center justify-between mb-3">
-            <View className="flex-1">
-              <Text className="text-3xl font-bold text-stone-800">
-                Daily Check-in 📊
-              </Text>
-            </View>
-            <Pressable 
-              onPress={() => (navigation as any).navigate("ProfileMenu")}
-              className="p-2"
-            >
-              <Ionicons name="reorder-two-outline" size={24} color="#78716c" />
-            </Pressable>
+    <AuraBackground variant="soft">
+      <SafeAreaView className="flex-1">
+        <ScrollView 
+          className="flex-1 px-6" 
+          style={{ paddingTop: insets.top }}
+          contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+          showsVerticalScrollIndicator={false}
+        >
+          <View className="py-6">
+            <View className="flex-row items-center justify-between mb-3">
+              <View className="flex-1">
+                <Text className="aura-title text-3xl">
+                  Daily Check-in 📊
+                </Text>
+              </View>
+              <Pressable 
+                onPress={() => (navigation as any).navigate("ProfileMenu")}
+                className="p-2"
+              >
+                <Ionicons name="reorder-two-outline" size={24} color="#7c3aed" />
+              </Pressable>
           </View>
           <Text className="text-base text-stone-600">
             {format(new Date(), "EEEE, MMMM d")}
@@ -274,5 +275,6 @@ export default function TrackScreen() {
         {renderNotesSection()}
       </ScrollView>
     </SafeAreaView>
+    </AuraBackground>
   );
 }
