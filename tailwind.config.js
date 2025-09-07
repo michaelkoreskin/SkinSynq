@@ -109,11 +109,11 @@ module.exports = {
           800: "#292524",
           900: "#1c1917",
         },
-        // Minimalist cycle phase colors
-        menstrual: "#e07a5f", // soft terracotta
-        follicular: "#d4c4b0", // warm beige
-        ovulatory: "#f2cc8f", // light terracotta
-        luteal: "#a8a29e", // muted stone
+        // Bright cycle phase colors
+        menstrual: "#dc2626", // bright red
+        follicular: "#16a34a", // bright green
+        ovulatory: "#f59e0b", // bright amber/orange
+        luteal: "#7c3aed", // bright purple
         // Skin condition colors (muted)
         clear: "#7a9584", // muted green
         breakout: "#d4633a", // muted terracotta
