@@ -70,7 +70,7 @@ export function SkincareInsightsCard({ phase, className = "" }: SkincareInsights
   const insights = getPhaseInsights(phase);
 
   return (
-    <View className={`bg-white rounded-2xl p-6 shadow-elevated ${className}`}>
+    <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
       <View className="flex-row items-center mb-4">
         <View 
           className="w-10 h-10 rounded-full items-center justify-center mr-3"
@@ -92,7 +92,7 @@ export function SkincareInsightsCard({ phase, className = "" }: SkincareInsights
         </Text>
       </View>
 
-      <View className="bg-sand-50 rounded-xl p-4">
+      <View className="bg-white rounded-xl p-4">
         <Text className="text-sm font-semibold text-stone-800 mb-3">
           Key Focus Areas:
         </Text>

@@ -63,7 +63,7 @@ export default function ProfileMenuScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-ivory">
+    <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
         {/* Header */}
         <View className="flex-row items-center justify-between px-6 py-4">

@@ -61,7 +61,7 @@ function MainTabNavigator() {
         tabBarActiveTintColor: "#e07a5f", // terracotta-400
         tabBarInactiveTintColor: "#a8a29e", // stone-400
         tabBarStyle: {
-          backgroundColor: "#F2EFDE", // app canvas
+          backgroundColor: "#FFFFFF", // white background
           borderTopColor: "#e7e5e4", // stone-200
           paddingTop: 8,
           paddingBottom: 8,

@@ -165,7 +165,7 @@ export default function ProfileScreen() {
       </Text>
       
       <View className="space-y-4">
-        <Pressable className="flex-row items-center p-4 rounded-2xl bg-ivory">
+        <Pressable className="flex-row items-center p-4 rounded-2xl bg-white">
           <View className="w-10 h-10 bg-blush-100 rounded-full items-center justify-center mr-4">
             <Ionicons name="download" size={20} color="#f472b6" />
           </View>
@@ -224,7 +224,7 @@ export default function ProfileScreen() {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-ivory">
+    <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
         <View className="py-6">
           <Text className="text-3xl font-light text-stone-800 mb-2">

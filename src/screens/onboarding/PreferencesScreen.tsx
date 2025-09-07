@@ -44,7 +44,7 @@ export default function PreferencesScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-ivory">
+    <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
           <View className="flex-row items-center justify-between mb-4">

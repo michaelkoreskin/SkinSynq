@@ -21,7 +21,7 @@ export function Button({
   
   const variantClasses = {
     primary: "bg-blush-400 shadow-card",
-    secondary: "bg-ivory border border-pearl-200 shadow-card",
+    secondary: "bg-white border border-pearl-200 shadow-card",
     ghost: "bg-transparent",
     evergreen: "bg-evergreen-500 shadow-card",
   };

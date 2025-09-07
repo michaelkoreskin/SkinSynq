@@ -26,7 +26,7 @@ export default function RoutinesScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-ivory">
+    <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1" style={{ paddingTop: insets.top }}>
         {/* Header */}
         <View className="px-6 py-6">

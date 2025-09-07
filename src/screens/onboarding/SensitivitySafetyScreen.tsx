@@ -55,7 +55,7 @@ export default function SensitivitySafetyScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-ivory">
+    <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
           <Text className="text-3xl font-light text-stone-800 mb-2">

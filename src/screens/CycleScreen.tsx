@@ -52,7 +52,7 @@ export default function CycleScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-ivory">
+    <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
         {/* Date and Brand Logo with Menu */}
         <View className="items-center mb-6 px-6">
@@ -126,7 +126,7 @@ export default function CycleScreen() {
         {/* Quick Stats */}
         {cycleInfo && daysUntilPeriod !== null && (
           <View className="px-6 mb-6">
-            <View className="bg-sand-50 rounded-2xl p-4">
+            <View className="bg-blush-50 rounded-2xl p-4">
               <View className="flex-row justify-center items-center">
                 <View className="items-center">
                   <Text className="text-2xl font-medium text-stone-800">

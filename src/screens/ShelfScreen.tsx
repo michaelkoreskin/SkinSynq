@@ -172,7 +172,7 @@ export default function ShelfScreen() {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-ivory">
+    <SafeAreaView className="flex-1 bg-white">
       <View className="px-6 py-4">
         <View className="flex-row items-center justify-between mb-6">
           <Text className="text-3xl font-light text-stone-800">

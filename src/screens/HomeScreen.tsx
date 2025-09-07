@@ -27,7 +27,7 @@ export default function HomeScreen() {
   const eveningRoutine = cycleInfo ? getRoutineForPhase(cycleInfo.phase, "evening") : null;
 
   return (
-    <SafeAreaView className="flex-1 bg-ivory">
+    <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
         {/* Date and Brand Logo with Menu */}
         <View className="items-center mb-6 px-6">
@@ -60,7 +60,7 @@ export default function HomeScreen() {
 
         {/* Today's Skincare Routine */}
         <View className="px-6 mb-8">
-          <View className="bg-sand-50 rounded-2xl p-6">
+          <View className="bg-blush-50 rounded-2xl p-6">
             <Text className="text-xl font-medium text-stone-800 mb-6">
               Today's Skincare Routine
             </Text>

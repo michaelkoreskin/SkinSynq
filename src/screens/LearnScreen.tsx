@@ -120,7 +120,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
       animationType="slide"
       presentationStyle="pageSheet"
     >
-      <SafeAreaView className="flex-1 bg-ivory">
+      <SafeAreaView className="flex-1 bg-white">
         <View className="flex-row items-center justify-between p-6 border-b border-pearl-200">
           <Pressable onPress={() => setSelectedCard(null)}>
             <Ionicons name="close" size={24} color="#757575" />
@@ -164,7 +164,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
   );
 
   const content = (
-    <SafeAreaView className="flex-1 bg-ivory">
+    <SafeAreaView className="flex-1 bg-white">
       <View className="flex-row items-center justify-between p-6">
         {onClose && (
           <Pressable onPress={onClose}>
