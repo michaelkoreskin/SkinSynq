@@ -7,13 +7,13 @@ import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { CycleCalendar, PhaseKitBuilder, CycleDial, TodaysRoutineCard, PhaseProductsCarousel } from "../components/ui";
 
-import { calculateCycleInfo, PHASE_DESCRIPTIONS, getDaysUntilPeriod } from "../utils/cycleCalculations";
+import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculations";
 
 export default function CycleScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const width = Dimensions.get("window").width;
-  const dialSize = Math.round(width * 0.5);
+  const dialSize = Math.round(width * 0.85); // Increased from 0.5 to 0.85 for larger dial
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [showWelcomeMessage, setShowWelcomeMessage] = useState(false);
   const profile = useUserStore((state) => state.profile);
@@ -78,14 +78,14 @@ export default function CycleScreen() {
           </Text>
         </View>
 
-        {/* Cycle Dial - Scaled down and centered (50% width) */}
+        {/* Large Cycle Dial - Front and Center */}
         {cycleInfo && (
-          <View className="items-center justify-center mb-6" style={{ minHeight: Math.round(width * 0.7) }}>
+          <View className="items-center justify-center mb-8" style={{ minHeight: Math.round(width * 0.9) }}>
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}
               size={dialSize}
-              showDescription={false}
+              showDescription={true}
               cycleLength={profile?.averageCycleLength || 28}
             />
           </View>
@@ -121,30 +121,19 @@ export default function CycleScreen() {
           </View>
         )}
 
-        {/* Current Phase Info */}
-        {cycleInfo && (
-          <View className="bg-sand-50 rounded-2xl p-6 mb-6">
-            <Text className="text-center text-stone-600 mb-4 leading-6">
-              {PHASE_DESCRIPTIONS[cycleInfo.phase]}
-            </Text>
-            
-            <View className="flex-row justify-between items-center bg-white rounded-xl p-4">
-              <View className="items-center flex-1">
-                <Text className="text-2xl font-medium text-stone-800">
-                  {cycleInfo.day}
-                </Text>
-                <Text className="text-xs text-stone-600 text-center">
-                  cycle day
-                </Text>
-              </View>
-              <View className="w-px h-8 bg-stone-300" />
-              <View className="items-center flex-1">
-                <Text className="text-2xl font-medium text-stone-800">
-                  {daysUntilPeriod}
-                </Text>
-                <Text className="text-xs text-stone-600 text-center">
-                  days until period
-                </Text>
+        {/* Quick Stats */}
+        {cycleInfo && daysUntilPeriod !== null && (
+          <View className="px-6 mb-6">
+            <View className="bg-sand-50 rounded-2xl p-4">
+              <View className="flex-row justify-center items-center">
+                <View className="items-center">
+                  <Text className="text-2xl font-medium text-stone-800">
+                    {daysUntilPeriod}
+                  </Text>
+                  <Text className="text-sm text-stone-600 text-center">
+                    days until period
+                  </Text>
+                </View>
               </View>
             </View>
           </View>

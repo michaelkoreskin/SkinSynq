@@ -16,10 +16,10 @@ export const PHASE_NAMES = {
 } as const;
 
 export const PHASE_DESCRIPTIONS = {
-  menstrual: "Time to rest and reset. Focus on gentle, soothing skincare.",
-  follicular: "Energy is building. Perfect time for active ingredients and treatments.",
-  ovulatory: "You're glowing! Maintain your routine and protect that radiance.",
-  luteal: "Hormones are shifting. Support your skin through potential changes.",
+  menstrual: "Your skin needs gentle care & soothing",
+  follicular: "Perfect time for active treatments & renewal",
+  ovulatory: "Maintain your glow with protection & hydration",
+  luteal: "Your skin needs extra hydration & protection",
 } as const;
 
 export const PHASE_DURATIONS = {

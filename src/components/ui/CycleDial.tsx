@@ -31,10 +31,10 @@ export function CycleDial({ day, size = 420, showDescription = true }: CycleDial
 
   // Phase descriptions for skin-focused content
   const phaseDescriptions = {
-    menstrual: "Your skin is sensitive & needs gentle care 🌙",
-    follicular: "Your skin is bright, resilient & ready for actives ✨",
-    ovulatory: "Your skin is glowing & at its strongest 💫",
-    luteal: "Your skin needs extra hydration & protection 🛡️"
+    menstrual: "Your skin needs gentle care & soothing",
+    follicular: "Perfect time for active treatments & renewal",
+    ovulatory: "Maintain your glow with protection & hydration",
+    luteal: "Your skin needs extra hydration & protection"
   };
 
   // Phase durations (approximate days for each phase)
@@ -241,12 +241,15 @@ export function CycleDial({ day, size = 420, showDescription = true }: CycleDial
           height: radius * 1.2
         }}
       >
-        <Text className="text-2xl font-medium text-stone-800 mb-4 text-center">
-          {phaseLabels[currentPhase]} Phase – Day {day}
+        <Text className="text-3xl font-semibold text-stone-800 mb-2 text-center">
+          {phaseLabels[currentPhase]} Phase
+        </Text>
+        <Text className="text-xl font-medium text-stone-700 mb-4 text-center">
+          Day {day}
         </Text>
         
         {showDescription && (
-          <Text className="text-lg text-stone-600 text-center leading-7">
+          <Text className="text-base text-stone-600 text-center leading-6">
             {phaseDescriptions[currentPhase]}
           </Text>
         )}
