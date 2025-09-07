@@ -247,7 +247,7 @@ export default function TrackScreen() {
           <View className="py-6">
             <View className="flex-row items-center justify-between mb-3">
               <View className="flex-1">
-                <Text className="aura-title text-3xl">
+                <Text className="aura-title">
                   Daily Check-in 📊
                 </Text>
               </View>

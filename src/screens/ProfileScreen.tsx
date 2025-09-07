@@ -229,7 +229,7 @@ export default function ProfileScreen() {
       <SafeAreaView className="flex-1">
         <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
           <View className="py-6">
-            <Text className="aura-title text-3xl mb-2">
+            <Text className="aura-title mb-2">
               Profile
             </Text>
             <Text className="aura-subtitle">

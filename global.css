@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Elegant typography inspired by the aura theme */
+/* Clean, modern, feminine interface with elegant typography */
 @layer base {
   * {
     font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -10,30 +10,74 @@
 }
 
 @layer components {
+  /* Typography Hierarchy - Big bold titles → medium subtitles → small explanatory text */
+  
+  /* Large, bold headings with Noto Serif Display */
   .aura-title {
-    @apply text-4xl font-medium text-mystic-800 leading-tight;
-    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    @apply text-4xl font-bold text-mystic-800 leading-tight;
+    font-family: 'Noto Serif Display', Georgia, serif;
   }
   
+  .aura-title-large {
+    @apply text-5xl font-bold text-mystic-800 leading-tight;
+    font-family: 'Noto Serif Display', Georgia, serif;
+  }
+  
+  .aura-title-small {
+    @apply text-2xl font-bold text-mystic-800 leading-tight;
+    font-family: 'Noto Serif Display', Georgia, serif;
+  }
+  
+  /* Medium subtitles with clean sans-serif */
   .aura-subtitle {
-    @apply text-lg font-normal text-mystic-600 leading-relaxed;
+    @apply text-lg font-medium text-mystic-600 leading-relaxed;
     font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
   
+  .aura-subtitle-large {
+    @apply text-xl font-medium text-mystic-600 leading-relaxed;
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  
+  /* Small explanatory text */
   .aura-body {
     @apply text-base font-normal text-mystic-700 leading-relaxed;
     font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
   
-  .aura-card {
-    @apply bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-soft;
+  .aura-body-small {
+    @apply text-sm font-normal text-mystic-600 leading-relaxed;
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
   
+  /* Rounded cards with subtle shadows */
+  .aura-card {
+    @apply bg-white/85 backdrop-blur-sm rounded-3xl p-6;
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.08), 0 1px 4px rgba(168, 85, 247, 0.04);
+  }
+  
+  .aura-card-soft {
+    @apply bg-white/90 backdrop-blur-sm rounded-2xl p-4;
+    box-shadow: 0 2px 12px rgba(168, 85, 247, 0.06), 0 1px 3px rgba(168, 85, 247, 0.03);
+  }
+  
+  /* Clean, modern buttons */
   .aura-button {
-    @apply bg-aura-400 text-white font-medium py-3 px-6 rounded-2xl shadow-soft;
+    @apply bg-aura-400 text-white font-semibold py-4 px-8 rounded-2xl;
+    box-shadow: 0 4px 16px rgba(244, 114, 182, 0.2), 0 2px 4px rgba(244, 114, 182, 0.1);
   }
   
   .aura-button-secondary {
-    @apply bg-white/90 text-mystic-700 font-medium py-3 px-6 rounded-2xl shadow-soft;
+    @apply bg-white/95 text-mystic-700 font-semibold py-4 px-8 rounded-2xl border border-mystic-200;
+    box-shadow: 0 2px 8px rgba(168, 85, 247, 0.06);
+  }
+  
+  /* Minimal visual cues */
+  .aura-icon-accent {
+    color: #a855f7;
+  }
+  
+  .aura-dot {
+    @apply w-2 h-2 bg-aura-400 rounded-full;
   }
 }

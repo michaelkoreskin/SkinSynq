@@ -6,7 +6,7 @@ import { format } from "date-fns";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { useRoutineStore } from "../state/routineStore";
-import { CycleDial, ProductIcon, AuraBackground } from "../components/ui";
+import { CycleDial, ProductIcon, AuraBackground, SparkleIcon } from "../components/ui";
 import { calculateCycleInfo } from "../utils/cycleCalculations";
 import LearnScreen from "./LearnScreen";
 
@@ -38,10 +38,10 @@ export default function HomeScreen() {
             >
               <Ionicons name="reorder-two-outline" size={24} color="#7c3aed" />
             </Pressable>
-            <Text className="aura-subtitle mb-2">
+            <Text className="aura-body-small mb-2">
               {format(new Date(), "EEEE, MMMM d, yyyy")}
             </Text>
-            <Text className="aura-title">
+            <Text className="aura-title-large">
               köre
             </Text>
           </View>
@@ -62,14 +62,14 @@ export default function HomeScreen() {
         {/* Today's Skincare Routine */}
         <View className="px-6 mb-8">
           <View className="aura-card">
-            <Text className="aura-title text-2xl mb-6">
+            <Text className="aura-title-small mb-6">
               Today's Skincare Routine
             </Text>
             
             <View className="flex-row">
               {/* Morning Column */}
               <View className="flex-1 pr-4">
-                <Text className="text-lg font-medium text-mystic-800 mb-4">Morning</Text>
+                <Text className="aura-subtitle mb-4">Morning</Text>
                 {morningRoutine?.steps.map((step) => (
                   <View key={step.id} className="flex-row items-center mb-3">
                     <ProductIcon 
@@ -78,10 +78,10 @@ export default function HomeScreen() {
                       color="#a855f7" 
                     />
                     <View className="ml-3 flex-1">
-                      <Text className="text-sm font-medium text-mystic-800">
+                      <Text className="aura-body-small font-medium">
                         {step.product.brand}
                       </Text>
-                      <Text className="text-sm text-mystic-600">
+                      <Text className="aura-body-small">
                         {step.product.name}
                       </Text>
                     </View>
@@ -91,7 +91,7 @@ export default function HomeScreen() {
               
               {/* Night Column */}
               <View className="flex-1 pl-4">
-                <Text className="text-lg font-medium text-mystic-800 mb-4">Night</Text>
+                <Text className="aura-subtitle mb-4">Night</Text>
                 {eveningRoutine?.steps.map((step) => (
                   <View key={step.id} className="flex-row items-center mb-3">
                     <ProductIcon 
@@ -100,10 +100,10 @@ export default function HomeScreen() {
                       color="#a855f7" 
                     />
                     <View className="ml-3 flex-1">
-                      <Text className="text-sm font-medium text-mystic-800">
+                      <Text className="aura-body-small font-medium">
                         {step.product.brand}
                       </Text>
-                      <Text className="text-sm text-mystic-600">
+                      <Text className="aura-body-small">
                         {step.product.name}
                       </Text>
                     </View>
@@ -124,12 +124,12 @@ export default function HomeScreen() {
         {/* Skin Focus Section */}
         <View className="px-6 mb-8">
           <View className="aura-card">
-            <Text className="aura-title text-xl mb-4">
+            <Text className="aura-title-small mb-4">
               Skin Focus
             </Text>
             <View className="flex-row items-start">
               <View className="w-6 h-6 rounded-full bg-aura-200 items-center justify-center mr-3 mt-1">
-                <Ionicons name="bulb-outline" size={14} color="#a855f7" />
+                <SparkleIcon size={14} color="#a855f7" />
               </View>
               <Text className="aura-body flex-1">
                 {cycleInfo?.phase === "follicular" 
@@ -148,25 +148,25 @@ export default function HomeScreen() {
         {/* Products Linked Section */}
         <View className="px-6 mb-8">
           <View className="aura-card">
-            <Text className="aura-title text-xl mb-6">
+            <Text className="aura-title-small mb-6">
               Products Linked
             </Text>
             <View className="flex-row justify-between">
               <View className="items-center">
                 <ProductIcon category="treatment" size={32} color="#a855f7" />
-                <Text className="text-xs text-mystic-600 mt-2 text-center max-w-[60px]">
+                <Text className="aura-body-small mt-2 text-center max-w-[60px]">
                   Glycolic Acid
                 </Text>
               </View>
               <View className="items-center">
                 <ProductIcon category="serum" size={32} color="#a855f7" />
-                <Text className="text-xs text-mystic-600 mt-2 text-center max-w-[60px]">
+                <Text className="aura-body-small mt-2 text-center max-w-[60px]">
                   Vitamin C Serum
                 </Text>
               </View>
               <View className="items-center">
                 <ProductIcon category="moisturizer" size={32} color="#a855f7" />
-                <Text className="text-xs text-mystic-600 mt-2 text-center max-w-[60px]">
+                <Text className="aura-body-small mt-2 text-center max-w-[60px]">
                   Lightweight moisturizers
                 </Text>
               </View>

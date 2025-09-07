@@ -178,7 +178,7 @@ export default function ShelfScreen() {
       <SafeAreaView className="flex-1">
         <View className="px-6 py-4">
           <View className="flex-row items-center justify-between mb-6">
-            <Text className="aura-title text-3xl">
+            <Text className="aura-title">
               My Products
             </Text>
             <View className="flex-row items-center">

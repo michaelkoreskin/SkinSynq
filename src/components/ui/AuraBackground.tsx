@@ -13,19 +13,19 @@ interface AuraBackgroundProps {
 const gradientConfigs = {
   main: {
     colors: ["#fce7f3", "#e9d5ff", "#d8b4fe"] as const,
-    locations: [0, 0.5, 1] as const,
+    locations: [0, 0.6, 1] as const,
   },
   soft: {
-    colors: ["#fdf2f8", "#faf5ff"] as const,
-    locations: [0, 1] as const,
+    colors: ["#fdf2f8", "#faf5ff", "#f8fafc"] as const,
+    locations: [0, 0.7, 1] as const,
   },
   vibrant: {
     colors: ["#f9a8d4", "#c084fc", "#a855f7"] as const,
     locations: [0, 0.5, 1] as const,
   },
   subtle: {
-    colors: ["#fbcfe8", "#e9d5ff"] as const,
-    locations: [0, 1] as const,
+    colors: ["#fbcfe8", "#e9d5ff", "#f1f5f9"] as const,
+    locations: [0, 0.8, 1] as const,
   },
 };
 
@@ -42,7 +42,7 @@ export function AuraBackground({
       colors={config.colors}
       locations={config.locations}
       start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
+      end={{ x: 0.8, y: 1 }}
       style={[{ flex: 1 }, style]}
       className={cn("flex-1", className)}
     >

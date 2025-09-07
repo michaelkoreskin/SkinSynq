@@ -11,10 +11,11 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        'sans': ['Inter', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
-        'display': ['Inter', 'SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+        'sans': ['SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+        'display': ['Noto Serif Display', 'Georgia', 'serif'],
         'serif': ['Noto Serif Display', 'Georgia', 'serif'],
         'wordmark': ['Noto Serif Display', 'Georgia', 'serif'],
+        'heading': ['Noto Serif Display', 'Georgia', 'serif'],
       },
       colors: {
         ivory: "#F2EFDE",

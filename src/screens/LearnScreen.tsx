@@ -76,10 +76,10 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
     >
       <View className="flex-row items-start justify-between mb-3">
         <View className="flex-1">
-          <Text className="aura-title text-lg mb-2">
+          <Text className="aura-title-small mb-2">
             {card.title}
           </Text>
-          <Text className="aura-body text-sm">
+          <Text className="aura-body-small">
             {card.summary}
           </Text>
         </View>
@@ -173,7 +173,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
               <Ionicons name="close" size={24} color="#7c3aed" />
             </Pressable>
           )}
-          <Text className="aura-title text-3xl">Learn</Text>
+          <Text className="aura-title">Learn</Text>
           {!onClose && (
             <Pressable 
               onPress={() => (navigation as any).navigate("ProfileMenu")}
@@ -191,7 +191,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
           <View className="aura-card border border-aura-200">
             <View className="flex-row items-center mb-3">
               <Ionicons name="bulb-outline" size={20} color="#a855f7" />
-              <Text className="aura-title text-lg ml-2">
+              <Text className="aura-title-small ml-2">
                 Your {cycleInfo.phase.charAt(0).toUpperCase() + cycleInfo.phase.slice(1)} Phase
               </Text>
             </View>

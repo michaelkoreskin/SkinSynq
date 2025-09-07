@@ -63,10 +63,10 @@ export default function CycleScreen() {
             >
               <Ionicons name="reorder-two-outline" size={24} color="#7c3aed" />
             </Pressable>
-            <Text className="aura-subtitle mb-2">
+            <Text className="aura-body-small mb-2">
               {format(new Date(), "EEEE, MMMM d, yyyy")}
             </Text>
-            <Text className="aura-title">
+            <Text className="aura-title-large">
               köre
             </Text>
           </View>
