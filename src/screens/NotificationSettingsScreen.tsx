@@ -67,7 +67,7 @@ export default function NotificationSettingsScreen() {
             >
               <Ionicons name="arrow-back" size={24} color="#78716c" />
             </Pressable>
-            <Text className="text-3xl font-light text-stone-800">
+            <Text className="text-3xl font-bold text-stone-800">
               Notifications
             </Text>
           </View>

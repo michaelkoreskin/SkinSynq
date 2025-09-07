@@ -227,7 +227,7 @@ export default function ProfileScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
         <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
+          <Text className="text-3xl font-bold text-stone-800 mb-2">
             Profile
           </Text>
           <Text className="text-base text-stone-600">

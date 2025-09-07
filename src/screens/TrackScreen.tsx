@@ -246,7 +246,7 @@ export default function TrackScreen() {
         <View className="py-6">
           <View className="flex-row items-center justify-between mb-3">
             <View className="flex-1">
-              <Text className="text-3xl font-light text-stone-800">
+              <Text className="text-3xl font-bold text-stone-800">
                 Daily Check-in 📊
               </Text>
             </View>
@@ -257,7 +257,7 @@ export default function TrackScreen() {
               <Ionicons name="reorder-two-outline" size={24} color="#78716c" />
             </Pressable>
           </View>
-          <Text className="text-base text-stone-600 font-medium">
+          <Text className="text-base text-stone-600">
             {format(new Date(), "EEEE, MMMM d")}
           </Text>
         </View>

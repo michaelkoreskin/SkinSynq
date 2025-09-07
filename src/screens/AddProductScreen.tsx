@@ -128,7 +128,7 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
               <Ionicons name="arrow-back" size={24} color="#78716c" />
             </Pressable>
             <View className="flex-1">
-              <Text className="text-3xl font-light text-stone-800">
+              <Text className="text-3xl font-bold text-stone-800">
                 {isEditing ? "Edit Product" : "Add Product"}
               </Text>
             </View>
