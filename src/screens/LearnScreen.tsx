@@ -45,7 +45,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
             <Pressable
               key={category.id}
               onPress={() => setSelectedCategory(category.id)}
-              className={`flex-row items-center px-2 py-1 rounded-full ${
+              className={`flex-row items-center px-2 py-0.5 rounded-full ${
                 isSelected ? "bg-blush-400" : "bg-white border border-pearl-300"
               }`}
             >
