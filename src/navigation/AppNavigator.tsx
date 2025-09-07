@@ -1,5 +1,5 @@
 import React from "react";
-import { View } from "react-native";
+import { View, Text } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { Ionicons } from "@expo/vector-icons";
@@ -42,10 +42,13 @@ function MainTabNavigator() {
           } else if (route.name === "Routine") {
             iconName = focused ? "list" : "list-outline";
           } else if (route.name === "Track") {
-            // Special styling for center button
+            // Special styling for center button - prominent teal Track button
             return (
-              <View className="w-12 h-12 bg-terracotta-400 rounded-full items-center justify-center">
-                <Ionicons name="add" size={24} color="white" />
+              <View className="items-center">
+                <View className="w-16 h-10 bg-teal-500 rounded-full items-center justify-center shadow-lg" style={{ marginTop: -5 }}>
+                  <Ionicons name="add" size={24} color="white" />
+                </View>
+                <Text className="text-xs font-medium text-teal-600 mt-1">Track</Text>
               </View>
             );
           } else if (route.name === "Products") {
@@ -65,7 +68,7 @@ function MainTabNavigator() {
           borderTopColor: "#e7e5e4", // stone-200
           paddingTop: 8,
           paddingBottom: 8,
-          height: 80,
+          height: 85,
           shadowColor: "#000",
           shadowOffset: { width: 0, height: -1 },
           shadowOpacity: 0.03,
