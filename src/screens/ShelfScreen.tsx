@@ -4,8 +4,10 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import { useShelfStore } from "../state/shelfStore";
+import { useUserStore } from "../state/userStore";
 import { ShelfProduct, ProductStep } from "../types";
 import { populateShelfWithMockData } from "../data/mockShelfData";
+import { ProductCompatibilityCard, RoutineAnalyticsCard } from "../components/ui";
 
 const STEP_ICONS: Record<ProductStep, string> = {
   cleanser: "water",
@@ -248,7 +250,7 @@ export default function ShelfScreen() {
       </View>
       
       {/* Products List */}
-      <ScrollView className="flex-1 px-6">
+      <ScrollView className="flex-1 px-6" showsVerticalScrollIndicator={false}>
         {filteredProducts.length === 0 ? (
           <View className="items-center py-12">
             <View className="w-20 h-20 bg-stone-200 rounded-full items-center justify-center mb-4">
@@ -274,6 +276,24 @@ export default function ShelfScreen() {
           </View>
         ) : (
           <View className="pb-6">
+            {/* Compatibility Analysis */}
+            {!searchQuery && selectedStep === "all" && products.length >= 2 && (
+              <ProductCompatibilityCard 
+                products={products} 
+                className="mb-6" 
+              />
+            )}
+            
+            {/* Routine Analytics */}
+            {!searchQuery && selectedStep === "all" && products.length >= 1 && (
+              <RoutineAnalyticsCard 
+                products={products}
+                skinConcerns={useUserStore.getState().profile?.skinConcerns || []}
+                skinType={useUserStore.getState().profile?.skinType || "normal"}
+                className="mb-6"
+              />
+            )}
+            
             {filteredProducts.map(renderProduct)}
           </View>
         )}

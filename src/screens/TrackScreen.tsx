@@ -6,6 +6,7 @@ import { useNavigation } from "@react-navigation/native";
 import { format } from "date-fns";
 import { useTrackingStore } from "../state/trackingStore";
 import { SkinCondition, MoodLevel, FlowLevel } from "../types";
+import { TrackingAnalyticsCard } from "../components/ui";
 
 const skinConditions: { id: SkinCondition; label: string; color: string; emoji: string }[] = [
   { id: "clear", label: "Clear", color: "#10b981", emoji: "✨" },
@@ -260,6 +261,12 @@ export default function TrackScreen() {
             {format(new Date(), "EEEE, MMMM d")}
           </Text>
         </View>
+        
+        {/* Analytics Card */}
+        <TrackingAnalyticsCard 
+          entries={useTrackingStore.getState().entries || []}
+          className="mb-8"
+        />
         
         {renderSkinConditionSelector()}
         {renderMoodSelector()}

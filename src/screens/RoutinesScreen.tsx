@@ -5,7 +5,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { useRoutineStore } from "../state/routineStore";
-import { ProductIcon } from "../components/ui";
+import { useShelfStore } from "../state/shelfStore";
+import { ProductIcon, RoutineAnalyticsCard } from "../components/ui";
 import { calculateCycleInfo, PHASE_NAMES } from "../utils/cycleCalculations";
 
 export default function RoutinesScreen() {
@@ -96,9 +97,19 @@ export default function RoutinesScreen() {
           </View>
         )}
         
+        {/* Enhanced Routine Analytics */}
+        <View className="px-6 mb-8">
+          <RoutineAnalyticsCard 
+            products={useShelfStore.getState().products || []}
+            skinConcerns={profile?.skinConcerns || []}
+            skinType={profile?.skinType || "normal"}
+            className="mb-6"
+          />
+        </View>
+
         {/* Routines Display */}
         <View className="px-6 mb-8">
-          <View className="bg-sand-50 rounded-2xl p-6">
+          <View className="bg-blush-50 rounded-2xl p-6">
             <Text className="text-xl font-medium text-stone-800 mb-6">
               Today's Skincare Routine
             </Text>
