@@ -7,21 +7,21 @@ import { format } from "date-fns";
 import { useTrackingStore } from "../state/trackingStore";
 import { SkinCondition, MoodLevel, FlowLevel } from "../types";
 
-const skinConditions: { id: SkinCondition; label: string; color: string; icon: string }[] = [
-  { id: "clear", label: "Clear", color: "#10b981", icon: "happy" },
-  { id: "breakout", label: "Breakout", color: "#ef4444", icon: "sad" },
-  { id: "dry", label: "Dry", color: "#f59e0b", icon: "leaf" },
-  { id: "oily", label: "Oily", color: "#3b82f6", icon: "water" },
-  { id: "sensitive", label: "Sensitive", color: "#f97316", icon: "warning" },
-  { id: "irritated", label: "Irritated", color: "#dc2626", icon: "flame" },
+const skinConditions: { id: SkinCondition; label: string; color: string; emoji: string }[] = [
+  { id: "clear", label: "Clear", color: "#10b981", emoji: "✨" },
+  { id: "breakout", label: "Breakout", color: "#ef4444", emoji: "😔" },
+  { id: "dry", label: "Dry", color: "#f59e0b", emoji: "🏜️" },
+  { id: "oily", label: "Oily", color: "#3b82f6", emoji: "💧" },
+  { id: "sensitive", label: "Sensitive", color: "#f97316", emoji: "🌸" },
+  { id: "irritated", label: "Irritated", color: "#dc2626", emoji: "🔥" },
 ];
 
-const moodLevels: { level: MoodLevel; label: string; color: string; icon: string }[] = [
-  { level: 1, label: "Terrible", color: "#dc2626", icon: "sad" },
-  { level: 2, label: "Poor", color: "#f97316", icon: "remove" },
-  { level: 3, label: "Okay", color: "#f59e0b", icon: "remove" },
-  { level: 4, label: "Good", color: "#10b981", icon: "happy" },
-  { level: 5, label: "Great", color: "#059669", icon: "heart" },
+const moodLevels: { level: MoodLevel; label: string; color: string; emoji: string }[] = [
+  { level: 1, label: "Terrible", color: "#dc2626", emoji: "😢" },
+  { level: 2, label: "Poor", color: "#f97316", emoji: "😕" },
+  { level: 3, label: "Okay", color: "#f59e0b", emoji: "😐" },
+  { level: 4, label: "Good", color: "#10b981", emoji: "😊" },
+  { level: 5, label: "Great", color: "#059669", emoji: "😍" },
 ];
 
 const flowLevels: { id: FlowLevel; label: string; color: string; dots: number }[] = [
@@ -83,32 +83,29 @@ export default function TrackScreen() {
   };
 
   const renderSkinConditionSelector = () => (
-    <View className="bg-sand-50 rounded-2xl p-6 mb-6">
-      <Text className="text-xl font-medium text-stone-800 mb-5">
-        How's your skin today?
+    <View className="bg-blush-50 rounded-2xl p-6 mb-8">
+      <Text className="text-xl font-semibold text-stone-800 mb-6">
+        How's your skin today? 🌟
       </Text>
       
-      <View className="flex-row flex-wrap gap-3">
+      <View className="flex-row flex-wrap gap-4">
         {skinConditions.map((condition) => {
           const isSelected = todayEntry?.skinCondition === condition.id;
           return (
             <Pressable
               key={condition.id}
               onPress={() => handleSkinConditionSelect(condition.id)}
-              className={`flex-1 min-w-[100px] p-4 rounded-xl border items-center min-h-[80px] justify-center ${
+              className={`flex-1 min-w-[100px] p-4 rounded-2xl border-2 items-center min-h-[90px] justify-center ${
                 isSelected 
-                  ? "border-terracotta-400 bg-terracotta-50" 
-                  : "border-stone-300 bg-white"
+                  ? "border-blush-400 bg-white shadow-lg" 
+                  : "border-stone-200 bg-white"
               }`}
             >
-              <View 
-                className="w-8 h-8 rounded-full items-center justify-center mb-2"
-                style={{ backgroundColor: isSelected ? condition.color : '#d6d3d1' }}
-              >
-                <Ionicons name={condition.icon as any} size={16} color="white" />
-              </View>
-              <Text className={`text-sm font-medium ${
-                isSelected ? "text-terracotta-600" : "text-stone-700"
+              <Text className="text-2xl mb-2">
+                {condition.emoji}
+              </Text>
+              <Text className={`text-sm font-medium text-center ${
+                isSelected ? "text-blush-600" : "text-stone-700"
               }`}>
                 {condition.label}
               </Text>
@@ -120,38 +117,35 @@ export default function TrackScreen() {
   );
 
   const renderMoodSelector = () => (
-    <View className="bg-sand-50 rounded-2xl p-6 mb-6">
-      <Text className="text-xl font-medium text-stone-800 mb-4">
-        How are you feeling?
+    <View className="bg-blush-50 rounded-2xl p-6 mb-8">
+      <Text className="text-xl font-semibold text-stone-800 mb-6">
+        How are you feeling? 💭
       </Text>
       
-      <View className="flex-row justify-between">
+      <View className="flex-row justify-between px-2">
         {moodLevels.map((mood) => {
           const isSelected = todayEntry?.mood === mood.level;
           return (
             <Pressable
               key={mood.level}
               onPress={() => handleMoodSelect(mood.level)}
-              className={`w-14 h-14 rounded-full border items-center justify-center ${
+              className={`w-16 h-16 rounded-2xl border-2 items-center justify-center ${
                 isSelected 
-                  ? "border-terracotta-400 bg-terracotta-50" 
-                  : "border-stone-300 bg-white"
+                  ? "border-blush-400 bg-white shadow-lg" 
+                  : "border-stone-200 bg-white"
               }`}
             >
-              <View 
-                className="w-6 h-6 rounded-full items-center justify-center"
-                style={{ backgroundColor: isSelected ? mood.color : '#d6d3d1' }}
-              >
-                <Ionicons name={mood.icon as any} size={12} color="white" />
-              </View>
+              <Text className="text-2xl">
+                {mood.emoji}
+              </Text>
             </Pressable>
           );
         })}
       </View>
       
-      <View className="flex-row justify-between mt-2">
+      <View className="flex-row justify-between mt-3 px-2">
         {moodLevels.map((mood) => (
-          <Text key={mood.level} className="text-xs text-stone-600 text-center w-14">
+          <Text key={mood.level} className="text-xs text-stone-600 text-center w-16 font-medium">
             {mood.label}
           </Text>
         ))}
@@ -160,37 +154,37 @@ export default function TrackScreen() {
   );
 
   const renderFlowSelector = () => (
-    <View className="bg-sand-50 rounded-2xl p-6 mb-6">
-      <Text className="text-xl font-medium text-stone-800 mb-4">
-        Period flow today?
+    <View className="bg-blush-50 rounded-2xl p-6 mb-8">
+      <Text className="text-xl font-semibold text-stone-800 mb-6">
+        Period flow today? 🩸
       </Text>
       
-      <View className="space-y-3">
+      <View className="space-y-4">
         {flowLevels.map((flow) => {
           const isSelected = todayEntry?.flow === flow.id;
           return (
             <Pressable
               key={flow.id}
               onPress={() => handleFlowSelect(flow.id)}
-              className={`flex-row items-center p-4 rounded-xl border ${
+              className={`flex-row items-center p-4 rounded-2xl border-2 ${
                 isSelected 
-                  ? "border-terracotta-400 bg-terracotta-50" 
-                  : "border-stone-300 bg-white"
+                  ? "border-blush-400 bg-white shadow-lg" 
+                  : "border-stone-200 bg-white"
               }`}
             >
               <View className="flex-row mr-4">
                 {Array.from({ length: 4 }, (_, i) => (
                   <View
                     key={i}
-                    className="w-2 h-2 rounded-full mr-1"
+                    className="w-3 h-3 rounded-full mr-1"
                     style={{
                       backgroundColor: i < flow.dots ? (isSelected ? flow.color : '#d6d3d1') : "#e7e5e4"
                     }}
                   />
                 ))}
               </View>
-              <Text className={`font-medium ${
-                isSelected ? "text-terracotta-600" : "text-stone-700"
+              <Text className={`font-semibold ${
+                isSelected ? "text-blush-600" : "text-stone-700"
               }`}>
                 {flow.label}
               </Text>
@@ -202,39 +196,39 @@ export default function TrackScreen() {
   );
 
   const renderNotesSection = () => (
-    <View className="bg-sand-50 rounded-2xl p-6 mb-6">
-      <Text className="text-xl font-medium text-stone-800 mb-4">
-        Notes & Observations
+    <View className="bg-blush-50 rounded-2xl p-6 mb-8">
+      <Text className="text-xl font-semibold text-stone-800 mb-6">
+        Notes & Observations 📝
       </Text>
       
       <TextInput
         value={notes}
         onChangeText={setNotes}
-        placeholder="How did your skin feel today? Any changes you noticed?"
+        placeholder="How did your skin feel today? Any changes you noticed? ✨"
         placeholderTextColor="#a8a29e"
         multiline
         numberOfLines={4}
-        className="bg-white rounded-xl p-4 text-stone-800 mb-4 border border-stone-200"
+        className="bg-white rounded-2xl p-4 text-stone-800 mb-4 border-2 border-stone-200 text-base"
         textAlignVertical="top"
       />
       
       {todayEntry?.notes && (
-        <View className="bg-white rounded-xl p-4 mb-4 border border-stone-200">
-          <Text className="text-stone-700">{todayEntry.notes}</Text>
+        <View className="bg-white rounded-2xl p-4 mb-4 border-2 border-stone-200">
+          <Text className="text-stone-700 leading-6">{todayEntry.notes}</Text>
         </View>
       )}
       
       <Pressable
         onPress={handleSaveNotes}
         disabled={!notes.trim()}
-        className={`rounded-xl px-6 py-3 items-center ${
-          notes.trim() ? "bg-terracotta-400" : "bg-stone-300"
+        className={`rounded-2xl px-6 py-4 items-center ${
+          notes.trim() ? "bg-blush-400 shadow-lg" : "bg-stone-300"
         }`}
       >
-        <Text className={`font-medium ${
+        <Text className={`font-semibold text-base ${
           notes.trim() ? "text-white" : "text-stone-500"
         }`}>
-          Save Notes
+          Save Notes 💾
         </Text>
       </Pressable>
     </View>
@@ -242,22 +236,27 @@ export default function TrackScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white">
-      <ScrollView className="flex-1 px-6" style={{ paddingTop: insets.top }}>
+      <ScrollView 
+        className="flex-1 px-6" 
+        style={{ paddingTop: insets.top }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+        showsVerticalScrollIndicator={false}
+      >
         <View className="py-6">
           <View className="flex-row items-center justify-between mb-3">
             <View className="flex-1">
               <Text className="text-3xl font-light text-stone-800">
-                Daily Check-in
+                Daily Check-in 📊
               </Text>
             </View>
             <Pressable 
               onPress={() => (navigation as any).navigate("ProfileMenu")}
               className="p-2"
             >
-              <Ionicons name="menu" size={24} color="#78716c" />
+              <Ionicons name="reorder-two-outline" size={24} color="#78716c" />
             </Pressable>
           </View>
-          <Text className="text-base text-stone-600">
+          <Text className="text-base text-stone-600 font-medium">
             {format(new Date(), "EEEE, MMMM d")}
           </Text>
         </View>
