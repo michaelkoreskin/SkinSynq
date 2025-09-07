@@ -176,7 +176,7 @@ export default function ShelfScreen() {
       <View className="px-6 py-4">
         <View className="flex-row items-center justify-between mb-6">
           <Text className="text-3xl font-light text-stone-800">
-            My Shelf
+            My Products
           </Text>
           <View className="flex-row items-center">
             <Pressable
