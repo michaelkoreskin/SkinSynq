@@ -65,6 +65,16 @@ export type MoodLevel = 1 | 2 | 3 | 4 | 5;
 
 export type FlowLevel = "light" | "medium" | "heavy" | "spotting";
 
+export type PMSSymptom = 
+  | "acne"
+  | "bloating" 
+  | "mood_changes"
+  | "fatigue"
+  | "cramps"
+  | "breast_tenderness"
+  | "cravings"
+  | "sleep_changes";
+
 export interface UserProfile {
   name: string;
   // New onboarding fields
@@ -73,6 +83,8 @@ export interface UserProfile {
   lastPeriodDate: string; // ISO date string
   averageCycleLength: number; // days
   averagePeriodLength: number; // days
+  typicalFlow: FlowLevel;
+  pmsSymptoms: PMSSymptom[];
   isRegularCycle: boolean;
   hormoneContext: HormoneContext;
   steadyHormoneMode: boolean;

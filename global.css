@@ -1,3 +1,39 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Elegant typography inspired by the aura theme */
+@layer base {
+  * {
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .aura-title {
+    @apply text-4xl font-medium text-mystic-800 leading-tight;
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  
+  .aura-subtitle {
+    @apply text-lg font-normal text-mystic-600 leading-relaxed;
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  
+  .aura-body {
+    @apply text-base font-normal text-mystic-700 leading-relaxed;
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  
+  .aura-card {
+    @apply bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-soft;
+  }
+  
+  .aura-button {
+    @apply bg-aura-400 text-white font-medium py-3 px-6 rounded-2xl shadow-soft;
+  }
+  
+  .aura-button-secondary {
+    @apply bg-white/90 text-mystic-700 font-medium py-3 px-6 rounded-2xl shadow-soft;
+  }
+}

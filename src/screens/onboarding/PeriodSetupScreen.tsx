@@ -4,12 +4,15 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useUserStore } from "../../state/userStore";
+import { FlowLevel } from "../../types";
 import { format } from "date-fns";
 
 export default function PeriodSetupScreen() {
   const navigation = useNavigation();
   const [lastPeriodDate, setLastPeriodDate] = useState(new Date());
   const [cycleLength, setCycleLength] = useState(28);
+  const [periodLength, setPeriodLength] = useState(5);
+  const [typicalFlow, setTypicalFlow] = useState<FlowLevel>("medium");
   const [showDatePicker, setShowDatePicker] = useState(false);
   
   const { setLastPeriodDate: storeLastPeriodDate, setAverageCycleLength } = useUserStore();

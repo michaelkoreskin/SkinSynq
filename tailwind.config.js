@@ -18,6 +18,31 @@ module.exports = {
       },
       colors: {
         ivory: "#F2EFDE",
+        // Aura gradient colors inspired by the image
+        aura: {
+          50: "#fdf2f8",   // Very light pink
+          100: "#fce7f3",  // Light pink
+          200: "#fbcfe8",  // Soft pink
+          300: "#f9a8d4",  // Medium pink
+          400: "#f472b6",  // Bright pink
+          500: "#ec4899",  // Deep pink
+          600: "#db2777",  // Darker pink
+          700: "#be185d",  // Very dark pink
+          800: "#9d174d",  // Deep magenta
+          900: "#831843",  // Darkest pink
+        },
+        mystic: {
+          50: "#faf5ff",   // Very light purple
+          100: "#f3e8ff",  // Light purple
+          200: "#e9d5ff",  // Soft purple
+          300: "#d8b4fe",  // Medium purple
+          400: "#c084fc",  // Bright purple
+          500: "#a855f7",  // Deep purple
+          600: "#9333ea",  // Darker purple
+          700: "#7c3aed",  // Very dark purple
+          800: "#6b21a8",  // Deep violet
+          900: "#581c87",  // Darkest purple
+        },
         // Teal colors for Track button
         teal: {
           50: "#f0fdfa",
@@ -172,6 +197,11 @@ module.exports = {
         "phase-follicular": "linear-gradient(135deg, #f9f7f4 0%, #d4c4b0 100%)",
         "phase-ovulatory": "linear-gradient(135deg, #fef7f3 0%, #f2cc8f 100%)",
         "phase-luteal": "linear-gradient(135deg, #f5f5f4 0%, #a8a29e 100%)",
+        // Aura gradients inspired by the image
+        "aura-main": "linear-gradient(135deg, #fce7f3 0%, #e9d5ff 50%, #d8b4fe 100%)",
+        "aura-soft": "linear-gradient(135deg, #fdf2f8 0%, #faf5ff 100%)",
+        "aura-vibrant": "linear-gradient(135deg, #f9a8d4 0%, #c084fc 50%, #a855f7 100%)",
+        "aura-subtle": "linear-gradient(135deg, #fbcfe8 0%, #e9d5ff 100%)",
       },
       boxShadow: {
         'card': '0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04)',

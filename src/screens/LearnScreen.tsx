@@ -7,6 +7,7 @@ import { educationalContent, getContentByCategory } from "../data/educationalCon
 import { LearnCard } from "../types";
 import { useUserStore } from "../state/userStore";
 import { calculateCycleInfo } from "../utils/cycleCalculations";
+import { AuraBackground } from "../components/ui";
 
 interface LearnScreenProps {
   visible?: boolean;
@@ -46,7 +47,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
               key={category.id}
               onPress={() => setSelectedCategory(category.id)}
               className={`flex-row items-center px-2 py-0.5 rounded-full ${
-                isSelected ? "bg-blush-400" : "bg-white border border-pearl-300"
+                isSelected ? "bg-aura-400" : "bg-white/80 border border-mystic-300"
               }`}
             >
               <Ionicons 
@@ -55,9 +56,9 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
                 color={isSelected ? "white" : "#757575"} 
                 style={{ marginRight: 3 }}
               />
-              <Text className={`text-xs font-medium ${
-                isSelected ? "text-white" : "text-pearl-700"
-              }`}>
+               <Text className={`text-xs font-medium ${
+                 isSelected ? "text-white" : "text-mystic-700"
+               }`}>
                 {category.label}
               </Text>
             </Pressable>
@@ -71,32 +72,32 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
     <Pressable
       key={card.id}
       onPress={() => setSelectedCard(card)}
-      className="bg-white rounded-3xl p-6 mb-4 mx-6 shadow-soft"
+      className="aura-card mb-4 mx-6"
     >
       <View className="flex-row items-start justify-between mb-3">
         <View className="flex-1">
-          <Text className="text-lg font-semibold text-pearl-800 mb-2">
+          <Text className="aura-title text-lg mb-2">
             {card.title}
           </Text>
-          <Text className="text-pearl-600 text-sm leading-5">
+          <Text className="aura-body text-sm">
             {card.summary}
           </Text>
         </View>
         <View className="ml-4">
-          <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
+          <Ionicons name="chevron-forward" size={20} color="#a855f7" />
         </View>
       </View>
       
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center">
-          <View className="bg-blush-100 rounded-full px-3 py-1">
-            <Text className="text-blush-600 text-xs font-medium capitalize">
+          <View className="bg-aura-100 rounded-full px-3 py-1">
+            <Text className="text-aura-600 text-xs font-medium capitalize">
               {card.category}
             </Text>
           </View>
           {card.phase && (
-            <View className="bg-pearl-100 rounded-full px-3 py-1 ml-2">
-              <Text className="text-pearl-600 text-xs font-medium capitalize">
+            <View className="bg-mystic-100 rounded-full px-3 py-1 ml-2">
+              <Text className="text-mystic-600 text-xs font-medium capitalize">
                 {card.phase}
               </Text>
             </View>
@@ -107,7 +108,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
           <Ionicons 
             name={card.isFavorite ? "heart" : "heart-outline"} 
             size={20} 
-            color={card.isFavorite ? "#f472b6" : "#9ca3af"} 
+            color={card.isFavorite ? "#f472b6" : "#a855f7"} 
           />
         </Pressable>
       </View>
@@ -164,36 +165,37 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
   );
 
   const content = (
-    <SafeAreaView className="flex-1 bg-white">
-      <View className="flex-row items-center justify-between p-6">
-        {onClose && (
-          <Pressable onPress={onClose}>
-            <Ionicons name="close" size={24} color="#757575" />
-          </Pressable>
-        )}
-        <Text className="text-3xl font-bold text-stone-800">Learn</Text>
-        {!onClose && (
-          <Pressable 
-            onPress={() => (navigation as any).navigate("ProfileMenu")}
-            className="p-2"
-          >
-            <Ionicons name="reorder-two-outline" size={24} color="#78716c" />
-          </Pressable>
-        )}
-        {onClose && <View className="w-6" />}
-      </View>
+    <AuraBackground variant="soft">
+      <SafeAreaView className="flex-1">
+        <View className="flex-row items-center justify-between p-6">
+          {onClose && (
+            <Pressable onPress={onClose}>
+              <Ionicons name="close" size={24} color="#7c3aed" />
+            </Pressable>
+          )}
+          <Text className="aura-title text-3xl">Learn</Text>
+          {!onClose && (
+            <Pressable 
+              onPress={() => (navigation as any).navigate("ProfileMenu")}
+              className="p-2"
+            >
+              <Ionicons name="reorder-two-outline" size={24} color="#7c3aed" />
+            </Pressable>
+          )}
+          {onClose && <View className="w-6" />}
+        </View>
 
       {/* Current Phase Highlight */}
       {cycleInfo && !onClose && (
         <View className="px-6 mb-6">
-          <View className="bg-blush-50 rounded-2xl p-6 border border-blush-100">
+          <View className="aura-card border border-aura-200">
             <View className="flex-row items-center mb-3">
-              <Ionicons name="bulb-outline" size={20} color="#e07a5f" />
-              <Text className="text-lg font-semibold text-stone-800 ml-2">
+              <Ionicons name="bulb-outline" size={20} color="#a855f7" />
+              <Text className="aura-title text-lg ml-2">
                 Your {cycleInfo.phase.charAt(0).toUpperCase() + cycleInfo.phase.slice(1)} Phase
               </Text>
             </View>
-            <Text className="text-stone-600 leading-6">
+            <Text className="aura-body">
               Learn about what's happening in your body during the {cycleInfo.phase} phase and how to optimize your skincare routine.
             </Text>
           </View>
@@ -208,6 +210,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
       
       {renderArticleModal()}
     </SafeAreaView>
+    </AuraBackground>
   );
 
   if (visible !== undefined) {
