@@ -60,7 +60,7 @@ export default function CycleScreen() {
             onPress={() => (navigation as any).navigate("ProfileMenu")}
             className="p-2 absolute right-4 top-0"
           >
-            <Ionicons name="remove" size={24} color="#78716c" />
+            <Ionicons name="reorder-two-outline" size={24} color="#78716c" />
           </Pressable>
           <Text className="text-base text-stone-600 mb-2">
             {format(new Date(), "EEEE, MMMM d, yyyy")}

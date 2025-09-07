@@ -40,7 +40,7 @@ export default function RoutinesScreen() {
               onPress={() => (navigation as any).navigate("ProfileMenu")}
               className="p-2"
             >
-              <Ionicons name="remove" size={24} color="#78716c" />
+              <Ionicons name="reorder-two-outline" size={24} color="#78716c" />
             </Pressable>
           </View>
           <Text className="text-base text-stone-600">
