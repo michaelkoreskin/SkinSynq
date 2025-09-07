@@ -37,25 +37,25 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
     : getContentByCategory(selectedCategory as any);
 
   const renderCategoryTabs = () => (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-6">
-      <View className="flex-row space-x-3 px-6">
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-4">
+      <View className="flex-row space-x-2 px-6">
         {categories.map((category) => {
           const isSelected = selectedCategory === category.id;
           return (
             <Pressable
               key={category.id}
               onPress={() => setSelectedCategory(category.id)}
-              className={`flex-row items-center px-4 py-2 rounded-full ${
+              className={`flex-row items-center px-2 py-1 rounded-full ${
                 isSelected ? "bg-blush-400" : "bg-white border border-pearl-300"
               }`}
             >
               <Ionicons 
                 name={category.icon as any} 
-                size={16} 
+                size={12} 
                 color={isSelected ? "white" : "#757575"} 
-                style={{ marginRight: 6 }}
+                style={{ marginRight: 3 }}
               />
-              <Text className={`font-medium ${
+              <Text className={`text-xs font-medium ${
                 isSelected ? "text-white" : "text-pearl-700"
               }`}>
                 {category.label}
