@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { addMonths, subMonths, format } from "date-fns";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
-import { CycleCalendar, PhaseKitBuilder, CycleDial, TodaysRoutineCard, PhaseProductsCarousel } from "../components/ui";
+import { CycleCalendar, PhaseKitBuilder, CycleDial, SkincareInsightsCard, PhaseProductsCarousel } from "../components/ui";
 
 import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculations";
 
@@ -91,10 +91,12 @@ export default function CycleScreen() {
           </View>
         )}
 
-        {/* Today's Skincare Routine */}
-        <View className="px-6 mb-6">
-          <TodaysRoutineCard />
-        </View>
+        {/* Today's Skincare Insights */}
+        {cycleInfo && (
+          <View className="px-6 mb-6">
+            <SkincareInsightsCard phase={cycleInfo.phase} />
+          </View>
+        )}
 
         {/* Phase Products Carousel */}
         {cycleInfo && (
