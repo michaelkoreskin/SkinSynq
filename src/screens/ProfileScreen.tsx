@@ -56,8 +56,8 @@ export default function ProfileScreen() {
             <Ionicons name="person" size={16} color="#78716c" />
           </View>
           <View className="flex-1">
-            <Text className="text-stone-800 font-medium">Name</Text>
-            <Text className="text-stone-600">{profile?.name || "Not set"}</Text>
+            <Text className="text-black font-medium">Name</Text>
+            <Text className="text-black">{profile?.name || "Not set"}</Text>
           </View>
         </View>
         
@@ -66,8 +66,8 @@ export default function ProfileScreen() {
             <Ionicons name="calendar" size={16} color="#78716c" />
           </View>
           <View className="flex-1">
-            <Text className="text-stone-800 font-medium">Cycle Length</Text>
-            <Text className="text-stone-600">{profile?.averageCycleLength || 28} days</Text>
+            <Text className="text-black font-medium">Cycle Length</Text>
+            <Text className="text-black">{profile?.averageCycleLength || 28} days</Text>
           </View>
         </View>
         
@@ -76,8 +76,8 @@ export default function ProfileScreen() {
             <Ionicons name="water" size={16} color="#78716c" />
           </View>
           <View className="flex-1">
-            <Text className="text-stone-800 font-medium">Last Period</Text>
-            <Text className="text-stone-600">
+            <Text className="text-black font-medium">Last Period</Text>
+            <Text className="text-black">
               {profile?.lastPeriodDate 
                 ? format(new Date(profile.lastPeriodDate), "MMM d, yyyy")
                 : "Not set"
@@ -91,8 +91,8 @@ export default function ProfileScreen() {
             <Ionicons name="medical" size={16} color="#78716c" />
           </View>
           <View className="flex-1">
-            <Text className="text-stone-800 font-medium">Skin Concerns</Text>
-            <Text className="text-stone-600">
+            <Text className="text-black font-medium">Skin Concerns</Text>
+            <Text className="text-black">
               {profile?.skinConcerns?.length 
                 ? `${profile.skinConcerns.length} selected`
                 : "None selected"
@@ -113,8 +113,8 @@ export default function ProfileScreen() {
       <View className="space-y-4">
         <View className="flex-row items-center justify-between">
           <View className="flex-1">
-            <Text className="text-stone-800 font-medium">Morning Routine</Text>
-            <Text className="text-stone-600 text-sm">
+            <Text className="text-black font-medium">Morning Routine</Text>
+            <Text className="text-black text-sm">
               Daily reminder at {notifications.morningRoutineTime}
             </Text>
           </View>
@@ -128,8 +128,8 @@ export default function ProfileScreen() {
         
         <View className="flex-row items-center justify-between">
           <View className="flex-1">
-            <Text className="text-stone-800 font-medium">Evening Routine</Text>
-            <Text className="text-stone-600 text-sm">
+            <Text className="text-black font-medium">Evening Routine</Text>
+            <Text className="text-black text-sm">
               Daily reminder at {notifications.eveningRoutineTime}
             </Text>
           </View>
@@ -143,8 +143,8 @@ export default function ProfileScreen() {
         
         <View className="flex-row items-center justify-between">
           <View className="flex-1">
-            <Text className="text-stone-800 font-medium">Phase Changes</Text>
-            <Text className="text-stone-600 text-sm">
+            <Text className="text-black font-medium">Phase Changes</Text>
+            <Text className="text-black text-sm">
               Notify when entering a new cycle phase
             </Text>
           </View>
@@ -171,8 +171,8 @@ export default function ProfileScreen() {
             <Ionicons name="download" size={20} color="#f472b6" />
           </View>
           <View className="flex-1">
-            <Text className="text-pearl-800 font-medium">Export Data</Text>
-            <Text className="text-pearl-600 text-sm">Download your data as JSON</Text>
+            <Text className="text-black font-medium">Export Data</Text>
+            <Text className="text-black text-sm">Download your data as JSON</Text>
           </View>
           <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
         </Pressable>
@@ -202,22 +202,22 @@ export default function ProfileScreen() {
       
       <View className="space-y-4">
         <View className="flex-row items-center justify-between">
-          <Text className="text-pearl-800 font-medium">Version</Text>
-          <Text className="text-pearl-600">1.0.0</Text>
+          <Text className="text-black font-medium">Version</Text>
+          <Text className="text-black">1.0.0</Text>
         </View>
         
         <Pressable className="flex-row items-center justify-between">
-          <Text className="text-pearl-800 font-medium">Privacy Policy</Text>
+          <Text className="text-black font-medium">Privacy Policy</Text>
           <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
         </Pressable>
         
         <Pressable className="flex-row items-center justify-between">
-          <Text className="text-pearl-800 font-medium">Terms of Service</Text>
+          <Text className="text-black font-medium">Terms of Service</Text>
           <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
         </Pressable>
         
         <Pressable className="flex-row items-center justify-between">
-          <Text className="text-pearl-800 font-medium">Contact Support</Text>
+          <Text className="text-black font-medium">Contact Support</Text>
           <Ionicons name="chevron-forward" size={20} color="#9ca3af" />
         </Pressable>
       </View>

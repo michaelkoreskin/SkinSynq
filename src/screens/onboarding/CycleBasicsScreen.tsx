@@ -51,23 +51,23 @@ export default function CycleBasicsScreen() {
       <SafeAreaView className="flex-1">
         <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-light text-white mb-2">
+          <Text className="text-3xl font-light text-black mb-2">
             Tell us about your cycle
           </Text>
-          <Text className="text-base text-white/90 mb-8">
+          <Text className="text-base text-black/90 mb-8">
             This helps us predict your phases and personalize your routine
           </Text>
 
           {/* Last Period Date */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-white mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               When did your last period start?
             </Text>
             <Pressable
               onPress={() => setShowDatePicker(true)}
               className="bg-white/90 border border-white/30 rounded-xl p-4"
             >
-              <Text className="text-stone-800 text-base">
+              <Text className="text-black text-base">
                 {format(lastPeriodDate, "MMMM d, yyyy")}
               </Text>
             </Pressable>
@@ -86,10 +86,10 @@ export default function CycleBasicsScreen() {
 
           {/* Cycle Length */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Average cycle length (days)
             </Text>
-            <Text className="text-sm text-stone-600 mb-4">
+            <Text className="text-sm text-black mb-4">
               Count from the first day of one period to the first day of the next
             </Text>
             
@@ -107,7 +107,7 @@ export default function CycleBasicsScreen() {
                   >
                     <Text
                       className={`font-medium ${
-                        cycleLength === length ? "text-white" : "text-stone-800"
+                        cycleLength === length ? "text-black" : "text-black"
                       }`}
                     >
                       {length}
@@ -116,17 +116,17 @@ export default function CycleBasicsScreen() {
                 ))}
               </View>
             </ScrollView>
-            <Text className="text-center text-stone-600 text-sm">
+            <Text className="text-center text-black text-sm">
               Selected: {cycleLength} days
             </Text>
           </View>
 
           {/* Period Length */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Average period length (days)
             </Text>
-            <Text className="text-sm text-stone-600 mb-4">
+            <Text className="text-sm text-black mb-4">
               How many days does your period typically last?
             </Text>
             
@@ -143,7 +143,7 @@ export default function CycleBasicsScreen() {
                 >
                   <Text
                     className={`font-medium ${
-                      periodLength === length ? "text-white" : "text-stone-800"
+                      periodLength === length ? "text-black" : "text-black"
                     }`}
                   >
                     {length}
@@ -151,7 +151,7 @@ export default function CycleBasicsScreen() {
                 </Pressable>
               ))}
             </View>
-            <Text className="text-center text-stone-600 text-sm">
+            <Text className="text-center text-black text-sm">
               Selected: {periodLength} days
             </Text>
           </View>
@@ -160,8 +160,8 @@ export default function CycleBasicsScreen() {
           <View className="mb-8">
             <View className="flex-row items-center justify-between bg-sand-50 rounded-xl p-4">
               <View className="flex-1">
-                <Text className="text-stone-800 font-medium">Regular cycle</Text>
-                <Text className="text-stone-600 text-sm">
+                <Text className="text-black font-medium">Regular cycle</Text>
+                <Text className="text-black text-sm">
                   My cycle length varies by less than 7 days
                 </Text>
               </View>
@@ -176,10 +176,10 @@ export default function CycleBasicsScreen() {
 
           {/* Info Box */}
           <View className="bg-sand-50 rounded-2xl p-4 mb-8">
-            <Text className="text-sand-800 font-medium mb-2">
+            <Text className="text-black font-medium mb-2">
               Don't worry if you're not sure!
             </Text>
-            <Text className="text-sand-700 text-sm leading-6">
+            <Text className="text-black text-sm leading-6">
               You can always update this information later. Köre will learn and 
               adapt to your unique cycle over time.
             </Text>
@@ -195,7 +195,7 @@ export default function CycleBasicsScreen() {
             onPress={handleContinue}
             className="bg-terracotta-400 rounded-xl px-8 py-4 w-full items-center active:bg-terracotta-500"
           >
-            <Text className="text-white font-medium text-lg">
+            <Text className="text-black font-medium text-lg">
               Continue
             </Text>
           </Pressable>

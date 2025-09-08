@@ -43,10 +43,10 @@ export default function HormoneContextScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
+          <Text className="text-3xl font-light text-black mb-2">
             Hormone context
           </Text>
-          <Text className="text-base text-stone-600 mb-8">
+          <Text className="text-base text-black mb-8">
             This helps us adjust recommendations for your hormonal situation
           </Text>
 
@@ -80,14 +80,14 @@ export default function HormoneContextScreen() {
                     <View className="flex-1">
                       <Text
                         className={`text-base font-medium ${
-                          isSelected ? "text-terracotta-600" : "text-stone-800"
+                          isSelected ? "text-black" : "text-black"
                         }`}
                       >
                         {option.label}
                       </Text>
                       <Text
                         className={`text-sm mt-1 ${
-                          isSelected ? "text-terracotta-500" : "text-stone-600"
+                          isSelected ? "text-black" : "text-black"
                         }`}
                       >
                         {option.description}
@@ -116,8 +116,8 @@ export default function HormoneContextScreen() {
               <View className="bg-sand-50 rounded-2xl p-4">
                 <View className="flex-row items-center justify-between mb-3">
                   <View className="flex-1">
-                    <Text className="text-stone-800 font-medium">Steady-Hormone Mode</Text>
-                    <Text className="text-stone-600 text-sm">
+                    <Text className="text-black font-medium">Steady-Hormone Mode</Text>
+                    <Text className="text-black text-sm">
                       Softens phase aggressiveness for more stable hormones
                     </Text>
                   </View>
@@ -128,7 +128,7 @@ export default function HormoneContextScreen() {
                     thumbColor={steadyHormoneMode ? "#e07a5f" : "#a8a29e"}
                   />
                 </View>
-                <Text className="text-sand-700 text-sm leading-5">
+                <Text className="text-black text-sm leading-5">
                   Recommended if you have steady hormone levels from birth control or other treatments. 
                   This will provide gentler routine variations throughout your cycle.
                 </Text>
@@ -138,10 +138,10 @@ export default function HormoneContextScreen() {
 
           {/* Info Box */}
           <View className="bg-sand-50 rounded-2xl p-4 mb-8">
-            <Text className="text-sand-800 font-medium mb-2">
+            <Text className="text-black font-medium mb-2">
               Why do we ask this?
             </Text>
-            <Text className="text-sand-700 text-sm leading-6">
+            <Text className="text-black text-sm leading-6">
               Hormonal birth control and other treatments can affect how your skin changes 
               throughout your cycle. We'll adjust our recommendations accordingly.
             </Text>
@@ -157,7 +157,7 @@ export default function HormoneContextScreen() {
             onPress={handleContinue}
             className="bg-terracotta-400 rounded-xl px-8 py-4 w-full items-center active:bg-terracotta-500"
           >
-            <Text className="text-white font-medium text-lg">
+            <Text className="text-black font-medium text-lg">
               Continue
             </Text>
           </Pressable>

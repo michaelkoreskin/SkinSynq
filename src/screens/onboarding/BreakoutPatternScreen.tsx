@@ -58,10 +58,10 @@ export default function BreakoutPatternScreen() {
         <View className="py-6">
           <View className="flex-row items-center justify-between mb-4">
             <View className="flex-1">
-              <Text className="text-3xl font-light text-stone-800 mb-2">
+              <Text className="text-3xl font-light text-black mb-2">
                 Breakout patterns
               </Text>
-              <Text className="text-base text-stone-600">
+              <Text className="text-base text-black">
                 Help us understand your skin better (optional)
               </Text>
             </View>
@@ -69,13 +69,13 @@ export default function BreakoutPatternScreen() {
               onPress={handleSkip}
               className="px-4 py-2 rounded-xl bg-stone-200"
             >
-              <Text className="text-stone-600 font-medium">Skip</Text>
+              <Text className="text-black font-medium">Skip</Text>
             </Pressable>
           </View>
 
           {/* Breakout Location */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Where do you typically break out?
             </Text>
             
@@ -108,14 +108,14 @@ export default function BreakoutPatternScreen() {
                       <View className="flex-1">
                         <Text
                           className={`text-base font-medium ${
-                            isSelected ? "text-terracotta-600" : "text-stone-800"
+                            isSelected ? "text-black" : "text-black"
                           }`}
                         >
                           {location.label}
                         </Text>
                         <Text
                           className={`text-sm mt-1 ${
-                            isSelected ? "text-terracotta-500" : "text-stone-600"
+                            isSelected ? "text-black" : "text-black"
                           }`}
                         >
                           {location.description}
@@ -142,7 +142,7 @@ export default function BreakoutPatternScreen() {
           {/* Severity Selection */}
           {showSeveritySelection && (
             <View className="mb-6">
-              <Text className="text-lg font-medium text-stone-800 mb-3">
+              <Text className="text-lg font-medium text-black mb-3">
                 How would you describe the severity?
               </Text>
               
@@ -164,14 +164,14 @@ export default function BreakoutPatternScreen() {
                         <View className="flex-1">
                           <Text
                             className={`text-base font-medium ${
-                              isSelected ? "text-terracotta-600" : "text-stone-800"
+                              isSelected ? "text-black" : "text-black"
                             }`}
                           >
                             {severity.label}
                           </Text>
                           <Text
                             className={`text-sm ${
-                              isSelected ? "text-terracotta-500" : "text-stone-600"
+                              isSelected ? "text-black" : "text-black"
                             }`}
                           >
                             {severity.description}
@@ -198,10 +198,10 @@ export default function BreakoutPatternScreen() {
 
           {/* Info Box */}
           <View className="bg-sand-50 rounded-2xl p-4 mb-8">
-            <Text className="text-sand-800 font-medium mb-2">
+            <Text className="text-black font-medium mb-2">
               Why this helps
             </Text>
-            <Text className="text-sand-700 text-sm leading-6">
+            <Text className="text-black text-sm leading-6">
               Understanding your breakout patterns helps us recommend targeted treatments 
               and predict when your skin might need extra support during your cycle.
             </Text>
@@ -225,8 +225,8 @@ export default function BreakoutPatternScreen() {
             <Text
               className={`font-medium text-lg ${
                 selectedLocation && (!showSeveritySelection || selectedSeverity) 
-                  ? "text-white" 
-                  : "text-stone-500"
+                  ? "text-black" 
+                  : "text-black"
               }`}
             >
               Continue

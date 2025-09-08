@@ -37,7 +37,7 @@ export function RoutineAnalyticsCard({
       <View className="flex-row items-center justify-between mb-6">
         <View className="flex-row items-center">
           <Ionicons name="analytics-outline" size={24} color="#e07a5f" />
-          <Text className="text-xl font-semibold text-stone-800 ml-3">
+          <Text className="text-xl font-semibold text-black ml-3">
             Routine Analysis
           </Text>
         </View>
@@ -51,14 +51,14 @@ export function RoutineAnalyticsCard({
       {/* Strengths */}
       {analysis.strengths.length > 0 && (
         <View className="mb-4">
-          <Text className="font-semibold text-stone-800 mb-3 flex-row items-center">
+          <Text className="font-semibold text-black mb-3 flex-row items-center">
             <Ionicons name="checkmark-circle" size={16} color="#10b981" />
             <Text className="ml-2">Strengths</Text>
           </Text>
           {analysis.strengths.map((strength, index) => (
             <View key={index} className="flex-row items-center mb-2">
               <View className="w-1.5 h-1.5 bg-green-500 rounded-full mr-3" />
-              <Text className="text-stone-700 text-sm flex-1">
+              <Text className="text-black text-sm flex-1">
                 {strength}
               </Text>
             </View>
@@ -69,14 +69,14 @@ export function RoutineAnalyticsCard({
       {/* Gaps */}
       {analysis.gaps.length > 0 && (
         <View className="mb-4">
-          <Text className="font-semibold text-stone-800 mb-3 flex-row items-center">
+          <Text className="font-semibold text-black mb-3 flex-row items-center">
             <Ionicons name="alert-circle" size={16} color="#f59e0b" />
             <Text className="ml-2">Areas for Improvement</Text>
           </Text>
           {analysis.gaps.map((gap, index) => (
             <View key={index} className="flex-row items-center mb-2">
               <View className="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-3" />
-              <Text className="text-stone-700 text-sm flex-1">
+              <Text className="text-black text-sm flex-1">
                 {gap}
               </Text>
             </View>
@@ -87,13 +87,13 @@ export function RoutineAnalyticsCard({
       {/* Missing Products */}
       {recommendations.missing.length > 0 && (
         <View className="bg-white rounded-xl p-4">
-          <Text className="font-semibold text-stone-800 mb-3">
+          <Text className="font-semibold text-black mb-3">
             Consider Adding:
           </Text>
           {recommendations.missing.map((missing, index) => (
             <View key={index} className="flex-row items-center mb-2">
               <Ionicons name="add-circle-outline" size={16} color="#6b7280" />
-              <Text className="text-stone-700 text-sm ml-2 flex-1">
+              <Text className="text-black text-sm ml-2 flex-1">
                 {missing}
               </Text>
             </View>

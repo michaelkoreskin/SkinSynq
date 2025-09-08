@@ -113,7 +113,7 @@ function BrandWelcomeScreen({ onNext }: { onNext: () => void }) {
         <View className="flex-1 px-8 justify-between py-12">
           {/* Header */}
           <View className="items-center mt-16">
-            <Text className="aura-title-large text-center mb-6 text-white">
+            <Text className="aura-title-large text-center mb-6 text-black">
               Welcome to Köre SkinSync
             </Text>
           </View>
@@ -125,7 +125,7 @@ function BrandWelcomeScreen({ onNext }: { onNext: () => void }) {
 
           {/* Bottom Content */}
           <View className="items-center">
-            <Text className="aura-subtitle-large text-center mb-12 leading-8 text-white/90">
+            <Text className="aura-subtitle-large text-center mb-12 leading-8 text-black/90">
               Your personalized skincare companion. Here, your cycle and your skin finally sync — so you can unlock your best skin yet.
             </Text>
             
@@ -204,7 +204,7 @@ function ProblemScreen({ onNext }: { onNext: () => void }) {
             <SkinTransformationVisual revealProgress={revealAnimation} />
             {!hasRevealed && (
               <View className="absolute -bottom-12 bg-white/90 rounded-full px-4 py-2 shadow-md">
-                <Text className="aura-caption text-mystic-600">Tap to reveal</Text>
+                <Text className="aura-caption text-black">Tap to reveal</Text>
               </View>
             )}
           </Pressable>
@@ -219,7 +219,7 @@ function ProblemScreen({ onNext }: { onNext: () => void }) {
               onPress={onNext}
               className="bg-white/95 rounded-full px-8 py-4 shadow-lg min-w-[280px]"
             >
-              <Text className="aura-subtitle text-center text-mystic-800">
+              <Text className="aura-subtitle text-center text-black">
                 Break Free →
               </Text>
             </Pressable>
@@ -270,7 +270,7 @@ function SolutionScreen({ onNext }: { onNext: () => void }) {
               onPress={onNext}
               className="bg-white/95 rounded-full px-8 py-4 shadow-lg min-w-[280px]"
             >
-              <Text className="aura-subtitle text-center text-mystic-800">
+              <Text className="aura-subtitle text-center text-black">
                 Glow Smarter →
               </Text>
             </Pressable>
@@ -374,7 +374,7 @@ function CycleWheel() {
       >
         {/* Center Circle */}
         <View className="w-24 h-24 rounded-full bg-white/90 items-center justify-center shadow-lg">
-          <Text className="aura-caption text-mystic-800 font-bold">CYCLE</Text>
+          <Text className="aura-caption text-black font-bold">CYCLE</Text>
         </View>
 
         {/* Phase Indicators */}
@@ -480,7 +480,7 @@ function PhaseLabel({ phase, glowAnimation }: { phase: any; glowAnimation: any }
       style={[getPositionStyle(phase.angle), labelGlowStyle]}
       className="bg-white/90 rounded-full px-3 py-1 shadow-sm"
     >
-      <Text className="aura-caption text-mystic-700 font-semibold">
+      <Text className="aura-caption text-black font-semibold">
         {phase.label}
       </Text>
     </Animated.View>
@@ -576,7 +576,7 @@ function SkinTransformationVisual({ revealProgress }: { revealProgress: any }) {
         className="absolute -bottom-8 items-center"
       >
         <View className="bg-white/90 rounded-full px-4 py-2 shadow-md">
-          <Text className="aura-caption text-mystic-700">Transform</Text>
+          <Text className="aura-caption text-black">Transform</Text>
         </View>
       </Animated.View>
     </View>
@@ -605,7 +605,7 @@ function TransformationScreen({ onNext }: { onNext: () => void }) {
         <View className="flex-1 px-8 justify-between py-12">
           {/* Header */}
           <View className="items-center mt-8">
-            <Text className="aura-title text-center mb-6 text-mystic-900">
+            <Text className="aura-title text-center mb-6 text-black">
               Total Control. Total Confidence.
             </Text>
           </View>
@@ -617,7 +617,7 @@ function TransformationScreen({ onNext }: { onNext: () => void }) {
 
           {/* Bottom Content */}
           <View className="items-center">
-            <Text className="aura-subtitle text-center mb-12 leading-7 px-2 text-mystic-800">
+            <Text className="aura-subtitle text-center mb-12 leading-7 px-2 text-black">
               With daily guidance, tailored routines, and products backed by science, you'll finally feel in control — and see your best skin ever.
             </Text>
             
@@ -625,7 +625,7 @@ function TransformationScreen({ onNext }: { onNext: () => void }) {
               onPress={onNext}
               className="bg-white/95 rounded-full px-8 py-4 shadow-lg min-w-[280px]"
             >
-              <Text className="aura-subtitle text-center text-mystic-800">
+              <Text className="aura-subtitle text-center text-black">
                 Own Your Glow →
               </Text>
             </Pressable>
@@ -828,10 +828,10 @@ function ChecklistItem({ item }: { item: any }) {
 
         {/* Content */}
         <View className="flex-1">
-          <Text className="aura-subtitle text-mystic-900 font-semibold">
+          <Text className="aura-subtitle text-black font-semibold">
             {item.label}
           </Text>
-          <Text className="aura-caption text-mystic-600 mt-1">
+          <Text className="aura-caption text-black mt-1">
             {item.description}
           </Text>
         </View>
@@ -839,7 +839,7 @@ function ChecklistItem({ item }: { item: any }) {
         {/* Checkmark */}
         <Animated.View style={[checkStyle]} className="ml-3">
           <View className="w-8 h-8 bg-green-500 rounded-full items-center justify-center shadow-md">
-            <Text className="text-white font-bold text-lg">✓</Text>
+            <Text className="text-black font-bold text-lg">✓</Text>
           </View>
         </Animated.View>
       </View>
@@ -884,7 +884,7 @@ function TrustScreen({ onNext }: { onNext: () => void }) {
               onPress={onNext}
               className="bg-violet-900 rounded-full px-8 py-4 shadow-lg min-w-[280px]"
             >
-              <Text className="aura-subtitle text-center text-white">
+              <Text className="aura-subtitle text-center text-black">
                 Start with Köre →
               </Text>
             </Pressable>

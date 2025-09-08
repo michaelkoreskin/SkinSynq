@@ -30,10 +30,10 @@ export default function PrivacyConsentScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
+          <Text className="text-3xl font-light text-black mb-2">
             Privacy & data
           </Text>
-          <Text className="text-base text-stone-600 mb-8">
+          <Text className="text-base text-black mb-8">
             Understanding how we use your information
           </Text>
 
@@ -57,7 +57,7 @@ export default function PrivacyConsentScreen() {
 
           {/* Data Usage */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-4">
+            <Text className="text-lg font-medium text-black mb-4">
               How we use your data
             </Text>
             
@@ -67,8 +67,8 @@ export default function PrivacyConsentScreen() {
                   <Ionicons name="shield-checkmark" size={12} color="white" />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-stone-800 font-medium">Personalization</Text>
-                  <Text className="text-stone-600 text-sm">
+                  <Text className="text-black font-medium">Personalization</Text>
+                  <Text className="text-black text-sm">
                     Your profile data helps us provide personalized skincare recommendations
                   </Text>
                 </View>
@@ -79,8 +79,8 @@ export default function PrivacyConsentScreen() {
                   <Ionicons name="analytics" size={12} color="white" />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-stone-800 font-medium">Cycle tracking</Text>
-                  <Text className="text-stone-600 text-sm">
+                  <Text className="text-black font-medium">Cycle tracking</Text>
+                  <Text className="text-black text-sm">
                     Menstrual data stays on your device to predict phases and adjust routines
                   </Text>
                 </View>
@@ -91,8 +91,8 @@ export default function PrivacyConsentScreen() {
                   <Ionicons name="lock-closed" size={12} color="white" />
                 </View>
                 <View className="flex-1">
-                  <Text className="text-stone-800 font-medium">Local storage</Text>
-                  <Text className="text-stone-600 text-sm">
+                  <Text className="text-black font-medium">Local storage</Text>
+                  <Text className="text-black text-sm">
                     All personal data is stored locally on your device, not on external servers
                   </Text>
                 </View>
@@ -102,16 +102,16 @@ export default function PrivacyConsentScreen() {
 
           {/* Data Rights */}
           <View className="bg-sand-50 rounded-2xl p-4 mb-6">
-            <Text className="text-sand-800 font-medium mb-3">
+            <Text className="text-black font-medium mb-3">
               Your data rights
             </Text>
-            <Text className="text-sand-700 text-sm leading-6 mb-3">
+            <Text className="text-black text-sm leading-6 mb-3">
               You have full control over your data. You can export or delete all your 
               information at any time through the Settings menu.
             </Text>
             <View className="flex-row items-center">
               <Ionicons name="settings" size={16} color="#78716c" />
-              <Text className="text-sand-700 text-sm ml-2">
+              <Text className="text-black text-sm ml-2">
                 Settings → Privacy → Export Data / Delete Account
               </Text>
             </View>
@@ -134,7 +134,7 @@ export default function PrivacyConsentScreen() {
                   <Ionicons name="checkmark" size={14} color="white" />
                 )}
               </View>
-              <Text className="text-stone-700 text-sm leading-6 flex-1">
+              <Text className="text-black text-sm leading-6 flex-1">
                 I understand this is for educational purposes only and consent to the 
                 local storage of my data to personalize my skincare experience.
               </Text>
@@ -158,7 +158,7 @@ export default function PrivacyConsentScreen() {
           >
             <Text
               className={`font-medium text-lg ${
-                hasConsented ? "text-white" : "text-stone-500"
+                hasConsented ? "text-black" : "text-black"
               }`}
             >
               Continue

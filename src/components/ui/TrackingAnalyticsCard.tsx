@@ -56,19 +56,19 @@ export function TrackingAnalyticsCard({ entries, className = "" }: TrackingAnaly
     <View className={`bg-blush-50 rounded-2xl p-6 ${className}`}>
       <View className="flex-row items-center mb-6">
         <Ionicons name="trending-up-outline" size={24} color="#e07a5f" />
-        <Text className="text-xl font-semibold text-stone-800 ml-3">
+        <Text className="text-xl font-semibold text-black ml-3">
           Weekly Trends
         </Text>
       </View>
 
       {/* 7-Day Chart */}
       <View className="bg-white rounded-xl p-4 mb-4">
-        <Text className="font-semibold text-stone-800 mb-4">Last 7 Days</Text>
+        <Text className="font-semibold text-black mb-4">Last 7 Days</Text>
         
         {/* Days Header */}
         <View className="flex-row justify-between mb-3">
           {last7Days.map(date => (
-            <Text key={date} className="text-xs text-stone-600 text-center w-10">
+            <Text key={date} className="text-xs text-black text-center w-10">
               {format(parseISO(date), 'EEE')}
             </Text>
           ))}
@@ -76,7 +76,7 @@ export function TrackingAnalyticsCard({ entries, className = "" }: TrackingAnaly
 
         {/* Skin Condition Row */}
         <View className="mb-4">
-          <Text className="text-sm font-medium text-stone-700 mb-2">Skin</Text>
+          <Text className="text-sm font-medium text-black mb-2">Skin</Text>
           <View className="flex-row justify-between">
             {last7Days.map(date => {
               const entry = getEntryForDate(date);
@@ -93,7 +93,7 @@ export function TrackingAnalyticsCard({ entries, className = "" }: TrackingAnaly
 
         {/* Mood Row */}
         <View>
-          <Text className="text-sm font-medium text-stone-700 mb-2">Mood</Text>
+          <Text className="text-sm font-medium text-black mb-2">Mood</Text>
           <View className="flex-row justify-between">
             {last7Days.map(date => {
               const entry = getEntryForDate(date);
@@ -111,7 +111,7 @@ export function TrackingAnalyticsCard({ entries, className = "" }: TrackingAnaly
 
       {/* Trend Insights */}
       <View className="bg-white rounded-xl p-4">
-        <Text className="font-semibold text-stone-800 mb-3">Insights</Text>
+        <Text className="font-semibold text-black mb-3">Insights</Text>
         
         {skinTrend && (
           <View className="flex-row items-center mb-2">
@@ -120,7 +120,7 @@ export function TrackingAnalyticsCard({ entries, className = "" }: TrackingAnaly
               size={16} 
               color={skinTrend.improving ? "#10b981" : "#ef4444"} 
             />
-            <Text className="text-sm text-stone-700 ml-2">
+            <Text className="text-sm text-black ml-2">
               Skin condition is {skinTrend.improving ? "improving" : "declining"} this week
             </Text>
           </View>
@@ -133,7 +133,7 @@ export function TrackingAnalyticsCard({ entries, className = "" }: TrackingAnaly
               size={16} 
               color={moodTrend.improving ? "#10b981" : "#ef4444"} 
             />
-            <Text className="text-sm text-stone-700 ml-2">
+            <Text className="text-sm text-black ml-2">
               Mood is {moodTrend.improving ? "trending up" : "trending down"} this week
             </Text>
           </View>
@@ -142,7 +142,7 @@ export function TrackingAnalyticsCard({ entries, className = "" }: TrackingAnaly
         {entries.length < 3 && (
           <View className="flex-row items-center">
             <Ionicons name="information-circle" size={16} color="#6b7280" />
-            <Text className="text-sm text-stone-600 ml-2">
+            <Text className="text-sm text-black ml-2">
               Track for a few more days to see detailed insights
             </Text>
           </View>

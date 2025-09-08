@@ -57,7 +57,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
                 style={{ marginRight: 3 }}
               />
                <Text className={`text-xs font-medium ${
-                 isSelected ? "text-white" : "text-mystic-700"
+                 isSelected ? "text-white" : "text-black"
                }`}>
                 {category.label}
               </Text>
@@ -91,13 +91,13 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center">
           <View className="bg-aura-100 rounded-full px-3 py-1">
-            <Text className="text-aura-600 text-xs font-medium capitalize">
+            <Text className="text-black text-xs font-medium capitalize">
               {card.category}
             </Text>
           </View>
           {card.phase && (
             <View className="bg-mystic-100 rounded-full px-3 py-1 ml-2">
-              <Text className="text-mystic-600 text-xs font-medium capitalize">
+              <Text className="text-black text-xs font-medium capitalize">
                 {card.phase}
               </Text>
             </View>
@@ -141,20 +141,20 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
               
               <View className="flex-row items-center mb-6">
                 <View className="bg-blush-100 rounded-full px-3 py-1">
-                  <Text className="text-blush-600 text-xs font-medium capitalize">
+                  <Text className="text-black text-xs font-medium capitalize">
                     {selectedCard.category}
                   </Text>
                 </View>
                 {selectedCard.phase && (
                   <View className="bg-pearl-100 rounded-full px-3 py-1 ml-2">
-                    <Text className="text-pearl-600 text-xs font-medium capitalize">
+                    <Text className="text-black text-xs font-medium capitalize">
                       {selectedCard.phase}
                     </Text>
                   </View>
                 )}
               </View>
               
-              <Text className="text-pearl-700 leading-7 text-base">
+              <Text className="text-black leading-7 text-base">
                 {selectedCard.content}
               </Text>
             </View>

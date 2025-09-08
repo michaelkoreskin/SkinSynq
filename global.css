@@ -22,49 +22,49 @@
   
   /* Large, bold headings with Noto Serif Display */
   .aura-title {
-    @apply text-4xl font-bold text-mystic-800 leading-tight;
+    @apply text-4xl font-bold text-black leading-tight;
     font-family: 'Noto Serif Display', Georgia, serif;
   }
   
   .aura-title-large {
-    @apply text-5xl font-bold text-mystic-800 leading-tight;
+    @apply text-5xl font-bold text-black leading-tight;
     font-family: 'Noto Serif Display', Georgia, serif;
   }
   
   .aura-title-small {
-    @apply text-2xl font-bold text-mystic-800 leading-tight;
+    @apply text-2xl font-bold text-black leading-tight;
     font-family: 'Noto Serif Display', Georgia, serif;
   }
   
   .aura-heading {
-    @apply text-3xl font-bold text-mystic-800 leading-tight;
+    @apply text-3xl font-bold text-black leading-tight;
     font-family: 'Noto Serif Display', Georgia, serif;
   }
   
   /* Medium subtitles with clean sans-serif */
   .aura-subtitle {
-    @apply text-lg font-medium text-mystic-600 leading-relaxed;
+    @apply text-lg font-medium text-black leading-relaxed;
     font-family: system-ui, -apple-system, sans-serif;
   }
   
   .aura-subtitle-large {
-    @apply text-xl font-medium text-mystic-600 leading-relaxed;
+    @apply text-xl font-medium text-black leading-relaxed;
     font-family: system-ui, -apple-system, sans-serif;
   }
   
   /* Small explanatory text */
   .aura-body {
-    @apply text-base font-normal text-mystic-700 leading-relaxed;
+    @apply text-base font-normal text-black leading-relaxed;
     font-family: system-ui, -apple-system, sans-serif;
   }
   
   .aura-body-small {
-    @apply text-sm font-normal text-mystic-600 leading-relaxed;
+    @apply text-sm font-normal text-black leading-relaxed;
     font-family: system-ui, -apple-system, sans-serif;
   }
   
   .aura-caption {
-    @apply text-xs font-medium text-mystic-500 leading-normal;
+    @apply text-xs font-medium text-black leading-normal;
     font-family: system-ui, -apple-system, sans-serif;
   }
   
@@ -83,7 +83,7 @@
   }
   
   .aura-button-secondary {
-    @apply bg-white/95 text-mystic-700 font-semibold py-4 px-8 rounded-2xl border border-mystic-200 shadow-md;
+    @apply bg-white/95 text-black font-semibold py-4 px-8 rounded-2xl border border-mystic-200 shadow-md;
   }
   
   /* Minimal visual cues */

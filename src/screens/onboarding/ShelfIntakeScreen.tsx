@@ -56,16 +56,16 @@ export default function ShelfIntakeScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
+          <Text className="text-3xl font-light text-black mb-2">
             Quick shelf intake
           </Text>
-          <Text className="text-base text-stone-600 mb-8">
+          <Text className="text-base text-black mb-8">
             What do you currently have? (optional)
           </Text>
 
           {/* Product Categories Grid */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-4">
+            <Text className="text-lg font-medium text-black mb-4">
               Select products you own
             </Text>
             
@@ -110,14 +110,14 @@ export default function ShelfIntakeScreen() {
                         </View>
                         <Text
                           className={`text-sm font-medium ${
-                            isSelected ? "text-terracotta-600" : "text-stone-800"
+                            isSelected ? "text-black" : "text-black"
                           }`}
                         >
                           {product.label}
                         </Text>
                         <Text
                           className={`text-xs mt-1 ${
-                            isSelected ? "text-terracotta-500" : "text-stone-600"
+                            isSelected ? "text-black" : "text-black"
                           }`}
                           numberOfLines={2}
                         >
@@ -134,7 +134,7 @@ export default function ShelfIntakeScreen() {
           {/* Selected Count */}
           {selectedProducts.length > 0 && (
             <View className="bg-terracotta-50 rounded-xl p-3 mb-6">
-              <Text className="text-terracotta-700 text-sm text-center">
+              <Text className="text-black text-sm text-center">
                 {selectedProducts.length} product{selectedProducts.length !== 1 ? 's' : ''} selected
               </Text>
             </View>
@@ -142,10 +142,10 @@ export default function ShelfIntakeScreen() {
 
           {/* Info Box */}
           <View className="bg-sand-50 rounded-2xl p-4 mb-8">
-            <Text className="text-sand-800 font-medium mb-2">
+            <Text className="text-black font-medium mb-2">
               Why this helps
             </Text>
-            <Text className="text-sand-700 text-sm leading-6">
+            <Text className="text-black text-sm leading-6">
               Knowing what you already own helps us avoid redundant recommendations 
               and build routines around your existing products.
             </Text>
@@ -162,7 +162,7 @@ export default function ShelfIntakeScreen() {
               onPress={handleAddDetailsNow}
               className="bg-terracotta-400 rounded-xl px-8 py-4 w-full items-center active:bg-terracotta-500"
             >
-              <Text className="text-white font-medium text-lg">
+              <Text className="text-black font-medium text-lg">
                 Add details now
               </Text>
             </Pressable>
@@ -171,7 +171,7 @@ export default function ShelfIntakeScreen() {
               onPress={handleDoLater}
               className="bg-stone-200 rounded-xl px-8 py-4 w-full items-center active:bg-stone-300"
             >
-              <Text className="text-stone-700 font-medium text-lg">
+              <Text className="text-black font-medium text-lg">
                 Do later
               </Text>
             </Pressable>

@@ -49,10 +49,10 @@ export default function PreferencesScreen() {
         <View className="py-6">
           <View className="flex-row items-center justify-between mb-4">
             <View className="flex-1">
-              <Text className="text-3xl font-light text-stone-800 mb-2">
+              <Text className="text-3xl font-light text-black mb-2">
                 Preferences
               </Text>
-              <Text className="text-base text-stone-600">
+              <Text className="text-base text-black">
                 Customize your recommendations (optional)
               </Text>
             </View>
@@ -60,16 +60,16 @@ export default function PreferencesScreen() {
               onPress={handleSkip}
               className="px-4 py-2 rounded-xl bg-stone-200"
             >
-              <Text className="text-stone-600 font-medium">Skip</Text>
+              <Text className="text-black font-medium">Skip</Text>
             </Pressable>
           </View>
 
           {/* Budget Lane */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Budget preference
             </Text>
-            <Text className="text-sm text-stone-600 mb-4">
+            <Text className="text-sm text-black mb-4">
               We'll prioritize recommendations in your preferred price range
             </Text>
             
@@ -95,7 +95,7 @@ export default function PreferencesScreen() {
                       >
                         <Text
                           className={`font-bold text-sm ${
-                            isSelected ? "text-white" : "text-stone-700"
+                            isSelected ? "text-black" : "text-black"
                           }`}
                         >
                           {option.priceRange}
@@ -104,14 +104,14 @@ export default function PreferencesScreen() {
                       <View className="flex-1">
                         <Text
                           className={`text-base font-medium ${
-                            isSelected ? "text-terracotta-600" : "text-stone-800"
+                            isSelected ? "text-black" : "text-black"
                           }`}
                         >
                           {option.label}
                         </Text>
                         <Text
                           className={`text-sm mt-1 ${
-                            isSelected ? "text-terracotta-500" : "text-stone-600"
+                            isSelected ? "text-black" : "text-black"
                           }`}
                         >
                           {option.description}
@@ -137,7 +137,7 @@ export default function PreferencesScreen() {
 
           {/* Product Preferences */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-4">
+            <Text className="text-lg font-medium text-black mb-4">
               Product requirements
             </Text>
             
@@ -145,8 +145,8 @@ export default function PreferencesScreen() {
               <View className="bg-sand-50 rounded-2xl p-4">
                 <View className="flex-row items-center justify-between">
                   <View className="flex-1">
-                    <Text className="text-stone-800 font-medium">Vegan products only</Text>
-                    <Text className="text-stone-600 text-sm">
+                    <Text className="text-black font-medium">Vegan products only</Text>
+                    <Text className="text-black text-sm">
                       No animal-derived ingredients
                     </Text>
                   </View>
@@ -162,8 +162,8 @@ export default function PreferencesScreen() {
               <View className="bg-sand-50 rounded-2xl p-4">
                 <View className="flex-row items-center justify-between">
                   <View className="flex-1">
-                    <Text className="text-stone-800 font-medium">Non-comedogenic only</Text>
-                    <Text className="text-stone-600 text-sm">
+                    <Text className="text-black font-medium">Non-comedogenic only</Text>
+                    <Text className="text-black text-sm">
                       Won't clog pores or cause breakouts
                     </Text>
                   </View>
@@ -180,10 +180,10 @@ export default function PreferencesScreen() {
 
           {/* Info Box */}
           <View className="bg-sand-50 rounded-2xl p-4 mb-8">
-            <Text className="text-sand-800 font-medium mb-2">
+            <Text className="text-black font-medium mb-2">
               Flexible recommendations
             </Text>
-            <Text className="text-sand-700 text-sm leading-6">
+            <Text className="text-black text-sm leading-6">
               These preferences help us filter recommendations, but we'll always 
               prioritize effectiveness and safety for your specific skin needs.
             </Text>
@@ -199,7 +199,7 @@ export default function PreferencesScreen() {
             onPress={handleContinue}
             className="bg-terracotta-400 rounded-xl px-8 py-4 w-full items-center active:bg-terracotta-500"
           >
-            <Text className="text-white font-medium text-lg">
+            <Text className="text-black font-medium text-lg">
               Continue
             </Text>
           </Pressable>

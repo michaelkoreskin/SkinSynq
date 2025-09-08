@@ -58,10 +58,10 @@ export default function SensitivitySafetyScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
+          <Text className="text-3xl font-light text-black mb-2">
             Sensitivity & safety
           </Text>
-          <Text className="text-base text-stone-600 mb-8">
+          <Text className="text-base text-black mb-8">
             Help us recommend safe products for your needs
           </Text>
 
@@ -70,8 +70,8 @@ export default function SensitivitySafetyScreen() {
             <View className="bg-sand-50 rounded-2xl p-4">
               <View className="flex-row items-center justify-between">
                 <View className="flex-1">
-                  <Text className="text-stone-800 font-medium">Fragrance-free preferred</Text>
-                  <Text className="text-stone-600 text-sm">
+                  <Text className="text-black font-medium">Fragrance-free preferred</Text>
+                  <Text className="text-black text-sm">
                     Avoid products with added fragrances
                   </Text>
                 </View>
@@ -87,8 +87,8 @@ export default function SensitivitySafetyScreen() {
             <View className="bg-sand-50 rounded-2xl p-4">
               <View className="flex-row items-center justify-between">
                 <View className="flex-1">
-                  <Text className="text-stone-800 font-medium">Pregnancy-safe mode</Text>
-                  <Text className="text-stone-600 text-sm">
+                  <Text className="text-black font-medium">Pregnancy-safe mode</Text>
+                  <Text className="text-black text-sm">
                     Only recommend pregnancy-safe ingredients
                   </Text>
                 </View>
@@ -104,10 +104,10 @@ export default function SensitivitySafetyScreen() {
 
           {/* Actives to Avoid */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Actives to avoid (optional)
             </Text>
-            <Text className="text-sm text-stone-600 mb-4">
+            <Text className="text-sm text-black mb-4">
               Select any ingredients you want to avoid in recommendations
             </Text>
             
@@ -129,14 +129,14 @@ export default function SensitivitySafetyScreen() {
                       <View className="flex-1">
                         <Text
                           className={`text-base font-medium ${
-                            isSelected ? "text-terracotta-600" : "text-stone-800"
+                            isSelected ? "text-black" : "text-black"
                           }`}
                         >
                           {active.label}
                         </Text>
                         <Text
                           className={`text-sm ${
-                            isSelected ? "text-terracotta-500" : "text-stone-600"
+                            isSelected ? "text-black" : "text-black"
                           }`}
                         >
                           {active.description}
@@ -162,7 +162,7 @@ export default function SensitivitySafetyScreen() {
 
           {/* Allergies */}
           <View className="mb-8">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Known allergies (optional)
             </Text>
             <TextInput
@@ -172,7 +172,7 @@ export default function SensitivitySafetyScreen() {
               placeholderTextColor="#a8a29e"
               multiline
               numberOfLines={3}
-              className="bg-white rounded-xl p-4 text-stone-800 border border-stone-300"
+              className="bg-white rounded-xl p-4 text-black border border-stone-300"
               textAlignVertical="top"
             />
           </View>
@@ -187,7 +187,7 @@ export default function SensitivitySafetyScreen() {
             onPress={handleContinue}
             className="bg-terracotta-400 rounded-xl px-8 py-4 w-full items-center active:bg-terracotta-500"
           >
-            <Text className="text-white font-medium text-lg">
+            <Text className="text-black font-medium text-lg">
               Continue
             </Text>
           </Pressable>

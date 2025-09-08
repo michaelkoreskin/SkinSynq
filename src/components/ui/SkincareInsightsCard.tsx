@@ -78,29 +78,29 @@ export function SkincareInsightsCard({ phase, className = "" }: SkincareInsights
         >
           <Ionicons name={insights.icon as any} size={20} color={insights.color} />
         </View>
-        <Text className="text-xl font-medium text-stone-800 flex-1">
+        <Text className="text-xl font-medium text-black flex-1">
           Today's Skincare Insights
         </Text>
       </View>
       
       <View className="mb-4">
-        <Text className="text-lg font-semibold text-stone-800 mb-2">
+        <Text className="text-lg font-semibold text-black mb-2">
           {insights.title}
         </Text>
-        <Text className="text-stone-600 leading-6 mb-4">
+        <Text className="text-black leading-6 mb-4">
           {insights.description}
         </Text>
       </View>
 
       <View className="bg-white rounded-xl p-4">
-        <Text className="text-sm font-semibold text-stone-800 mb-3">
+        <Text className="text-sm font-semibold text-black mb-3">
           Key Focus Areas:
         </Text>
         <View className="space-y-2">
           {insights.tips.map((tip, index) => (
             <View key={index} className="flex-row items-start">
               <View className="w-1.5 h-1.5 bg-stone-400 rounded-full mt-2 mr-3" />
-              <Text className="text-sm text-stone-700 flex-1 leading-5">
+              <Text className="text-sm text-black flex-1 leading-5">
                 {tip}
               </Text>
             </View>

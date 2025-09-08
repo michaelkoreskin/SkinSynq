@@ -56,12 +56,12 @@ export function PeriodTracker({ onPeriodLogged }: PeriodTrackerProps) {
         <View className="w-8 h-8 bg-terracotta-400 rounded-full items-center justify-center mr-3">
           <Ionicons name="water" size={16} color="white" />
         </View>
-        <Text className="text-terracotta-800 font-medium text-lg">
+        <Text className="text-black font-medium text-lg">
           Log Period Start
         </Text>
       </View>
       
-      <Text className="text-terracotta-700 text-sm mb-4">
+      <Text className="text-black text-sm mb-4">
         Track when your period starts to keep your cycle predictions accurate
       </Text>
       
@@ -69,7 +69,7 @@ export function PeriodTracker({ onPeriodLogged }: PeriodTrackerProps) {
         onPress={() => setShowDatePicker(true)}
         className="bg-white border border-terracotta-300 rounded-xl p-3 mb-4"
       >
-        <Text className="text-terracotta-800 font-medium">
+        <Text className="text-black font-medium">
           {format(selectedDate, "MMMM d, yyyy")}
         </Text>
       </Pressable>
@@ -89,7 +89,7 @@ export function PeriodTracker({ onPeriodLogged }: PeriodTrackerProps) {
         onPress={handleLogPeriod}
         className="bg-terracotta-400 rounded-xl py-3 px-4 items-center active:bg-terracotta-500"
       >
-        <Text className="text-white font-medium">
+        <Text className="text-black font-medium">
           Log Period
         </Text>
       </Pressable>

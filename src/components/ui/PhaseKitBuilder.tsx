@@ -64,7 +64,7 @@ export function PhaseKitBuilder({ phase, onProductSelect }: PhaseKitBuilderProps
           <Ionicons name={STEP_ICONS[rec.step] as any} size={20} color="#78716c" />
         </View>
         <View className="flex-1">
-          <Text className="text-lg font-medium text-stone-800">
+          <Text className="text-lg font-medium text-black">
             {STEP_LABELS[rec.step]}
           </Text>
           <Text className={`text-sm font-medium ${getFitScoreColor(rec.fitScore)}`}>
@@ -78,17 +78,17 @@ export function PhaseKitBuilder({ phase, onProductSelect }: PhaseKitBuilderProps
         <View className="bg-terracotta-50 rounded-xl p-3 mb-3 border border-terracotta-200">
           <View className="flex-row items-center justify-between">
             <View className="flex-1">
-              <Text className="text-terracotta-800 font-medium">
+              <Text className="text-black font-medium">
                 {rec.ownedProduct.name}
               </Text>
-              <Text className="text-terracotta-600 text-sm">
+              <Text className="text-black text-sm">
                 {rec.ownedProduct.brand}
               </Text>
               {rec.ownedProduct.actives.length > 0 && (
                 <View className="flex-row flex-wrap mt-2">
                   {rec.ownedProduct.actives.slice(0, 3).map((active) => (
                     <View key={active} className="bg-terracotta-200 rounded-full px-2 py-1 mr-1 mb-1">
-                      <Text className="text-terracotta-800 text-xs">
+                      <Text className="text-black text-xs">
                         {active.replace("_", " ")}
                       </Text>
                     </View>
@@ -103,7 +103,7 @@ export function PhaseKitBuilder({ phase, onProductSelect }: PhaseKitBuilderProps
         </View>
       ) : (
         <View className="bg-stone-100 rounded-xl p-3 mb-3 border border-stone-300">
-          <Text className="text-stone-600 text-center">
+          <Text className="text-black text-center">
             No {rec.step} in your shelf
           </Text>
         </View>
@@ -112,7 +112,7 @@ export function PhaseKitBuilder({ phase, onProductSelect }: PhaseKitBuilderProps
       {/* Suggested Products */}
       {rec.suggestedProducts.length > 0 && (
         <View>
-          <Text className="text-stone-700 font-medium mb-2">
+          <Text className="text-black font-medium mb-2">
             {rec.ownedProduct ? "Alternative suggestions:" : "Recommended products:"}
           </Text>
           {rec.suggestedProducts.map((product) => (
@@ -130,11 +130,11 @@ export function PhaseKitBuilder({ phase, onProductSelect }: PhaseKitBuilderProps
   return (
     <View className={`rounded-2xl p-4 border ${PHASE_COLORS[phase]}`}>
       <View className="flex-row items-center justify-between mb-4">
-        <Text className="text-xl font-medium text-stone-800">
+        <Text className="text-xl font-medium text-black">
           Your {phase} phase kit
         </Text>
         <View className="bg-white rounded-full px-3 py-1 border border-stone-300">
-          <Text className="text-stone-700 text-sm font-medium">
+          <Text className="text-black text-sm font-medium">
             {Math.round(phaseKit.overallScore * 100)}% fit
           </Text>
         </View>
@@ -160,13 +160,13 @@ function SuggestedProductCard({ product, onSelect }: SuggestedProductCardProps) 
     >
       <View className="flex-row items-start">
         <View className="flex-1">
-          <Text className="text-stone-800 font-medium">
+          <Text className="text-black font-medium">
             {product.name}
           </Text>
-          <Text className="text-stone-600 text-sm mb-1">
+          <Text className="text-black text-sm mb-1">
             {product.brand}
           </Text>
-          <Text className="text-stone-600 text-xs leading-4">
+          <Text className="text-black text-xs leading-4">
             {product.rationale}
           </Text>
           

@@ -112,10 +112,10 @@ export function PhaseProductsCarousel({ phase, className = "" }: PhaseProductsCa
               )}
             </View>
             <View className="flex-1">
-              <Text className="text-xs font-medium text-stone-800 leading-4" numberOfLines={1}>
+              <Text className="text-xs font-medium text-black leading-4" numberOfLines={1}>
                 {name}
               </Text>
-              <Text className="text-xs text-stone-600 leading-3 mt-0.5" numberOfLines={1}>
+              <Text className="text-xs text-black leading-3 mt-0.5" numberOfLines={1}>
                 {description}
               </Text>
             </View>
@@ -131,7 +131,7 @@ export function PhaseProductsCarousel({ phase, className = "" }: PhaseProductsCa
 
   return (
     <View className={className}>
-      <Text className="text-lg font-medium text-stone-800 mb-4 px-6">
+      <Text className="text-lg font-medium text-black mb-4 px-6">
         Products for {phase.charAt(0).toUpperCase() + phase.slice(1)} Phase
       </Text>
       

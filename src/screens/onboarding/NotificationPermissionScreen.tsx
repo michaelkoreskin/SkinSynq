@@ -68,10 +68,10 @@ export default function NotificationPermissionScreen() {
             <Ionicons name="notifications" size={48} color="#f472b6" />
           </View>
           
-          <Text className="text-3xl font-bold text-pearl-800 mb-4 text-center">
+          <Text className="text-3xl font-bold text-black mb-4 text-center">
             Stay on track with reminders
           </Text>
-          <Text className="text-base text-pearl-600 text-center leading-6">
+          <Text className="text-base text-black text-center leading-6">
             Get gentle reminders for your morning and evening routines, 
             plus notifications when your cycle phase changes.
           </Text>
@@ -83,7 +83,7 @@ export default function NotificationPermissionScreen() {
             <View className="w-8 h-8 bg-blush-100 rounded-full items-center justify-center mr-4">
               <Ionicons name="time" size={16} color="#f472b6" />
             </View>
-            <Text className="text-pearl-700 flex-1">
+            <Text className="text-black flex-1">
               Never miss your skincare routine
             </Text>
           </View>
@@ -92,7 +92,7 @@ export default function NotificationPermissionScreen() {
             <View className="w-8 h-8 bg-blush-100 rounded-full items-center justify-center mr-4">
               <Ionicons name="refresh" size={16} color="#f472b6" />
             </View>
-            <Text className="text-pearl-700 flex-1">
+            <Text className="text-black flex-1">
               Know when your cycle phase changes
             </Text>
           </View>
@@ -101,7 +101,7 @@ export default function NotificationPermissionScreen() {
             <View className="w-8 h-8 bg-blush-100 rounded-full items-center justify-center mr-4">
               <Ionicons name="trending-up" size={16} color="#f472b6" />
             </View>
-            <Text className="text-pearl-700 flex-1">
+            <Text className="text-black flex-1">
               Build consistent skincare habits
             </Text>
           </View>
@@ -109,7 +109,7 @@ export default function NotificationPermissionScreen() {
 
         {/* Privacy Note */}
         <View className="bg-pearl-100 rounded-2xl p-4 mb-8">
-          <Text className="text-pearl-700 text-sm text-center">
+          <Text className="text-black text-sm text-center">
             Your data stays private on your device. We only send helpful reminders 
             based on your preferences.
           </Text>
@@ -133,7 +133,7 @@ export default function NotificationPermissionScreen() {
             }`}
           >
             <Text className={`font-semibold text-lg ${
-              isRequesting ? "text-pearl-500" : "text-white"
+              isRequesting ? "text-black" : "text-black"
             }`}>
               {isRequesting ? "Setting up..." : "Enable Notifications"}
             </Text>
@@ -144,7 +144,7 @@ export default function NotificationPermissionScreen() {
             disabled={isRequesting}
             className="rounded-full px-8 py-4 w-full items-center"
           >
-            <Text className="text-pearl-600 font-medium">
+            <Text className="text-black font-medium">
               Skip for now
             </Text>
           </Pressable>

@@ -114,7 +114,7 @@ export default function HomeScreen() {
             
             {/* Mark as Complete Button */}
             <Pressable className="aura-button mt-6 items-center">
-              <Text className="text-white font-medium">
+              <Text className="text-black font-medium">
                 Mark as Complete
               </Text>
             </Pressable>

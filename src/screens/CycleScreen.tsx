@@ -106,11 +106,11 @@ export default function CycleScreen() {
               <View className="w-8 h-8 bg-terracotta-400 rounded-full items-center justify-center mr-3">
                 <Ionicons name="checkmark" size={16} color="white" />
               </View>
-              <Text className="text-terracotta-800 font-medium text-lg">
+              <Text className="text-black font-medium text-lg">
                 Your phase kit is ready! 🎉
               </Text>
             </View>
-            <Text className="text-terracotta-700 text-sm leading-5">
+            <Text className="text-black text-sm leading-5">
               Welcome to your personalized cycle tracking. Your skincare routine will now adapt to your hormonal phases.
             </Text>
           </View>
@@ -122,10 +122,10 @@ export default function CycleScreen() {
             <View className="bg-blush-50 rounded-2xl p-4">
               <View className="flex-row justify-center items-center">
                 <View className="items-center">
-                  <Text className="text-2xl font-medium text-stone-800">
+                  <Text className="text-2xl font-medium text-black">
                     {daysUntilPeriod}
                   </Text>
-                  <Text className="text-sm text-stone-600 text-center">
+                  <Text className="text-sm text-black text-center">
                     days until period
                   </Text>
                 </View>
@@ -143,7 +143,7 @@ export default function CycleScreen() {
             <Ionicons name="chevron-back" size={20} color="#757575" />
           </Pressable>
           
-          <Text className="text-lg font-semibold text-pearl-800">
+          <Text className="text-lg font-semibold text-black">
             {format(currentMonth, "MMMM yyyy")}
           </Text>
           
@@ -182,7 +182,7 @@ export default function CycleScreen() {
 
         {/* Cycle Insights */}
         <View className="bg-sand-50 rounded-2xl p-6 mb-6">
-          <Text className="text-xl font-medium text-stone-800 mb-4">
+          <Text className="text-xl font-medium text-black mb-4">
             Cycle Insights
           </Text>
           
@@ -192,8 +192,8 @@ export default function CycleScreen() {
                 <Ionicons name="calendar" size={12} color="#78716c" />
               </View>
               <View className="flex-1">
-                <Text className="text-stone-800 font-medium">Average Cycle</Text>
-                <Text className="text-stone-600 text-sm">
+                <Text className="text-black font-medium">Average Cycle</Text>
+                <Text className="text-black text-sm">
                   {profile?.averageCycleLength || 28} days
                 </Text>
               </View>
@@ -204,8 +204,8 @@ export default function CycleScreen() {
                 <Ionicons name="water" size={12} color="#78716c" />
               </View>
               <View className="flex-1">
-                <Text className="text-stone-800 font-medium">Last Period</Text>
-                <Text className="text-stone-600 text-sm">
+                <Text className="text-black font-medium">Last Period</Text>
+                <Text className="text-black text-sm">
                   {profile?.lastPeriodDate 
                     ? format(new Date(profile.lastPeriodDate), "MMM d, yyyy")
                     : "Not set"
@@ -219,8 +219,8 @@ export default function CycleScreen() {
                 <Ionicons name="trending-up" size={12} color="#78716c" />
               </View>
               <View className="flex-1">
-                <Text className="text-stone-800 font-medium">Phase Progress</Text>
-                <Text className="text-stone-600 text-sm">
+                <Text className="text-black font-medium">Phase Progress</Text>
+                <Text className="text-black text-sm">
                   {cycleInfo ? Math.round(cycleInfo.phaseProgress * 100) : 0}% through current phase
                 </Text>
               </View>

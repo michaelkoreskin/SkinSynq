@@ -55,13 +55,13 @@ export default function GoalsScreen() {
       <SafeAreaView className="flex-1">
         <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="aura-title mb-2 text-white">
+          <Text className="aura-title mb-2 text-black">
             What are your skin goals?
           </Text>
-          <Text className="aura-body mb-2 text-white/90">
+          <Text className="aura-body mb-2 text-black/90">
             Pick up to 2 goals to personalize your routine
           </Text>
-          <Text className="aura-body-small mb-8 text-white/80">
+          <Text className="aura-body-small mb-8 text-black/80">
             {selectedGoals.length}/2 selected
           </Text>
 
@@ -106,8 +106,8 @@ export default function GoalsScreen() {
                           isSelected
                             ? "text-aura-600"
                             : isDisabled
-                            ? "text-stone-500"
-                            : "text-stone-800"
+                            ? "text-black"
+                            : "text-black"
                         }`}
                       >
                         {goal.label}
@@ -117,8 +117,8 @@ export default function GoalsScreen() {
                           isSelected
                             ? "text-aura-500"
                             : isDisabled
-                            ? "text-stone-500"
-                            : "text-stone-700"
+                            ? "text-black"
+                            : "text-black"
                         }`}
                       >
                         {goal.description}
@@ -158,7 +158,7 @@ export default function GoalsScreen() {
           >
             <Text
               className={`font-medium text-lg ${
-                selectedGoals.length > 0 ? "text-aura-600" : "text-white/60"
+                selectedGoals.length > 0 ? "text-aura-600" : "text-black/60"
               }`}
             >
               Continue

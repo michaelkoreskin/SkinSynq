@@ -37,10 +37,10 @@ export default function SkinConcernsScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-bold text-pearl-800 mb-2">
+          <Text className="text-3xl font-bold text-black mb-2">
             What are your skin concerns?
           </Text>
-          <Text className="text-base text-pearl-600 mb-8">
+          <Text className="text-base text-black mb-8">
             Select all that apply. This helps us personalize your routines.
           </Text>
 
@@ -62,12 +62,12 @@ export default function SkinConcernsScreen() {
                     <View className="flex-1">
                       <Text
                         className={`text-lg font-semibold ${
-                          isSelected ? "text-blush-600" : "text-pearl-800"
+                          isSelected ? "text-black" : "text-black"
                         }`}
                       >
                         {concern.label}
                       </Text>
-                      <Text className="text-pearl-600 text-sm mt-1">
+                      <Text className="text-black text-sm mt-1">
                         {concern.description}
                       </Text>
                     </View>
@@ -79,7 +79,7 @@ export default function SkinConcernsScreen() {
                       } items-center justify-center`}
                     >
                       {isSelected && (
-                        <Text className="text-white text-xs font-bold">✓</Text>
+                        <Text className="text-black text-xs font-bold">✓</Text>
                       )}
                     </View>
                   </View>
@@ -108,7 +108,7 @@ export default function SkinConcernsScreen() {
           >
             <Text
               className={`font-semibold text-lg ${
-                selectedConcerns.length > 0 ? "text-white" : "text-pearl-500"
+                selectedConcerns.length > 0 ? "text-black" : "text-black"
               }`}
             >
               Continue

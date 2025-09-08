@@ -124,17 +124,17 @@ export default function CompleteProfileScreen() {
             <Ionicons name="checkmark-circle" size={48} color="#f472b6" />
           </View>
           
-          <Text className="text-3xl font-bold text-white mb-4 text-center">
+          <Text className="text-3xl font-bold text-black mb-4 text-center">
             Almost ready!
           </Text>
-          <Text className="text-base text-white/90 text-center leading-6">
+          <Text className="text-base text-black/90 text-center leading-6">
             Just one more step to personalize your Köre experience.
           </Text>
         </View>
 
         {/* Name Input */}
         <View className="mb-8">
-          <Text className="text-lg font-semibold text-white mb-4">
+          <Text className="text-lg font-semibold text-black mb-4">
             What should we call you?
           </Text>
           <TextInput
@@ -142,7 +142,7 @@ export default function CompleteProfileScreen() {
             onChangeText={setName}
             placeholder="Enter your name"
             placeholderTextColor="#9e9e9e"
-            className="bg-white/90 border-2 border-white/30 rounded-2xl px-4 py-4 text-lg text-stone-800"
+            className="bg-white/90 border-2 border-white/30 rounded-2xl px-4 py-4 text-lg text-black"
             autoCapitalize="words"
             autoCorrect={false}
             maxLength={50}
@@ -154,13 +154,13 @@ export default function CompleteProfileScreen() {
           <Text className="text-aura-600 font-medium mb-2">
             You're all set! 🎉
           </Text>
-          <Text className="text-stone-700 text-sm mb-2">
+          <Text className="text-black text-sm mb-2">
             • Skin concerns: {profile?.skinConcerns?.length || 0} selected
           </Text>
-          <Text className="text-stone-700 text-sm mb-2">
+          <Text className="text-black text-sm mb-2">
             • Cycle length: {profile?.averageCycleLength || 28} days
           </Text>
-          <Text className="text-stone-700 text-sm">
+          <Text className="text-black text-sm">
             • Ready to start your hormone-synced skincare journey!
           </Text>
         </View>
@@ -186,7 +186,7 @@ export default function CompleteProfileScreen() {
           }`}
         >
           <Text className={`font-semibold text-lg ${
-            isCompleting || !name.trim() ? "text-white/60" : "text-aura-600"
+            isCompleting || !name.trim() ? "text-black/60" : "text-aura-600"
           }`}>
             {isCompleting ? "Setting up..." : "Start Your Journey"}
           </Text>

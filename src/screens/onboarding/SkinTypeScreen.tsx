@@ -42,10 +42,10 @@ export default function SkinTypeScreen() {
       <SafeAreaView className="flex-1">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="aura-title mb-2 text-white">
+          <Text className="aura-title mb-2 text-black">
             What's your skin type?
           </Text>
-          <Text className="aura-body mb-8 text-white/90">
+          <Text className="aura-body mb-8 text-black/90">
             This helps us recommend the right products for you
           </Text>
 
@@ -68,14 +68,14 @@ export default function SkinTypeScreen() {
                     <View className="flex-1">
                       <Text
                         className={`text-lg font-medium ${
-                          isSelected ? "text-aura-600" : "text-mystic-800"
+                          isSelected ? "text-aura-600" : "text-black"
                         }`}
                       >
                         {type.label}
                       </Text>
                       <Text
                         className={`text-sm mt-1 ${
-                          isSelected ? "text-aura-500" : "text-mystic-600"
+                          isSelected ? "text-aura-500" : "text-black"
                         }`}
                       >
                         {type.description}
@@ -100,10 +100,10 @@ export default function SkinTypeScreen() {
 
           {/* Help Text */}
           <View className="bg-sand-50 rounded-2xl p-4 mb-8">
-            <Text className="text-sand-800 font-medium mb-2">
+            <Text className="text-black font-medium mb-2">
               Not sure? Here's a quick test:
             </Text>
-            <Text className="text-sand-700 text-sm leading-6">
+            <Text className="text-black text-sm leading-6">
               Wash your face and wait 30 minutes. If it feels tight, you're likely dry. 
               If your T-zone is shiny but cheeks are normal, you're combination. 
               If your whole face is shiny, you're oily.
@@ -127,7 +127,7 @@ export default function SkinTypeScreen() {
           >
             <Text
               className={`font-medium text-lg ${
-                selectedType ? "text-white" : "text-mystic-500"
+                selectedType ? "text-white" : "text-black"
               }`}
             >
               Continue

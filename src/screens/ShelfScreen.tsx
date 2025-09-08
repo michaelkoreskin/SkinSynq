@@ -80,7 +80,7 @@ export default function ShelfScreen() {
         {/* Product Image or Icon */}
         <View className="w-16 h-16 bg-sand-100 rounded-xl items-center justify-center mr-4">
           {product.imageUri ? (
-            <Text className="text-xs text-sand-600">IMG</Text>
+            <Text className="text-xs text-black">IMG</Text>
           ) : (
             <Ionicons 
               name={STEP_ICONS[product.step] as any} 
@@ -112,7 +112,7 @@ export default function ShelfScreen() {
             </View>
           </View>
           
-          <Text className="text-stone-600 text-sm mb-2">
+          <Text className="text-black text-sm mb-2">
             {product.brand} • {STEP_LABELS[product.step]}
           </Text>
           
@@ -121,14 +121,14 @@ export default function ShelfScreen() {
             <View className="flex-row flex-wrap mb-2">
               {product.actives.slice(0, 3).map((active) => (
                 <View key={active} className="bg-terracotta-100 rounded-full px-2 py-1 mr-2 mb-1">
-                  <Text className="text-terracotta-700 text-xs font-medium">
+                  <Text className="text-black text-xs font-medium">
                     {active.replace("_", " ")}
                   </Text>
                 </View>
               ))}
               {product.actives.length > 3 && (
                 <View className="bg-stone-200 rounded-full px-2 py-1">
-                  <Text className="text-stone-600 text-xs">
+                  <Text className="text-black text-xs">
                     +{product.actives.length - 3}
                   </Text>
                 </View>
@@ -138,7 +138,7 @@ export default function ShelfScreen() {
           
           {/* Strength */}
           {product.strength && (
-            <Text className="text-stone-600 text-sm mb-2">
+            <Text className="text-black text-sm mb-2">
               Strength: {product.strength}
             </Text>
           )}
@@ -166,7 +166,7 @@ export default function ShelfScreen() {
       
       {/* Notes */}
       {product.notes && (
-        <Text className="text-stone-600 text-sm mt-3 italic">
+        <Text className="text-black text-sm mt-3 italic">
           "{product.notes}"
         </Text>
       )}
@@ -204,7 +204,7 @@ export default function ShelfScreen() {
             onChangeText={setSearchQuery}
             placeholder="Search products..."
             placeholderTextColor="#a8a29e"
-            className="px-4 py-3 text-stone-800"
+            className="px-4 py-3 text-black"
           />
         </View>
         
@@ -220,7 +220,7 @@ export default function ShelfScreen() {
               }`}
             >
               <Text className={`font-medium ${
-                selectedStep === "all" ? "text-white" : "text-mystic-700"
+                selectedStep === "all" ? "text-black" : "text-black"
               }`}>
                 All ({products.length})
               </Text>
@@ -239,7 +239,7 @@ export default function ShelfScreen() {
                   }`}
                 >
                   <Text className={`font-medium ${
-                    selectedStep === step ? "text-white" : "text-mystic-700"
+                    selectedStep === step ? "text-black" : "text-black"
                   }`}>
                     {STEP_LABELS[step]} ({count})
                   </Text>
@@ -257,10 +257,10 @@ export default function ShelfScreen() {
             <View className="w-20 h-20 bg-stone-200 rounded-full items-center justify-center mb-4">
               <Ionicons name="cube-outline" size={32} color="#78716c" />
             </View>
-            <Text className="text-stone-600 text-lg font-medium mb-2">
+            <Text className="text-black text-lg font-medium mb-2">
               {searchQuery ? "No products found" : "Your shelf is empty"}
             </Text>
-            <Text className="text-stone-500 text-center mb-6">
+            <Text className="text-black text-center mb-6">
               {searchQuery 
                 ? "Try adjusting your search or filters"
                 : "Add your first product to get started"
@@ -271,7 +271,7 @@ export default function ShelfScreen() {
                 onPress={() => (navigation as any).navigate("AddProduct")}
                 className="bg-terracotta-400 rounded-xl px-6 py-3"
               >
-                <Text className="text-white font-medium">Add Product</Text>
+                <Text className="text-black font-medium">Add Product</Text>
               </Pressable>
             )}
           </View>

@@ -33,10 +33,10 @@ export function Button({
   };
 
   const textVariantClasses = {
-    primary: "text-white font-semibold",
+    primary: "text-black font-semibold",
     secondary: "text-warm-800 font-medium",
-    ghost: "text-blush-600 font-medium",
-    evergreen: "text-white font-semibold",
+    ghost: "text-black font-medium",
+    evergreen: "text-black font-semibold",
   };
 
   const textSizeClasses = {

@@ -62,7 +62,7 @@ export default function RoutinesScreen() {
               </View>
               
               <View className="mb-4">
-                <Text className="text-stone-600 leading-6 mb-3">
+                <Text className="text-black leading-6 mb-3">
                   Your routines are optimized for the {PHASE_NAMES[cycleInfo.phase]} phase
                 </Text>
                 
@@ -70,7 +70,7 @@ export default function RoutinesScreen() {
                 <View className="bg-white rounded-xl p-4">
                   <View className="flex-row justify-between items-center mb-2">
                     <Text className="aura-body-small">This Week's Completion</Text>
-                    <Text className="aura-body-small font-semibold text-aura-600">85%</Text>
+                    <Text className="aura-body-small font-semibold text-black">85%</Text>
                   </View>
                   <View className="w-full bg-stone-200 rounded-full h-2">
                     <View className="bg-terracotta-400 h-2 rounded-full" style={{ width: '85%' }} />
@@ -86,7 +86,7 @@ export default function RoutinesScreen() {
                 <Text className="aura-body-small leading-5">
                   Track your consistency and see how your skin responds to different phases.
                 </Text>
-                <Text className="text-sm text-stone-600 leading-5">
+                <Text className="text-sm text-black leading-5">
                   {cycleInfo.phase === "menstrual" 
                     ? "Focus on gentle, soothing products. Your skin is more sensitive during this phase."
                     : cycleInfo.phase === "follicular"
@@ -142,12 +142,12 @@ export default function RoutinesScreen() {
                     />
                     <View className="ml-3 flex-1">
                       <Text className={`text-sm font-medium ${
-                        step.completed ? 'text-mystic-500 line-through' : 'text-mystic-800'
+                        step.completed ? 'text-black line-through' : 'text-black'
                       }`}>
                         {step.product.brand}
                       </Text>
                       <Text className={`text-sm ${
-                        step.completed ? 'text-mystic-400 line-through' : 'text-mystic-600'
+                        step.completed ? 'text-black line-through' : 'text-black'
                       }`}>
                         {step.product.name}
                       </Text>
@@ -179,12 +179,12 @@ export default function RoutinesScreen() {
                     />
                     <View className="ml-3 flex-1">
                       <Text className={`text-sm font-medium ${
-                        step.completed ? 'text-mystic-500 line-through' : 'text-mystic-800'
+                        step.completed ? 'text-black line-through' : 'text-black'
                       }`}>
                         {step.product.brand}
                       </Text>
                       <Text className={`text-sm ${
-                        step.completed ? 'text-mystic-400 line-through' : 'text-mystic-600'
+                        step.completed ? 'text-black line-through' : 'text-black'
                       }`}>
                         {step.product.name}
                       </Text>
@@ -208,7 +208,7 @@ export default function RoutinesScreen() {
         {/* Reset Progress Button */}
         <View className="px-6 mb-8">
           <Pressable className="bg-sand-200 rounded-xl py-3 items-center">
-            <Text className="text-stone-700 font-medium">
+            <Text className="text-black font-medium">
               Reset Daily Progress
             </Text>
           </Pressable>

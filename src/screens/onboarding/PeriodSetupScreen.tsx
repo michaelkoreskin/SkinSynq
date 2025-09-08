@@ -36,23 +36,23 @@ export default function PeriodSetupScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-bold text-pearl-800 mb-2">
+          <Text className="text-3xl font-bold text-black mb-2">
             Let's track your cycle
           </Text>
-          <Text className="text-base text-pearl-600 mb-8">
+          <Text className="text-base text-black mb-8">
             This helps us predict your phases and personalize your skincare routine.
           </Text>
 
           {/* Last Period Date */}
           <View className="mb-8">
-            <Text className="text-lg font-semibold text-pearl-800 mb-4">
+            <Text className="text-lg font-semibold text-black mb-4">
               When did your last period start?
             </Text>
             <Pressable
               onPress={() => setShowDatePicker(true)}
               className="bg-white border-2 border-pearl-300 rounded-2xl p-4"
             >
-              <Text className="text-pearl-800 text-lg">
+              <Text className="text-black text-lg">
                 {format(lastPeriodDate, "MMMM d, yyyy")}
               </Text>
             </Pressable>
@@ -71,10 +71,10 @@ export default function PeriodSetupScreen() {
 
           {/* Cycle Length */}
           <View className="mb-8">
-            <Text className="text-lg font-semibold text-pearl-800 mb-4">
+            <Text className="text-lg font-semibold text-black mb-4">
               What's your average cycle length?
             </Text>
-            <Text className="text-sm text-pearl-600 mb-4">
+            <Text className="text-sm text-black mb-4">
               Count from the first day of one period to the first day of the next.
             </Text>
             
@@ -92,7 +92,7 @@ export default function PeriodSetupScreen() {
                   >
                     <Text
                       className={`font-semibold ${
-                        cycleLength === length ? "text-white" : "text-pearl-800"
+                        cycleLength === length ? "text-black" : "text-black"
                       }`}
                     >
                       {length}
@@ -102,17 +102,17 @@ export default function PeriodSetupScreen() {
               </View>
             </ScrollView>
             
-            <Text className="text-center text-pearl-600">
+            <Text className="text-center text-black">
               Selected: {cycleLength} days
             </Text>
           </View>
 
           {/* Info Box */}
           <View className="bg-blush-50 border border-blush-200 rounded-2xl p-4 mb-8">
-            <Text className="text-blush-800 font-medium mb-2">
+            <Text className="text-black font-medium mb-2">
               Don't worry if you're not sure!
             </Text>
-            <Text className="text-blush-700 text-sm">
+            <Text className="text-black text-sm">
               You can always update this information later. Köre will learn and 
               adapt to your unique cycle over time.
             </Text>
@@ -131,7 +131,7 @@ export default function PeriodSetupScreen() {
             onPress={handleContinue}
             className="bg-blush-400 rounded-full px-8 py-4 w-full items-center active:bg-blush-500"
           >
-            <Text className="text-white font-semibold text-lg">
+            <Text className="text-black font-semibold text-lg">
               Continue
             </Text>
           </Pressable>

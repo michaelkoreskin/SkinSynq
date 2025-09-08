@@ -141,7 +141,7 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
 
           {/* Product Image */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Product Photo (Optional)
             </Text>
             <Pressable
@@ -149,11 +149,11 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
               className="w-32 h-32 bg-sand-100 rounded-2xl items-center justify-center border-2 border-dashed border-sand-300"
             >
               {imageUri ? (
-                <Text className="text-sand-600 text-sm">Photo Added</Text>
+                <Text className="text-black text-sm">Photo Added</Text>
               ) : (
                 <>
                   <Ionicons name="camera" size={32} color="#78716c" />
-                  <Text className="text-sand-600 text-sm mt-2">Add Photo</Text>
+                  <Text className="text-black text-sm mt-2">Add Photo</Text>
                 </>
               )}
             </Pressable>
@@ -161,7 +161,7 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
 
           {/* Brand */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Brand *
             </Text>
             <TextInput
@@ -169,13 +169,13 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
               onChangeText={setBrand}
               placeholder="e.g., CeraVe, The Ordinary, Neutrogena"
               placeholderTextColor="#a8a29e"
-              className="bg-white rounded-xl p-4 text-stone-800 border border-stone-300"
+              className="bg-white rounded-xl p-4 text-black border border-stone-300"
             />
           </View>
 
           {/* Product Name */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Product Name *
             </Text>
             <TextInput
@@ -183,13 +183,13 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
               onChangeText={setName}
               placeholder="e.g., Foaming Facial Cleanser, Retinol Serum"
               placeholderTextColor="#a8a29e"
-              className="bg-white rounded-xl p-4 text-stone-800 border border-stone-300"
+              className="bg-white rounded-xl p-4 text-black border border-stone-300"
             />
           </View>
 
           {/* Step */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Step in Routine
             </Text>
             <View className="flex-row flex-wrap -mx-1">
@@ -211,7 +211,7 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
                         color={selectedStep === step.id ? "#e07a5f" : "#78716c"} 
                       />
                       <Text className={`ml-3 font-medium ${
-                        selectedStep === step.id ? "text-terracotta-600" : "text-stone-800"
+                        selectedStep === step.id ? "text-black" : "text-black"
                       }`}>
                         {step.label}
                       </Text>
@@ -224,10 +224,10 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
 
           {/* Active Ingredients */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Active Ingredients
             </Text>
-            <Text className="text-sm text-stone-600 mb-4">
+            <Text className="text-sm text-black mb-4">
               Select all that apply
             </Text>
             <View className="flex-row flex-wrap -mx-1">
@@ -245,7 +245,7 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
                         : "border-stone-300 bg-white"
                     }`}>
                       <Text className={`text-sm font-medium ${
-                        isSelected ? "text-terracotta-600" : "text-stone-700"
+                        isSelected ? "text-black" : "text-black"
                       }`}>
                         {active.label}
                       </Text>
@@ -258,7 +258,7 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
 
           {/* Strength */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Strength/Concentration (Optional)
             </Text>
             <TextInput
@@ -266,13 +266,13 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
               onChangeText={setStrength}
               placeholder="e.g., 0.5%, 10mg, 2% Salicylic Acid"
               placeholderTextColor="#a8a29e"
-              className="bg-white rounded-xl p-4 text-stone-800 border border-stone-300"
+              className="bg-white rounded-xl p-4 text-black border border-stone-300"
             />
           </View>
 
           {/* Flags */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-4">
+            <Text className="text-lg font-medium text-black mb-4">
               Product Properties
             </Text>
             
@@ -280,8 +280,8 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
               <View className="bg-white rounded-xl p-4 border border-stone-300">
                 <View className="flex-row items-center justify-between">
                   <View>
-                    <Text className="text-stone-800 font-medium">Fragrance-free</Text>
-                    <Text className="text-stone-600 text-sm">No added fragrances</Text>
+                    <Text className="text-black font-medium">Fragrance-free</Text>
+                    <Text className="text-black text-sm">No added fragrances</Text>
                   </View>
                   <Switch
                     value={fragranceFree}
@@ -295,8 +295,8 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
               <View className="bg-white rounded-xl p-4 border border-stone-300">
                 <View className="flex-row items-center justify-between">
                   <View>
-                    <Text className="text-stone-800 font-medium">Non-comedogenic</Text>
-                    <Text className="text-stone-600 text-sm">Won't clog pores</Text>
+                    <Text className="text-black font-medium">Non-comedogenic</Text>
+                    <Text className="text-black text-sm">Won't clog pores</Text>
                   </View>
                   <Switch
                     value={nonComedogenic}
@@ -310,8 +310,8 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
               <View className="bg-white rounded-xl p-4 border border-stone-300">
                 <View className="flex-row items-center justify-between">
                   <View>
-                    <Text className="text-stone-800 font-medium">Pregnancy-safe</Text>
-                    <Text className="text-stone-600 text-sm">Safe during pregnancy</Text>
+                    <Text className="text-black font-medium">Pregnancy-safe</Text>
+                    <Text className="text-black text-sm">Safe during pregnancy</Text>
                   </View>
                   <Switch
                     value={pregnancySafe}
@@ -326,7 +326,7 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
 
           {/* Notes */}
           <View className="mb-8">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Notes (Optional)
             </Text>
             <TextInput
@@ -336,7 +336,7 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
               placeholderTextColor="#a8a29e"
               multiline
               numberOfLines={4}
-              className="bg-white rounded-xl p-4 text-stone-800 border border-stone-300"
+              className="bg-white rounded-xl p-4 text-black border border-stone-300"
               textAlignVertical="top"
             />
           </View>
@@ -346,7 +346,7 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
             onPress={handleSave}
             className="bg-terracotta-400 rounded-xl px-8 py-4 w-full items-center active:bg-terracotta-500 mb-6"
           >
-            <Text className="text-white font-medium text-lg">
+            <Text className="text-black font-medium text-lg">
               {isEditing ? "Update Product" : "Add to Shelf"}
             </Text>
           </Pressable>

@@ -47,11 +47,11 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
       <View className={`bg-blush-50 rounded-2xl p-6 ${className}`}>
         <View className="flex-row items-center mb-4">
           <Ionicons name="flask-outline" size={24} color="#e07a5f" />
-          <Text className="text-xl font-semibold text-stone-800 ml-3">
+          <Text className="text-xl font-semibold text-black ml-3">
             Product Compatibility
           </Text>
         </View>
-        <Text className="text-stone-600">
+        <Text className="text-black">
           Add more products to analyze compatibility and interactions.
         </Text>
       </View>
@@ -63,7 +63,7 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
       <View className="flex-row items-center justify-between mb-6">
         <View className="flex-row items-center">
           <Ionicons name="flask-outline" size={24} color="#e07a5f" />
-          <Text className="text-xl font-semibold text-stone-800 ml-3">
+          <Text className="text-xl font-semibold text-black ml-3">
             Compatibility Analysis
           </Text>
         </View>
@@ -82,11 +82,11 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
             size={20} 
             color={compatibility.compatible ? "#10b981" : "#f59e0b"} 
           />
-          <Text className="font-semibold text-stone-800 ml-2">
+          <Text className="font-semibold text-black ml-2">
             {compatibility.compatible ? "Generally Compatible" : "Needs Attention"}
           </Text>
         </View>
-        <Text className="text-stone-600 text-sm">
+        <Text className="text-black text-sm">
           {compatibility.compatible 
             ? "Your products work well together with minor considerations."
             : "Some products may conflict. Review recommendations below."
@@ -97,7 +97,7 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
       {/* Interactions */}
       {compatibility.interactions.length > 0 && (
         <View className="mb-4">
-          <Text className="font-semibold text-stone-800 mb-3">Ingredient Interactions:</Text>
+          <Text className="font-semibold text-black mb-3">Ingredient Interactions:</Text>
           <ScrollView className="max-h-32">
             {compatibility.interactions.map((interaction, index) => (
               <View key={index} className="bg-white rounded-xl p-3 mb-2">
@@ -109,10 +109,10 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
                     style={{ marginTop: 2 }}
                   />
                   <View className="flex-1 ml-3">
-                    <Text className="font-medium text-stone-800 text-sm">
+                    <Text className="font-medium text-black text-sm">
                       {interaction.ingredient1.replace('_', ' ')} + {interaction.ingredient2.replace('_', ' ')}
                     </Text>
-                    <Text className="text-stone-600 text-xs mt-1">
+                    <Text className="text-black text-xs mt-1">
                       {interaction.reason}
                     </Text>
                   </View>
@@ -126,11 +126,11 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
       {/* Recommendations */}
       {compatibility.recommendations.length > 0 && (
         <View>
-          <Text className="font-semibold text-stone-800 mb-3">Recommendations:</Text>
+          <Text className="font-semibold text-black mb-3">Recommendations:</Text>
           {compatibility.recommendations.map((rec, index) => (
             <View key={index} className="flex-row items-start mb-2">
               <View className="w-1.5 h-1.5 bg-blush-400 rounded-full mt-2 mr-3" />
-              <Text className="text-stone-700 text-sm flex-1">
+              <Text className="text-black text-sm flex-1">
                 {rec}
               </Text>
             </View>

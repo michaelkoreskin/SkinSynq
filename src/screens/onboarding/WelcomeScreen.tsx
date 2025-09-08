@@ -19,20 +19,20 @@ export default function WelcomeScreen() {
             <DropletIcon size="md" color="pearl" className="mr-2" />
             <DropletIcon size="sm" color="blush" />
             </View>
-            <Text className="aura-title-large mb-3 text-white">
+            <Text className="aura-title-large mb-3 text-black">
               köre
             </Text>
-            <Text className="aura-subtitle-large text-center text-white/90">
+            <Text className="aura-subtitle-large text-center text-black/90">
               Hormone-synced skincare
             </Text>
           </View>
 
         {/* Welcome Message */}
         <View className="mb-12">
-          <Text className="aura-title text-center mb-6 text-white">
+          <Text className="aura-title text-center mb-6 text-black">
             Welcome to your cycle-aware skincare journey
           </Text>
-          <Text className="aura-subtitle text-center text-white/90">
+          <Text className="aura-subtitle text-center text-black/90">
             Köre helps you understand how your skin changes with your hormones, 
             so your skincare can change too. Get personalized routines that adapt 
             to your menstrual cycle.
@@ -43,31 +43,31 @@ export default function WelcomeScreen() {
         <View className="mb-12 w-full">
           <View className="flex-row items-center mb-5">
             <SparkleIcon size={12} color="#f472b6" className="mr-4" />
-            <Text className="aura-body font-semibold text-white">Track your cycle phases</Text>
+            <Text className="aura-body font-semibold text-black">Track your cycle phases</Text>
           </View>
           <View className="flex-row items-center mb-5">
             <SparkleIcon size={12} color="#f472b6" className="mr-4" />
-            <Text className="aura-body font-semibold text-white">Get phase-specific routines</Text>
+            <Text className="aura-body font-semibold text-black">Get phase-specific routines</Text>
           </View>
           <View className="flex-row items-center mb-5">
             <SparkleIcon size={12} color="#f472b6" className="mr-4" />
-            <Text className="aura-body font-semibold text-white">Log skin changes and moods</Text>
+            <Text className="aura-body font-semibold text-black">Log skin changes and moods</Text>
           </View>
           <View className="flex-row items-center">
             <SparkleIcon size={12} color="#f472b6" className="mr-4" />
-            <Text className="aura-body font-semibold text-white">Receive smart reminders</Text>
+            <Text className="aura-body font-semibold text-black">Receive smart reminders</Text>
           </View>
           <View className="flex-row items-center mb-5">
             <View className="w-3 h-3 bg-aura-400 rounded-full mr-4" />
-            <Text className="text-white font-semibold">Get phase-specific routines</Text>
+            <Text className="text-black font-semibold">Get phase-specific routines</Text>
           </View>
           <View className="flex-row items-center mb-5">
             <View className="w-3 h-3 bg-aura-400 rounded-full mr-4" />
-            <Text className="text-white font-semibold">Log skin changes and moods</Text>
+            <Text className="text-black font-semibold">Log skin changes and moods</Text>
           </View>
           <View className="flex-row items-center">
             <View className="w-3 h-3 bg-aura-400 rounded-full mr-4" />
-            <Text className="text-white font-semibold">Receive smart reminders</Text>
+            <Text className="text-black font-semibold">Receive smart reminders</Text>
           </View>
         </View>
 

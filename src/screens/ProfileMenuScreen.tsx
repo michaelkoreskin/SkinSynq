@@ -23,9 +23,9 @@ function MenuItem({ icon, title, subtitle, onPress, showChevron = true }: MenuIt
         <Ionicons name={icon} size={18} color="#78716c" />
       </View>
       <View className="flex-1">
-        <Text className="text-base font-medium text-stone-800">{title}</Text>
+        <Text className="text-base font-medium text-black">{title}</Text>
         {subtitle && (
-          <Text className="text-sm text-stone-500 mt-1">{subtitle}</Text>
+          <Text className="text-sm text-black mt-1">{subtitle}</Text>
         )}
       </View>
       {showChevron && (
@@ -43,7 +43,7 @@ interface SectionProps {
 function Section({ title, children }: SectionProps) {
   return (
     <View className="mb-6">
-      <Text className="text-sm font-semibold text-stone-500 uppercase tracking-wide px-6 mb-3">
+      <Text className="text-sm font-semibold text-black uppercase tracking-wide px-6 mb-3">
         {title}
       </Text>
       <View className="bg-white rounded-xl overflow-hidden shadow-sm">
@@ -67,7 +67,7 @@ export default function ProfileMenuScreen() {
       <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
         {/* Header */}
         <View className="flex-row items-center justify-between px-6 py-4">
-          <Text className="text-2xl font-semibold text-stone-800">Menu</Text>
+          <Text className="text-2xl font-semibold text-black">Menu</Text>
           <Pressable onPress={handleClose} className="p-2">
             <Ionicons name="close" size={24} color="#78716c" />
           </Pressable>
@@ -77,15 +77,15 @@ export default function ProfileMenuScreen() {
         <View className="px-6 py-6 bg-white mx-6 rounded-xl mb-6 shadow-sm">
           <View className="flex-row items-center">
             <View className="w-16 h-16 rounded-full bg-blush-100 items-center justify-center mr-4">
-              <Text className="text-2xl font-medium text-blush-600">
+              <Text className="text-2xl font-medium text-black">
                 {profile?.name ? profile.name.charAt(0).toUpperCase() : "U"}
               </Text>
             </View>
             <View className="flex-1">
-              <Text className="text-xl font-semibold text-stone-800">
+              <Text className="text-xl font-semibold text-black">
                 {profile?.name || "User"}
               </Text>
-              <Text className="text-sm text-stone-500 mt-1">
+              <Text className="text-sm text-black mt-1">
                 Cycle day {profile?.lastPeriodDate ? "tracking" : "not set"}
               </Text>
             </View>

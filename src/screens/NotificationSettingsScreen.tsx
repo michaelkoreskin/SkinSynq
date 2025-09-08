@@ -67,7 +67,7 @@ export default function NotificationSettingsScreen() {
             >
               <Ionicons name="arrow-back" size={24} color="#78716c" />
             </Pressable>
-            <Text className="text-3xl font-bold text-stone-800">
+            <Text className="text-3xl font-bold text-black">
               Notifications
             </Text>
           </View>
@@ -88,14 +88,14 @@ export default function NotificationSettingsScreen() {
                 onPress={handlePermissionRequest}
                 className="bg-amber-400 rounded-xl py-3 px-4 items-center"
               >
-                <Text className="text-white font-medium">Enable Notifications</Text>
+                <Text className="text-black font-medium">Enable Notifications</Text>
               </Pressable>
             </View>
           )}
 
           {/* Morning Routine */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-4">
+            <Text className="text-lg font-medium text-black mb-4">
               Morning Routine Reminder
             </Text>
             
@@ -103,8 +103,8 @@ export default function NotificationSettingsScreen() {
               <View className="p-4 border-b border-stone-200">
                 <View className="flex-row items-center justify-between">
                   <View className="flex-1">
-                    <Text className="text-stone-800 font-medium">Enable morning reminders</Text>
-                    <Text className="text-stone-600 text-sm">
+                    <Text className="text-black font-medium">Enable morning reminders</Text>
+                    <Text className="text-black text-sm">
                       Daily reminder for your AM skincare routine
                     </Text>
                   </View>
@@ -126,9 +126,9 @@ export default function NotificationSettingsScreen() {
                 >
                   <View className="flex-row items-center">
                     <Ionicons name="time" size={20} color="#78716c" />
-                    <Text className="text-stone-800 font-medium ml-3">Reminder time</Text>
+                    <Text className="text-black font-medium ml-3">Reminder time</Text>
                   </View>
-                  <Text className="text-terracotta-600 font-medium">
+                  <Text className="text-black font-medium">
                     {formatTime(morningTime)}
                   </Text>
                 </Pressable>
@@ -147,7 +147,7 @@ export default function NotificationSettingsScreen() {
 
           {/* Evening Routine */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-4">
+            <Text className="text-lg font-medium text-black mb-4">
               Evening Routine Reminder
             </Text>
             
@@ -155,8 +155,8 @@ export default function NotificationSettingsScreen() {
               <View className="p-4 border-b border-stone-200">
                 <View className="flex-row items-center justify-between">
                   <View className="flex-1">
-                    <Text className="text-stone-800 font-medium">Enable evening reminders</Text>
-                    <Text className="text-stone-600 text-sm">
+                    <Text className="text-black font-medium">Enable evening reminders</Text>
+                    <Text className="text-black text-sm">
                       Daily reminder for your PM skincare routine
                     </Text>
                   </View>
@@ -178,9 +178,9 @@ export default function NotificationSettingsScreen() {
                 >
                   <View className="flex-row items-center">
                     <Ionicons name="time" size={20} color="#78716c" />
-                    <Text className="text-stone-800 font-medium ml-3">Reminder time</Text>
+                    <Text className="text-black font-medium ml-3">Reminder time</Text>
                   </View>
-                  <Text className="text-terracotta-600 font-medium">
+                  <Text className="text-black font-medium">
                     {formatTime(eveningTime)}
                   </Text>
                 </Pressable>
@@ -199,15 +199,15 @@ export default function NotificationSettingsScreen() {
 
           {/* Phase Change Alerts */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-4">
+            <Text className="text-lg font-medium text-black mb-4">
               Phase Change Alerts
             </Text>
             
             <View className="bg-white rounded-2xl p-4 border border-stone-300">
               <View className="flex-row items-center justify-between">
                 <View className="flex-1">
-                  <Text className="text-stone-800 font-medium">Phase change notifications</Text>
-                  <Text className="text-stone-600 text-sm">
+                  <Text className="text-black font-medium">Phase change notifications</Text>
+                  <Text className="text-black text-sm">
                     Get notified when your cycle phase changes
                   </Text>
                 </View>
@@ -224,25 +224,25 @@ export default function NotificationSettingsScreen() {
 
           {/* Info Section */}
           <View className="bg-sand-50 rounded-2xl p-4">
-            <Text className="text-sand-800 font-medium mb-3">
+            <Text className="text-black font-medium mb-3">
               About Notifications
             </Text>
             <View className="space-y-2">
               <View className="flex-row items-start">
                 <View className="w-2 h-2 bg-terracotta-400 rounded-full mr-3 mt-2" />
-                <Text className="text-sand-700 text-sm flex-1">
+                <Text className="text-black text-sm flex-1">
                   Routine reminders help you stay consistent with your skincare
                 </Text>
               </View>
               <View className="flex-row items-start">
                 <View className="w-2 h-2 bg-terracotta-400 rounded-full mr-3 mt-2" />
-                <Text className="text-sand-700 text-sm flex-1">
+                <Text className="text-black text-sm flex-1">
                   Phase alerts notify you when to adjust your routine
                 </Text>
               </View>
               <View className="flex-row items-start">
                 <View className="w-2 h-2 bg-terracotta-400 rounded-full mr-3 mt-2" />
-                <Text className="text-sand-700 text-sm flex-1">
+                <Text className="text-black text-sm flex-1">
                   Tap notifications to go directly to your routine
                 </Text>
               </View>

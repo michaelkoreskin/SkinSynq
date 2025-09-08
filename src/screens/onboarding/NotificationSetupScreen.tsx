@@ -64,16 +64,16 @@ export default function NotificationSetupScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
+          <Text className="text-3xl font-light text-black mb-2">
             Set up notifications
           </Text>
-          <Text className="text-base text-stone-600 mb-8">
+          <Text className="text-base text-black mb-8">
             Get gentle reminders to stay consistent with your routine
           </Text>
 
           {/* Morning Routine Time */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Morning routine reminder
             </Text>
             <Pressable
@@ -85,11 +85,11 @@ export default function NotificationSetupScreen() {
                   <Ionicons name="sunny" size={18} color="#78716c" />
                 </View>
                 <View>
-                  <Text className="text-stone-800 font-medium">Morning</Text>
-                  <Text className="text-stone-600 text-sm">Daily reminder</Text>
+                  <Text className="text-black font-medium">Morning</Text>
+                  <Text className="text-black text-sm">Daily reminder</Text>
                 </View>
               </View>
-              <Text className="text-stone-800 font-medium text-lg">
+              <Text className="text-black font-medium text-lg">
                 {formatTime(morningTime)}
               </Text>
             </Pressable>
@@ -106,7 +106,7 @@ export default function NotificationSetupScreen() {
 
           {/* Evening Routine Time */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-black mb-3">
               Evening routine reminder
             </Text>
             <Pressable
@@ -118,11 +118,11 @@ export default function NotificationSetupScreen() {
                   <Ionicons name="moon" size={18} color="#78716c" />
                 </View>
                 <View>
-                  <Text className="text-stone-800 font-medium">Evening</Text>
-                  <Text className="text-stone-600 text-sm">Daily reminder</Text>
+                  <Text className="text-black font-medium">Evening</Text>
+                  <Text className="text-black text-sm">Daily reminder</Text>
                 </View>
               </View>
-              <Text className="text-stone-800 font-medium text-lg">
+              <Text className="text-black font-medium text-lg">
                 {formatTime(eveningTime)}
               </Text>
             </Pressable>
@@ -142,8 +142,8 @@ export default function NotificationSetupScreen() {
             <View className="bg-sand-50 rounded-2xl p-4">
               <View className="flex-row items-center justify-between">
                 <View className="flex-1">
-                  <Text className="text-stone-800 font-medium">Phase change alerts</Text>
-                  <Text className="text-stone-600 text-sm">
+                  <Text className="text-black font-medium">Phase change alerts</Text>
+                  <Text className="text-black text-sm">
                     Get notified when your cycle phase changes
                   </Text>
                 </View>
@@ -159,25 +159,25 @@ export default function NotificationSetupScreen() {
 
           {/* Benefits */}
           <View className="bg-sand-50 rounded-2xl p-4 mb-8">
-            <Text className="text-sand-800 font-medium mb-3">
+            <Text className="text-black font-medium mb-3">
               Why notifications help:
             </Text>
             <View className="space-y-2">
               <View className="flex-row items-center">
                 <View className="w-2 h-2 bg-terracotta-400 rounded-full mr-3" />
-                <Text className="text-sand-700 text-sm flex-1">
+                <Text className="text-black text-sm flex-1">
                   Build consistent skincare habits
                 </Text>
               </View>
               <View className="flex-row items-center">
                 <View className="w-2 h-2 bg-terracotta-400 rounded-full mr-3" />
-                <Text className="text-sand-700 text-sm flex-1">
+                <Text className="text-black text-sm flex-1">
                   Never miss your optimal routine timing
                 </Text>
               </View>
               <View className="flex-row items-center">
                 <View className="w-2 h-2 bg-terracotta-400 rounded-full mr-3" />
-                <Text className="text-sand-700 text-sm flex-1">
+                <Text className="text-black text-sm flex-1">
                   Stay in sync with your cycle changes
                 </Text>
               </View>
@@ -194,7 +194,7 @@ export default function NotificationSetupScreen() {
             onPress={handleContinue}
             className="bg-terracotta-400 rounded-xl px-8 py-4 w-full items-center active:bg-terracotta-500"
           >
-            <Text className="text-white font-medium text-lg">
+            <Text className="text-black font-medium text-lg">
               Continue
             </Text>
           </Pressable>
@@ -204,7 +204,7 @@ export default function NotificationSetupScreen() {
             onPress={() => navigation.navigate("CompleteProfile" as never)}
             className="py-4 items-center"
           >
-            <Text className="text-stone-600 font-medium">
+            <Text className="text-black font-medium">
               Skip notifications
             </Text>
           </Pressable>

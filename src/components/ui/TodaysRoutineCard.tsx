@@ -119,7 +119,7 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
 
   const renderRoutineColumn = (title: string, steps: ProductStep[]) => (
     <View className="flex-1">
-      <Text className="text-base font-medium text-stone-800 mb-4 text-center">
+      <Text className="text-base font-medium text-black mb-4 text-center">
         {title}
       </Text>
       <View className="space-y-4">
@@ -129,10 +129,10 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
               {getStepIcon(step)}
             </View>
             <View className="flex-1">
-              <Text className="text-sm font-medium text-stone-800">
+              <Text className="text-sm font-medium text-black">
                 {getStepName(step)}
               </Text>
-              <Text className="text-xs text-stone-600 leading-4">
+              <Text className="text-xs text-black leading-4">
                 {getProductText(step)}
               </Text>
             </View>
@@ -149,7 +149,7 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
 
   return (
     <View className={`bg-white rounded-2xl p-6 shadow-elevated ${className}`}>
-      <Text className="text-xl font-medium text-stone-800 mb-6">
+      <Text className="text-xl font-medium text-black mb-6">
         Today's Skincare Routine
       </Text>
       

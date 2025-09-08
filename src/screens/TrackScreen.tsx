@@ -106,7 +106,7 @@ export default function TrackScreen() {
                 {condition.emoji}
               </Text>
               <Text className={`text-sm font-medium text-center ${
-                isSelected ? "text-aura-600" : "text-mystic-700"
+                isSelected ? "text-black" : "text-black"
               }`}>
                 {condition.label}
               </Text>
@@ -185,7 +185,7 @@ export default function TrackScreen() {
                 ))}
               </View>
               <Text className={`font-semibold ${
-                isSelected ? "text-aura-600" : "text-mystic-700"
+                isSelected ? "text-black" : "text-black"
               }`}>
                 {flow.label}
               </Text>
@@ -209,13 +209,13 @@ export default function TrackScreen() {
         placeholderTextColor="#a8a29e"
         multiline
         numberOfLines={4}
-        className="bg-white rounded-2xl p-4 text-mystic-800 mb-4 border-2 border-mystic-200 text-base"
+        className="bg-white rounded-2xl p-4 text-black mb-4 border-2 border-mystic-200 text-base"
         textAlignVertical="top"
       />
       
       {todayEntry?.notes && (
         <View className="bg-white rounded-2xl p-4 mb-4 border-2 border-mystic-200">
-          <Text className="text-stone-700 leading-6">{todayEntry.notes}</Text>
+          <Text className="text-black leading-6">{todayEntry.notes}</Text>
         </View>
       )}
       
@@ -227,7 +227,7 @@ export default function TrackScreen() {
         }`}
       >
         <Text className={`font-semibold text-base ${
-          notes.trim() ? "text-white" : "text-mystic-500"
+          notes.trim() ? "text-white" : "text-black"
         }`}>
           Save Notes 💾
         </Text>
