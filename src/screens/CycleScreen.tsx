@@ -5,7 +5,20 @@ import { Ionicons } from "@expo/vector-icons";
 import { addMonths, subMonths, format } from "date-fns";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
-import { CycleCalendar, CycleDial, SkincareInsightsCard, AuraBackground } from "../components/ui";
+import { useTrackingStore } from "../state/trackingStore";
+import { useShelfStore } from "../state/shelfStore";
+import { 
+  CycleCalendar, 
+  CycleDial, 
+  AuraBackground,
+  SkinTrackingCard,
+  EnhancedSkincareInsights,
+  SkinAnalyticsCard,
+  PredictiveInsightsCard,
+  PhaseProductRecommendations,
+  SkinGoalsProgress,
+  HormonalEducationHub
+} from "../components/ui";
 
 import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculations";
 
@@ -17,6 +30,8 @@ export default function CycleScreen() {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [showWelcomeMessage, setShowWelcomeMessage] = useState(false);
   const profile = useUserStore((state) => state.profile);
+  const trackingEntries = useTrackingStore((state) => state.entries);
+  const shelfProducts = useShelfStore((state) => state.products);
 
   // Show welcome message for new users who just completed onboarding
   useEffect(() => {
@@ -84,10 +99,70 @@ export default function CycleScreen() {
           </View>
         )}
 
-        {/* Today's Skincare Insights */}
+        {/* Skin Tracking */}
         {cycleInfo && (
           <View className="px-6 mb-6">
-            <SkincareInsightsCard phase={cycleInfo.phase} />
+            <SkinTrackingCard phase={cycleInfo.phase} />
+          </View>
+        )}
+
+        {/* Enhanced Skincare Insights */}
+        {cycleInfo && (
+          <View className="px-6 mb-6">
+            <EnhancedSkincareInsights 
+              phase={cycleInfo.phase}
+              skinType={profile?.skinType}
+              skinGoals={profile?.skinGoals || []}
+            />
+          </View>
+        )}
+
+        {/* Skin Analytics */}
+        {cycleInfo && trackingEntries.length > 0 && (
+          <View className="px-6 mb-6">
+            <SkinAnalyticsCard 
+              entries={trackingEntries}
+              currentPhase={cycleInfo.phase}
+            />
+          </View>
+        )}
+
+        {/* Phase-Specific Product Recommendations */}
+        {cycleInfo && shelfProducts.length > 0 && (
+          <View className="px-6 mb-6">
+            <PhaseProductRecommendations 
+              phase={cycleInfo.phase}
+              userProducts={shelfProducts}
+            />
+          </View>
+        )}
+
+        {/* Skin Goals Progress */}
+        {cycleInfo && profile?.skinGoals && profile.skinGoals.length > 0 && (
+          <View className="px-6 mb-6">
+            <SkinGoalsProgress 
+              skinGoals={profile.skinGoals}
+              trackingEntries={trackingEntries}
+              currentPhase={cycleInfo.phase}
+            />
+          </View>
+        )}
+
+        {/* Hormonal Education Hub */}
+        {cycleInfo && (
+          <View className="px-6 mb-6">
+            <HormonalEducationHub phase={cycleInfo.phase} />
+          </View>
+        )}
+
+        {/* Predictive Insights */}
+        {cycleInfo && (
+          <View className="px-6 mb-6">
+            <PredictiveInsightsCard 
+              currentPhase={cycleInfo.phase}
+              daysUntilNextPhase={cycleInfo.daysUntilNextPhase}
+              nextPhase={cycleInfo.nextPhase}
+            />
           </View>
         )}
 
