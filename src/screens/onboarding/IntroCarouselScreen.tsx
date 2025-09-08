@@ -32,6 +32,10 @@ export default function IntroCarouselScreen() {
       id: 2,
       component: <ProblemScreen onNext={() => handleNext()} />
     },
+    {
+      id: 3,
+      component: <SolutionScreen onNext={() => handleNext()} />
+    },
     // Additional screens will be added here
   ];
 
@@ -215,6 +219,264 @@ function ProblemScreen({ onNext }: { onNext: () => void }) {
         </View>
       </SafeAreaView>
     </View>
+  );
+}
+
+// Screen 3: The Solution
+function SolutionScreen({ onNext }: { onNext: () => void }) {
+  return (
+    <View className="flex-1">
+      {/* Circular Gradient Background */}
+      <View className="absolute inset-0 items-center justify-center">
+        <View className="w-[120%] h-[120%] rounded-full overflow-hidden">
+          <LinearGradient
+            colors={["#e9d5ff", "#f3e8ff", "#fce7f3", "#fbcfe8"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={{ flex: 1 }}
+          />
+        </View>
+      </View>
+
+      <SafeAreaView className="flex-1">
+        <View className="flex-1 px-8 justify-between py-12">
+          {/* Header */}
+          <View className="items-center mt-8">
+            <Text className="aura-title text-center mb-6">
+              Skin, in Sync.
+            </Text>
+          </View>
+
+          {/* Center Visual - Cycle Wheel */}
+          <View className="flex-1 items-center justify-center">
+            <CycleWheel />
+          </View>
+
+          {/* Bottom Content */}
+          <View className="items-center">
+            <Text className="aura-subtitle text-center mb-12 leading-7 px-2">
+              Köre SkinSync learns your cycle, analyzes your skin, and builds phase-specific routines. So your skin gets exactly what it needs, when it needs it.
+            </Text>
+            
+            <Pressable
+              onPress={onNext}
+              className="bg-white/95 rounded-full px-8 py-4 shadow-lg min-w-[280px]"
+            >
+              <Text className="aura-subtitle text-center text-mystic-800">
+                Glow Smarter →
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+      </SafeAreaView>
+    </View>
+  );
+}
+
+// Animated 4-Phase Cycle Wheel Component
+function CycleWheel() {
+  const rotationAnimation = useSharedValue(0);
+  const centerPulseAnimation = useSharedValue(1);
+  const glowAnimations = {
+    menstrual: useSharedValue(0),
+    follicular: useSharedValue(0),
+    ovulatory: useSharedValue(0),
+    luteal: useSharedValue(0),
+  };
+
+  const phases = [
+    { 
+      name: 'menstrual', 
+      label: 'Menstrual', 
+      color: '#dc2626', 
+      icon: '🩸',
+      angle: 0 
+    },
+    { 
+      name: 'follicular', 
+      label: 'Follicular', 
+      color: '#16a34a', 
+      icon: '🌱',
+      angle: 90 
+    },
+    { 
+      name: 'ovulatory', 
+      label: 'Ovulatory', 
+      color: '#f59e0b', 
+      icon: '✨',
+      angle: 180 
+    },
+    { 
+      name: 'luteal', 
+      label: 'Luteal', 
+      color: '#7c3aed', 
+      icon: '🌙',
+      angle: 270 
+    },
+  ];
+
+  React.useEffect(() => {
+    // Gentle rotation animation
+    rotationAnimation.value = withRepeat(
+      withTiming(360, { duration: 20000 }),
+      -1,
+      false
+    );
+
+    // Sequential glow animation
+    const startGlowSequence = () => {
+      phases.forEach((phase, index) => {
+        const delay = index * 1000; // 1 second between each phase
+        setTimeout(() => {
+          glowAnimations[phase.name as keyof typeof glowAnimations].value = withRepeat(
+            withTiming(1, { duration: 800 }),
+            2, // Glow twice
+            true
+          );
+        }, delay);
+      });
+    };
+
+    // Start initial sequence after a delay
+    const timer = setTimeout(startGlowSequence, 1000);
+
+    // Repeat the sequence every 8 seconds
+    const interval = setInterval(startGlowSequence, 8000);
+
+    return () => {
+      clearTimeout(timer);
+      clearInterval(interval);
+    };
+  }, []);
+
+  const wheelRotationStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ rotate: `${rotationAnimation.value}deg` }],
+    };
+  });
+
+  return (
+    <View className="items-center justify-center">
+      {/* Outer Glow Ring */}
+      <View className="absolute w-72 h-72 rounded-full bg-white/20" />
+      
+      {/* Main Cycle Wheel */}
+      <Animated.View 
+        style={[wheelRotationStyle]}
+        className="w-64 h-64 rounded-full bg-white/30 items-center justify-center relative"
+      >
+        {/* Center Circle */}
+        <View className="w-24 h-24 rounded-full bg-white/90 items-center justify-center shadow-lg">
+          <Text className="aura-caption text-mystic-800 font-bold">CYCLE</Text>
+        </View>
+
+        {/* Phase Indicators */}
+        {phases.map((phase) => (
+          <PhaseIndicator
+            key={phase.name}
+            phase={phase}
+            glowAnimation={glowAnimations[phase.name as keyof typeof glowAnimations]}
+          />
+        ))}
+      </Animated.View>
+
+      {/* Phase Labels */}
+      <View className="absolute inset-0 items-center justify-center">
+        {phases.map((phase) => (
+          <PhaseLabel
+            key={`label-${phase.name}`}
+            phase={phase}
+            glowAnimation={glowAnimations[phase.name as keyof typeof glowAnimations]}
+          />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+// Individual Phase Indicator Component
+function PhaseIndicator({ phase, glowAnimation }: { phase: any; glowAnimation: any }) {
+  const glowStyle = useAnimatedStyle(() => {
+    const scale = interpolate(
+      glowAnimation.value,
+      [0, 1],
+      [1, 1.3],
+      "clamp"
+    );
+
+    const opacity = interpolate(
+      glowAnimation.value,
+      [0, 1],
+      [0.7, 1],
+      "clamp"
+    );
+
+    return {
+      transform: [{ scale }],
+      opacity,
+    };
+  });
+
+  const getPositionStyle = (angle: number) => {
+    const radius = 100; // Distance from center
+    const radian = (angle * Math.PI) / 180;
+    const x = Math.cos(radian) * radius;
+    const y = Math.sin(radian) * radius;
+
+    return {
+      position: 'absolute' as const,
+      left: x + 128 - 20, // Center offset
+      top: y + 128 - 20,  // Center offset
+    };
+  };
+
+  return (
+    <Animated.View
+      style={[getPositionStyle(phase.angle), glowStyle]}
+      className="w-10 h-10 rounded-full bg-white items-center justify-center shadow-md"
+    >
+      <Text style={{ fontSize: 20 }}>{phase.icon}</Text>
+    </Animated.View>
+  );
+}
+
+// Phase Label Component
+function PhaseLabel({ phase, glowAnimation }: { phase: any; glowAnimation: any }) {
+  const labelGlowStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      glowAnimation.value,
+      [0, 1],
+      [0.6, 1],
+      "clamp"
+    );
+
+    return {
+      opacity,
+    };
+  });
+
+  const getPositionStyle = (angle: number) => {
+    const radius = 140; // Distance from center for labels
+    const radian = (angle * Math.PI) / 180;
+    const x = Math.cos(radian) * radius;
+    const y = Math.sin(radian) * radius;
+
+    return {
+      position: 'absolute' as const,
+      left: x + 128 - 30, // Center offset for text
+      top: y + 128 - 10,  // Center offset for text
+    };
+  };
+
+  return (
+    <Animated.View
+      style={[getPositionStyle(phase.angle), labelGlowStyle]}
+      className="bg-white/90 rounded-full px-3 py-1 shadow-sm"
+    >
+      <Text className="aura-caption text-mystic-700 font-semibold">
+        {phase.label}
+      </Text>
+    </Animated.View>
   );
 }
 
