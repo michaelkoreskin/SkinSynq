@@ -241,15 +241,15 @@ export function CycleDial({ day, size = 420, showDescription = true }: CycleDial
           height: radius * 1.2
         }}
       >
-        <Text className="text-3xl font-semibold text-stone-800 mb-2 text-center">
+        <Text className="aura-heading mb-2 text-center">
           {phaseLabels[currentPhase]} Phase
         </Text>
-        <Text className="text-xl font-medium text-stone-700 mb-4 text-center">
+        <Text className="aura-subtitle-large mb-4 text-center">
           Day {day}
         </Text>
         
         {showDescription && (
-          <Text className="text-base text-stone-600 text-center leading-6">
+          <Text className="aura-body text-center leading-6">
             {phaseDescriptions[currentPhase]}
           </Text>
         )}

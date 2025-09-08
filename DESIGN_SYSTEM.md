@@ -1,25 +1,27 @@
-# Köre Design System
+# Köre App Design System - UPDATED
 
-A minimalist, clinical yet soothing design system for hormone-synced skincare.
+## 🎨 Uniform Design Principles
 
-## Design Principles
+The Köre app follows a consistent, clean, modern, feminine design system with elegant typography and a cohesive aura gradient theme.
 
-- **Minimalist**: Clean, uncluttered interfaces with purposeful elements
-- **Clinical**: Professional, trustworthy aesthetic inspired by health-tech
-- **Soothing**: Warm, approachable touches that feel calming and supportive
-- **Accessible**: High contrast, large tap targets, dynamic type support
+## 📝 Typography Hierarchy
 
-## Typography
+### Headers (Noto Serif Display)
+All headers use **Noto Serif Display** font for elegance and sophistication:
 
-### Font Family
-- **Primary**: Inter (web), SF Pro Display (iOS), system-ui (fallback)
-- **Usage**: All text elements use the same font family for consistency
+- `.aura-title-large` - 5xl, bold, for main brand/page titles
+- `.aura-title` - 4xl, bold, for primary section headers  
+- `.aura-heading` - 3xl, bold, for component headers
+- `.aura-title-small` - 2xl, bold, for subsection headers
 
-### Font Weights & Hierarchy
-- **Bold (700)**: Headers (h1-h3), primary actions, important labels
-- **Semibold (600)**: Subheaders (h4-h6), secondary actions, navigation
-- **Medium (500)**: Captions, small text, metadata
-- **Normal (400)**: Body text, descriptions, paragraphs
+### Body Text (Sans-Serif)
+All body text uses clean **system-ui, -apple-system, sans-serif** fonts:
+
+- `.aura-subtitle-large` - xl, medium, for important subtitles
+- `.aura-subtitle` - lg, medium, for regular subtitles
+- `.aura-body` - base, normal, for primary body text
+- `.aura-body-small` - sm, normal, for secondary text
+- `.aura-caption` - xs, medium, for captions and labels
 
 ### Font Scale
 ```

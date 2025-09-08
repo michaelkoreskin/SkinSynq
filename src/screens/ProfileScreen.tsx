@@ -46,7 +46,7 @@ export default function ProfileScreen() {
 
   const renderProfileSection = () => (
     <View className="bg-sand-50 rounded-2xl p-6 mb-6">
-      <Text className="text-xl font-medium text-stone-800 mb-4">
+      <Text className="aura-title-small mb-4">
         Your Profile
       </Text>
       
@@ -106,7 +106,7 @@ export default function ProfileScreen() {
 
   const renderNotificationSettings = () => (
     <View className="bg-sand-50 rounded-2xl p-6 mb-6">
-      <Text className="text-xl font-medium text-stone-800 mb-4">
+      <Text className="aura-title-small mb-4">
         Notifications
       </Text>
       
@@ -161,7 +161,7 @@ export default function ProfileScreen() {
 
   const renderDataSection = () => (
     <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-      <Text className="text-lg font-semibold text-pearl-800 mb-4">
+      <Text className="aura-subtitle mb-4">
         Data & Privacy
       </Text>
       
@@ -196,7 +196,7 @@ export default function ProfileScreen() {
 
   const renderAboutSection = () => (
     <View className="bg-white rounded-3xl p-6 mb-6 shadow-soft">
-      <Text className="text-lg font-semibold text-pearl-800 mb-4">
+      <Text className="aura-subtitle mb-4">
         About Köre
       </Text>
       

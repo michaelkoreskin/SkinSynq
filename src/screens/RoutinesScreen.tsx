@@ -34,7 +34,7 @@ export default function RoutinesScreen() {
         <View className="px-6 py-6">
           <View className="flex-row items-center justify-between mb-2">
             <View className="flex-1">
-              <Text className="text-3xl font-bold text-stone-800">
+              <Text className="aura-title">
                 Routines
               </Text>
             </View>
@@ -45,8 +45,8 @@ export default function RoutinesScreen() {
               <Ionicons name="reorder-two-outline" size={24} color="#78716c" />
             </Pressable>
           </View>
-          <Text className="text-base text-stone-600">
-            Phase-specific skincare routines
+          <Text className="aura-body">
+            Your personalized skincare routines for each cycle phase
           </Text>
         </View>
 
@@ -56,8 +56,8 @@ export default function RoutinesScreen() {
             <View className="bg-blush-50 rounded-2xl p-6 border border-blush-100">
               <View className="flex-row items-center mb-4">
                 <Ionicons name="analytics-outline" size={24} color="#e07a5f" />
-                <Text className="text-lg font-semibold text-stone-800 ml-3">
-                  Routine Analysis
+                <Text className="aura-subtitle ml-3">
+                  {PHASE_NAMES[cycleInfo.phase]} Phase
                 </Text>
               </View>
               
@@ -69,8 +69,8 @@ export default function RoutinesScreen() {
                 {/* Completion Stats */}
                 <View className="bg-white rounded-xl p-4">
                   <View className="flex-row justify-between items-center mb-2">
-                    <Text className="text-sm font-medium text-stone-700">This Week's Completion</Text>
-                    <Text className="text-sm font-semibold text-terracotta-600">85%</Text>
+                    <Text className="aura-body-small">This Week's Completion</Text>
+                    <Text className="aura-body-small font-semibold text-aura-600">85%</Text>
                   </View>
                   <View className="w-full bg-stone-200 rounded-full h-2">
                     <View className="bg-terracotta-400 h-2 rounded-full" style={{ width: '85%' }} />
@@ -80,8 +80,11 @@ export default function RoutinesScreen() {
 
               {/* Phase Recommendations */}
               <View className="bg-white rounded-xl p-4">
-                <Text className="text-sm font-semibold text-stone-800 mb-2">
-                  Phase Recommendations
+                <Text className="aura-body-small font-semibold mb-2">
+                  Routine Analytics
+                </Text>
+                <Text className="aura-body-small leading-5">
+                  Track your consistency and see how your skin responds to different phases.
                 </Text>
                 <Text className="text-sm text-stone-600 leading-5">
                   {cycleInfo.phase === "menstrual" 
@@ -111,14 +114,14 @@ export default function RoutinesScreen() {
         {/* Routines Display */}
         <View className="px-6 mb-8">
           <View className="bg-blush-50 rounded-2xl p-6">
-            <Text className="text-xl font-medium text-stone-800 mb-6">
-              Today's Skincare Routine
+            <Text className="aura-title-small mb-6">
+              Today's Routines
             </Text>
             
             <View className="flex-row">
               {/* Morning Column */}
               <View className="flex-1 pr-4">
-                <Text className="text-lg font-medium text-stone-800 mb-4">Morning</Text>
+                <Text className="aura-subtitle mb-4">Morning</Text>
                 {morningRoutine?.steps.map((step) => (
                   <Pressable 
                     key={step.id} 
@@ -139,12 +142,12 @@ export default function RoutinesScreen() {
                     />
                     <View className="ml-3 flex-1">
                       <Text className={`text-sm font-medium ${
-                        step.completed ? 'text-stone-500 line-through' : 'text-stone-800'
+                        step.completed ? 'text-mystic-500 line-through' : 'text-mystic-800'
                       }`}>
                         {step.product.brand}
                       </Text>
                       <Text className={`text-sm ${
-                        step.completed ? 'text-stone-400 line-through' : 'text-stone-600'
+                        step.completed ? 'text-mystic-400 line-through' : 'text-mystic-600'
                       }`}>
                         {step.product.name}
                       </Text>
@@ -155,7 +158,7 @@ export default function RoutinesScreen() {
               
               {/* Night Column */}
               <View className="flex-1 pl-4">
-                <Text className="text-lg font-medium text-stone-800 mb-4">Night</Text>
+                <Text className="aura-subtitle mb-4">Night</Text>
                 {eveningRoutine?.steps.map((step) => (
                   <Pressable 
                     key={step.id} 
@@ -176,12 +179,12 @@ export default function RoutinesScreen() {
                     />
                     <View className="ml-3 flex-1">
                       <Text className={`text-sm font-medium ${
-                        step.completed ? 'text-stone-500 line-through' : 'text-stone-800'
+                        step.completed ? 'text-mystic-500 line-through' : 'text-mystic-800'
                       }`}>
                         {step.product.brand}
                       </Text>
                       <Text className={`text-sm ${
-                        step.completed ? 'text-stone-400 line-through' : 'text-stone-600'
+                        step.completed ? 'text-mystic-400 line-through' : 'text-mystic-600'
                       }`}>
                         {step.product.name}
                       </Text>
@@ -194,8 +197,8 @@ export default function RoutinesScreen() {
             {/* Rationale */}
             {morningRoutine && (
               <View className="mt-6 pt-6 border-t border-stone-200">
-                <Text className="text-sm text-stone-600 leading-6">
-                  {morningRoutine.rationale}
+                <Text className="aura-body-small leading-6">
+                  Complete your routines to track your skin's response to each cycle phase.
                 </Text>
               </View>
             )}

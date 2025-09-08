@@ -126,7 +126,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
           <Pressable onPress={() => setSelectedCard(null)}>
             <Ionicons name="close" size={24} color="#757575" />
           </Pressable>
-          <Text className="text-lg font-semibold text-pearl-800">Learn</Text>
+          <Text className="aura-subtitle">Learn</Text>
           <Pressable>
             <Ionicons name="share" size={24} color="#757575" />
           </Pressable>
@@ -135,7 +135,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
         {selectedCard && (
           <ScrollView className="flex-1 px-6">
             <View className="py-6">
-              <Text className="text-2xl font-bold text-pearl-800 mb-4">
+              <Text className="aura-title-small mb-4">
                 {selectedCard.title}
               </Text>
               

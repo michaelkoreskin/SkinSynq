@@ -53,13 +53,13 @@ export default function GoalsScreen() {
     <SafeAreaView className="flex-1 bg-white">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
+          <Text className="aura-title mb-2">
             What are your skin goals?
           </Text>
-          <Text className="text-base text-stone-600 mb-2">
+          <Text className="aura-body mb-2">
             Pick up to 2 goals to personalize your routine
           </Text>
-          <Text className="text-sm text-stone-500 mb-8">
+          <Text className="aura-body-small mb-8">
             {selectedGoals.length}/2 selected
           </Text>
 

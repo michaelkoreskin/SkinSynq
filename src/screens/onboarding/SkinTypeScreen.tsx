@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { SkinType } from "../../types";
 import { useUserStore } from "../../state/userStore";
+import { AuraBackground } from "../../components/ui";
 
 const skinTypes: { id: SkinType; label: string; description: string }[] = [
   { id: "dry", label: "Dry", description: "Feels tight, flaky, or rough. Rarely gets oily." },
@@ -30,20 +31,21 @@ export default function SkinTypeScreen() {
       <View
         key={i}
         className={`w-2 h-2 rounded-full mx-1 ${
-          i <= 1 ? "bg-terracotta-400" : "bg-stone-300"
+          i <= 1 ? "bg-aura-400" : "bg-mystic-300"
         }`}
       />
     ));
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <AuraBackground variant="soft">
+      <SafeAreaView className="flex-1">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
+          <Text className="aura-title mb-2">
             What's your skin type?
           </Text>
-          <Text className="text-base text-stone-600 mb-8">
+          <Text className="aura-body mb-8">
             This helps us recommend the right products for you
           </Text>
 
@@ -58,7 +60,7 @@ export default function SkinTypeScreen() {
                   onPress={() => setSelectedType(type.id)}
                   className={`p-5 rounded-2xl border ${
                     isSelected
-                      ? "border-terracotta-400 bg-terracotta-50"
+                      ? "border-aura-400 bg-aura-50"
                       : "border-stone-300 bg-white"
                   }`}
                 >
@@ -66,14 +68,14 @@ export default function SkinTypeScreen() {
                     <View className="flex-1">
                       <Text
                         className={`text-lg font-medium ${
-                          isSelected ? "text-terracotta-600" : "text-stone-800"
+                          isSelected ? "text-aura-600" : "text-mystic-800"
                         }`}
                       >
                         {type.label}
                       </Text>
                       <Text
                         className={`text-sm mt-1 ${
-                          isSelected ? "text-terracotta-500" : "text-stone-600"
+                          isSelected ? "text-aura-500" : "text-mystic-600"
                         }`}
                       >
                         {type.description}
@@ -82,7 +84,7 @@ export default function SkinTypeScreen() {
                     <View
                       className={`w-6 h-6 rounded-full border-2 ${
                         isSelected
-                          ? "border-terracotta-400 bg-terracotta-400"
+                          ? "border-aura-400 bg-aura-400"
                           : "border-stone-400"
                       } items-center justify-center`}
                     >
@@ -119,13 +121,13 @@ export default function SkinTypeScreen() {
             disabled={!selectedType}
             className={`rounded-xl px-8 py-4 w-full items-center ${
               selectedType
-                ? "bg-terracotta-400 active:bg-terracotta-500"
-                : "bg-stone-300"
+                ? "bg-aura-400 active:bg-aura-500"
+                : "bg-mystic-300"
             }`}
           >
             <Text
               className={`font-medium text-lg ${
-                selectedType ? "text-white" : "text-stone-500"
+                selectedType ? "text-white" : "text-mystic-500"
               }`}
             >
               Continue
@@ -134,5 +136,6 @@ export default function SkinTypeScreen() {
         </View>
       </ScrollView>
     </SafeAreaView>
+    </AuraBackground>
   );
 }

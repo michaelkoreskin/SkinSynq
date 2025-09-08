@@ -6,6 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { useShelfStore } from "../state/shelfStore";
 import { ProductStep, ActiveIngredient, ShelfProduct } from "../types";
+import { AuraBackground } from "../components/ui";
 
 const PRODUCT_STEPS: { id: ProductStep; label: string; icon: string }[] = [
   { id: "cleanser", label: "Cleanser", icon: "water" },
@@ -117,7 +118,8 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <AuraBackground variant="soft">
+      <SafeAreaView className="flex-1">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
           <View className="flex-row items-center mb-6">
@@ -128,12 +130,12 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
               <Ionicons name="arrow-back" size={24} color="#78716c" />
             </Pressable>
             <View className="flex-1">
-              <Text className="text-3xl font-bold text-stone-800">
+              <Text className="aura-title">
                 {isEditing ? "Edit Product" : "Add Product"}
               </Text>
             </View>
           </View>
-          <Text className="text-base text-stone-600 mb-8">
+          <Text className="aura-body mb-8">
             {isEditing ? "Update your product details" : "Add a new product to your shelf"}
           </Text>
 
@@ -351,5 +353,6 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
         </View>
       </ScrollView>
     </SafeAreaView>
+    </AuraBackground>
   );
 }
