@@ -40,6 +40,10 @@ export default function IntroCarouselScreen() {
       id: 4,
       component: <TransformationScreen onNext={() => handleNext()} />
     },
+    {
+      id: 5,
+      component: <TrustScreen onNext={() => handleNext()} />
+    },
     // Additional screens will be added here
   ];
 
@@ -838,6 +842,269 @@ function ChecklistItem({ item }: { item: any }) {
             <Text className="text-white font-bold text-lg">✓</Text>
           </View>
         </Animated.View>
+      </View>
+    </Animated.View>
+  );
+}
+
+// Screen 5: Trust & Credibility
+function TrustScreen({ onNext }: { onNext: () => void }) {
+  return (
+    <View className="flex-1">
+      {/* Clean gradient background */}
+      <LinearGradient
+        colors={["#f8fafc", "#e2e8f0", "#cbd5e1", "#94a3b8"]}
+        locations={[0, 0.4, 0.7, 1]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={{ flex: 1 }}
+      />
+
+      <SafeAreaView className="flex-1">
+        <View className="flex-1 px-8 justify-between py-12">
+          {/* Header */}
+          <View className="items-center mt-8">
+            <Text className="aura-title text-center mb-6 text-slate-900">
+              Built for You. Backed by Science.
+            </Text>
+          </View>
+
+          {/* Center Visual - Science & AI Visualization */}
+          <View className="flex-1 items-center justify-center">
+            <ScienceVisualization />
+          </View>
+
+          {/* Bottom Content */}
+          <View className="items-center">
+            <Text className="aura-subtitle text-center mb-12 leading-7 px-2 text-slate-700">
+              Köre SkinSync combines medical research and AI personalization to make your skin journey smarter, easier, and more effective.
+            </Text>
+            
+            <Pressable
+              onPress={onNext}
+              className="bg-slate-900 rounded-full px-8 py-4 shadow-lg min-w-[280px]"
+            >
+              <Text className="aura-subtitle text-center text-white">
+                Start with Köre →
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+      </SafeAreaView>
+    </View>
+  );
+}
+
+// Science & AI Visualization Component
+function ScienceVisualization() {
+  const pulseAnimation = useSharedValue(0);
+  const orbitAnimation = useSharedValue(0);
+  
+  const trustElements = [
+    { icon: "🔬", label: "Medical Research", angle: 0, color: "#3b82f6" },
+    { icon: "🤖", label: "AI Personalization", angle: 120, color: "#8b5cf6" },
+    { icon: "📊", label: "Data Science", angle: 240, color: "#06b6d4" }
+  ];
+
+  React.useEffect(() => {
+    // Continuous pulse animation for center
+    pulseAnimation.value = withRepeat(
+      withTiming(1, { duration: 2000 }),
+      -1,
+      true
+    );
+
+    // Slow orbit animation
+    orbitAnimation.value = withRepeat(
+      withTiming(360, { duration: 15000 }),
+      -1,
+      false
+    );
+  }, []);
+
+  const pulseStyle = useAnimatedStyle(() => {
+    const scale = interpolate(
+      pulseAnimation.value,
+      [0, 1],
+      [1, 1.1],
+      "clamp"
+    );
+
+    return {
+      transform: [{ scale }],
+    };
+  });
+
+  const orbitStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ rotate: `${orbitAnimation.value}deg` }],
+    };
+  });
+
+  return (
+    <View className="items-center justify-center">
+      {/* Central Trust Badge */}
+      <Animated.View style={[pulseStyle]} className="items-center justify-center z-10">
+        <LinearGradient
+          colors={["#ffffff", "#f1f5f9", "#e2e8f0"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={{ width: 120, height: 120, borderRadius: 60 }}
+          className="items-center justify-center shadow-2xl border-2 border-slate-200"
+        >
+          <Text className="text-slate-800 text-lg font-bold">KÖRE</Text>
+          <Text className="text-slate-600 text-xs">SCIENCE</Text>
+        </LinearGradient>
+      </Animated.View>
+
+      {/* Orbiting Trust Elements */}
+      <Animated.View 
+        style={[orbitStyle]}
+        className="absolute w-80 h-80 items-center justify-center"
+      >
+        {trustElements.map((element, index) => (
+          <TrustElement
+            key={index}
+            element={element}
+            index={index}
+          />
+        ))}
+      </Animated.View>
+
+      {/* Connecting Lines */}
+      <View className="absolute inset-0 items-center justify-center">
+        <ConnectionLines />
+      </View>
+    </View>
+  );
+}
+
+// Individual Trust Element Component
+function TrustElement({ element, index }: { element: any; index: number }) {
+  const elementAnimation = useSharedValue(0);
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      elementAnimation.value = withRepeat(
+        withTiming(1, { duration: 1500 }),
+        -1,
+        true
+      );
+    }, index * 500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const elementStyle = useAnimatedStyle(() => {
+    const scale = interpolate(
+      elementAnimation.value,
+      [0, 1],
+      [1, 1.1],
+      "clamp"
+    );
+
+    const opacity = interpolate(
+      elementAnimation.value,
+      [0, 1],
+      [0.8, 1],
+      "clamp"
+    );
+
+    return {
+      transform: [{ scale }],
+      opacity,
+    };
+  });
+
+  const getPositionStyle = (angle: number) => {
+    const radius = 140;
+    const radian = (angle * Math.PI) / 180;
+    const x = Math.cos(radian) * radius;
+    const y = Math.sin(radian) * radius;
+
+    return {
+      position: 'absolute' as const,
+      left: x + 160 - 40,
+      top: y + 160 - 40,
+    };
+  };
+
+  return (
+    <Animated.View
+      style={[getPositionStyle(element.angle), elementStyle]}
+      className="items-center"
+    >
+      <View 
+        className="w-16 h-16 rounded-full items-center justify-center mb-2 shadow-lg bg-white border-2"
+        style={{ borderColor: element.color }}
+      >
+        <Text style={{ fontSize: 24 }}>{element.icon}</Text>
+      </View>
+      <View className="bg-white/95 rounded-full px-3 py-1 shadow-sm border border-slate-200">
+        <Text className="aura-caption text-slate-700 font-semibold text-center">
+          {element.label}
+        </Text>
+      </View>
+    </Animated.View>
+  );
+}
+
+// Connection Lines Component
+function ConnectionLines() {
+  const lineAnimation = useSharedValue(0);
+
+  React.useEffect(() => {
+    lineAnimation.value = withRepeat(
+      withTiming(1, { duration: 3000 }),
+      -1,
+      true
+    );
+  }, []);
+
+  const lineStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      lineAnimation.value,
+      [0, 0.5, 1],
+      [0.2, 0.6, 0.2],
+      "clamp"
+    );
+
+    return {
+      opacity,
+    };
+  });
+
+  return (
+    <Animated.View style={[lineStyle]} className="absolute inset-0">
+      {/* Connecting lines between center and elements */}
+      <View className="absolute inset-0 items-center justify-center">
+        {/* Line 1 - to top right */}
+        <View 
+          className="absolute w-32 h-0.5 bg-slate-300"
+          style={{
+            transform: [{ rotate: '30deg' }],
+            top: '35%',
+            right: '25%',
+          }}
+        />
+        {/* Line 2 - to bottom */}
+        <View 
+          className="absolute w-32 h-0.5 bg-slate-300"
+          style={{
+            transform: [{ rotate: '90deg' }],
+            bottom: '25%',
+            left: '42%',
+          }}
+        />
+        {/* Line 3 - to top left */}
+        <View 
+          className="absolute w-32 h-0.5 bg-slate-300"
+          style={{
+            transform: [{ rotate: '150deg' }],
+            top: '35%',
+            left: '25%',
+          }}
+        />
       </View>
     </Animated.View>
   );
