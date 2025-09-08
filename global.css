@@ -2,74 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Clean, modern, feminine interface with elegant typography */
+/* 
+  Clean, modern, feminine interface with elegant typography
+  
+  NOTE: This CSS has been optimized for React Native compatibility:
+  - Removed backdrop-blur-sm (not supported in React Native)
+  - Replaced complex box-shadow with Tailwind shadow utilities
+  - Simplified font-family declarations to avoid parsing issues
+  - All properties are now React Native compatible
+*/
 @layer base {
   * {
-    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-family: system-ui, -apple-system, sans-serif;
   }
 }
 
 @layer components {
   /* Typography Hierarchy - Big bold titles → medium subtitles → small explanatory text */
   
-  /* Large, bold headings with Noto Serif Display */
+  /* Large, bold headings with serif fonts */
   .aura-title {
-    @apply text-4xl font-bold text-mystic-800 leading-tight;
-    font-family: 'Noto Serif Display', Georgia, serif;
+    @apply text-4xl font-bold text-mystic-800 leading-tight font-serif;
   }
   
   .aura-title-large {
-    @apply text-5xl font-bold text-mystic-800 leading-tight;
-    font-family: 'Noto Serif Display', Georgia, serif;
+    @apply text-5xl font-bold text-mystic-800 leading-tight font-serif;
   }
   
   .aura-title-small {
-    @apply text-2xl font-bold text-mystic-800 leading-tight;
-    font-family: 'Noto Serif Display', Georgia, serif;
+    @apply text-2xl font-bold text-mystic-800 leading-tight font-serif;
   }
   
   /* Medium subtitles with clean sans-serif */
   .aura-subtitle {
-    @apply text-lg font-medium text-mystic-600 leading-relaxed;
-    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    @apply text-lg font-medium text-mystic-600 leading-relaxed font-sans;
   }
   
   .aura-subtitle-large {
-    @apply text-xl font-medium text-mystic-600 leading-relaxed;
-    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    @apply text-xl font-medium text-mystic-600 leading-relaxed font-sans;
   }
   
   /* Small explanatory text */
   .aura-body {
-    @apply text-base font-normal text-mystic-700 leading-relaxed;
-    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    @apply text-base font-normal text-mystic-700 leading-relaxed font-sans;
   }
   
   .aura-body-small {
-    @apply text-sm font-normal text-mystic-600 leading-relaxed;
-    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    @apply text-sm font-normal text-mystic-600 leading-relaxed font-sans;
   }
   
   /* Rounded cards with subtle shadows */
   .aura-card {
-    @apply bg-white/85 backdrop-blur-sm rounded-3xl p-6;
-    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.08), 0 1px 4px rgba(168, 85, 247, 0.04);
+    @apply bg-white/90 rounded-3xl p-6 shadow-lg;
   }
   
   .aura-card-soft {
-    @apply bg-white/90 backdrop-blur-sm rounded-2xl p-4;
-    box-shadow: 0 2px 12px rgba(168, 85, 247, 0.06), 0 1px 3px rgba(168, 85, 247, 0.03);
+    @apply bg-white/95 rounded-2xl p-4 shadow-md;
   }
   
   /* Clean, modern buttons */
   .aura-button {
-    @apply bg-aura-400 text-white font-semibold py-4 px-8 rounded-2xl;
-    box-shadow: 0 4px 16px rgba(244, 114, 182, 0.2), 0 2px 4px rgba(244, 114, 182, 0.1);
+    @apply bg-aura-400 text-white font-semibold py-4 px-8 rounded-2xl shadow-lg;
   }
   
   .aura-button-secondary {
-    @apply bg-white/95 text-mystic-700 font-semibold py-4 px-8 rounded-2xl border border-mystic-200;
-    box-shadow: 0 2px 8px rgba(168, 85, 247, 0.06);
+    @apply bg-white/95 text-mystic-700 font-semibold py-4 px-8 rounded-2xl border border-mystic-200 shadow-md;
   }
   
   /* Minimal visual cues */

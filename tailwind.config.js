@@ -11,11 +11,11 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        'sans': ['SF Pro Display', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
-        'display': ['Noto Serif Display', 'Georgia', 'serif'],
-        'serif': ['Noto Serif Display', 'Georgia', 'serif'],
-        'wordmark': ['Noto Serif Display', 'Georgia', 'serif'],
-        'heading': ['Noto Serif Display', 'Georgia', 'serif'],
+        'sans': ['system-ui', '-apple-system', 'sans-serif'],
+        'serif': ['Georgia', 'serif'],
+        'display': ['Georgia', 'serif'],
+        'wordmark': ['Georgia', 'serif'],
+        'heading': ['Georgia', 'serif'],
       },
       colors: {
         ivory: "#F2EFDE",
@@ -192,17 +192,16 @@ module.exports = {
         '5xl': '32px',
       },
       backgroundImage: {
-        "sand-gradient": "linear-gradient(135deg, #f5f1eb 0%, #fafaf9 100%)",
-        "terracotta-soft": "linear-gradient(135deg, #fef7f3 0%, #fafaf9 100%)",
-        "phase-menstrual": "linear-gradient(135deg, #fef7f3 0%, #e07a5f 100%)",
-        "phase-follicular": "linear-gradient(135deg, #f9f7f4 0%, #d4c4b0 100%)",
-        "phase-ovulatory": "linear-gradient(135deg, #fef7f3 0%, #f2cc8f 100%)",
-        "phase-luteal": "linear-gradient(135deg, #f5f5f4 0%, #a8a29e 100%)",
-        // Aura gradients inspired by the image
-        "aura-main": "linear-gradient(135deg, #fce7f3 0%, #e9d5ff 50%, #d8b4fe 100%)",
-        "aura-soft": "linear-gradient(135deg, #fdf2f8 0%, #faf5ff 100%)",
-        "aura-vibrant": "linear-gradient(135deg, #f9a8d4 0%, #c084fc 50%, #a855f7 100%)",
-        "aura-subtle": "linear-gradient(135deg, #fbcfe8 0%, #e9d5ff 100%)",
+        "sand-gradient": "linear-gradient(135deg, #f5f1eb, #fafaf9)",
+        "terracotta-soft": "linear-gradient(135deg, #fef7f3, #fafaf9)",
+        "phase-menstrual": "linear-gradient(135deg, #fef7f3, #e07a5f)",
+        "phase-follicular": "linear-gradient(135deg, #f9f7f4, #d4c4b0)",
+        "phase-ovulatory": "linear-gradient(135deg, #fef7f3, #f2cc8f)",
+        "phase-luteal": "linear-gradient(135deg, #f5f5f4, #a8a29e)",
+        "aura-main": "linear-gradient(135deg, #fce7f3, #e9d5ff, #d8b4fe)",
+        "aura-soft": "linear-gradient(135deg, #fdf2f8, #faf5ff)",
+        "aura-vibrant": "linear-gradient(135deg, #f9a8d4, #c084fc, #a855f7)",
+        "aura-subtle": "linear-gradient(135deg, #fbcfe8, #e9d5ff)",
       },
       boxShadow: {
         'card': '0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04)',
