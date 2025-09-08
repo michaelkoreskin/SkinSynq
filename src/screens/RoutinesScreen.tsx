@@ -100,65 +100,8 @@ export default function RoutinesScreen() {
             </View>
           </View>
         )}
-        
-        {/* Enhanced Routine Analytics */}
-        <View className="px-6 mb-8">
-          <RoutineAnalyticsCard 
-            products={useShelfStore.getState().products || []}
-            skinConcerns={profile?.skinConcerns || []}
-            skinType={profile?.skinType || "normal"}
-            className="mb-6"
-          />
-        </View>
 
-        {/* Phase Kit Builder */}
-        {cycleInfo && (
-          <View className="px-6 mb-8">
-            <View className="flex-row items-center justify-between mb-4">
-              <Text className="text-xl font-bold text-black">
-                Your {cycleInfo.phase.charAt(0).toUpperCase() + cycleInfo.phase.slice(1)} Phase Kit
-              </Text>
-              <Pressable
-                onPress={() => (navigation as any).navigate("Products")}
-                className="bg-aura-500 rounded-lg px-4 py-2"
-              >
-                <Text className="text-white font-medium text-sm">
-                  Shop Products
-                </Text>
-              </Pressable>
-            </View>
-            <PhaseKitBuilder 
-              phase={cycleInfo.phase}
-              onProductSelect={(productId) => {
-                console.log("Selected product:", productId);
-                (navigation as any).navigate("Products");
-              }}
-            />
-          </View>
-        )}
-
-        {/* Product Compatibility Analysis */}
-        <View className="px-6 mb-8">
-          <View className="flex-row items-center justify-between mb-4">
-            <Text className="text-xl font-bold text-black">
-              Product Analysis
-            </Text>
-            <Pressable
-              onPress={() => (navigation as any).navigate("Products")}
-              className="bg-terracotta-400 rounded-lg px-4 py-2"
-            >
-              <Text className="text-black font-medium text-sm">
-                Manage Products
-              </Text>
-            </Pressable>
-          </View>
-          <ProductCompatibilityCard 
-            products={useShelfStore.getState().products || []}
-            className="mb-6"
-          />
-        </View>
-
-        {/* Routines Display */}
+        {/* Today's Routines - Moved Up */}
         <View className="px-6 mb-8">
           <View className="bg-blush-50 rounded-2xl p-6">
             <Text className="aura-title-small mb-6">
@@ -251,6 +194,63 @@ export default function RoutinesScreen() {
             )}
           </View>
         </View>
+
+        {/* Product Analysis - Moved Up */}
+        <View className="px-6 mb-8">
+          <View className="flex-row items-center justify-between mb-4">
+            <Text className="text-xl font-bold text-black">
+              Product Analysis
+            </Text>
+            <Pressable
+              onPress={() => (navigation as any).navigate("Products")}
+              className="bg-terracotta-400 rounded-lg px-4 py-2"
+            >
+              <Text className="text-black font-medium text-sm">
+                Manage Products
+              </Text>
+            </Pressable>
+          </View>
+          <ProductCompatibilityCard 
+            products={useShelfStore.getState().products || []}
+            className="mb-6"
+          />
+        </View>
+        
+        {/* Enhanced Routine Analytics */}
+        <View className="px-6 mb-8">
+          <RoutineAnalyticsCard 
+            products={useShelfStore.getState().products || []}
+            skinConcerns={profile?.skinConcerns || []}
+            skinType={profile?.skinType || "normal"}
+            className="mb-6"
+          />
+        </View>
+
+        {/* Phase Kit Builder */}
+        {cycleInfo && (
+          <View className="px-6 mb-8">
+            <View className="flex-row items-center justify-between mb-4">
+              <Text className="text-xl font-bold text-black">
+                Your {cycleInfo.phase.charAt(0).toUpperCase() + cycleInfo.phase.slice(1)} Phase Kit
+              </Text>
+              <Pressable
+                onPress={() => (navigation as any).navigate("Products")}
+                className="bg-aura-500 rounded-lg px-4 py-2"
+              >
+                <Text className="text-white font-medium text-sm">
+                  Shop Products
+                </Text>
+              </Pressable>
+            </View>
+            <PhaseKitBuilder 
+              phase={cycleInfo.phase}
+              onProductSelect={(productId) => {
+                console.log("Selected product:", productId);
+                (navigation as any).navigate("Products");
+              }}
+            />
+          </View>
+        )}
 
         {/* Reset Progress Button */}
         <View className="px-6 mb-8">
