@@ -2,6 +2,7 @@ import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 // Import onboarding screens
+import IntroCarouselScreen from "../screens/onboarding/IntroCarouselScreen";
 import WelcomeScreen from "../screens/onboarding/WelcomeScreen";
 import GoalsScreen from "../screens/onboarding/GoalsScreen";
 import SkinTypeScreen from "../screens/onboarding/SkinTypeScreen";
@@ -27,6 +28,7 @@ export default function OnboardingNavigator() {
         gestureEnabled: false,
       }}
     >
+      <Stack.Screen name="IntroCarousel" component={IntroCarouselScreen} />
       <Stack.Screen name="Welcome" component={WelcomeScreen} />
       <Stack.Screen name="Goals" component={GoalsScreen} />
       <Stack.Screen name="SkinType" component={SkinTypeScreen} />

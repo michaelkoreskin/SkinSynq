@@ -61,8 +61,8 @@ function MainTabNavigator() {
 
           return <Ionicons name={iconName} size={size} color={color} />;
         },
-        tabBarActiveTintColor: "#e07a5f", // terracotta-400
-        tabBarInactiveTintColor: "#a8a29e", // stone-400
+        tabBarActiveTintColor: "#f472b6", // aura-400
+        tabBarInactiveTintColor: "#a8a29e", // mystic-400
         tabBarStyle: {
           backgroundColor: "#FFFFFF", // white background
           borderTopColor: "#e7e5e4", // stone-200
