@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { addMonths, subMonths, format } from "date-fns";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
-import { CycleCalendar, PhaseKitBuilder, CycleDial, SkincareInsightsCard, PhaseProductsCarousel, AuraBackground } from "../components/ui";
+import { CycleCalendar, CycleDial, SkincareInsightsCard, AuraBackground } from "../components/ui";
 
 import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculations";
 
@@ -91,27 +91,19 @@ export default function CycleScreen() {
           </View>
         )}
 
-        {/* Phase Products Carousel */}
-        {cycleInfo && (
-          <PhaseProductsCarousel 
-            phase={cycleInfo.phase}
-            className="mb-6"
-          />
-        )}
-
         {/* Welcome Message */}
         {showWelcomeMessage && (
-          <View className="bg-terracotta-50 border border-terracotta-200 rounded-2xl p-4 mb-6">
+          <View className="bg-terracotta-50 border border-terracotta-200 rounded-2xl p-4 mb-6 mx-6">
             <View className="flex-row items-center mb-2">
               <View className="w-8 h-8 bg-terracotta-400 rounded-full items-center justify-center mr-3">
                 <Ionicons name="checkmark" size={16} color="white" />
               </View>
               <Text className="text-black font-medium text-lg">
-                Your phase kit is ready! 🎉
+                Welcome to köre! 🎉
               </Text>
             </View>
             <Text className="text-black text-sm leading-5">
-              Welcome to your personalized cycle tracking. Your skincare routine will now adapt to your hormonal phases.
+              Your personalized cycle tracking is ready. Track your phases and understand your hormonal patterns.
             </Text>
           </View>
         )}
@@ -167,18 +159,7 @@ export default function CycleScreen() {
           </View>
         )}
 
-        {/* Phase Kit Builder */}
-        {cycleInfo && (
-          <View className="mb-6">
-            <PhaseKitBuilder 
-              phase={cycleInfo.phase}
-              onProductSelect={(productId) => {
-                console.log("Selected product:", productId);
-                // TODO: Navigate to product details or add to shelf
-              }}
-            />
-          </View>
-        )}
+
 
         {/* Cycle Insights */}
         <View className="bg-sand-50 rounded-2xl p-6 mb-6">
