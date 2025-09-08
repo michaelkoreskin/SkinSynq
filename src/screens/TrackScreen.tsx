@@ -85,7 +85,7 @@ export default function TrackScreen() {
 
   const renderSkinConditionSelector = () => (
     <View className="aura-card mb-8">
-      <Text className="text-xl font-semibold text-stone-800 mb-6">
+      <Text className="aura-title-small mb-6">
         How's your skin today? 🌟
       </Text>
       
@@ -106,7 +106,7 @@ export default function TrackScreen() {
                 {condition.emoji}
               </Text>
               <Text className={`text-sm font-medium text-center ${
-                isSelected ? "text-blush-600" : "text-stone-700"
+                isSelected ? "text-aura-600" : "text-mystic-700"
               }`}>
                 {condition.label}
               </Text>
@@ -119,7 +119,7 @@ export default function TrackScreen() {
 
   const renderMoodSelector = () => (
     <View className="aura-card mb-8">
-      <Text className="text-xl font-semibold text-stone-800 mb-6">
+      <Text className="aura-title-small mb-6">
         How are you feeling? 💭
       </Text>
       
@@ -146,7 +146,7 @@ export default function TrackScreen() {
       
       <View className="flex-row justify-between mt-3 px-2">
         {moodLevels.map((mood) => (
-          <Text key={mood.level} className="text-xs text-stone-600 text-center w-16 font-medium">
+          <Text key={mood.level} className="aura-caption text-center w-16">
             {mood.label}
           </Text>
         ))}
@@ -156,7 +156,7 @@ export default function TrackScreen() {
 
   const renderFlowSelector = () => (
     <View className="aura-card mb-8">
-      <Text className="text-xl font-semibold text-stone-800 mb-6">
+      <Text className="aura-title-small mb-6">
         Period flow today? 🩸
       </Text>
       
@@ -185,7 +185,7 @@ export default function TrackScreen() {
                 ))}
               </View>
               <Text className={`font-semibold ${
-                isSelected ? "text-blush-600" : "text-stone-700"
+                isSelected ? "text-aura-600" : "text-mystic-700"
               }`}>
                 {flow.label}
               </Text>
@@ -198,7 +198,7 @@ export default function TrackScreen() {
 
   const renderNotesSection = () => (
     <View className="aura-card mb-8">
-      <Text className="text-xl font-semibold text-stone-800 mb-6">
+      <Text className="aura-title-small mb-6">
         Notes & Observations 📝
       </Text>
       
@@ -227,7 +227,7 @@ export default function TrackScreen() {
         }`}
       >
         <Text className={`font-semibold text-base ${
-          notes.trim() ? "text-white" : "text-stone-500"
+          notes.trim() ? "text-white" : "text-mystic-500"
         }`}>
           Save Notes 💾
         </Text>
@@ -258,7 +258,7 @@ export default function TrackScreen() {
                 <Ionicons name="reorder-two-outline" size={24} color="#7c3aed" />
               </Pressable>
           </View>
-          <Text className="text-base text-stone-600">
+          <Text className="aura-body">
             {format(new Date(), "EEEE, MMMM d")}
           </Text>
         </View>

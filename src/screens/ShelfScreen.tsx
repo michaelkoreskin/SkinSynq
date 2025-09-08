@@ -93,7 +93,7 @@ export default function ShelfScreen() {
         {/* Product Info */}
         <View className="flex-1">
           <View className="flex-row items-center justify-between mb-1">
-            <Text className="text-lg font-medium text-stone-800" numberOfLines={1}>
+            <Text className="aura-subtitle" numberOfLines={1}>
               {product.name}
             </Text>
             <View className="flex-row">
@@ -220,7 +220,7 @@ export default function ShelfScreen() {
               }`}
             >
               <Text className={`font-medium ${
-                selectedStep === "all" ? "text-white" : "text-stone-700"
+                selectedStep === "all" ? "text-white" : "text-mystic-700"
               }`}>
                 All ({products.length})
               </Text>
@@ -239,7 +239,7 @@ export default function ShelfScreen() {
                   }`}
                 >
                   <Text className={`font-medium ${
-                    selectedStep === step ? "text-white" : "text-stone-700"
+                    selectedStep === step ? "text-white" : "text-mystic-700"
                   }`}>
                     {STEP_LABELS[step]} ({count})
                   </Text>

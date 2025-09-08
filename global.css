@@ -20,35 +20,52 @@
 @layer components {
   /* Typography Hierarchy - Big bold titles → medium subtitles → small explanatory text */
   
-  /* Large, bold headings with serif fonts */
+  /* Large, bold headings with Noto Serif Display */
   .aura-title {
-    @apply text-4xl font-bold text-mystic-800 leading-tight font-serif;
+    @apply text-4xl font-bold text-mystic-800 leading-tight;
+    font-family: 'Noto Serif Display', Georgia, serif;
   }
   
   .aura-title-large {
-    @apply text-5xl font-bold text-mystic-800 leading-tight font-serif;
+    @apply text-5xl font-bold text-mystic-800 leading-tight;
+    font-family: 'Noto Serif Display', Georgia, serif;
   }
   
   .aura-title-small {
-    @apply text-2xl font-bold text-mystic-800 leading-tight font-serif;
+    @apply text-2xl font-bold text-mystic-800 leading-tight;
+    font-family: 'Noto Serif Display', Georgia, serif;
+  }
+  
+  .aura-heading {
+    @apply text-3xl font-bold text-mystic-800 leading-tight;
+    font-family: 'Noto Serif Display', Georgia, serif;
   }
   
   /* Medium subtitles with clean sans-serif */
   .aura-subtitle {
-    @apply text-lg font-medium text-mystic-600 leading-relaxed font-sans;
+    @apply text-lg font-medium text-mystic-600 leading-relaxed;
+    font-family: system-ui, -apple-system, sans-serif;
   }
   
   .aura-subtitle-large {
-    @apply text-xl font-medium text-mystic-600 leading-relaxed font-sans;
+    @apply text-xl font-medium text-mystic-600 leading-relaxed;
+    font-family: system-ui, -apple-system, sans-serif;
   }
   
   /* Small explanatory text */
   .aura-body {
-    @apply text-base font-normal text-mystic-700 leading-relaxed font-sans;
+    @apply text-base font-normal text-mystic-700 leading-relaxed;
+    font-family: system-ui, -apple-system, sans-serif;
   }
   
   .aura-body-small {
-    @apply text-sm font-normal text-mystic-600 leading-relaxed font-sans;
+    @apply text-sm font-normal text-mystic-600 leading-relaxed;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  
+  .aura-caption {
+    @apply text-xs font-medium text-mystic-500 leading-normal;
+    font-family: system-ui, -apple-system, sans-serif;
   }
   
   /* Rounded cards with subtle shadows */
