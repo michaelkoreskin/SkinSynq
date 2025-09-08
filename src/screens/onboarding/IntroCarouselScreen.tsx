@@ -851,12 +851,12 @@ function ChecklistItem({ item }: { item: any }) {
 function TrustScreen({ onNext }: { onNext: () => void }) {
   return (
     <View className="flex-1">
-      {/* Clean gradient background */}
+      {/* Clean white → lavender gradient */}
       <LinearGradient
-        colors={["#f8fafc", "#e2e8f0", "#cbd5e1", "#94a3b8"]}
-        locations={[0, 0.4, 0.7, 1]}
+        colors={["#ffffff", "#faf5ff", "#f3e8ff", "#e9d5ff"]}
+        locations={[0, 0.3, 0.7, 1]}
         start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
+        end={{ x: 0, y: 1 }}
         style={{ flex: 1 }}
       />
 
@@ -864,25 +864,25 @@ function TrustScreen({ onNext }: { onNext: () => void }) {
         <View className="flex-1 px-8 justify-between py-12">
           {/* Header */}
           <View className="items-center mt-8">
-            <Text className="aura-title text-center mb-6 text-slate-900">
+            <Text className="aura-title text-center mb-6 text-violet-900">
               Built for You. Backed by Science.
             </Text>
           </View>
 
-          {/* Center Visual - Science & AI Visualization */}
+          {/* Center Visual - DNA Helix with Glowing Droplet */}
           <View className="flex-1 items-center justify-center">
-            <ScienceVisualization />
+            <DNAHelixVisualization />
           </View>
 
           {/* Bottom Content */}
           <View className="items-center">
-            <Text className="aura-subtitle text-center mb-12 leading-7 px-2 text-slate-700">
+            <Text className="aura-subtitle text-center mb-12 leading-7 px-2 text-violet-700">
               Köre SkinSync combines medical research and AI personalization to make your skin journey smarter, easier, and more effective.
             </Text>
             
             <Pressable
               onPress={onNext}
-              className="bg-slate-900 rounded-full px-8 py-4 shadow-lg min-w-[280px]"
+              className="bg-violet-900 rounded-full px-8 py-4 shadow-lg min-w-[280px]"
             >
               <Text className="aura-subtitle text-center text-white">
                 Start with Köre →
@@ -895,177 +895,133 @@ function TrustScreen({ onNext }: { onNext: () => void }) {
   );
 }
 
-// Science & AI Visualization Component
-function ScienceVisualization() {
-  const pulseAnimation = useSharedValue(0);
-  const orbitAnimation = useSharedValue(0);
-  
-  const trustElements = [
-    { icon: "🔬", label: "Medical Research", angle: 0, color: "#3b82f6" },
-    { icon: "🤖", label: "AI Personalization", angle: 120, color: "#8b5cf6" },
-    { icon: "📊", label: "Data Science", angle: 240, color: "#06b6d4" }
-  ];
+// DNA Helix with Glowing Droplet Visualization
+function DNAHelixVisualization() {
+  const helixRotation = useSharedValue(0);
+  const dropletGlow = useSharedValue(0);
 
   React.useEffect(() => {
-    // Continuous pulse animation for center
-    pulseAnimation.value = withRepeat(
-      withTiming(1, { duration: 2000 }),
-      -1,
-      true
-    );
-
-    // Slow orbit animation
-    orbitAnimation.value = withRepeat(
-      withTiming(360, { duration: 15000 }),
+    // Slow helix rotation
+    helixRotation.value = withRepeat(
+      withTiming(360, { duration: 20000 }),
       -1,
       false
     );
-  }, []);
 
-  const pulseStyle = useAnimatedStyle(() => {
-    const scale = interpolate(
-      pulseAnimation.value,
-      [0, 1],
-      [1, 1.1],
-      "clamp"
-    );
-
-    return {
-      transform: [{ scale }],
-    };
-  });
-
-  const orbitStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ rotate: `${orbitAnimation.value}deg` }],
-    };
-  });
-
-  return (
-    <View className="items-center justify-center">
-      {/* Central Trust Badge */}
-      <Animated.View style={[pulseStyle]} className="items-center justify-center z-10">
-        <LinearGradient
-          colors={["#ffffff", "#f1f5f9", "#e2e8f0"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={{ width: 120, height: 120, borderRadius: 60 }}
-          className="items-center justify-center shadow-2xl border-2 border-slate-200"
-        >
-          <Text className="text-slate-800 text-lg font-bold">KÖRE</Text>
-          <Text className="text-slate-600 text-xs">SCIENCE</Text>
-        </LinearGradient>
-      </Animated.View>
-
-      {/* Orbiting Trust Elements */}
-      <Animated.View 
-        style={[orbitStyle]}
-        className="absolute w-80 h-80 items-center justify-center"
-      >
-        {trustElements.map((element, index) => (
-          <TrustElement
-            key={index}
-            element={element}
-            index={index}
-          />
-        ))}
-      </Animated.View>
-
-      {/* Connecting Lines */}
-      <View className="absolute inset-0 items-center justify-center">
-        <ConnectionLines />
-      </View>
-    </View>
-  );
-}
-
-// Individual Trust Element Component
-function TrustElement({ element, index }: { element: any; index: number }) {
-  const elementAnimation = useSharedValue(0);
-
-  React.useEffect(() => {
-    const timer = setTimeout(() => {
-      elementAnimation.value = withRepeat(
-        withTiming(1, { duration: 1500 }),
-        -1,
-        true
-      );
-    }, index * 500);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const elementStyle = useAnimatedStyle(() => {
-    const scale = interpolate(
-      elementAnimation.value,
-      [0, 1],
-      [1, 1.1],
-      "clamp"
-    );
-
-    const opacity = interpolate(
-      elementAnimation.value,
-      [0, 1],
-      [0.8, 1],
-      "clamp"
-    );
-
-    return {
-      transform: [{ scale }],
-      opacity,
-    };
-  });
-
-  const getPositionStyle = (angle: number) => {
-    const radius = 140;
-    const radian = (angle * Math.PI) / 180;
-    const x = Math.cos(radian) * radius;
-    const y = Math.sin(radian) * radius;
-
-    return {
-      position: 'absolute' as const,
-      left: x + 160 - 40,
-      top: y + 160 - 40,
-    };
-  };
-
-  return (
-    <Animated.View
-      style={[getPositionStyle(element.angle), elementStyle]}
-      className="items-center"
-    >
-      <View 
-        className="w-16 h-16 rounded-full items-center justify-center mb-2 shadow-lg bg-white border-2"
-        style={{ borderColor: element.color }}
-      >
-        <Text style={{ fontSize: 24 }}>{element.icon}</Text>
-      </View>
-      <View className="bg-white/95 rounded-full px-3 py-1 shadow-sm border border-slate-200">
-        <Text className="aura-caption text-slate-700 font-semibold text-center">
-          {element.label}
-        </Text>
-      </View>
-    </Animated.View>
-  );
-}
-
-// Connection Lines Component
-function ConnectionLines() {
-  const lineAnimation = useSharedValue(0);
-
-  React.useEffect(() => {
-    lineAnimation.value = withRepeat(
+    // Subtle droplet glow
+    dropletGlow.value = withRepeat(
       withTiming(1, { duration: 3000 }),
       -1,
       true
     );
   }, []);
 
-  const lineStyle = useAnimatedStyle(() => {
+  const helixStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ rotate: `${helixRotation.value}deg` }],
+    };
+  });
+
+  const dropletStyle = useAnimatedStyle(() => {
     const opacity = interpolate(
-      lineAnimation.value,
-      [0, 0.5, 1],
-      [0.2, 0.6, 0.2],
+      dropletGlow.value,
+      [0, 1],
+      [0.7, 1],
+      "clamp"
+    );
+
+    const scale = interpolate(
+      dropletGlow.value,
+      [0, 1],
+      [1, 1.05],
+      "clamp"
+    );
+
+    return {
+      opacity,
+      transform: [{ scale }],
+    };
+  });
+
+  return (
+    <View className="items-center justify-center">
+      {/* DNA Helix Structure */}
+      <Animated.View style={[helixStyle]} className="items-center justify-center">
+        <DNAHelix />
+      </Animated.View>
+
+      {/* Central Glowing Droplet */}
+      <Animated.View 
+        style={[dropletStyle]}
+        className="absolute items-center justify-center"
+      >
+        <View className="w-16 h-16 rounded-full items-center justify-center">
+          <LinearGradient
+            colors={["#c084fc", "#a855f7", "#9333ea"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={{ width: 48, height: 48, borderRadius: 24 }}
+            className="items-center justify-center shadow-lg"
+          >
+            <View className="w-8 h-8 rounded-full bg-white/90" />
+          </LinearGradient>
+        </View>
+      </Animated.View>
+    </View>
+  );
+}
+
+// DNA Helix Structure Component
+function DNAHelix() {
+  const helixPoints = Array.from({ length: 24 }, (_, i) => {
+    const angle = (i * 30) % 360; // 30 degrees apart
+    const height = (i * 12) - 144; // Vertical spacing
+    const radius = 80;
+    
+    return {
+      id: i,
+      angle,
+      height,
+      radius,
+      isLeft: i % 2 === 0,
+    };
+  });
+
+  return (
+    <View className="w-64 h-64 items-center justify-center">
+      {helixPoints.map((point) => (
+        <DNAPoint key={point.id} point={point} />
+      ))}
+      
+      {/* Connecting strands */}
+      {helixPoints.slice(0, -1).map((point, index) => (
+        <DNAStrand key={`strand-${index}`} point={point} nextPoint={helixPoints[index + 1]} />
+      ))}
+    </View>
+  );
+}
+
+// Individual DNA Point Component
+function DNAPoint({ point }: { point: any }) {
+  const pointAnimation = useSharedValue(0);
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      pointAnimation.value = withRepeat(
+        withTiming(1, { duration: 2000 }),
+        -1,
+        true
+      );
+    }, point.id * 100);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const pointStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      pointAnimation.value,
+      [0, 1],
+      [0.6, 1],
       "clamp"
     );
 
@@ -1074,39 +1030,86 @@ function ConnectionLines() {
     };
   });
 
+  const getPositionStyle = () => {
+    const radian = (point.angle * Math.PI) / 180;
+    const x = Math.cos(radian) * point.radius;
+    const y = Math.sin(radian) * 20 + point.height;
+
+    return {
+      position: 'absolute' as const,
+      left: x + 128 - 4,
+      top: y + 128 - 4,
+    };
+  };
+
   return (
-    <Animated.View style={[lineStyle]} className="absolute inset-0">
-      {/* Connecting lines between center and elements */}
-      <View className="absolute inset-0 items-center justify-center">
-        {/* Line 1 - to top right */}
-        <View 
-          className="absolute w-32 h-0.5 bg-slate-300"
-          style={{
-            transform: [{ rotate: '30deg' }],
-            top: '35%',
-            right: '25%',
-          }}
-        />
-        {/* Line 2 - to bottom */}
-        <View 
-          className="absolute w-32 h-0.5 bg-slate-300"
-          style={{
-            transform: [{ rotate: '90deg' }],
-            bottom: '25%',
-            left: '42%',
-          }}
-        />
-        {/* Line 3 - to top left */}
-        <View 
-          className="absolute w-32 h-0.5 bg-slate-300"
-          style={{
-            transform: [{ rotate: '150deg' }],
-            top: '35%',
-            left: '25%',
-          }}
-        />
-      </View>
-    </Animated.View>
+    <Animated.View
+      style={[getPositionStyle(), pointStyle]}
+      className={`w-2 h-2 rounded-full ${
+        point.isLeft ? 'bg-violet-400' : 'bg-purple-400'
+      }`}
+    />
+  );
+}
+
+// DNA Strand Connection Component
+function DNAStrand({ point, nextPoint }: { point: any; nextPoint: any }) {
+  const strandAnimation = useSharedValue(0);
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      strandAnimation.value = withRepeat(
+        withTiming(1, { duration: 3000 }),
+        -1,
+        true
+      );
+    }, point.id * 50);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const strandStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      strandAnimation.value,
+      [0, 1],
+      [0.3, 0.7],
+      "clamp"
+    );
+
+    return {
+      opacity,
+    };
+  });
+
+  const getStrandStyle = () => {
+    const radian1 = (point.angle * Math.PI) / 180;
+    const radian2 = (nextPoint.angle * Math.PI) / 180;
+    
+    const x1 = Math.cos(radian1) * point.radius;
+    const y1 = Math.sin(radian1) * 20 + point.height;
+    const x2 = Math.cos(radian2) * nextPoint.radius;
+    const y2 = Math.sin(radian2) * 20 + nextPoint.height;
+
+    const centerX = (x1 + x2) / 2;
+    const centerY = (y1 + y2) / 2;
+    const length = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+    const angle = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
+
+    return {
+      position: 'absolute' as const,
+      left: centerX + 128 - length / 2,
+      top: centerY + 128,
+      width: length,
+      height: 1,
+      transform: [{ rotate: `${angle}deg` }],
+    };
+  };
+
+  return (
+    <Animated.View
+      style={[getStrandStyle(), strandStyle]}
+      className="bg-violet-300"
+    />
   );
 }
 
