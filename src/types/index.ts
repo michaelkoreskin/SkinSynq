@@ -219,3 +219,41 @@ export interface ProgressData {
     mood: MoodLevel;
   }[];
 }
+
+export interface RecommendedProduct {
+  id: string;
+  name: string;
+  brand: string;
+  category: ProductStep;
+  description: string;
+  keyIngredients: ActiveIngredient[];
+  skinTypes: SkinType[];
+  skinConcerns: SkinConcern[];
+  cyclePhases?: CyclePhase[];
+  price: {
+    amount: number;
+    currency: string;
+  };
+  rating: number;
+  reviewCount: number;
+  imageUrl: string;
+  purchaseLinks: PurchaseLink[];
+  isFragranceFree: boolean;
+  isNonComedogenic: boolean;
+  isPregnancySafe: boolean;
+  whyRecommended: string[];
+}
+
+export interface PurchaseLink {
+  retailer: string;
+  url: string;
+  price: number;
+  inStock: boolean;
+}
+
+export interface RoutineGap {
+  step: ProductStep;
+  priority: "high" | "medium" | "low";
+  reason: string;
+  recommendedProducts: string[]; // Product IDs
+}

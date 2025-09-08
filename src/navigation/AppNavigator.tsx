@@ -16,6 +16,7 @@ import AddProductScreen from "../screens/AddProductScreen";
 import ProfileMenuScreen from "../screens/ProfileMenuScreen";
 import TrackScreen from "../screens/TrackScreen";
 import LearnScreen from "../screens/LearnScreen";
+import ShopScreen from "../screens/ShopScreen";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -72,6 +73,8 @@ function MainTabNavigator() {
             );
           } else if (route.name === "Products") {
             iconName = focused ? "medical" : "medical-outline";
+          } else if (route.name === "Shop") {
+            iconName = focused ? "storefront" : "storefront-outline";
           } else if (route.name === "Learn") {
             iconName = focused ? "book" : "book-outline";
           } else {
@@ -112,6 +115,7 @@ function MainTabNavigator() {
         }}
       />
       <Tab.Screen name="Products" component={ProductsNavigator} />
+      <Tab.Screen name="Shop" component={ShopScreen} />
       <Tab.Screen name="Learn" component={LearnScreen} />
     </Tab.Navigator>
   );

@@ -18,4 +18,6 @@ export { ScalePress, FadeIn, SlideUp } from "./AnimatedPressable";
 export { AuraBackground } from "./AuraBackground";
 export { SparkleIcon } from "./SparkleIcon";
 export { OnboardingLayout } from "./OnboardingLayout";
+export { ProductRecommendationCard } from "./ProductRecommendationCard";
+export { ProductDetailModal } from "./ProductDetailModal";
 export type { CyclePhase } from "./PhaseIndicator";
