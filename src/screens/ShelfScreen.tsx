@@ -275,7 +275,7 @@ export default function ShelfScreen() {
                   <Text className="text-black font-medium text-center">Add Product</Text>
                 </Pressable>
                 <Pressable
-                  onPress={() => (navigation as any).navigate("Shop")}
+                  onPress={() => (navigation as any).navigate("Products")}
                   className="bg-aura-500 rounded-xl px-6 py-3 flex-1"
                 >
                   <Text className="text-white font-medium text-center">Discover Products</Text>

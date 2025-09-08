@@ -247,7 +247,7 @@ export const mockRecommendedProducts: RecommendedProduct[] = [
   }
 ];
 
-export const analyzeRoutineGaps = (userProducts: any[], userProfile: any): RoutineGap[] => {
+export const analyzeRoutineGaps = (userProducts: any[], userProfile: any, currentPhase?: string): RoutineGap[] => {
   const gaps: RoutineGap[] = [];
   const productSteps = userProducts.map(p => p.step);
   
@@ -279,22 +279,44 @@ export const analyzeRoutineGaps = (userProducts: any[], userProfile: any): Routi
     });
   }
   
-  // Check for treatment gaps based on skin concerns
+  // Check for treatment gaps based on skin concerns and cycle phase
   const hasActiveIngredients = userProducts.some(p => p.actives && p.actives.length > 0);
+  const hasAcneTreatment = userProducts.some(p => p.actives && (p.actives.includes("bha") || p.actives.includes("niacinamide")));
+  const hasAntiAging = userProducts.some(p => p.actives && (p.actives.includes("retinoid") || p.actives.includes("vitc")));
+  
   if (!hasActiveIngredients && userProfile?.skinConcerns?.includes("acne")) {
     gaps.push({
       step: "treatment",
       priority: "medium",
-      reason: "Active ingredients can help target your specific skin concerns.",
+      reason: "Active ingredients can help target your acne concerns, especially during hormonal phases.",
       recommendedProducts: ["ordinary-niacinamide", "paula-choice-bha"]
+    });
+  }
+  
+  // Phase-specific recommendations
+  if (currentPhase === "luteal" && !hasAcneTreatment && userProfile?.skinConcerns?.includes("acne")) {
+    gaps.push({
+      step: "treatment",
+      priority: "high",
+      reason: "Your luteal phase may trigger breakouts. Consider oil-control treatments.",
+      recommendedProducts: ["ordinary-niacinamide", "paula-choice-bha"]
+    });
+  }
+  
+  if (currentPhase === "follicular" && !hasAntiAging && userProfile?.skinConcerns?.includes("aging")) {
+    gaps.push({
+      step: "treatment",
+      priority: "medium",
+      reason: "Follicular phase is ideal for introducing stronger actives like retinol.",
+      recommendedProducts: ["la-roche-posay-retinol"]
     });
   }
   
   return gaps;
 };
 
-export const getRecommendationsForUser = (userProfile: any): RecommendedProduct[] => {
-  return mockRecommendedProducts.filter(product => {
+export const getRecommendationsForUser = (userProfile: any, currentPhase?: string): RecommendedProduct[] => {
+  let filteredProducts = mockRecommendedProducts.filter(product => {
     // Filter by skin type
     if (userProfile?.skinType && !product.skinTypes.includes(userProfile.skinType)) {
       return false;
@@ -319,4 +341,22 @@ export const getRecommendationsForUser = (userProfile: any): RecommendedProduct[
     
     return true;
   });
+
+  // Prioritize products that match current cycle phase
+  if (currentPhase) {
+    filteredProducts = filteredProducts.sort((a, b) => {
+      const aMatchesPhase = a.cyclePhases?.includes(currentPhase as any) ? 1 : 0;
+      const bMatchesPhase = b.cyclePhases?.includes(currentPhase as any) ? 1 : 0;
+      
+      // Products matching current phase come first
+      if (aMatchesPhase !== bMatchesPhase) {
+        return bMatchesPhase - aMatchesPhase;
+      }
+      
+      // Then sort by rating
+      return b.rating - a.rating;
+    });
+  }
+  
+  return filteredProducts;
 };

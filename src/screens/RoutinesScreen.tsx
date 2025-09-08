@@ -6,7 +6,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { useRoutineStore } from "../state/routineStore";
 import { useShelfStore } from "../state/shelfStore";
-import { ProductIcon, RoutineAnalyticsCard, AuraBackground } from "../components/ui";
+import { ProductIcon, RoutineAnalyticsCard, PhaseKitBuilder, ProductCompatibilityCard, AuraBackground } from "../components/ui";
 import { calculateCycleInfo, PHASE_NAMES } from "../utils/cycleCalculations";
 
 export default function RoutinesScreen() {
@@ -107,6 +107,53 @@ export default function RoutinesScreen() {
             products={useShelfStore.getState().products || []}
             skinConcerns={profile?.skinConcerns || []}
             skinType={profile?.skinType || "normal"}
+            className="mb-6"
+          />
+        </View>
+
+        {/* Phase Kit Builder */}
+        {cycleInfo && (
+          <View className="px-6 mb-8">
+            <View className="flex-row items-center justify-between mb-4">
+              <Text className="text-xl font-bold text-black">
+                Your {cycleInfo.phase.charAt(0).toUpperCase() + cycleInfo.phase.slice(1)} Phase Kit
+              </Text>
+              <Pressable
+                onPress={() => (navigation as any).navigate("Products")}
+                className="bg-aura-500 rounded-lg px-4 py-2"
+              >
+                <Text className="text-white font-medium text-sm">
+                  Shop Products
+                </Text>
+              </Pressable>
+            </View>
+            <PhaseKitBuilder 
+              phase={cycleInfo.phase}
+              onProductSelect={(productId) => {
+                console.log("Selected product:", productId);
+                (navigation as any).navigate("Products");
+              }}
+            />
+          </View>
+        )}
+
+        {/* Product Compatibility Analysis */}
+        <View className="px-6 mb-8">
+          <View className="flex-row items-center justify-between mb-4">
+            <Text className="text-xl font-bold text-black">
+              Product Analysis
+            </Text>
+            <Pressable
+              onPress={() => (navigation as any).navigate("Products")}
+              className="bg-terracotta-400 rounded-lg px-4 py-2"
+            >
+              <Text className="text-black font-medium text-sm">
+                Manage Products
+              </Text>
+            </Pressable>
+          </View>
+          <ProductCompatibilityCard 
+            products={useShelfStore.getState().products || []}
             className="mb-6"
           />
         </View>

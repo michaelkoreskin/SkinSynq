@@ -11,12 +11,11 @@ import OnboardingNavigator from "./OnboardingNavigator";
 import HomeScreen from "../screens/HomeScreen";
 import CycleScreen from "../screens/CycleScreen";
 import RoutinesScreen from "../screens/RoutinesScreen";
-import ShelfScreen from "../screens/ShelfScreen";
+import ShopProductsScreen from "../screens/ShopProductsScreen";
 import AddProductScreen from "../screens/AddProductScreen";
 import ProfileMenuScreen from "../screens/ProfileMenuScreen";
 import TrackScreen from "../screens/TrackScreen";
 import LearnScreen from "../screens/LearnScreen";
-import ShopScreen from "../screens/ShopScreen";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -25,7 +24,7 @@ const ProductsStack = createNativeStackNavigator();
 function ProductsNavigator() {
   return (
     <ProductsStack.Navigator screenOptions={{ headerShown: false }}>
-      <ProductsStack.Screen name="ProductsMain" component={ShelfScreen} />
+      <ProductsStack.Screen name="ProductsMain" component={ShopProductsScreen} />
       <ProductsStack.Screen name="AddProduct" component={AddProductScreen} />
       <ProductsStack.Screen name="EditProduct" component={AddProductScreen} />
     </ProductsStack.Navigator>
@@ -72,8 +71,6 @@ function MainTabNavigator() {
               </View>
             );
           } else if (route.name === "Products") {
-            iconName = focused ? "medical" : "medical-outline";
-          } else if (route.name === "Shop") {
             iconName = focused ? "storefront" : "storefront-outline";
           } else if (route.name === "Learn") {
             iconName = focused ? "book" : "book-outline";
@@ -115,7 +112,6 @@ function MainTabNavigator() {
         }}
       />
       <Tab.Screen name="Products" component={ProductsNavigator} />
-      <Tab.Screen name="Shop" component={ShopScreen} />
       <Tab.Screen name="Learn" component={LearnScreen} />
     </Tab.Navigator>
   );
