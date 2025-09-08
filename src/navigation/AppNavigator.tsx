@@ -3,6 +3,7 @@ import { View, Text } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { useUserStore } from "../state/userStore";
 
 // Import screens
@@ -42,13 +43,31 @@ function MainTabNavigator() {
           } else if (route.name === "Routine") {
             iconName = focused ? "list" : "list-outline";
           } else if (route.name === "Track") {
-            // Special styling for center button - prominent teal Track button
+            // Special styling for center button - prominent purple-pink aura gradient Track button
             return (
               <View className="items-center">
-                <View className="w-16 h-10 bg-teal-500 rounded-full items-center justify-center shadow-lg" style={{ marginTop: -5 }}>
+                <LinearGradient
+                  colors={["#f472b6", "#c084fc", "#a855f7"]}
+                  locations={[0, 0.5, 1]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={{
+                    width: 64,
+                    height: 40,
+                    borderRadius: 20,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    marginTop: -5,
+                    shadowColor: "#000",
+                    shadowOffset: { width: 0, height: 2 },
+                    shadowOpacity: 0.25,
+                    shadowRadius: 4,
+                    elevation: 5,
+                  }}
+                >
                   <Ionicons name="add" size={24} color="white" />
-                </View>
-                <Text className="text-xs font-medium text-teal-600 mt-1">Track</Text>
+                </LinearGradient>
+                <Text className="text-xs font-medium text-aura-600 mt-1">Track</Text>
               </View>
             );
           } else if (route.name === "Products") {
