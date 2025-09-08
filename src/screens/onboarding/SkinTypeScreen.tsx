@@ -1,10 +1,9 @@
 import React, { useState } from "react";
 import { View, Text, Pressable, ScrollView } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { SkinType } from "../../types";
 import { useUserStore } from "../../state/userStore";
-import { AuraBackground } from "../../components/ui";
+import { OnboardingLayout } from "../../components/ui";
 
 const skinTypes: { id: SkinType; label: string; description: string }[] = [
   { id: "dry", label: "Dry", description: "Feels tight, flaky, or rough. Rarely gets oily." },
@@ -38,14 +37,13 @@ export default function SkinTypeScreen() {
   };
 
   return (
-    <AuraBackground variant="onboarding">
-      <SafeAreaView className="flex-1">
-      <ScrollView className="flex-1 px-6">
-        <View className="py-6">
-          <Text className="aura-title mb-2 text-black">
+    <OnboardingLayout currentStep={2} totalSteps={7}>
+      <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+        <View className="py-8">
+          <Text className="onboarding-headline">
             What's your skin type?
           </Text>
-          <Text className="aura-body mb-8 text-black/90">
+          <Text className="onboarding-body mb-8">
             This helps us recommend the right products for you
           </Text>
 
@@ -119,23 +117,16 @@ export default function SkinTypeScreen() {
           <Pressable
             onPress={handleContinue}
             disabled={!selectedType}
-            className={`rounded-xl px-8 py-4 w-full items-center ${
-              selectedType
-                ? "bg-aura-400 active:bg-aura-500"
-                : "bg-mystic-300"
+            className={`onboarding-cta w-full ${
+              !selectedType ? "opacity-50" : ""
             }`}
           >
-            <Text
-              className={`font-medium text-lg ${
-                selectedType ? "text-white" : "text-black"
-              }`}
-            >
+            <Text className="text-white font-bold text-lg">
               Continue
             </Text>
           </Pressable>
         </View>
       </ScrollView>
-    </SafeAreaView>
-    </AuraBackground>
+    </OnboardingLayout>
   );
 }

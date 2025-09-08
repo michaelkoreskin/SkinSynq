@@ -17,4 +17,5 @@ export { PhaseProductsCarousel } from "./PhaseProductsCarousel";
 export { ScalePress, FadeIn, SlideUp } from "./AnimatedPressable";
 export { AuraBackground } from "./AuraBackground";
 export { SparkleIcon } from "./SparkleIcon";
+export { OnboardingLayout } from "./OnboardingLayout";
 export type { CyclePhase } from "./PhaseIndicator";

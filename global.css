@@ -30,25 +30,36 @@
 @layer components {
   /* Typography Hierarchy - Big bold titles → medium subtitles → small explanatory text */
   
-  /* Large, bold headings with Noto Serif Display */
+  /* Large, bold headings with serif for luxury feel */
   .aura-title {
     @apply text-4xl font-bold text-black leading-tight;
-    font-family: 'Noto Serif Display', Georgia, serif;
+    font-family: 'Georgia', 'Times New Roman', serif;
   }
   
   .aura-title-large {
     @apply text-5xl font-bold text-black leading-tight;
-    font-family: 'Noto Serif Display', Georgia, serif;
+    font-family: 'Georgia', 'Times New Roman', serif;
   }
   
   .aura-title-small {
     @apply text-2xl font-bold text-black leading-tight;
-    font-family: 'Noto Serif Display', Georgia, serif;
+    font-family: 'Georgia', 'Times New Roman', serif;
   }
   
   .aura-heading {
     @apply text-3xl font-bold text-black leading-tight;
-    font-family: 'Noto Serif Display', Georgia, serif;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+  
+  /* Onboarding specific headline styles */
+  .onboarding-headline {
+    @apply text-4xl font-bold text-black leading-tight mb-4;
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+  
+  .onboarding-subheadline {
+    @apply text-2xl font-semibold text-black leading-snug mb-6;
+    font-family: 'Georgia', 'Times New Roman', serif;
   }
   
   /* Medium subtitles with clean sans-serif */
@@ -59,6 +70,17 @@
   
   .aura-subtitle-large {
     @apply text-xl font-medium text-black leading-relaxed;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Onboarding body text - clean and modern */
+  .onboarding-body {
+    @apply text-lg font-normal text-black/80 leading-relaxed;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  
+  .onboarding-body-small {
+    @apply text-base font-normal text-black/70 leading-relaxed;
     font-family: system-ui, -apple-system, sans-serif;
   }
   
@@ -94,6 +116,23 @@
   
   .aura-button-secondary {
     @apply bg-white/95 text-black font-semibold py-4 px-8 rounded-2xl border border-mystic-200 shadow-md;
+  }
+  
+  /* Onboarding CTA button - pill shape with gradient */
+  .onboarding-cta {
+    background: linear-gradient(135deg, #f472b6, #c084fc, #a855f7);
+    @apply text-white font-bold py-4 px-8 rounded-full shadow-lg;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    letter-spacing: 0.025em;
+  }
+  
+  .onboarding-cta:disabled {
+    background: rgba(255, 255, 255, 0.3);
+    @apply text-white/60;
   }
   
   /* Minimal visual cues */
