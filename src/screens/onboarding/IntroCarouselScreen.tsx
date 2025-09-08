@@ -36,6 +36,10 @@ export default function IntroCarouselScreen() {
       id: 3,
       component: <SolutionScreen onNext={() => handleNext()} />
     },
+    {
+      id: 4,
+      component: <TransformationScreen onNext={() => handleNext()} />
+    },
     // Additional screens will be added here
   ];
 
@@ -276,7 +280,6 @@ function SolutionScreen({ onNext }: { onNext: () => void }) {
 // Animated 4-Phase Cycle Wheel Component
 function CycleWheel() {
   const rotationAnimation = useSharedValue(0);
-  const centerPulseAnimation = useSharedValue(1);
   const glowAnimations = {
     menstrual: useSharedValue(0),
     follicular: useSharedValue(0),
@@ -573,6 +576,208 @@ function SkinTransformationVisual({ revealProgress }: { revealProgress: any }) {
         </View>
       </Animated.View>
     </View>
+  );
+}
+
+// Screen 4: The Transformation
+function TransformationScreen({ onNext }: { onNext: () => void }) {
+  return (
+    <LinearGradient
+      colors={["#0f172a", "#1e293b", "#334155", "#64748b"]}
+      locations={[0, 0.3, 0.7, 1]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={{ flex: 1 }}
+    >
+      <SafeAreaView className="flex-1">
+        <View className="flex-1 px-8 justify-between py-12">
+          {/* Header */}
+          <View className="items-center mt-8">
+            <Text className="aura-title text-center mb-6 text-white">
+              Total Control. Total Confidence.
+            </Text>
+          </View>
+
+          {/* Center Visual - Confidence Transformation */}
+          <View className="flex-1 items-center justify-center">
+            <ConfidenceVisualization />
+          </View>
+
+          {/* Bottom Content */}
+          <View className="items-center">
+            <Text className="aura-subtitle text-center mb-12 leading-7 px-2 text-white/90">
+              With daily guidance, tailored routines, and products backed by science, you'll finally feel in control — and see your best skin ever.
+            </Text>
+            
+            <Pressable
+              onPress={onNext}
+              className="bg-white/95 rounded-full px-8 py-4 shadow-lg min-w-[280px]"
+            >
+              <Text className="aura-subtitle text-center text-mystic-800">
+                Own Your Glow →
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+      </SafeAreaView>
+    </LinearGradient>
+  );
+}
+
+// Confidence Visualization Component
+function ConfidenceVisualization() {
+  const progressAnimation = useSharedValue(0);
+  const glowAnimation = useSharedValue(0);
+  const confidenceItems = [
+    { icon: "📊", label: "Daily Guidance", delay: 0 },
+    { icon: "🧴", label: "Tailored Routines", delay: 800 },
+    { icon: "🔬", label: "Science-Backed", delay: 1600 },
+    { icon: "✨", label: "Best Skin Ever", delay: 2400 }
+  ];
+
+  React.useEffect(() => {
+    // Start progress animation
+    const timer = setTimeout(() => {
+      progressAnimation.value = withTiming(1, { duration: 3000 });
+    }, 500);
+
+    // Continuous glow animation
+    glowAnimation.value = withRepeat(
+      withTiming(1, { duration: 2000 }),
+      -1,
+      true
+    );
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const progressStyle = useAnimatedStyle(() => {
+    const scale = interpolate(
+      progressAnimation.value,
+      [0, 1],
+      [0.8, 1],
+      "clamp"
+    );
+
+    return {
+      transform: [{ scale }],
+    };
+  });
+
+  const glowStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      glowAnimation.value,
+      [0, 1],
+      [0.4, 0.8],
+      "clamp"
+    );
+
+    return {
+      opacity,
+    };
+  });
+
+  return (
+    <View className="items-center justify-center">
+      {/* Central Confidence Circle */}
+      <Animated.View style={[progressStyle]} className="items-center justify-center">
+        {/* Outer Glow */}
+        <Animated.View
+          style={[glowStyle]}
+          className="absolute w-48 h-48 rounded-full bg-white/10"
+        />
+        
+        {/* Main Circle */}
+        <LinearGradient
+          colors={["#fbbf24", "#f59e0b", "#d97706"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={{ width: 120, height: 120, borderRadius: 60 }}
+          className="items-center justify-center shadow-2xl"
+        >
+          <Text className="text-white text-2xl font-bold">YOU</Text>
+          <Text className="text-white/90 text-sm">IN CONTROL</Text>
+        </LinearGradient>
+      </Animated.View>
+
+      {/* Confidence Items arranged in a circle */}
+      <View className="absolute inset-0 items-center justify-center">
+        {confidenceItems.map((item, index) => (
+          <ConfidenceItem
+            key={index}
+            item={item}
+            index={index}
+          />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+// Individual Confidence Item Component
+function ConfidenceItem({ item, index }: { 
+  item: any; 
+  index: number; 
+}) {
+  const itemAnimation = useSharedValue(0);
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      itemAnimation.value = withTiming(1, { duration: 800 });
+    }, item.delay);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const itemStyle = useAnimatedStyle(() => {
+    const scale = interpolate(
+      itemAnimation.value,
+      [0, 1],
+      [0, 1],
+      "clamp"
+    );
+
+    const opacity = interpolate(
+      itemAnimation.value,
+      [0, 1],
+      [0, 1],
+      "clamp"
+    );
+
+    return {
+      transform: [{ scale }],
+      opacity,
+    };
+  });
+
+  const getPositionStyle = (index: number) => {
+    const angle = (index * 90) - 45; // Start from top-right, go clockwise
+    const radius = 100;
+    const radian = (angle * Math.PI) / 180;
+    const x = Math.cos(radian) * radius;
+    const y = Math.sin(radian) * radius;
+
+    return {
+      position: 'absolute' as const,
+      left: x + 120 - 35, // Center offset
+      top: y + 120 - 25,  // Center offset
+    };
+  };
+
+  return (
+    <Animated.View
+      style={[getPositionStyle(index), itemStyle]}
+      className="items-center"
+    >
+      <View className="bg-white/20 rounded-full w-12 h-12 items-center justify-center mb-2 shadow-lg">
+        <Text style={{ fontSize: 20 }}>{item.icon}</Text>
+      </View>
+      <View className="bg-white/90 rounded-full px-3 py-1 shadow-sm">
+        <Text className="aura-caption text-mystic-700 font-semibold text-center">
+          {item.label}
+        </Text>
+      </View>
+    </Animated.View>
   );
 }
 
