@@ -582,30 +582,38 @@ function SkinTransformationVisual({ revealProgress }: { revealProgress: any }) {
 // Screen 4: The Transformation
 function TransformationScreen({ onNext }: { onNext: () => void }) {
   return (
-    <LinearGradient
-      colors={["#0f172a", "#1e293b", "#334155", "#64748b"]}
-      locations={[0, 0.3, 0.7, 1]}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={{ flex: 1 }}
-    >
+    <View className="flex-1">
+      {/* Peach-Pink Gradient Background */}
+      <LinearGradient
+        colors={["#fed7aa", "#fecaca", "#fbb6ce", "#f9a8d4"]}
+        locations={[0, 0.3, 0.7, 1]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={{ flex: 1 }}
+      />
+      
+      {/* Subtle Sparkle Overlay */}
+      <View className="absolute inset-0">
+        <SparkleOverlay />
+      </View>
+
       <SafeAreaView className="flex-1">
         <View className="flex-1 px-8 justify-between py-12">
           {/* Header */}
           <View className="items-center mt-8">
-            <Text className="aura-title text-center mb-6 text-white">
+            <Text className="aura-title text-center mb-6 text-mystic-900">
               Total Control. Total Confidence.
             </Text>
           </View>
 
-          {/* Center Visual - Confidence Transformation */}
+          {/* Center Visual - Animated Checklist */}
           <View className="flex-1 items-center justify-center">
-            <ConfidenceVisualization />
+            <SkincareChecklist />
           </View>
 
           {/* Bottom Content */}
           <View className="items-center">
-            <Text className="aura-subtitle text-center mb-12 leading-7 px-2 text-white/90">
+            <Text className="aura-subtitle text-center mb-12 leading-7 px-2 text-mystic-800">
               With daily guidance, tailored routines, and products backed by science, you'll finally feel in control — and see your best skin ever.
             </Text>
             
@@ -620,42 +628,161 @@ function TransformationScreen({ onNext }: { onNext: () => void }) {
           </View>
         </View>
       </SafeAreaView>
-    </LinearGradient>
+    </View>
   );
 }
 
-// Confidence Visualization Component
-function ConfidenceVisualization() {
-  const progressAnimation = useSharedValue(0);
-  const glowAnimation = useSharedValue(0);
-  const confidenceItems = [
-    { icon: "📊", label: "Daily Guidance", delay: 0 },
-    { icon: "🧴", label: "Tailored Routines", delay: 800 },
-    { icon: "🔬", label: "Science-Backed", delay: 1600 },
-    { icon: "✨", label: "Best Skin Ever", delay: 2400 }
-  ];
+// Sparkle Overlay Component
+function SparkleOverlay() {
+  const sparkles = Array.from({ length: 12 }, (_, i) => ({
+    id: i,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    delay: Math.random() * 3000,
+    duration: 2000 + Math.random() * 1000,
+  }));
+
+  return (
+    <View className="flex-1">
+      {sparkles.map((sparkle) => (
+        <SparkleItem key={sparkle.id} sparkle={sparkle} />
+      ))}
+    </View>
+  );
+}
+
+// Individual Sparkle Item
+function SparkleItem({ sparkle }: { sparkle: any }) {
+  const sparkleAnimation = useSharedValue(0);
 
   React.useEffect(() => {
-    // Start progress animation
     const timer = setTimeout(() => {
-      progressAnimation.value = withTiming(1, { duration: 3000 });
-    }, 500);
-
-    // Continuous glow animation
-    glowAnimation.value = withRepeat(
-      withTiming(1, { duration: 2000 }),
-      -1,
-      true
-    );
+      sparkleAnimation.value = withRepeat(
+        withTiming(1, { duration: sparkle.duration }),
+        -1,
+        true
+      );
+    }, sparkle.delay);
 
     return () => clearTimeout(timer);
   }, []);
 
-  const progressStyle = useAnimatedStyle(() => {
+  const sparkleStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(
+      sparkleAnimation.value,
+      [0, 0.5, 1],
+      [0, 1, 0],
+      "clamp"
+    );
+
     const scale = interpolate(
-      progressAnimation.value,
-      [0, 1],
-      [0.8, 1],
+      sparkleAnimation.value,
+      [0, 0.5, 1],
+      [0.5, 1, 0.5],
+      "clamp"
+    );
+
+    return {
+      opacity,
+      transform: [{ scale }],
+    };
+  });
+
+  return (
+    <Animated.View
+      style={[
+        sparkleStyle,
+        {
+          position: 'absolute',
+          left: `${sparkle.x}%`,
+          top: `${sparkle.y}%`,
+        },
+      ]}
+      className="w-2 h-2 bg-white/60 rounded-full"
+    />
+  );
+}
+
+// Skincare Checklist Component
+function SkincareChecklist() {
+  const checklistItems = [
+    { 
+      icon: "🧴", 
+      label: "Daily Cleanser", 
+      description: "Gentle, cycle-aware cleansing",
+      delay: 0 
+    },
+    { 
+      icon: "💧", 
+      label: "Phase Serum", 
+      description: "Targeted active ingredients",
+      delay: 800 
+    },
+    { 
+      icon: "🌟", 
+      label: "Smart Moisturizer", 
+      description: "Adaptive hydration levels",
+      delay: 1600 
+    },
+    { 
+      icon: "☀️", 
+      label: "Protection SPF", 
+      description: "Hormone-friendly sun care",
+      delay: 2400 
+    }
+  ];
+
+  return (
+    <View className="w-full max-w-sm">
+      {checklistItems.map((item, index) => (
+        <ChecklistItem
+          key={index}
+          item={item}
+        />
+      ))}
+    </View>
+  );
+}
+
+// Individual Checklist Item Component
+function ChecklistItem({ item }: { item: any }) {
+  const slideAnimation = useSharedValue(-100);
+  const checkAnimation = useSharedValue(0);
+  const glowAnimation = useSharedValue(0);
+
+  React.useEffect(() => {
+    // Slide in animation
+    const slideTimer = setTimeout(() => {
+      slideAnimation.value = withTiming(0, { duration: 600 });
+    }, item.delay);
+
+    // Check animation after slide completes
+    const checkTimer = setTimeout(() => {
+      checkAnimation.value = withTiming(1, { duration: 400 });
+      glowAnimation.value = withRepeat(
+        withTiming(1, { duration: 1000 }),
+        3, // Glow 3 times
+        true
+      );
+    }, item.delay + 600);
+
+    return () => {
+      clearTimeout(slideTimer);
+      clearTimeout(checkTimer);
+    };
+  }, []);
+
+  const slideStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateX: slideAnimation.value }],
+    };
+  });
+
+  const checkStyle = useAnimatedStyle(() => {
+    const scale = interpolate(
+      checkAnimation.value,
+      [0, 0.5, 1],
+      [0, 1.2, 1],
       "clamp"
     );
 
@@ -668,7 +795,7 @@ function ConfidenceVisualization() {
     const opacity = interpolate(
       glowAnimation.value,
       [0, 1],
-      [0.4, 0.8],
+      [0.3, 0.8],
       "clamp"
     );
 
@@ -676,106 +803,41 @@ function ConfidenceVisualization() {
       opacity,
     };
   });
-
-  return (
-    <View className="items-center justify-center">
-      {/* Central Confidence Circle */}
-      <Animated.View style={[progressStyle]} className="items-center justify-center">
-        {/* Outer Glow */}
-        <Animated.View
-          style={[glowStyle]}
-          className="absolute w-48 h-48 rounded-full bg-white/10"
-        />
-        
-        {/* Main Circle */}
-        <LinearGradient
-          colors={["#fbbf24", "#f59e0b", "#d97706"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={{ width: 120, height: 120, borderRadius: 60 }}
-          className="items-center justify-center shadow-2xl"
-        >
-          <Text className="text-white text-2xl font-bold">YOU</Text>
-          <Text className="text-white/90 text-sm">IN CONTROL</Text>
-        </LinearGradient>
-      </Animated.View>
-
-      {/* Confidence Items arranged in a circle */}
-      <View className="absolute inset-0 items-center justify-center">
-        {confidenceItems.map((item, index) => (
-          <ConfidenceItem
-            key={index}
-            item={item}
-            index={index}
-          />
-        ))}
-      </View>
-    </View>
-  );
-}
-
-// Individual Confidence Item Component
-function ConfidenceItem({ item, index }: { 
-  item: any; 
-  index: number; 
-}) {
-  const itemAnimation = useSharedValue(0);
-
-  React.useEffect(() => {
-    const timer = setTimeout(() => {
-      itemAnimation.value = withTiming(1, { duration: 800 });
-    }, item.delay);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const itemStyle = useAnimatedStyle(() => {
-    const scale = interpolate(
-      itemAnimation.value,
-      [0, 1],
-      [0, 1],
-      "clamp"
-    );
-
-    const opacity = interpolate(
-      itemAnimation.value,
-      [0, 1],
-      [0, 1],
-      "clamp"
-    );
-
-    return {
-      transform: [{ scale }],
-      opacity,
-    };
-  });
-
-  const getPositionStyle = (index: number) => {
-    const angle = (index * 90) - 45; // Start from top-right, go clockwise
-    const radius = 100;
-    const radian = (angle * Math.PI) / 180;
-    const x = Math.cos(radian) * radius;
-    const y = Math.sin(radian) * radius;
-
-    return {
-      position: 'absolute' as const,
-      left: x + 120 - 35, // Center offset
-      top: y + 120 - 25,  // Center offset
-    };
-  };
 
   return (
     <Animated.View
-      style={[getPositionStyle(index), itemStyle]}
-      className="items-center"
+      style={[slideStyle]}
+      className="mb-6 relative"
     >
-      <View className="bg-white/20 rounded-full w-12 h-12 items-center justify-center mb-2 shadow-lg">
-        <Text style={{ fontSize: 20 }}>{item.icon}</Text>
-      </View>
-      <View className="bg-white/90 rounded-full px-3 py-1 shadow-sm">
-        <Text className="aura-caption text-mystic-700 font-semibold text-center">
-          {item.label}
-        </Text>
+      {/* Glow Effect */}
+      <Animated.View
+        style={[glowStyle]}
+        className="absolute -inset-2 bg-white/20 rounded-2xl"
+      />
+      
+      {/* Card */}
+      <View className="bg-white/90 rounded-2xl p-4 shadow-lg flex-row items-center">
+        {/* Icon */}
+        <View className="w-12 h-12 bg-white rounded-full items-center justify-center mr-4 shadow-sm">
+          <Text style={{ fontSize: 24 }}>{item.icon}</Text>
+        </View>
+
+        {/* Content */}
+        <View className="flex-1">
+          <Text className="aura-subtitle text-mystic-900 font-semibold">
+            {item.label}
+          </Text>
+          <Text className="aura-caption text-mystic-600 mt-1">
+            {item.description}
+          </Text>
+        </View>
+
+        {/* Checkmark */}
+        <Animated.View style={[checkStyle]} className="ml-3">
+          <View className="w-8 h-8 bg-green-500 rounded-full items-center justify-center shadow-md">
+            <Text className="text-white font-bold text-lg">✓</Text>
+          </View>
+        </Animated.View>
       </View>
     </Animated.View>
   );
