@@ -5,6 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { format } from "date-fns";
 import { useUserStore } from "../../state/userStore";
+import { AuraBackground } from "../../components/ui";
 
 export default function CycleBasicsScreen() {
   const navigation = useNavigation();
@@ -39,31 +40,32 @@ export default function CycleBasicsScreen() {
       <View
         key={i}
         className={`w-2 h-2 rounded-full mx-1 ${
-          i <= 2 ? "bg-terracotta-400" : "bg-stone-300"
+          i <= 2 ? "bg-white" : "bg-white/40"
         }`}
       />
     ));
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
-      <ScrollView className="flex-1 px-6">
+    <AuraBackground variant="onboarding">
+      <SafeAreaView className="flex-1">
+        <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="text-3xl font-light text-stone-800 mb-2">
+          <Text className="text-3xl font-light text-white mb-2">
             Tell us about your cycle
           </Text>
-          <Text className="text-base text-stone-600 mb-8">
+          <Text className="text-base text-white/90 mb-8">
             This helps us predict your phases and personalize your routine
           </Text>
 
           {/* Last Period Date */}
           <View className="mb-6">
-            <Text className="text-lg font-medium text-stone-800 mb-3">
+            <Text className="text-lg font-medium text-white mb-3">
               When did your last period start?
             </Text>
             <Pressable
               onPress={() => setShowDatePicker(true)}
-              className="bg-white border border-stone-300 rounded-xl p-4"
+              className="bg-white/90 border border-white/30 rounded-xl p-4"
             >
               <Text className="text-stone-800 text-base">
                 {format(lastPeriodDate, "MMMM d, yyyy")}
@@ -198,7 +200,8 @@ export default function CycleBasicsScreen() {
             </Text>
           </Pressable>
         </View>
-      </ScrollView>
-    </SafeAreaView>
+        </ScrollView>
+      </SafeAreaView>
+    </AuraBackground>
   );
 }

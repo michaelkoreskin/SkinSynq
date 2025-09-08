@@ -9,6 +9,7 @@ import { useSettingsStore } from "../../state/settingsStore";
 import { Ionicons } from "@expo/vector-icons";
 import { generateMockRoutines } from "../../data/mockRoutines";
 import { NotificationService } from "../../services/notificationService";
+import { AuraBackground } from "../../components/ui";
 
 export default function CompleteProfileScreen() {
   const [name, setName] = useState("");
@@ -114,25 +115,26 @@ export default function CompleteProfileScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
-      <View className="flex-1 px-6 justify-center">
+    <AuraBackground variant="onboarding">
+      <SafeAreaView className="flex-1">
+        <View className="flex-1 px-6 justify-center">
         {/* Success Icon */}
         <View className="items-center mb-8">
           <View className="w-24 h-24 bg-blush-100 rounded-full items-center justify-center mb-6">
             <Ionicons name="checkmark-circle" size={48} color="#f472b6" />
           </View>
           
-          <Text className="text-3xl font-bold text-pearl-800 mb-4 text-center">
+          <Text className="text-3xl font-bold text-white mb-4 text-center">
             Almost ready!
           </Text>
-          <Text className="text-base text-pearl-600 text-center leading-6">
+          <Text className="text-base text-white/90 text-center leading-6">
             Just one more step to personalize your Köre experience.
           </Text>
         </View>
 
         {/* Name Input */}
         <View className="mb-8">
-          <Text className="text-lg font-semibold text-pearl-800 mb-4">
+          <Text className="text-lg font-semibold text-white mb-4">
             What should we call you?
           </Text>
           <TextInput
@@ -140,7 +142,7 @@ export default function CompleteProfileScreen() {
             onChangeText={setName}
             placeholder="Enter your name"
             placeholderTextColor="#9e9e9e"
-            className="bg-white border-2 border-pearl-300 rounded-2xl px-4 py-4 text-lg text-pearl-800"
+            className="bg-white/90 border-2 border-white/30 rounded-2xl px-4 py-4 text-lg text-stone-800"
             autoCapitalize="words"
             autoCorrect={false}
             maxLength={50}
@@ -148,17 +150,17 @@ export default function CompleteProfileScreen() {
         </View>
 
         {/* Summary */}
-        <View className="bg-blush-50 border border-blush-200 rounded-2xl p-4 mb-8">
-          <Text className="text-blush-800 font-medium mb-2">
+        <View className="bg-white/80 border border-white/30 rounded-2xl p-4 mb-8">
+          <Text className="text-aura-600 font-medium mb-2">
             You're all set! 🎉
           </Text>
-          <Text className="text-blush-700 text-sm mb-2">
+          <Text className="text-stone-700 text-sm mb-2">
             • Skin concerns: {profile?.skinConcerns?.length || 0} selected
           </Text>
-          <Text className="text-blush-700 text-sm mb-2">
+          <Text className="text-stone-700 text-sm mb-2">
             • Cycle length: {profile?.averageCycleLength || 28} days
           </Text>
-          <Text className="text-blush-700 text-sm">
+          <Text className="text-stone-700 text-sm">
             • Ready to start your hormone-synced skincare journey!
           </Text>
         </View>
@@ -168,7 +170,7 @@ export default function CompleteProfileScreen() {
           {Array.from({ length: 13 }, (_, i) => (
             <View
               key={i}
-              className="w-2 h-2 bg-blush-400 rounded-full mx-1"
+              className="w-2 h-2 bg-white rounded-full mx-1"
             />
           ))}
         </View>
@@ -179,17 +181,18 @@ export default function CompleteProfileScreen() {
           disabled={isCompleting || !name.trim()}
           className={`rounded-full px-8 py-4 w-full items-center ${
             isCompleting || !name.trim()
-              ? "bg-pearl-300"
-              : "bg-blush-400 active:bg-blush-500"
+              ? "bg-white/40"
+              : "bg-white/95 active:bg-white shadow-lg"
           }`}
         >
           <Text className={`font-semibold text-lg ${
-            isCompleting || !name.trim() ? "text-pearl-500" : "text-white"
+            isCompleting || !name.trim() ? "text-white/60" : "text-aura-600"
           }`}>
             {isCompleting ? "Setting up..." : "Start Your Journey"}
           </Text>
         </Pressable>
-      </View>
-    </SafeAreaView>
+        </View>
+      </SafeAreaView>
+    </AuraBackground>
   );
 }

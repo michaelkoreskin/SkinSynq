@@ -31,21 +31,21 @@ export default function SkinTypeScreen() {
       <View
         key={i}
         className={`w-2 h-2 rounded-full mx-1 ${
-          i <= 1 ? "bg-aura-400" : "bg-mystic-300"
+          i <= 1 ? "bg-white" : "bg-white/40"
         }`}
       />
     ));
   };
 
   return (
-    <AuraBackground variant="soft">
+    <AuraBackground variant="onboarding">
       <SafeAreaView className="flex-1">
       <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="aura-title mb-2">
+          <Text className="aura-title mb-2 text-white">
             What's your skin type?
           </Text>
-          <Text className="aura-body mb-8">
+          <Text className="aura-body mb-8 text-white/90">
             This helps us recommend the right products for you
           </Text>
 

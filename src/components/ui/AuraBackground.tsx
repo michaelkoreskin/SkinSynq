@@ -5,7 +5,7 @@ import { cn } from "../../utils/cn";
 
 interface AuraBackgroundProps {
   children?: React.ReactNode;
-  variant?: "main" | "soft" | "vibrant" | "subtle";
+  variant?: "main" | "soft" | "vibrant" | "subtle" | "onboarding";
   className?: string;
   style?: ViewStyle;
 }
@@ -27,6 +27,10 @@ const gradientConfigs = {
     colors: ["#fbcfe8", "#e9d5ff", "#f1f5f9"] as const,
     locations: [0, 0.8, 1] as const,
   },
+  onboarding: {
+    colors: ["#8b5cf6", "#a855f7", "#c084fc", "#f472b6"] as const,
+    locations: [0, 0.3, 0.7, 1] as const,
+  },
 };
 
 export function AuraBackground({ 
@@ -42,7 +46,7 @@ export function AuraBackground({
       colors={config.colors}
       locations={config.locations}
       start={{ x: 0, y: 0 }}
-      end={{ x: 0.8, y: 1 }}
+      end={variant === "onboarding" ? { x: 0, y: 1 } : { x: 0.8, y: 1 }}
       style={[{ flex: 1 }, style]}
       className={cn("flex-1", className)}
     >

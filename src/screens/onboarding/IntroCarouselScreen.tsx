@@ -103,17 +103,17 @@ export default function IntroCarouselScreen() {
 function BrandWelcomeScreen({ onNext }: { onNext: () => void }) {
   return (
     <LinearGradient
-      colors={["#fce7f3", "#e9d5ff", "#d8b4fe"]}
-      locations={[0, 0.6, 1]}
+      colors={["#8b5cf6", "#a855f7", "#c084fc", "#f472b6"]}
+      locations={[0, 0.3, 0.7, 1]}
       start={{ x: 0, y: 0 }}
-      end={{ x: 0.8, y: 1 }}
+      end={{ x: 0, y: 1 }}
       style={{ flex: 1 }}
     >
       <SafeAreaView className="flex-1">
         <View className="flex-1 px-8 justify-between py-12">
           {/* Header */}
           <View className="items-center mt-16">
-            <Text className="aura-title-large text-center mb-6">
+            <Text className="aura-title-large text-center mb-6 text-white">
               Welcome to Köre SkinSync
             </Text>
           </View>
@@ -125,7 +125,7 @@ function BrandWelcomeScreen({ onNext }: { onNext: () => void }) {
 
           {/* Bottom Content */}
           <View className="items-center">
-            <Text className="aura-subtitle-large text-center mb-12 leading-8">
+            <Text className="aura-subtitle-large text-center mb-12 leading-8 text-white/90">
               Your personalized skincare companion. Here, your cycle and your skin finally sync — so you can unlock your best skin yet.
             </Text>
             
@@ -133,7 +133,7 @@ function BrandWelcomeScreen({ onNext }: { onNext: () => void }) {
               onPress={onNext}
               className="bg-white/95 rounded-full px-8 py-4 shadow-lg min-w-[280px]"
             >
-              <Text className="aura-subtitle text-center text-mystic-800">
+              <Text className="aura-subtitle text-center text-aura-600">
                 Begin My Journey →
               </Text>
             </Pressable>

@@ -5,6 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import { SkinGoal } from "../../types";
 import { useUserStore } from "../../state/userStore";
+import { AuraBackground } from "../../components/ui";
 
 const skinGoals: { id: SkinGoal; label: string; description: string; icon: string }[] = [
   { id: "clear_breakouts", label: "Clear breakouts", description: "Reduce acne and prevent future breakouts", icon: "medical" },
@@ -43,23 +44,24 @@ export default function GoalsScreen() {
       <View
         key={i}
         className={`w-2 h-2 rounded-full mx-1 ${
-          i === 0 ? "bg-terracotta-400" : "bg-stone-300"
+          i === 0 ? "bg-white" : "bg-white/40"
         }`}
       />
     ));
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
-      <ScrollView className="flex-1 px-6">
+    <AuraBackground variant="onboarding">
+      <SafeAreaView className="flex-1">
+        <ScrollView className="flex-1 px-6">
         <View className="py-6">
-          <Text className="aura-title mb-2">
+          <Text className="aura-title mb-2 text-white">
             What are your skin goals?
           </Text>
-          <Text className="aura-body mb-2">
+          <Text className="aura-body mb-2 text-white/90">
             Pick up to 2 goals to personalize your routine
           </Text>
-          <Text className="aura-body-small mb-8">
+          <Text className="aura-body-small mb-8 text-white/80">
             {selectedGoals.length}/2 selected
           </Text>
 
@@ -76,20 +78,20 @@ export default function GoalsScreen() {
                   disabled={isDisabled}
                   className={`p-5 rounded-2xl border ${
                     isSelected
-                      ? "border-terracotta-400 bg-terracotta-50"
+                      ? "border-white/40 bg-white/95 shadow-lg"
                       : isDisabled
-                      ? "border-stone-200 bg-stone-100"
-                      : "border-stone-300 bg-white"
+                      ? "border-white/20 bg-white/30"
+                      : "border-white/30 bg-white/80"
                   }`}
                 >
                   <View className="flex-row items-center">
                     <View
                       className={`w-12 h-12 rounded-xl items-center justify-center mr-4 ${
                         isSelected
-                          ? "bg-terracotta-400"
+                          ? "bg-aura-500"
                           : isDisabled
-                          ? "bg-stone-300"
-                          : "bg-sand-200"
+                          ? "bg-white/40"
+                          : "bg-white/60"
                       }`}
                     >
                       <Ionicons 
@@ -102,9 +104,9 @@ export default function GoalsScreen() {
                       <Text
                         className={`text-lg font-medium ${
                           isSelected
-                            ? "text-terracotta-600"
+                            ? "text-aura-600"
                             : isDisabled
-                            ? "text-stone-400"
+                            ? "text-stone-500"
                             : "text-stone-800"
                         }`}
                       >
@@ -113,10 +115,10 @@ export default function GoalsScreen() {
                       <Text
                         className={`text-sm mt-1 ${
                           isSelected
-                            ? "text-terracotta-500"
+                            ? "text-aura-500"
                             : isDisabled
-                            ? "text-stone-400"
-                            : "text-stone-600"
+                            ? "text-stone-500"
+                            : "text-stone-700"
                         }`}
                       >
                         {goal.description}
@@ -125,7 +127,7 @@ export default function GoalsScreen() {
                     <View
                       className={`w-6 h-6 rounded-full border-2 ${
                         isSelected
-                          ? "border-terracotta-400 bg-terracotta-400"
+                          ? "border-aura-400 bg-aura-400"
                           : "border-stone-400"
                       } items-center justify-center`}
                     >
@@ -150,20 +152,21 @@ export default function GoalsScreen() {
             disabled={selectedGoals.length === 0}
             className={`rounded-xl px-8 py-4 w-full items-center ${
               selectedGoals.length > 0
-                ? "bg-terracotta-400 active:bg-terracotta-500"
-                : "bg-stone-300"
+                ? "bg-white/95 active:bg-white shadow-lg"
+                : "bg-white/40"
             }`}
           >
             <Text
               className={`font-medium text-lg ${
-                selectedGoals.length > 0 ? "text-white" : "text-stone-500"
+                selectedGoals.length > 0 ? "text-aura-600" : "text-white/60"
               }`}
             >
               Continue
             </Text>
           </Pressable>
         </View>
-      </ScrollView>
-    </SafeAreaView>
+        </ScrollView>
+      </SafeAreaView>
+    </AuraBackground>
   );
 }
