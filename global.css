@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Custom font loading for Black Mango */
+@font-face {
+  font-family: 'BlackMango';
+  src: url('./assets/fonts/BlackMango.ttf') format('truetype'),
+       url('./assets/fonts/BlackMango.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap; /* Ensures text remains visible during font load */
+}
+
 /* 
   Clean, modern, feminine interface with elegant typography
   
@@ -93,5 +103,13 @@
   
   .aura-dot {
     @apply w-2 h-2 bg-aura-400 rounded-full;
+  }
+  
+  /* Brand logo text with Black Mango font */
+  .brand-logo {
+    font-family: 'BlackMango', 'Georgia', 'Times New Roman', serif;
+    @apply text-5xl font-bold text-black leading-tight;
+    font-weight: 900; /* Extra bold for brand impact */
+    letter-spacing: -0.02em; /* Slight negative letter spacing for modern look */
   }
 }

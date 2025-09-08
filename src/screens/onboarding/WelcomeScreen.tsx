@@ -19,7 +19,7 @@ export default function WelcomeScreen() {
             <DropletIcon size="md" color="pearl" className="mr-2" />
             <DropletIcon size="sm" color="blush" />
             </View>
-            <Text className="aura-title-large mb-3 text-black">
+            <Text className="brand-logo mb-3">
               köre
             </Text>
             <Text className="aura-subtitle-large text-center text-black/90">

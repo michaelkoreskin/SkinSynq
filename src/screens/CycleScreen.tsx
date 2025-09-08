@@ -66,7 +66,7 @@ export default function CycleScreen() {
             <Text className="aura-body-small mb-2">
               {format(new Date(), "EEEE, MMMM d, yyyy")}
             </Text>
-            <Text className="aura-title-large">
+            <Text className="brand-logo">
               köre
             </Text>
           </View>

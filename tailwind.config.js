@@ -16,6 +16,7 @@ module.exports = {
         'display': ['Georgia', 'serif'],
         'wordmark': ['Georgia', 'serif'],
         'heading': ['Georgia', 'serif'],
+        'black-mango': ['BlackMango', 'Georgia', 'serif'],
       },
       colors: {
         ivory: "#F2EFDE",
