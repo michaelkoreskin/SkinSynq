@@ -151,4 +151,52 @@
     font-weight: 900; /* Extra bold for brand impact */
     letter-spacing: -0.02em; /* Slight negative letter spacing for modern look */
   }
+
+  /* Enhanced Learn Screen Styles */
+  .learn-hero-gradient {
+    background: linear-gradient(135deg, #fdf2f8, #faf5ff, #f3e8ff);
+  }
+
+  .learn-category-card {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .learn-category-card:active {
+    transform: scale(0.98);
+  }
+
+  .learn-content-card {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .learn-content-card:active {
+    transform: scale(0.99);
+  }
+
+  /* Floating animation for decorative elements */
+  .floating-element {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Pulse animation for interactive elements */
+  .pulse-gentle {
+    animation: pulseGentle 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGentle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  /* Glassmorphism effect */
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
 }
