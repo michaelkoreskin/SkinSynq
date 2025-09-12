@@ -20,6 +20,7 @@ export { SparkleIcon } from "./SparkleIcon";
 export { OnboardingLayout } from "./OnboardingLayout";
 export { ProductRecommendationCard } from "./ProductRecommendationCard";
 export { ProductDetailModal } from "./ProductDetailModal";
+export { DayDetailModal } from "./DayDetailModal";
 export { SkinTrackingCard } from "./SkinTrackingCard";
 export { EnhancedSkincareInsights } from "./EnhancedSkincareInsights";
 export { SkinAnalyticsCard } from "./SkinAnalyticsCard";

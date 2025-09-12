@@ -3,6 +3,7 @@ import { View, Text, Pressable } from "react-native";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addDays, subDays } from "date-fns";
 import { CyclePhase } from "../../types";
 import { getPhaseColor } from "../../utils/cycleCalculations";
+import { useTrackingStore } from "../../state/trackingStore";
 
 interface CycleCalendarProps {
   currentDate: Date;
@@ -17,6 +18,8 @@ export function CycleCalendar({
   cycleLength, 
   onDatePress 
 }: CycleCalendarProps) {
+  const { getEntriesForDate } = useTrackingStore();
+  
   const monthStart = startOfMonth(currentDate);
   const monthEnd = endOfMonth(currentDate);
   
@@ -60,13 +63,19 @@ export function CycleCalendar({
     const isToday = isSameDay(date, new Date());
     const dayNumber = format(date, "d");
     
+    // Get tracking data for this date
+    const dateString = format(date, "yyyy-MM-dd");
+    const trackingEntries = getEntriesForDate(dateString);
+    const hasTracking = trackingEntries.length > 0;
+    const entry = trackingEntries[0];
+    
     const phaseColor = dayInfo ? getPhaseColor(dayInfo.phase) : "transparent";
     
     return (
       <Pressable
         key={index}
         onPress={() => onDatePress?.(date)}
-        className={`w-10 h-10 items-center justify-center rounded-full ${
+        className={`w-10 h-10 items-center justify-center rounded-full relative ${
           !isCurrentMonth ? "opacity-30" : ""
         }`}
         style={{
@@ -82,10 +91,32 @@ export function CycleCalendar({
         >
           {dayNumber}
         </Text>
-        {dayInfo && dayInfo.phase === "menstrual" && (
+        
+        {/* Period indicator */}
+        {entry?.flow && (
           <View
-            className="absolute bottom-1 w-1 h-1 rounded-full"
-            style={{ backgroundColor: phaseColor }}
+            className="absolute bottom-0.5 w-1.5 h-1.5 rounded-full"
+            style={{ 
+              backgroundColor: entry.flow === "heavy" ? "#dc2626" : 
+                              entry.flow === "medium" ? "#ef4444" : 
+                              entry.flow === "light" ? "#f87171" : "#fca5a5"
+            }}
+          />
+        )}
+        
+        {/* Tracking indicator */}
+        {hasTracking && !entry?.flow && (
+          <View className="absolute top-0.5 right-0.5 w-1 h-1 rounded-full bg-aura-400" />
+        )}
+        
+        {/* Mood indicator */}
+        {entry?.mood && (
+          <View 
+            className="absolute top-0.5 left-0.5 w-1 h-1 rounded-full"
+            style={{
+              backgroundColor: entry.mood >= 4 ? "#10b981" : 
+                              entry.mood === 3 ? "#f59e0b" : "#ef4444"
+            }}
           />
         )}
       </Pressable>

@@ -12,6 +12,9 @@ interface TrackingState {
   logSkinCondition: (date: string, condition: SkinCondition) => void;
   logMood: (date: string, mood: MoodLevel) => void;
   logFlow: (date: string, flow: FlowLevel) => void;
+  logPeriodStart: (date: string) => void;
+  logPeriodEnd: (date: string) => void;
+  getTrackingDataForMonth: (year: number, month: number) => TrackingEntry[];
   resetEntries: () => void;
 }
 
@@ -80,6 +83,36 @@ export const useTrackingStore = create<TrackingState>()(
         } else {
           get().addEntry({ date, flow });
         }
+      },
+      
+      logPeriodStart: (date) => {
+        const existingEntries = get().getEntriesForDate(date);
+        const existingEntry = existingEntries[0];
+        
+        if (existingEntry) {
+          get().updateEntry(existingEntry.id, { flow: existingEntry.flow || "medium" });
+        } else {
+          get().addEntry({ date, flow: "medium" });
+        }
+      },
+      
+      logPeriodEnd: (date) => {
+        const existingEntries = get().getEntriesForDate(date);
+        const existingEntry = existingEntries[0];
+        
+        if (existingEntry) {
+          get().updateEntry(existingEntry.id, { flow: "spotting" });
+        } else {
+          get().addEntry({ date, flow: "spotting" });
+        }
+      },
+      
+      getTrackingDataForMonth: (year, month) => {
+        const entries = get().entries;
+        return entries.filter((entry) => {
+          const entryDate = new Date(entry.date);
+          return entryDate.getFullYear() === year && entryDate.getMonth() === month;
+        });
       },
       
       resetEntries: () => set({ entries: [] }),

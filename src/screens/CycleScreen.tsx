@@ -15,7 +15,8 @@ import {
   EnhancedSkincareInsights,
   SkinAnalyticsCard,
   PredictiveInsightsCard,
-  SkinGoalsProgress
+  SkinGoalsProgress,
+  DayDetailModal
 } from "../components/ui";
 
 import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculations";
@@ -27,6 +28,8 @@ export default function CycleScreen() {
   const dialSize = Math.round(width * 0.65); // Increased to 65% for better text fit
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [showWelcomeMessage, setShowWelcomeMessage] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [showDayModal, setShowDayModal] = useState(false);
   const profile = useUserStore((state) => state.profile);
   const trackingEntries = useTrackingStore((state) => state.entries);
 
@@ -60,8 +63,13 @@ export default function CycleScreen() {
   };
 
   const handleDatePress = (date: Date) => {
-    // TODO: Navigate to day detail or log entry
-    console.log("Date pressed:", date);
+    setSelectedDate(date);
+    setShowDayModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setShowDayModal(false);
+    setSelectedDate(null);
   };
 
   return (
@@ -272,6 +280,13 @@ export default function CycleScreen() {
           </View>
         </View>
       </ScrollView>
+      
+      {/* Day Detail Modal */}
+      <DayDetailModal
+        date={selectedDate}
+        visible={showDayModal}
+        onClose={handleCloseModal}
+      />
     </SafeAreaView>
     </AuraBackground>
   );
