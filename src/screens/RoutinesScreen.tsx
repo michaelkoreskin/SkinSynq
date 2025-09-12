@@ -6,7 +6,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { useRoutineStore } from "../state/routineStore";
 import { useShelfStore } from "../state/shelfStore";
-import { ProductIcon, RoutineAnalyticsCard, PhaseKitBuilder, ProductCompatibilityCard, AuraBackground, HormonalEducationHub, PhaseProductRecommendations } from "../components/ui";
+import { ProductIcon, RoutineAnalyticsCard, PhaseKitBuilder, ProductCompatibilityCard, AuraBackground, HormonalEducationHub, PhaseProductRecommendations, PhaseProductsCarousel } from "../components/ui";
 import { calculateCycleInfo, PHASE_NAMES } from "../utils/cycleCalculations";
 
 export default function RoutinesScreen() {
@@ -230,6 +230,13 @@ export default function RoutinesScreen() {
               phase={cycleInfo.phase}
               userProducts={useShelfStore.getState().products}
             />
+          </View>
+        )}
+
+        {/* Your Products - Phase-appropriate products from shelf */}
+        {cycleInfo && (
+          <View className="px-6 mb-8">
+            <PhaseProductsCarousel phase={cycleInfo.phase} />
           </View>
         )}
         
