@@ -40,36 +40,42 @@
 @layer components {
   /* Typography Hierarchy - Big bold titles → medium subtitles → small explanatory text */
   
-  /* Large, bold headings with serif for luxury feel */
+  /* Large, bold headings with refined serif for luxury feel */
   .aura-title {
-    @apply text-4xl font-bold text-black leading-tight;
-    font-family: 'Georgia', 'Times New Roman', serif;
+    @apply text-4xl font-semibold text-black leading-tight;
+    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    letter-spacing: -0.02em;
   }
   
   .aura-title-large {
-    @apply text-5xl font-bold text-black leading-tight;
-    font-family: 'Georgia', 'Times New Roman', serif;
+    @apply text-5xl font-semibold text-black leading-tight;
+    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    letter-spacing: -0.03em;
   }
   
   .aura-title-small {
-    @apply text-2xl font-bold text-black leading-tight;
-    font-family: 'Georgia', 'Times New Roman', serif;
+    @apply text-2xl font-semibold text-black leading-tight;
+    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    letter-spacing: -0.01em;
   }
   
   .aura-heading {
-    @apply text-3xl font-bold text-black leading-tight;
-    font-family: 'Georgia', 'Times New Roman', serif;
+    @apply text-3xl font-semibold text-black leading-tight;
+    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    letter-spacing: -0.02em;
   }
   
   /* Onboarding specific headline styles */
   .onboarding-headline {
-    @apply text-4xl font-bold text-black leading-tight mb-4;
-    font-family: 'Georgia', 'Times New Roman', serif;
+    @apply text-4xl font-semibold text-black leading-tight mb-4;
+    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    letter-spacing: -0.02em;
   }
   
   .onboarding-subheadline {
-    @apply text-2xl font-semibold text-black leading-snug mb-6;
-    font-family: 'Georgia', 'Times New Roman', serif;
+    @apply text-2xl font-medium text-black leading-snug mb-6;
+    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    letter-spacing: -0.01em;
   }
   
   /* Medium subtitles with clean sans-serif */
@@ -110,34 +116,52 @@
     font-family: system-ui, -apple-system, sans-serif;
   }
   
-  /* Rounded cards with subtle shadows */
+  /* Luxury cards with refined shadows */
   .aura-card {
-    @apply bg-white/90 rounded-3xl p-6 shadow-lg;
+    @apply bg-white/95 rounded-3xl p-6;
+    box-shadow: 0 4px 20px rgba(221, 179, 156, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
   }
   
   .aura-card-soft {
-    @apply bg-white/95 rounded-2xl p-4 shadow-md;
+    @apply bg-white/98 rounded-2xl p-4;
+    box-shadow: 0 2px 12px rgba(221, 179, 156, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03);
   }
   
-  /* Clean, modern buttons */
+  /* Luxury buttons with champagne accents */
   .aura-button {
-    @apply bg-aura-400 text-white font-semibold py-4 px-8 rounded-2xl shadow-lg;
+    background: linear-gradient(135deg, #ddb39c, #c8967a);
+    @apply text-white font-semibold py-4 px-8 rounded-2xl;
+    box-shadow: 0 4px 16px rgba(221, 179, 156, 0.25);
+    transition: all 0.2s ease;
+  }
+  
+  .aura-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(221, 179, 156, 0.3);
   }
   
   .aura-button-secondary {
-    @apply bg-white/95 text-black font-semibold py-4 px-8 rounded-2xl border border-mystic-200 shadow-md;
+    @apply bg-white/98 text-black font-semibold py-4 px-8 rounded-2xl border border-champagne-200;
+    box-shadow: 0 2px 8px rgba(221, 179, 156, 0.08);
   }
   
-  /* Onboarding CTA button - pill shape with gradient */
+  /* Luxury onboarding CTA button */
   .onboarding-cta {
-    background: linear-gradient(135deg, #f472b6, #c084fc, #a855f7);
-    @apply text-white font-bold py-4 px-8 rounded-full shadow-lg;
+    background: linear-gradient(135deg, #ddb39c, #edc968, #c8967a);
+    @apply text-white font-semibold py-4 px-8 rounded-full;
     min-height: 56px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
     letter-spacing: 0.025em;
+    box-shadow: 0 6px 20px rgba(221, 179, 156, 0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .onboarding-cta:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 12px rgba(221, 179, 156, 0.4);
   }
   
   .onboarding-cta:disabled {
@@ -154,13 +178,17 @@
     @apply w-2 h-2 bg-aura-400 rounded-full;
   }
   
-  /* Brand logo text with Giaza font */
+  /* Brand logo text with Giaza font - luxury styling */
   .brand-logo {
     font-family: 'Giaza', system-ui, -apple-system, sans-serif;
-    @apply text-5xl font-bold text-black leading-tight;
-    font-weight: 700; /* Bold weight for Giaza condensed style */
-    letter-spacing: -0.05em; /* More condensed letter spacing to match Giaza style */
-    text-transform: lowercase; /* Giaza looks best in lowercase */
+    @apply text-5xl font-bold leading-tight;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    text-transform: lowercase;
+    background: linear-gradient(135deg, #7a8b7e, #ddb39c, #edc968);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   /* Enhanced Learn Screen Styles */

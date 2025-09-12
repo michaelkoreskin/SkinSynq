@@ -12,23 +12,23 @@ interface AuraBackgroundProps {
 
 const gradientConfigs = {
   main: {
-    colors: ["#fce7f3", "#e9d5ff", "#d8b4fe"] as const,
+    colors: ["#fdf8f6", "#f7ede8", "#f2ebe2"] as const,
     locations: [0, 0.6, 1] as const,
   },
   soft: {
-    colors: ["#fdf2f8", "#faf5ff", "#f8fafc"] as const,
+    colors: ["#fdfcfa", "#f9f6f1", "#f7ede8"] as const,
     locations: [0, 0.7, 1] as const,
   },
   vibrant: {
-    colors: ["#f9a8d4", "#c084fc", "#a855f7"] as const,
+    colors: ["#ddb39c", "#edc968", "#c8967a"] as const,
     locations: [0, 0.5, 1] as const,
   },
   subtle: {
-    colors: ["#fbcfe8", "#e9d5ff", "#f1f5f9"] as const,
+    colors: ["#f7ede8", "#f2ebe2", "#fdfcfa"] as const,
     locations: [0, 0.8, 1] as const,
   },
   onboarding: {
-    colors: ["#8b5cf6", "#a855f7", "#c084fc", "#f472b6"] as const,
+    colors: ["#7a8b7e", "#ddb39c", "#edc968", "#f2ebe2"] as const,
     locations: [0, 0.3, 0.7, 1] as const,
   },
 };

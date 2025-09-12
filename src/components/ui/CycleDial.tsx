@@ -1,7 +1,19 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { View, Text, Dimensions } from "react-native";
 import Svg, { Path, Defs, LinearGradient, Stop, Circle, Text as SvgText, TextPath } from "react-native-svg";
+import Animated, { 
+  useSharedValue, 
+  useAnimatedProps, 
+  withTiming, 
+  withRepeat, 
+  withSequence,
+  interpolate,
+  Easing
+} from "react-native-reanimated";
 import { CyclePhase } from "../../types";
+
+const AnimatedPath = Animated.createAnimatedComponent(Path);
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 interface CycleDialProps {
   phase: CyclePhase;
@@ -12,7 +24,7 @@ interface CycleDialProps {
   cycleLength?: number; // Total cycle length for positioning
 }
 
-export function CycleDial({ day, size = 420, showDescription = true }: CycleDialProps) {
+export function CycleDial({ phase, day, size = 420, showDescription = true }: CycleDialProps) {
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('window').height;
   const dialSize = Math.min(size, screenWidth - 10, screenHeight * 0.55); // Maximize screen usage
@@ -20,6 +32,30 @@ export function CycleDial({ day, size = 420, showDescription = true }: CycleDial
   const center = svgSize / 2;
   const radius = dialSize / 2;
   const strokeWidth = 26;
+
+  // Animation values
+  const shimmerProgress = useSharedValue(0);
+  const phaseTransition = useSharedValue(0);
+
+  // Start shimmer animation
+  useEffect(() => {
+    shimmerProgress.value = withRepeat(
+      withSequence(
+        withTiming(1, { duration: 2000, easing: Easing.inOut(Easing.quad) }),
+        withTiming(0, { duration: 2000, easing: Easing.inOut(Easing.quad) })
+      ),
+      -1,
+      false
+    );
+  }, []);
+
+  // Phase transition animation
+  useEffect(() => {
+    phaseTransition.value = withTiming(1, { 
+      duration: 800, 
+      easing: Easing.out(Easing.cubic) 
+    });
+  }, [phase]);
   
   // Phase labels mapping to the new names
   const phaseLabels = {
@@ -158,14 +194,21 @@ export function CycleDial({ day, size = 420, showDescription = true }: CycleDial
     <View className="items-center justify-center" style={{ width: svgSize, height: svgSize }}>
       <Svg width={svgSize} height={svgSize}>
         <Defs>
-          <LinearGradient id="blushGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <Stop offset="0%" stopColor="#F1A8C0" />
-            <Stop offset="50%" stopColor="#F8D9E1" />
-            <Stop offset="100%" stopColor="#FCEEEE" />
+          {/* Luxury gradient with champagne tones */}
+          <LinearGradient id="luxeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <Stop offset="0%" stopColor="#ddb39c" />
+            <Stop offset="50%" stopColor="#f0ddd4" />
+            <Stop offset="100%" stopColor="#fdf8f6" />
           </LinearGradient>
-          <LinearGradient id="lightBlushGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <Stop offset="0%" stopColor="#F5E6EA" />
-            <Stop offset="100%" stopColor="#FCEEEE" />
+          <LinearGradient id="lightLuxeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <Stop offset="0%" stopColor="#f7ede8" />
+            <Stop offset="100%" stopColor="#fdf8f6" />
+          </LinearGradient>
+          {/* Shimmer gradient */}
+          <LinearGradient id="shimmerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <Stop offset="0%" stopColor="rgba(221, 179, 156, 0)" />
+            <Stop offset="50%" stopColor="rgba(237, 201, 104, 0.3)" />
+            <Stop offset="100%" stopColor="rgba(221, 179, 156, 0)" />
           </LinearGradient>
           
           {/* Define curved paths for text */}
@@ -179,19 +222,33 @@ export function CycleDial({ day, size = 420, showDescription = true }: CycleDial
           ))}
         </Defs>
         
-        {/* Render each arc */}
+        {/* Render each arc with animations */}
         {arcs.map((arc) => {
           const isCurrentPhase = arc.phase === currentPhase;
           const arcPath = createArcPath(arc.startAngle, arc.endAngle);
           
+          // Animated props for shimmer effect
+          const animatedProps = useAnimatedProps(() => {
+            const shimmerOpacity = interpolate(
+              shimmerProgress.value,
+              [0, 0.5, 1],
+              [0.8, 1, 0.8]
+            );
+            
+            return {
+              strokeOpacity: isCurrentPhase ? shimmerOpacity : 0.6,
+            };
+          });
+          
           return (
-            <Path
+            <AnimatedPath
               key={arc.phase}
               d={arcPath}
-              stroke={isCurrentPhase ? "url(#blushGradient)" : "url(#lightBlushGradient)"}
+              stroke={isCurrentPhase ? "url(#luxeGradient)" : "url(#lightLuxeGradient)"}
               strokeWidth={strokeWidth}
               strokeLinecap="round"
               fill="transparent"
+              animatedProps={animatedProps}
             />
           );
         })}
@@ -215,17 +272,30 @@ export function CycleDial({ day, size = 420, showDescription = true }: CycleDial
           );
         })}
         
-        {/* Progress mark within current phase */}
+        {/* Animated progress mark within current phase */}
         {(() => {
           const markPos = getProgressMarkPosition();
+          
+          const animatedMarkProps = useAnimatedProps(() => {
+            const scale = interpolate(
+              shimmerProgress.value,
+              [0, 0.5, 1],
+              [1, 1.2, 1]
+            );
+            
+            return {
+              r: 6 * scale,
+            };
+          });
+          
           return (
-            <Circle
+            <AnimatedCircle
               cx={markPos.x}
               cy={markPos.y}
-              r={6}
-              fill="#E7A8B6"
+              fill="#ddb39c"
               stroke="#FFFFFF"
               strokeWidth="2"
+              animatedProps={animatedMarkProps}
             />
           );
         })()}

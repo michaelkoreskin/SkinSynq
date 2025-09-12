@@ -12,11 +12,12 @@ module.exports = {
     extend: {
       fontFamily: {
         'sans': ['system-ui', '-apple-system', 'sans-serif'],
-        'serif': ['Georgia', 'serif'],
-        'display': ['Georgia', 'serif'],
-        'wordmark': ['Georgia', 'serif'],
-        'heading': ['Georgia', 'serif'],
+        'serif': ['Noto Serif Display', 'Cormorant Garamond', 'Georgia', 'serif'],
+        'display': ['Noto Serif Display', 'Cormorant Garamond', 'Georgia', 'serif'],
+        'wordmark': ['Noto Serif Display', 'Cormorant Garamond', 'Georgia', 'serif'],
+        'heading': ['Noto Serif Display', 'Cormorant Garamond', 'Georgia', 'serif'],
         'black-mango': ['BlackMango', 'Georgia', 'serif'],
+        'giaza': ['Giaza', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
         ivory: "#F2EFDE",
@@ -58,21 +59,57 @@ module.exports = {
           800: "#115e59",
           900: "#134e4a",
         },
-        // Primary blush gradient palette
+        // Primary blush gradient palette - refined for luxury
         blush: {
-          50: "#FCEEEE",  // Gradient end
-          100: "#F8D9E1", // Gradient start
-          200: "#F5C2D1",
-          300: "#F1A8C0",
-          400: "#E7A8B6", // Accent color for icons/CTA
-          500: "#D4633A",
-          600: "#B85C38",
-          700: "#9A4A2E",
-          800: "#7D3C26",
-          900: "#5F2E1D",
+          50: "#fdf8f6",  // Softer gradient end
+          100: "#f7ede8", // Champagne-beige gradient start
+          200: "#f0ddd4",
+          300: "#e8c8b8",
+          400: "#ddb39c", // Muted champagne accent
+          500: "#c8967a",
+          600: "#b07d5f",
+          700: "#8f6347",
+          800: "#6b4a35",
+          900: "#4a3225",
       },
-        // Accent color
-        accent: "#E7A8B6",
+        // Luxury accent colors
+        accent: "#ddb39c", // Champagne-beige
+        champagne: {
+          50: "#fdfcfa",
+          100: "#f9f6f1",
+          200: "#f2ebe2",
+          300: "#e8dcc8",
+          400: "#ddb39c", // Main champagne
+          500: "#c8967a",
+          600: "#b07d5f",
+          700: "#8f6347",
+          800: "#6b4a35",
+          900: "#4a3225",
+        },
+        gold: {
+          50: "#fefdf8",
+          100: "#fdf9e7",
+          200: "#faf0c4",
+          300: "#f5e197",
+          400: "#edc968", // Muted gold
+          500: "#d4af37",
+          600: "#b8941f",
+          700: "#967818",
+          800: "#785f19",
+          900: "#644f1a",
+        },
+        forest: {
+          50: "#f7f8f7",
+          100: "#eef1ee",
+          200: "#d9e2da",
+          300: "#bcc9be",
+          400: "#9aab9d",
+          500: "#7a8b7e", // Deep forest green
+          600: "#5f6f63",
+          700: "#4d5a50",
+          800: "#404a43",
+          900: "#363e39",
+        },
         // Minimalist neutral palette - sand and stone tones
         sand: {
           50: "#fdfcfa",
