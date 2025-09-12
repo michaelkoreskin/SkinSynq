@@ -6,7 +6,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { useRoutineStore } from "../state/routineStore";
 import { useShelfStore } from "../state/shelfStore";
-import { ProductIcon, RoutineAnalyticsCard, PhaseKitBuilder, ProductCompatibilityCard, AuraBackground } from "../components/ui";
+import { ProductIcon, RoutineAnalyticsCard, PhaseKitBuilder, ProductCompatibilityCard, AuraBackground, HormonalEducationHub, PhaseProductRecommendations } from "../components/ui";
 import { calculateCycleInfo, PHASE_NAMES } from "../utils/cycleCalculations";
 
 export default function RoutinesScreen() {
@@ -215,6 +215,23 @@ export default function RoutinesScreen() {
             className="mb-6"
           />
         </View>
+
+        {/* Hormonal Education Hub - Ingredient Guide */}
+        {cycleInfo && (
+          <View className="px-6 mb-8">
+            <HormonalEducationHub phase={cycleInfo.phase} />
+          </View>
+        )}
+
+        {/* Phase Product Recommendations - Recommended Routine */}
+        {cycleInfo && useShelfStore.getState().products && useShelfStore.getState().products.length > 0 && (
+          <View className="px-6 mb-8">
+            <PhaseProductRecommendations 
+              phase={cycleInfo.phase}
+              userProducts={useShelfStore.getState().products}
+            />
+          </View>
+        )}
         
         {/* Enhanced Routine Analytics */}
         <View className="px-6 mb-8">

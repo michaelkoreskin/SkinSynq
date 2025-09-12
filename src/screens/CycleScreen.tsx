@@ -6,7 +6,7 @@ import { addMonths, subMonths, format } from "date-fns";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { useTrackingStore } from "../state/trackingStore";
-import { useShelfStore } from "../state/shelfStore";
+
 import { 
   CycleCalendar, 
   CycleDial, 
@@ -15,9 +15,7 @@ import {
   EnhancedSkincareInsights,
   SkinAnalyticsCard,
   PredictiveInsightsCard,
-  PhaseProductRecommendations,
-  SkinGoalsProgress,
-  HormonalEducationHub
+  SkinGoalsProgress
 } from "../components/ui";
 
 import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculations";
@@ -31,7 +29,7 @@ export default function CycleScreen() {
   const [showWelcomeMessage, setShowWelcomeMessage] = useState(false);
   const profile = useUserStore((state) => state.profile);
   const trackingEntries = useTrackingStore((state) => state.entries);
-  const shelfProducts = useShelfStore((state) => state.products);
+
 
   // Show welcome message for new users who just completed onboarding
   useEffect(() => {
@@ -128,14 +126,7 @@ export default function CycleScreen() {
         )}
 
         {/* Phase-Specific Product Recommendations */}
-        {cycleInfo && shelfProducts.length > 0 && (
-          <View className="px-6 mb-6">
-            <PhaseProductRecommendations 
-              phase={cycleInfo.phase}
-              userProducts={shelfProducts}
-            />
-          </View>
-        )}
+
 
         {/* Skin Goals Progress */}
         {cycleInfo && profile?.skinGoals && profile.skinGoals.length > 0 && (
@@ -148,12 +139,7 @@ export default function CycleScreen() {
           </View>
         )}
 
-        {/* Hormonal Education Hub */}
-        {cycleInfo && (
-          <View className="px-6 mb-6">
-            <HormonalEducationHub phase={cycleInfo.phase} />
-          </View>
-        )}
+
 
         {/* Predictive Insights */}
         {cycleInfo && (
