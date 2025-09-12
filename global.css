@@ -2,79 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom font loading for Giaza */
-@font-face {
-  font-family: 'Giaza';
-  src: url('./assets/fonts/Giaza.ttf') format('truetype'),
-       url('./assets/fonts/Giaza.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap; /* Ensures text remains visible during font load */
-}
-
-/* Custom font loading for Black Mango (kept for backward compatibility) */
-@font-face {
-  font-family: 'BlackMango';
-  src: url('./assets/fonts/BlackMango.ttf') format('truetype'),
-       url('./assets/fonts/BlackMango.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap; /* Ensures text remains visible during font load */
-}
-
 /* 
   Clean, modern, feminine interface with elegant typography
   
   NOTE: This CSS has been optimized for React Native compatibility:
+  - Removed complex font-face declarations that cause Metro parsing issues
+  - Simplified to use system fonts only
   - Removed backdrop-blur-sm (not supported in React Native)
   - Replaced complex box-shadow with Tailwind shadow utilities
-  - Simplified font-family declarations to avoid parsing issues
   - All properties are now React Native compatible
 */
-@layer base {
-  * {
-    font-family: system-ui, -apple-system, sans-serif;
-  }
-}
 
 @layer components {
   /* Typography Hierarchy - Big bold titles → medium subtitles → small explanatory text */
   
-  /* Large, bold headings with refined serif for luxury feel */
+  /* Large, bold headings with system serif for luxury feel */
   .aura-title {
     @apply text-4xl font-semibold text-black leading-tight;
-    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    font-family: Georgia, serif;
     letter-spacing: -0.02em;
   }
   
   .aura-title-large {
     @apply text-5xl font-semibold text-black leading-tight;
-    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    font-family: Georgia, serif;
     letter-spacing: -0.03em;
   }
   
   .aura-title-small {
     @apply text-2xl font-semibold text-black leading-tight;
-    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    font-family: Georgia, serif;
     letter-spacing: -0.01em;
   }
   
   .aura-heading {
     @apply text-3xl font-semibold text-black leading-tight;
-    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    font-family: Georgia, serif;
     letter-spacing: -0.02em;
   }
   
   /* Onboarding specific headline styles */
   .onboarding-headline {
     @apply text-4xl font-semibold text-black leading-tight mb-4;
-    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    font-family: Georgia, serif;
     letter-spacing: -0.02em;
   }
   
   .onboarding-subheadline {
     @apply text-2xl font-medium text-black leading-snug mb-6;
-    font-family: 'Noto Serif Display', 'Cormorant Garamond', 'Georgia', serif;
+    font-family: Georgia, serif;
     letter-spacing: -0.01em;
   }
   
@@ -178,9 +154,9 @@
     @apply w-2 h-2 bg-aura-400 rounded-full;
   }
   
-  /* Brand logo text with Giaza font - luxury styling */
+  /* Brand logo text - luxury styling with system fonts */
   .brand-logo {
-    font-family: 'Giaza', system-ui, -apple-system, sans-serif;
+    font-family: system-ui, -apple-system, sans-serif;
     @apply text-5xl font-bold leading-tight;
     font-weight: 700;
     letter-spacing: -0.05em;
@@ -232,10 +208,9 @@
     50% { opacity: 0.7; }
   }
 
-  /* Glassmorphism effect */
+  /* Glass effect without backdrop-filter (not supported in React Native) */
   .glass-effect {
     background: rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.18);
   }
 }

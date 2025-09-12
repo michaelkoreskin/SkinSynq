@@ -12,12 +12,12 @@ module.exports = {
     extend: {
       fontFamily: {
         'sans': ['system-ui', '-apple-system', 'sans-serif'],
-        'serif': ['Noto Serif Display', 'Cormorant Garamond', 'Georgia', 'serif'],
-        'display': ['Noto Serif Display', 'Cormorant Garamond', 'Georgia', 'serif'],
-        'wordmark': ['Noto Serif Display', 'Cormorant Garamond', 'Georgia', 'serif'],
-        'heading': ['Noto Serif Display', 'Cormorant Garamond', 'Georgia', 'serif'],
-        'black-mango': ['BlackMango', 'Georgia', 'serif'],
-        'giaza': ['Giaza', 'system-ui', '-apple-system', 'sans-serif'],
+        'serif': ['Georgia', 'serif'],
+        'display': ['Georgia', 'serif'],
+        'wordmark': ['Georgia', 'serif'],
+        'heading': ['Georgia', 'serif'],
+        'black-mango': ['Georgia', 'serif'],
+        'giaza': ['system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
         ivory: "#F2EFDE",
