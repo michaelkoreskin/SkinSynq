@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { View, Text, Dimensions } from "react-native";
-import Svg, { Path, Defs, LinearGradient, Stop, Circle, Text as SvgText, TextPath } from "react-native-svg";
+import Svg, { Path, Defs, LinearGradient, Stop, Circle, Text as SvgText, TextPath, RadialGradient } from "react-native-svg";
 import Animated, { 
   useSharedValue, 
   useAnimatedProps, 
@@ -14,6 +14,7 @@ import { CyclePhase } from "../../types";
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
 
 interface CycleDialProps {
   phase: CyclePhase;
@@ -65,12 +66,44 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
     luteal: "Rescue"
   };
 
+  // Elegant phase symbols
+  const phaseSymbols = {
+    menstrual: "🌙", // crescent moon
+    follicular: "🌱", // sprout
+    ovulatory: "☀️", // sun
+    luteal: "🌸" // bloom
+  };
+
   // Phase descriptions for skin-focused content
   const phaseDescriptions = {
-    menstrual: "Your skin needs gentle care & soothing 🌙",
-    follicular: "Perfect time for active treatments & renewal ✨",
-    ovulatory: "Maintain your glow with protection & hydration 💫",
-    luteal: "Your skin needs extra hydration & protection 🛡️"
+    menstrual: "Your skin needs gentle care & soothing",
+    follicular: "Perfect time for active treatments & renewal",
+    ovulatory: "Maintain your glow with protection & hydration",
+    luteal: "Your skin needs extra hydration & protection"
+  };
+
+  // Luxury gradient colors for each phase
+  const phaseGradients = {
+    menstrual: {
+      primary: ["#9aab9d", "#7a8b7e", "#5f6f63"], // Deep forest green
+      halo: ["#9aab9d", "#bcc9be", "rgba(156, 171, 157, 0.1)"],
+      accent: "#7a8b7e"
+    },
+    follicular: {
+      primary: ["#ddb39c", "#c8967a", "#b07d5f"], // Champagne-beige
+      halo: ["#ddb39c", "#f0ddd4", "rgba(221, 179, 156, 0.1)"],
+      accent: "#ddb39c"
+    },
+    ovulatory: {
+      primary: ["#edc968", "#d4af37", "#b8941f"], // Muted gold
+      halo: ["#edc968", "#faf0c4", "rgba(237, 201, 104, 0.1)"],
+      accent: "#edc968"
+    },
+    luteal: {
+      primary: ["#c8967a", "#b07d5f", "#8f6347"], // Warm bronze
+      halo: ["#c8967a", "#e8dcc8", "rgba(200, 150, 122, 0.1)"],
+      accent: "#c8967a"
+    }
   };
 
   // Phase durations (approximate days for each phase)
@@ -194,21 +227,36 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
     <View className="items-center justify-center" style={{ width: svgSize, height: svgSize }}>
       <Svg width={svgSize} height={svgSize}>
         <Defs>
-          {/* Luxury gradient with champagne tones */}
-          <LinearGradient id="luxeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <Stop offset="0%" stopColor="#ddb39c" />
-            <Stop offset="50%" stopColor="#f0ddd4" />
-            <Stop offset="100%" stopColor="#fdf8f6" />
-          </LinearGradient>
-          <LinearGradient id="lightLuxeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <Stop offset="0%" stopColor="#f7ede8" />
-            <Stop offset="100%" stopColor="#fdf8f6" />
-          </LinearGradient>
-          {/* Shimmer gradient */}
-          <LinearGradient id="shimmerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <Stop offset="0%" stopColor="rgba(221, 179, 156, 0)" />
-            <Stop offset="50%" stopColor="rgba(237, 201, 104, 0.3)" />
-            <Stop offset="100%" stopColor="rgba(221, 179, 156, 0)" />
+          {/* Phase-specific luxury gradients */}
+          {Object.entries(phaseGradients).map(([phase, colors]) => (
+            <React.Fragment key={phase}>
+              {/* Primary gradient for active phase */}
+              <LinearGradient id={`${phase}Gradient`} x1="0%" y1="0%" x2="100%" y2="100%">
+                <Stop offset="0%" stopColor={colors.primary[0]} />
+                <Stop offset="50%" stopColor={colors.primary[1]} />
+                <Stop offset="100%" stopColor={colors.primary[2]} />
+              </LinearGradient>
+              
+              {/* Halo gradient for silk ribbon effect */}
+              <RadialGradient id={`${phase}Halo`} cx="50%" cy="50%" r="50%">
+                <Stop offset="0%" stopColor={colors.halo[0]} stopOpacity="0.8" />
+                <Stop offset="70%" stopColor={colors.halo[1]} stopOpacity="0.4" />
+                <Stop offset="100%" stopColor={colors.halo[2]} stopOpacity="0" />
+              </RadialGradient>
+              
+              {/* Subtle inactive gradient */}
+              <LinearGradient id={`${phase}Inactive`} x1="0%" y1="0%" x2="100%" y2="100%">
+                <Stop offset="0%" stopColor={colors.halo[1]} stopOpacity="0.3" />
+                <Stop offset="100%" stopColor={colors.halo[2]} stopOpacity="0.1" />
+              </LinearGradient>
+            </React.Fragment>
+          ))}
+          
+          {/* Gold outline for day capsule */}
+          <LinearGradient id="goldOutline" x1="0%" y1="0%" x2="100%" y2="100%">
+            <Stop offset="0%" stopColor="#edc968" />
+            <Stop offset="50%" stopColor="#d4af37" />
+            <Stop offset="100%" stopColor="#b8941f" />
           </LinearGradient>
           
           {/* Define curved paths for text */}
@@ -222,7 +270,28 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
           ))}
         </Defs>
         
-        {/* Render each arc with animations */}
+        {/* Render gradient halos (silk ribbon effect) */}
+        {arcs.map((arc) => {
+          const isCurrentPhase = arc.phase === currentPhase;
+          if (!isCurrentPhase) return null;
+          
+
+          const haloPath = createArcPath(arc.startAngle, arc.endAngle);
+          
+          return (
+            <Path
+              key={`halo-${arc.phase}`}
+              d={haloPath}
+              stroke={`url(#${arc.phase}Halo)`}
+              strokeWidth={strokeWidth + 20}
+              strokeLinecap="round"
+              fill="transparent"
+              opacity={0.6}
+            />
+          );
+        })}
+
+        {/* Render each arc with luxury gradients */}
         {arcs.map((arc) => {
           const isCurrentPhase = arc.phase === currentPhase;
           const arcPath = createArcPath(arc.startAngle, arc.endAngle);
@@ -232,11 +301,11 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
             const shimmerOpacity = interpolate(
               shimmerProgress.value,
               [0, 0.5, 1],
-              [0.8, 1, 0.8]
+              [0.9, 1, 0.9]
             );
             
             return {
-              strokeOpacity: isCurrentPhase ? shimmerOpacity : 0.6,
+              strokeOpacity: isCurrentPhase ? shimmerOpacity : 0.4,
             };
           });
           
@@ -244,12 +313,34 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
             <AnimatedPath
               key={arc.phase}
               d={arcPath}
-              stroke={isCurrentPhase ? "url(#luxeGradient)" : "url(#lightLuxeGradient)"}
+              stroke={isCurrentPhase ? `url(#${arc.phase}Gradient)` : `url(#${arc.phase}Inactive)`}
               strokeWidth={strokeWidth}
               strokeLinecap="round"
               fill="transparent"
               animatedProps={animatedProps}
             />
+          );
+        })}
+
+        {/* Phase symbols positioned elegantly */}
+        {arcs.map((arc) => {
+          const isCurrentPhase = arc.phase === currentPhase;
+          const symbolRadius = radius + 50;
+          const symbolAngleRad = (arc.labelAngle - 90) * Math.PI / 180;
+          const symbolX = center + symbolRadius * Math.cos(symbolAngleRad);
+          const symbolY = center + symbolRadius * Math.sin(symbolAngleRad);
+          
+          return (
+            <SvgText
+              key={`symbol-${arc.phase}`}
+              x={symbolX}
+              y={symbolY + 8}
+              fontSize="24"
+              textAnchor="middle"
+              opacity={isCurrentPhase ? 1 : 0.5}
+            >
+              {phaseSymbols[arc.phase as CyclePhase]}
+            </SvgText>
           );
         })}
         
@@ -311,15 +402,33 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
           height: radius * 1.2
         }}
       >
-        <Text className="aura-heading mb-2 text-center">
+        <Text className="aura-heading mb-3 text-center">
           {phaseLabels[currentPhase]} Phase
         </Text>
-        <Text className="aura-subtitle-large mb-4 text-center">
-          Day {day}
-        </Text>
+        
+        {/* Chic Day Capsule */}
+        <View 
+          className="mb-4 px-6 py-3 rounded-full bg-white/95"
+          style={{
+            borderWidth: 1,
+            borderColor: phaseGradients[currentPhase].accent,
+            shadowColor: phaseGradients[currentPhase].accent,
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.15,
+            shadowRadius: 8,
+            elevation: 4,
+          }}
+        >
+          <Text 
+            className="text-lg font-medium text-center"
+            style={{ color: phaseGradients[currentPhase].accent }}
+          >
+            Day {day} of 28
+          </Text>
+        </View>
         
         {showDescription && (
-          <Text className="aura-body text-center leading-6">
+          <Text className="aura-body text-center leading-6 text-black/80">
             {phaseDescriptions[currentPhase]}
           </Text>
         )}
