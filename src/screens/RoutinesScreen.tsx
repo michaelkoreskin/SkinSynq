@@ -86,14 +86,14 @@ export default function RoutinesScreen() {
                 <Text className="aura-body-small leading-5">
                   Track your consistency and see how your skin responds to different phases.
                 </Text>
-                <Text className="text-sm text-black leading-5">
+                <Text className="text-sm text-black leading-5 italic">
                   {cycleInfo.phase === "menstrual" 
-                    ? "Focus on gentle, soothing products. Your skin is more sensitive during this phase."
+                    ? "This is a time for indulgence in barrier care—think ceramides, chamomile, and nourishing oils."
                     : cycleInfo.phase === "follicular"
-                    ? "Great time for actives! Your skin can handle stronger treatments now."
+                    ? "Your skin is primed for transformation. Embrace potent actives with confidence."
                     : cycleInfo.phase === "ovulatory"
-                    ? "Maintain your glow with hydrating and protective products."
-                    : "Oil control is key. Use products that help prevent breakouts."
+                    ? "Your skin is glowing from within—focus on protection and gentle maintenance."
+                    : "Your skin is preparing for renewal. Gentle oil control with thoughtful prevention."
                   }
                 </Text>
               </View>

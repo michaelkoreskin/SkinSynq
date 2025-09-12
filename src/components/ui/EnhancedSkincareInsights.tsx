@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { LinearGradient } from "expo-linear-gradient";
+
 import { CyclePhase, SkinGoal, SkinType } from "../../types";
 
 interface EnhancedSkincareInsightsProps {
@@ -22,17 +22,19 @@ export function EnhancedSkincareInsights({
     const phaseData = {
       menstrual: {
         title: "Reboot Phase",
-        subtitle: "Gentle Care & Recovery",
+        subtitle: "A Time for Gentle Indulgence",
         emoji: "🌙",
-        gradient: ["#fef2f2", "#fce7f3"],
-        color: "#dc2626",
-        description: "Your skin is at its most sensitive. Hormones are low, making your skin barrier weaker.",
+        gradient: ["#f7ede8", "#fdf8f6"],
+        color: "#7a8b7e",
+        description: "Your skin craves tenderness now. This is nature's invitation to slow down and nurture.",
+        insight: "Expected during this phase. Focus on barrier repair with ceramides & gentle oils.",
         keyFocus: [
           "Strengthen skin barrier",
           "Reduce inflammation", 
           "Gentle hydration",
-          "Avoid harsh actives"
+          "Mindful self-care"
         ],
+        luxuryAdvice: "This is a time for indulgence in barrier care—think ceramides, chamomile, and nourishing oils. Save the potent treatments for your Reset phase.",
         ingredients: {
           use: ["Ceramides", "Niacinamide", "Hyaluronic Acid", "Squalane", "Chamomile"],
           avoid: ["Retinoids", "Strong AHAs", "High % Vitamin C", "Physical scrubs", "Fragrance"]
@@ -44,17 +46,19 @@ export function EnhancedSkincareInsights({
       },
       follicular: {
         title: "Reset Phase", 
-        subtitle: "Active Treatment Time",
+        subtitle: "Your Skin's Renaissance",
         emoji: "🌱",
-        gradient: ["#f0fdf4", "#dcfce7"],
-        color: "#16a34a",
-        description: "Rising estrogen makes your skin resilient. Perfect time for active ingredients and treatments.",
+        gradient: ["#f2ebe2", "#fdfcfa"],
+        color: "#ddb39c",
+        description: "Rising estrogen transforms your skin into a canvas ready for transformation. This is your moment of renewal.",
+        insight: "Your skin is resilient now. Embrace potent actives with confidence.",
         keyFocus: [
           "Introduce active ingredients",
           "Exfoliate dead skin cells",
           "Brighten and renew",
           "Build skin strength"
         ],
+        luxuryAdvice: "Your skin is primed for transformation. This is the perfect time to introduce that vitamin C serum or gentle retinoid you've been considering. Think of it as your skin's personal training session.",
         ingredients: {
           use: ["Retinoids", "AHA/BHA", "Vitamin C", "Peptides", "Bakuchiol"],
           avoid: ["Over-exfoliation", "Too many actives at once", "Harsh physical scrubs"]
@@ -66,17 +70,19 @@ export function EnhancedSkincareInsights({
       },
       ovulatory: {
         title: "Radiance Phase",
-        subtitle: "Maintain Your Glow",
+        subtitle: "Your Natural Luminosity Peak",
         emoji: "✨",
-        gradient: ["#fffbeb", "#fef3c7"],
-        color: "#f59e0b",
-        description: "Peak estrogen gives you natural radiance. Your skin is at its strongest and most beautiful.",
+        gradient: ["#faf0c4", "#fdf9e7"],
+        color: "#edc968",
+        description: "Peak estrogen bestows you with that coveted inner glow. Your skin has never looked more luminous.",
+        insight: "This is your skin at its absolute best. Protect and celebrate this natural radiance.",
         keyFocus: [
           "Maintain current routine",
           "Protect your glow",
           "Antioxidant defense",
           "Hydration support"
         ],
+        luxuryAdvice: "Your skin is glowing from within—this is the time to let your natural beauty shine. Focus on protection and gentle maintenance rather than dramatic changes. Think antioxidant-rich serums and luxurious hydration.",
         ingredients: {
           use: ["Vitamin C", "Hyaluronic Acid", "Antioxidants", "Gentle actives", "Hydrating ingredients"],
           avoid: ["Major routine changes", "Harsh treatments", "Over-cleansing"]
@@ -88,17 +94,19 @@ export function EnhancedSkincareInsights({
       },
       luteal: {
         title: "Rescue Phase",
-        subtitle: "Oil Control & Prevention", 
+        subtitle: "Balanced Prevention & Care", 
         emoji: "🔥",
-        gradient: ["#faf5ff", "#f3e8ff"],
-        color: "#7c3aed",
-        description: "Progesterone increases oil production and sensitivity. Focus on prevention and balance.",
+        gradient: ["#e8dcc8", "#f9f6f1"],
+        color: "#c8967a",
+        description: "Your skin requires thoughtful attention now. Progesterone brings changes that call for gentle, preventive care.",
+        insight: "Increased oil production is natural. Focus on balance, not elimination.",
         keyFocus: [
           "Control excess oil",
           "Prevent breakouts",
           "Maintain hydration",
           "Gentle exfoliation"
         ],
+        luxuryAdvice: "Your skin is preparing for renewal. This is the time for gentle oil control with niacinamide and weekly clay masks. Think of it as preparing a clean canvas for your next cycle's fresh start.",
         ingredients: {
           use: ["Niacinamide", "BHA", "Clay masks", "Zinc", "Light hydrators"],
           avoid: ["Heavy oils", "Over-drying products", "New harsh actives", "Comedogenic ingredients"]
@@ -192,70 +200,104 @@ export function EnhancedSkincareInsights({
 
   return (
     <View className={className}>
-      {/* Main Phase Insights Card */}
-      <LinearGradient
-        colors={phaseData.gradient as any}
-        className="rounded-3xl p-6 mb-4 shadow-card"
+      {/* Today's Insight - Magazine Style Editorial Card */}
+      <View 
+        className="bg-white rounded-3xl p-6 mb-6"
+        style={{
+          shadowColor: phaseData.color,
+          shadowOffset: { width: 0, height: 4 },
+          shadowOpacity: 0.08,
+          shadowRadius: 12,
+          elevation: 6,
+        }}
       >
-        <View className="flex-row items-center mb-4">
-          <Text className="text-4xl mr-4">{phaseData.emoji}</Text>
-          <View className="flex-1">
-            <Text className="text-2xl font-bold text-black mb-1">
-              {phaseData.title}
-            </Text>
-            <Text className="text-base text-black/70">
-              {phaseData.subtitle}
-            </Text>
-          </View>
+        <View className="border-l-4 pl-4 mb-4" style={{ borderLeftColor: phaseData.color }}>
+          <Text className="text-xs font-medium uppercase tracking-wider mb-1" style={{ color: phaseData.color }}>
+            Today's Insight
+          </Text>
+          <Text className="aura-title-small mb-2">
+            {phaseData.title}
+          </Text>
+          <Text className="text-base text-black/70 font-medium">
+            {phaseData.subtitle}
+          </Text>
         </View>
         
-        <Text className="text-black leading-relaxed mb-4">
+        <Text className="text-black leading-relaxed mb-4 text-base">
           {phaseData.description}
         </Text>
 
-        <View className="bg-white/60 rounded-2xl p-4">
-          <Text className="font-bold text-black mb-3">Key Focus Areas:</Text>
-          <View className="flex-row flex-wrap">
-            {phaseData.keyFocus.map((focus, index) => (
-              <View key={index} className="bg-white/80 rounded-full px-3 py-1 mr-2 mb-2">
-                <Text className="text-xs font-medium text-black">{focus}</Text>
-              </View>
-            ))}
-          </View>
+        {/* Italicized insight callout */}
+        <View 
+          className="bg-champagne-50 rounded-2xl p-4 mb-4"
+          style={{
+            borderLeftWidth: 3,
+            borderLeftColor: phaseData.color,
+          }}
+        >
+          <Text className="text-black leading-relaxed italic text-base">
+            "{phaseData.insight}"
+          </Text>
         </View>
-      </LinearGradient>
 
-      {/* Ingredients Guide */}
-      <View className="bg-white rounded-3xl p-6 mb-4 shadow-card">
-        <View className="flex-row items-center mb-4">
-          <Ionicons name="flask" size={24} color={phaseData.color} />
-          <Text className="text-xl font-bold text-black ml-3">Ingredient Guide</Text>
+        {/* Luxury advice in editorial style */}
+        <View className="bg-white border border-champagne-200 rounded-2xl p-5">
+          <View className="flex-row items-center mb-3">
+            <Text className="text-2xl mr-3">{phaseData.emoji}</Text>
+            <Text className="text-sm font-semibold uppercase tracking-wider" style={{ color: phaseData.color }}>
+              Expert Advice
+            </Text>
+          </View>
+          <Text className="text-black leading-relaxed text-base">
+            {phaseData.luxuryAdvice}
+          </Text>
+        </View>
+      </View>
+
+      {/* Ingredients Guide - Editorial Style */}
+      <View 
+        className="bg-white rounded-3xl p-6 mb-6"
+        style={{
+          shadowColor: phaseData.color,
+          shadowOffset: { width: 0, height: 3 },
+          shadowOpacity: 0.06,
+          shadowRadius: 10,
+          elevation: 4,
+        }}
+      >
+        <View className="border-l-4 pl-4 mb-5" style={{ borderLeftColor: phaseData.color }}>
+          <Text className="text-xs font-medium uppercase tracking-wider mb-1" style={{ color: phaseData.color }}>
+            Ingredient Spotlight
+          </Text>
+          <Text className="aura-title-small">
+            Your Phase-Perfect Actives
+          </Text>
         </View>
         
         <View className="flex-row">
-          <View className="flex-1 mr-2">
-            <View className="bg-green-50 rounded-2xl p-4 mb-3">
-              <View className="flex-row items-center mb-2">
-                <Ionicons name="checkmark-circle" size={16} color="#10b981" />
-                <Text className="font-bold text-green-800 ml-2">Use Now</Text>
+          <View className="flex-1 mr-3">
+            <View className="bg-forest-50 rounded-2xl p-4 mb-3 border border-forest-100">
+              <View className="flex-row items-center mb-3">
+                <Ionicons name="checkmark-circle" size={18} color="#7a8b7e" />
+                <Text className="font-semibold text-forest-800 ml-2">Embrace Now</Text>
               </View>
               {phaseData.ingredients.use.map((ingredient, index) => (
-                <Text key={index} className="text-sm text-green-700 mb-1">
-                  • {ingredient}
+                <Text key={index} className="text-sm text-forest-700 mb-2 leading-relaxed">
+                  <Text className="font-medium">•</Text> <Text className="italic">{ingredient}</Text>
                 </Text>
               ))}
             </View>
           </View>
           
-          <View className="flex-1 ml-2">
-            <View className="bg-red-50 rounded-2xl p-4 mb-3">
-              <View className="flex-row items-center mb-2">
-                <Ionicons name="close-circle" size={16} color="#ef4444" />
-                <Text className="font-bold text-red-800 ml-2">Avoid Now</Text>
+          <View className="flex-1 ml-3">
+            <View className="bg-champagne-50 rounded-2xl p-4 mb-3 border border-champagne-200">
+              <View className="flex-row items-center mb-3">
+                <Ionicons name="pause-circle" size={18} color="#c8967a" />
+                <Text className="font-semibold text-champagne-800 ml-2">Pause For Now</Text>
               </View>
               {phaseData.ingredients.avoid.map((ingredient, index) => (
-                <Text key={index} className="text-sm text-red-700 mb-1">
-                  • {ingredient}
+                <Text key={index} className="text-sm text-champagne-700 mb-2 leading-relaxed">
+                  <Text className="font-medium">•</Text> <Text className="italic">{ingredient}</Text>
                 </Text>
               ))}
             </View>
@@ -263,21 +305,34 @@ export function EnhancedSkincareInsights({
         </View>
       </View>
 
-      {/* Personalized Goal Tips */}
+      {/* Personalized Goal Tips - Editorial Style */}
       {goalTips.length > 0 && (
-        <View className="bg-white rounded-3xl p-6 mb-4 shadow-card">
-          <View className="flex-row items-center mb-4">
-            <Ionicons name="flag" size={24} color={phaseData.color} />
-            <Text className="text-xl font-bold text-black ml-3">Your Goals This Phase</Text>
+        <View 
+          className="bg-white rounded-3xl p-6 mb-6"
+          style={{
+            shadowColor: phaseData.color,
+            shadowOffset: { width: 0, height: 3 },
+            shadowOpacity: 0.06,
+            shadowRadius: 10,
+            elevation: 4,
+          }}
+        >
+          <View className="border-l-4 pl-4 mb-5" style={{ borderLeftColor: phaseData.color }}>
+            <Text className="text-xs font-medium uppercase tracking-wider mb-1" style={{ color: phaseData.color }}>
+              Personalized for You
+            </Text>
+            <Text className="aura-title-small">
+              Your Goals This Phase
+            </Text>
           </View>
           
           {goalTips.map((goalTip, index) => (
-            <View key={index} className="bg-blush-50 rounded-2xl p-4 mb-3">
-              <Text className="font-bold text-black mb-2 capitalize">
+            <View key={index} className="bg-champagne-50 rounded-2xl p-5 mb-4 border border-champagne-100">
+              <Text className="font-semibold text-black mb-3 capitalize text-base">
                 {goalTip.goal.replace('_', ' ')}
               </Text>
-              <Text className="text-sm text-black leading-relaxed">
-                {goalTip.tip}
+              <Text className="text-black leading-relaxed italic">
+                "{goalTip.tip}"
               </Text>
             </View>
           ))}

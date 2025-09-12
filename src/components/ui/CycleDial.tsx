@@ -76,10 +76,10 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
 
   // Phase descriptions for skin-focused content
   const phaseDescriptions = {
-    menstrual: "Your skin needs gentle care & soothing",
-    follicular: "Perfect time for active treatments & renewal",
-    ovulatory: "Maintain your glow with protection & hydration",
-    luteal: "Your skin needs extra hydration & protection"
+    menstrual: "A time for gentle indulgence and barrier care",
+    follicular: "Your skin's renaissance moment has arrived",
+    ovulatory: "Celebrate your natural luminosity peak",
+    luteal: "Thoughtful prevention and balanced care"
   };
 
   // Luxury gradient colors for each phase
