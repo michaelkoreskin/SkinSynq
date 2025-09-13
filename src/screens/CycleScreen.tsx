@@ -11,10 +11,11 @@ import {
   CycleCalendar, 
   CycleDial, 
   AuraBackground,
-  EnhancedSkincareInsights,
+  TodaysInsightCard,
+  IngredientSpotlightCard,
+  DaysUntilPeriodCard,
   SkinAnalyticsCard,
   PredictiveInsightsCard,
-  SkinGoalsProgress,
   DayDetailModal
 } from "../components/ui";
 
@@ -104,57 +105,50 @@ export default function CycleScreen() {
           </View>
         )}
 
+        {/* Today's Insight Editorial Card */}
+        {cycleInfo && (
+          <View className="px-6 mb-6">
+            <TodaysInsightCard phase={cycleInfo.phase} />
+          </View>
+        )}
+
+        {/* Ingredient Spotlight */}
+        {cycleInfo && (
+          <View className="px-6 mb-6">
+            <IngredientSpotlightCard phase={cycleInfo.phase} />
+          </View>
+        )}
+
+        {/* Days Until Period Tracker */}
+        {cycleInfo && daysUntilPeriod !== null && (
+          <View className="px-6 mb-6">
+            <DaysUntilPeriodCard daysUntilPeriod={daysUntilPeriod} />
+          </View>
+        )}
+
+        {/* Welcome Message */}
+        {showWelcomeMessage && (
+          <View className="bg-terracotta-50 border border-terracotta-200 rounded-2xl p-4 mb-6 mx-6">
+            <View className="flex-row items-center mb-2">
+              <View className="w-8 h-8 bg-terracotta-400 rounded-full items-center justify-center mr-3">
+                <Ionicons name="checkmark" size={16} color="white" />
+              </View>
+              <Text className="text-black font-medium text-lg">
+                Welcome to köre! 🎉
+              </Text>
+            </View>
+            <Text className="text-black text-sm leading-5">
+              Your personalized cycle tracking is ready. Track your phases and understand your hormonal patterns.
+            </Text>
+          </View>
+        )}
+
 
 
 
 
         {/* Enhanced Skincare Insights */}
-        {cycleInfo && (
-          <View className="px-6 mb-6">
-            <EnhancedSkincareInsights 
-              phase={cycleInfo.phase}
-              skinType={profile?.skinType}
-              skinGoals={profile?.skinGoals || []}
-            />
-          </View>
-        )}
 
-        {/* Skin Analytics */}
-        {cycleInfo && trackingEntries.length > 0 && (
-          <View className="px-6 mb-6">
-            <SkinAnalyticsCard 
-              entries={trackingEntries}
-              currentPhase={cycleInfo.phase}
-            />
-          </View>
-        )}
-
-        {/* Phase-Specific Product Recommendations */}
-
-
-        {/* Skin Goals Progress */}
-        {cycleInfo && profile?.skinGoals && profile.skinGoals.length > 0 && (
-          <View className="px-6 mb-6">
-            <SkinGoalsProgress 
-              skinGoals={profile.skinGoals}
-              trackingEntries={trackingEntries}
-              currentPhase={cycleInfo.phase}
-            />
-          </View>
-        )}
-
-
-
-        {/* Predictive Insights */}
-        {cycleInfo && (
-          <View className="px-6 mb-6">
-            <PredictiveInsightsCard 
-              currentPhase={cycleInfo.phase}
-              daysUntilNextPhase={cycleInfo.daysUntilNextPhase}
-              nextPhase={cycleInfo.nextPhase}
-            />
-          </View>
-        )}
 
         {/* Welcome Message */}
         {showWelcomeMessage && (
@@ -192,87 +186,61 @@ export default function CycleScreen() {
         )}
         
         {/* Calendar Navigation */}
-        <View className="flex-row items-center justify-between mb-4">
-          <Pressable
-            onPress={handlePreviousMonth}
-            className="w-10 h-10 items-center justify-center rounded-full bg-white shadow-soft"
-          >
-            <Ionicons name="chevron-back" size={20} color="#757575" />
-          </Pressable>
-          
-          <Text className="text-lg font-semibold text-black">
-            {format(currentMonth, "MMMM yyyy")}
-          </Text>
-          
-          <Pressable
-            onPress={handleNextMonth}
-            className="w-10 h-10 items-center justify-center rounded-full bg-white shadow-soft"
-          >
-            <Ionicons name="chevron-forward" size={20} color="#757575" />
-          </Pressable>
+        <View className="px-6">
+          <View className="flex-row items-center justify-between mb-4">
+            <Pressable
+              onPress={handlePreviousMonth}
+              className="w-10 h-10 items-center justify-center rounded-full bg-white shadow-soft"
+            >
+              <Ionicons name="chevron-back" size={20} color="#757575" />
+            </Pressable>
+            
+            <Text className="text-lg font-semibold text-black">
+              {format(currentMonth, "MMMM yyyy")}
+            </Text>
+            
+            <Pressable
+              onPress={handleNextMonth}
+              className="w-10 h-10 items-center justify-center rounded-full bg-white shadow-soft"
+            >
+              <Ionicons name="chevron-forward" size={20} color="#757575" />
+            </Pressable>
+          </View>
+
+          {/* Calendar View */}
+          {profile?.lastPeriodDate && profile?.averageCycleLength && (
+            <View className="mb-6">
+              <CycleCalendar
+                currentDate={currentMonth}
+                lastPeriodDate={profile.lastPeriodDate}
+                cycleLength={profile.averageCycleLength}
+                onDatePress={handleDatePress}
+              />
+            </View>
+          )}
         </View>
 
-        {/* Calendar View */}
-        {profile?.lastPeriodDate && profile?.averageCycleLength && (
-          <View className="mb-6">
-            <CycleCalendar
-              currentDate={currentMonth}
-              lastPeriodDate={profile.lastPeriodDate}
-              cycleLength={profile.averageCycleLength}
-              onDatePress={handleDatePress}
+        {/* Coming Up Card */}
+        {cycleInfo && (
+          <View className="px-6 mb-6">
+            <PredictiveInsightsCard 
+              currentPhase={cycleInfo.phase}
+              daysUntilNextPhase={cycleInfo.daysUntilNextPhase}
+              nextPhase={cycleInfo.nextPhase}
             />
           </View>
         )}
 
-
-
-        {/* Cycle Insights */}
-        <View className="bg-sand-50 rounded-2xl p-6 mb-6">
-          <Text className="text-xl font-medium text-black mb-4">
-            Cycle Insights
-          </Text>
-          
-          <View className="space-y-4">
-            <View className="flex-row items-center">
-              <View className="w-6 h-6 bg-sand-200 rounded-full items-center justify-center mr-3">
-                <Ionicons name="calendar" size={12} color="#78716c" />
-              </View>
-              <View className="flex-1">
-                <Text className="text-black font-medium">Average Cycle</Text>
-                <Text className="text-black text-sm">
-                  {profile?.averageCycleLength || 28} days
-                </Text>
-              </View>
-            </View>
-            
-            <View className="flex-row items-center">
-              <View className="w-6 h-6 bg-sand-200 rounded-full items-center justify-center mr-3">
-                <Ionicons name="water" size={12} color="#78716c" />
-              </View>
-              <View className="flex-1">
-                <Text className="text-black font-medium">Last Period</Text>
-                <Text className="text-black text-sm">
-                  {profile?.lastPeriodDate 
-                    ? format(new Date(profile.lastPeriodDate), "MMM d, yyyy")
-                    : "Not set"
-                  }
-                </Text>
-              </View>
-            </View>
-            
-            <View className="flex-row items-center">
-              <View className="w-6 h-6 bg-sand-200 rounded-full items-center justify-center mr-3">
-                <Ionicons name="trending-up" size={12} color="#78716c" />
-              </View>
-              <View className="flex-1">
-                <Text className="text-black font-medium">Phase Progress</Text>
-                <Text className="text-black text-sm">
-                  {cycleInfo ? Math.round(cycleInfo.phaseProgress * 100) : 0}% through current phase
-                </Text>
-              </View>
-            </View>
+        {/* Skin Analytics Card */}
+        {cycleInfo && trackingEntries.length > 0 && (
+          <View className="px-6 mb-6">
+            <SkinAnalyticsCard 
+              entries={trackingEntries}
+              currentPhase={cycleInfo.phase}
+            />
           </View>
-        </View>
+        )}
+
       </ScrollView>
       
       {/* Day Detail Modal */}

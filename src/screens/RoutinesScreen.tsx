@@ -4,27 +4,18 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
-import { useRoutineStore } from "../state/routineStore";
+
 import { useShelfStore } from "../state/shelfStore";
-import { ProductIcon, RoutineAnalyticsCard, PhaseKitBuilder, ProductCompatibilityCard, AuraBackground, HormonalEducationHub, PhaseProductRecommendations, PhaseProductsCarousel } from "../components/ui";
+import { RoutineAnalyticsCard, PhaseKitBuilder, ProductCompatibilityCard, AuraBackground, HormonalEducationHub, PhaseProductRecommendations, PhaseProductsCarousel, TodaysRoutineCard } from "../components/ui";
 import { calculateCycleInfo, PHASE_NAMES } from "../utils/cycleCalculations";
 
 export default function RoutinesScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const profile = useUserStore((state) => state.profile);
-  const { getRoutineForPhase, toggleStepCompletion } = useRoutineStore();
-
   const cycleInfo = profile?.lastPeriodDate && profile?.averageCycleLength
     ? calculateCycleInfo(profile.lastPeriodDate, profile.averageCycleLength)
     : null;
-
-  const morningRoutine = cycleInfo ? getRoutineForPhase(cycleInfo.phase, "morning") : null;
-  const eveningRoutine = cycleInfo ? getRoutineForPhase(cycleInfo.phase, "evening") : null;
-
-  const handleStepToggle = (routineId: string, stepId: string) => {
-    toggleStepCompletion(routineId, stepId);
-  };
 
   return (
     <AuraBackground variant="soft">
@@ -101,98 +92,9 @@ export default function RoutinesScreen() {
           </View>
         )}
 
-        {/* Today's Routines - Moved Up */}
+        {/* Today's Routines - Using TodaysRoutineCard */}
         <View className="px-6 mb-8">
-          <View className="bg-blush-50 rounded-2xl p-6">
-            <Text className="aura-title-small mb-6">
-              Today's Routines
-            </Text>
-            
-            <View className="flex-row">
-              {/* Morning Column */}
-              <View className="flex-1 pr-4">
-                <Text className="aura-subtitle mb-4">Morning</Text>
-                {morningRoutine?.steps.map((step) => (
-                  <Pressable 
-                    key={step.id} 
-                    onPress={() => handleStepToggle(morningRoutine.id, step.id)}
-                    className="flex-row items-center mb-3"
-                  >
-                    <View className={`w-4 h-4 rounded-full border mr-3 ${
-                      step.completed ? 'bg-terracotta-400 border-terracotta-400' : 'border-stone-400'
-                    }`}>
-                      {step.completed && (
-                        <View className="w-2 h-2 bg-white rounded-full self-center mt-0.5" />
-                      )}
-                    </View>
-                    <ProductIcon 
-                      category={step.product.category} 
-                      size={18} 
-                      color="#d4c4b0" 
-                    />
-                    <View className="ml-3 flex-1">
-                      <Text className={`text-sm font-medium ${
-                        step.completed ? 'text-black line-through' : 'text-black'
-                      }`}>
-                        {step.product.brand}
-                      </Text>
-                      <Text className={`text-sm ${
-                        step.completed ? 'text-black line-through' : 'text-black'
-                      }`}>
-                        {step.product.name}
-                      </Text>
-                    </View>
-                  </Pressable>
-                ))}
-              </View>
-              
-              {/* Night Column */}
-              <View className="flex-1 pl-4">
-                <Text className="aura-subtitle mb-4">Night</Text>
-                {eveningRoutine?.steps.map((step) => (
-                  <Pressable 
-                    key={step.id} 
-                    onPress={() => handleStepToggle(eveningRoutine.id, step.id)}
-                    className="flex-row items-center mb-3"
-                  >
-                    <View className={`w-4 h-4 rounded-full border mr-3 ${
-                      step.completed ? 'bg-terracotta-400 border-terracotta-400' : 'border-stone-400'
-                    }`}>
-                      {step.completed && (
-                        <View className="w-2 h-2 bg-white rounded-full self-center mt-0.5" />
-                      )}
-                    </View>
-                    <ProductIcon 
-                      category={step.product.category} 
-                      size={18} 
-                      color="#d4c4b0" 
-                    />
-                    <View className="ml-3 flex-1">
-                      <Text className={`text-sm font-medium ${
-                        step.completed ? 'text-black line-through' : 'text-black'
-                      }`}>
-                        {step.product.brand}
-                      </Text>
-                      <Text className={`text-sm ${
-                        step.completed ? 'text-black line-through' : 'text-black'
-                      }`}>
-                        {step.product.name}
-                      </Text>
-                    </View>
-                  </Pressable>
-                ))}
-              </View>
-            </View>
-            
-            {/* Rationale */}
-            {morningRoutine && (
-              <View className="mt-6 pt-6 border-t border-stone-200">
-                <Text className="aura-body-small leading-6">
-                  Complete your routines to track your skin's response to each cycle phase.
-                </Text>
-              </View>
-            )}
-          </View>
+          <TodaysRoutineCard />
         </View>
 
         {/* Product Analysis - Moved Up */}
