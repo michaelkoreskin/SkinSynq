@@ -80,10 +80,12 @@ export function TrackingAnalyticsCard({ entries, className = "" }: TrackingAnaly
           <View className="flex-row justify-between">
             {last7Days.map(date => {
               const entry = getEntryForDate(date);
+              // Get primary condition for display (first condition or legacy single condition)
+              const primaryCondition = entry?.skinConditions?.[0] || entry?.skinCondition;
               return (
                 <View key={date} className="w-10 h-10 items-center justify-center">
                   <Text className="text-lg">
-                    {getSkinConditionEmoji(entry?.skinCondition)}
+                    {getSkinConditionEmoji(primaryCondition)}
                   </Text>
                 </View>
               );

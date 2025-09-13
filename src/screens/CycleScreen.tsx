@@ -11,7 +11,6 @@ import {
   CycleCalendar, 
   CycleDial, 
   AuraBackground,
-  SkinTrackingCard,
   EnhancedSkincareInsights,
   SkinAnalyticsCard,
   PredictiveInsightsCard,
@@ -107,12 +106,7 @@ export default function CycleScreen() {
 
 
 
-        {/* Skin Tracking */}
-        {cycleInfo && (
-          <View className="px-6 mb-6">
-            <SkinTrackingCard phase={cycleInfo.phase} />
-          </View>
-        )}
+
 
         {/* Enhanced Skincare Insights */}
         {cycleInfo && (

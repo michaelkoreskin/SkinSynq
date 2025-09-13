@@ -124,7 +124,8 @@ export interface CycleEntry {
 export interface TrackingEntry {
   id: string;
   date: string; // ISO date string
-  skinCondition?: SkinCondition;
+  skinCondition?: SkinCondition; // Keep for backward compatibility
+  skinConditions?: SkinCondition[]; // New field for multiple conditions
   mood?: MoodLevel;
   flow?: FlowLevel;
   notes?: string;

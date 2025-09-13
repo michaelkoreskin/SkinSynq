@@ -76,7 +76,7 @@ export function SkinGoalsProgress({
     });
 
     const relevantEntries = entries.filter(entry => 
-      last30Days.includes(entry.date) && entry.skinCondition
+      last30Days.includes(entry.date) && (entry.skinCondition || (entry.skinConditions && entry.skinConditions.length > 0))
     );
 
     if (relevantEntries.length === 0) return { progress: 0, trend: "neutral", daysTracked: 0 };
@@ -85,24 +85,27 @@ export function SkinGoalsProgress({
     
     // Calculate success based on goal type
     relevantEntries.forEach(entry => {
+      // Support both old and new format
+      const conditions = entry.skinConditions || (entry.skinCondition ? [entry.skinCondition] : []);
+      
       switch (goal) {
         case 'clear_breakouts':
-          if (entry.skinCondition === 'clear') successfulDays++;
+          if (conditions.includes('clear')) successfulDays++;
           break;
         case 'calm_redness':
-          if (entry.skinCondition !== 'irritated' && entry.skinCondition !== 'sensitive') successfulDays++;
+          if (!conditions.includes('irritated') && !conditions.includes('sensitive')) successfulDays++;
           break;
         case 'more_glow':
-          if (entry.skinCondition === 'clear') successfulDays++;
+          if (conditions.includes('clear')) successfulDays++;
           break;
         case 'even_tone':
-          if (entry.skinCondition === 'clear') successfulDays++;
+          if (conditions.includes('clear')) successfulDays++;
           break;
         case 'hydrate_barrier':
-          if (entry.skinCondition !== 'dry') successfulDays++;
+          if (!conditions.includes('dry')) successfulDays++;
           break;
         case 'oil_control':
-          if (entry.skinCondition !== 'oily') successfulDays++;
+          if (!conditions.includes('oily')) successfulDays++;
           break;
       }
     });

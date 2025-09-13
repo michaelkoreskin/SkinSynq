@@ -10,6 +10,7 @@ interface TrackingState {
   getEntriesForDate: (date: string) => TrackingEntry[];
   getEntriesForDateRange: (startDate: string, endDate: string) => TrackingEntry[];
   logSkinCondition: (date: string, condition: SkinCondition) => void;
+  logSkinConditions: (date: string, conditions: SkinCondition[]) => void;
   logMood: (date: string, mood: MoodLevel) => void;
   logFlow: (date: string, flow: FlowLevel) => void;
   logPeriodStart: (date: string) => void;
@@ -60,6 +61,17 @@ export const useTrackingStore = create<TrackingState>()(
           get().updateEntry(existingEntry.id, { skinCondition: condition });
         } else {
           get().addEntry({ date, skinCondition: condition });
+        }
+      },
+      
+      logSkinConditions: (date, conditions) => {
+        const existingEntries = get().getEntriesForDate(date);
+        const existingEntry = existingEntries[0];
+        
+        if (existingEntry) {
+          get().updateEntry(existingEntry.id, { skinConditions: conditions });
+        } else {
+          get().addEntry({ date, skinConditions: conditions });
         }
       },
       

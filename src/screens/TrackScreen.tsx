@@ -39,18 +39,34 @@ export default function TrackScreen() {
   
   const { 
     getEntriesForDate, 
-    logSkinCondition, 
+    logSkinConditions,
     logMood, 
     logFlow, 
     addEntry 
   } = useTrackingStore();
   
   const [notes, setNotes] = useState("");
+  const [selectedSkinConditions, setSelectedSkinConditions] = useState<SkinCondition[]>([]);
   const todayEntries = getEntriesForDate(today);
   const todayEntry = todayEntries[0];
 
-  const handleSkinConditionSelect = (condition: SkinCondition) => {
-    logSkinCondition(today, condition);
+  // Initialize selected conditions from existing entry
+  React.useEffect(() => {
+    if (todayEntry?.skinConditions) {
+      setSelectedSkinConditions(todayEntry.skinConditions);
+    } else if (todayEntry?.skinCondition) {
+      // Backward compatibility
+      setSelectedSkinConditions([todayEntry.skinCondition]);
+    }
+  }, [todayEntry]);
+
+  const handleSkinConditionToggle = (condition: SkinCondition) => {
+    const newConditions = selectedSkinConditions.includes(condition)
+      ? selectedSkinConditions.filter(c => c !== condition)
+      : [...selectedSkinConditions, condition];
+    
+    setSelectedSkinConditions(newConditions);
+    logSkinConditions(today, newConditions);
   };
 
   const handleMoodSelect = (mood: MoodLevel) => {
@@ -84,35 +100,56 @@ export default function TrackScreen() {
   };
 
   const renderSkinConditionSelector = () => (
-    <View className="aura-card mb-8">
-      <Text className="aura-title-small mb-6">
-        How's your skin today? 🌟
-      </Text>
+    <View className="bg-blush-50 rounded-2xl p-6 shadow-elevated mb-8">
+      <View className="flex-row items-center mb-4">
+        <View className="w-10 h-10 bg-aura-100 rounded-full items-center justify-center mr-3">
+          <Text className="text-xl">🔍</Text>
+        </View>
+        <Text className="text-xl font-medium text-black flex-1">
+          Today's Skin Check
+        </Text>
+      </View>
       
-      <View className="flex-row flex-wrap gap-4">
-        {skinConditions.map((condition) => {
-          const isSelected = todayEntry?.skinCondition === condition.id;
-          return (
-            <Pressable
-              key={condition.id}
-              onPress={() => handleSkinConditionSelect(condition.id)}
-              className={`flex-1 min-w-[100px] p-4 rounded-2xl border-2 items-center min-h-[90px] justify-center ${
-                isSelected 
-                  ? "border-aura-400 bg-white shadow-lg" 
-                  : "border-mystic-200 bg-white"
-              }`}
-            >
-              <Text className="text-2xl mb-2">
-                {condition.emoji}
-              </Text>
-              <Text className={`text-sm font-medium text-center ${
-                isSelected ? "text-black" : "text-black"
-              }`}>
-                {condition.label}
-              </Text>
-            </Pressable>
-          );
-        })}
+      <View className="mb-4">
+        <Text className="text-lg font-semibold text-black mb-2">
+          How's your skin today?
+        </Text>
+        <Text className="text-black leading-6 mb-4">
+          Select all that apply - you can choose multiple conditions
+        </Text>
+      </View>
+      
+      <View className="bg-white rounded-xl p-4">
+        <View className="flex-row flex-wrap gap-3">
+          {skinConditions.map((condition) => {
+            const isSelected = selectedSkinConditions.includes(condition.id);
+            return (
+              <Pressable
+                key={condition.id}
+                onPress={() => handleSkinConditionToggle(condition.id)}
+                className={`flex-1 min-w-[100px] p-4 rounded-2xl border-2 items-center min-h-[90px] justify-center ${
+                  isSelected 
+                    ? "border-aura-400 bg-aura-50 shadow-lg" 
+                    : "border-stone-200 bg-white"
+                }`}
+              >
+                <Text className="text-2xl mb-2">
+                  {condition.emoji}
+                </Text>
+                <Text className={`text-sm font-medium text-center ${
+                  isSelected ? "text-aura-700" : "text-black"
+                }`}>
+                  {condition.label}
+                </Text>
+                {isSelected && (
+                  <View className="absolute top-2 right-2 w-5 h-5 bg-aura-400 rounded-full items-center justify-center">
+                    <Text className="text-white text-xs">✓</Text>
+                  </View>
+                )}
+              </Pressable>
+            );
+          })}
+        </View>
       </View>
     </View>
   );

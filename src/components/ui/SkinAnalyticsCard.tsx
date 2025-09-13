@@ -55,9 +55,16 @@ export function SkinAnalyticsCard({ entries, currentPhase, className = "" }: Ski
   // Calculate phase correlation
   const phaseCorrelation = calculatePhaseCorrelation(entries);
   
-  // Get most common skin condition
+  // Get most common skin condition (support both old and new format)
   const conditionFrequency = entries.reduce((acc, entry) => {
-    if (entry.skinCondition) {
+    // Handle new multiple conditions format
+    if (entry.skinConditions && entry.skinConditions.length > 0) {
+      entry.skinConditions.forEach(condition => {
+        acc[condition] = (acc[condition] || 0) + 1;
+      });
+    }
+    // Handle legacy single condition format
+    else if (entry.skinCondition) {
       acc[entry.skinCondition] = (acc[entry.skinCondition] || 0) + 1;
     }
     return acc;
@@ -114,7 +121,9 @@ export function SkinAnalyticsCard({ entries, currentPhase, className = "" }: Ski
         <View className="flex-row justify-between mb-4">
           {last14Days.slice(-7).map(date => {
             const entry = getEntryForDate(date);
-            const score = getSkinScore(entry?.skinCondition);
+            // Get primary condition for display (first condition or legacy single condition)
+            const primaryCondition = entry?.skinConditions?.[0] || entry?.skinCondition;
+            const score = getSkinScore(primaryCondition);
             return (
               <View key={date} className="w-8 h-12 items-center justify-end">
                 <View 
@@ -122,7 +131,7 @@ export function SkinAnalyticsCard({ entries, currentPhase, className = "" }: Ski
                   style={{ height: Math.max(4, score * 8) }}
                 />
                 <Text className="text-lg">
-                  {getSkinConditionEmoji(entry?.skinCondition)}
+                  {getSkinConditionEmoji(primaryCondition)}
                 </Text>
               </View>
             );
@@ -215,11 +224,15 @@ function calculatePhaseCorrelation(entries: TrackingEntry[]) {
 function calculateClearSkinStreak(entries: TrackingEntry[]): number {
   let streak = 0;
   const sortedEntries = entries
-    .filter(e => e.skinCondition)
+    .filter(e => e.skinCondition || (e.skinConditions && e.skinConditions.length > 0))
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   
   for (const entry of sortedEntries) {
-    if (entry.skinCondition === 'clear') {
+    // Check if clear is in the conditions (new format) or is the single condition (old format)
+    const isClear = (entry.skinConditions && entry.skinConditions.includes('clear')) || 
+                   entry.skinCondition === 'clear';
+    
+    if (isClear) {
       streak++;
     } else {
       break;
