@@ -92,52 +92,47 @@
     font-family: system-ui, -apple-system, sans-serif;
   }
   
-  /* Luxury cards with refined shadows */
+  /* Luxury cards with Tailwind shadow utilities */
   .aura-card {
-    @apply bg-white/95 rounded-3xl p-6;
-    box-shadow: 0 4px 20px rgba(221, 179, 156, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+    @apply bg-white/95 rounded-3xl p-6 shadow-elevated;
   }
   
   .aura-card-soft {
-    @apply bg-white/98 rounded-2xl p-4;
-    box-shadow: 0 2px 12px rgba(221, 179, 156, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03);
+    @apply bg-white/98 rounded-2xl p-4 shadow-card;
   }
   
   /* Luxury buttons with champagne accents */
   .aura-button {
     background: linear-gradient(135deg, #ddb39c, #c8967a);
-    @apply text-white font-semibold py-4 px-8 rounded-2xl;
-    box-shadow: 0 4px 16px rgba(221, 179, 156, 0.25);
+    @apply text-white font-semibold py-4 px-8 rounded-2xl shadow-floating;
     transition: all 0.2s ease;
   }
   
   .aura-button:active {
     transform: translateY(1px);
-    box-shadow: 0 2px 8px rgba(221, 179, 156, 0.3);
+    @apply shadow-elevated;
   }
   
   .aura-button-secondary {
-    @apply bg-white/98 text-black font-semibold py-4 px-8 rounded-2xl border border-champagne-200;
-    box-shadow: 0 2px 8px rgba(221, 179, 156, 0.08);
+    @apply bg-white/98 text-black font-semibold py-4 px-8 rounded-2xl border border-champagne-200 shadow-card;
   }
   
   /* Luxury onboarding CTA button */
   .onboarding-cta {
     background: linear-gradient(135deg, #ddb39c, #edc968, #c8967a);
-    @apply text-white font-semibold py-4 px-8 rounded-full;
+    @apply text-white font-semibold py-4 px-8 rounded-full shadow-floating;
     min-height: 56px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
     letter-spacing: 0.025em;
-    box-shadow: 0 6px 20px rgba(221, 179, 156, 0.3);
     transition: all 0.3s ease;
   }
   
   .onboarding-cta:active {
     transform: translateY(2px);
-    box-shadow: 0 3px 12px rgba(221, 179, 156, 0.4);
+    @apply shadow-elevated;
   }
   
   .onboarding-cta:disabled {

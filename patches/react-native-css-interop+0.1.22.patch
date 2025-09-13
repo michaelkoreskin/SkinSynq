@@ -1,0 +1,21 @@
+--- node_modules/react-native-css-interop/src/css-to-rn/parseDeclaration.ts.backup	2025-09-13 00:07:49.991060973 +0000
++++ node_modules/react-native-css-interop/src/css-to-rn/parseDeclaration.ts	2025-09-13 00:08:06.379048956 +0000
+@@ -1555,7 +1555,7 @@
+         parseTextAlign(declaration.value, parseOptions),
+       );
+     case "box-shadow": {
+-      parseBoxShadow(declaration.value, parseOptions);
++      return parseBoxShadow(declaration.value, parseOptions);
+     }
+     case "aspect-ratio": {
+       return addStyleProp(
+@@ -2642,6 +2642,9 @@
+   if (aspectRatio.auto) {
+     return "auto";
+   } else {
++    if (!aspectRatio.ratio || !Array.isArray(aspectRatio.ratio)) {
++      return 1; // Default to square aspect ratio if ratio is undefined
++    }
+     if (aspectRatio.ratio[0] === aspectRatio.ratio[1]) {
+       return 1;
+     } else {

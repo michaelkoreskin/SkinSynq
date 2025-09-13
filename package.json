@@ -131,6 +131,7 @@
   "private": true,
   "patchedDependencies": {
     "react-native@0.79.2": "patches/react-native@0.79.2.patch",
-    "expo-asset@11.1.5": "patches/expo-asset@11.1.5.patch"
+    "expo-asset@11.1.5": "patches/expo-asset@11.1.5.patch",
+    "react-native-css-interop@0.1.22": "patches/react-native-css-interop+0.1.22.patch"
   }
 }
