@@ -1,9 +1,6 @@
 import React from "react";
-import { View, Text, Pressable } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { LinearGradient } from "expo-linear-gradient";
+import { View, Text } from "react-native";
 import { CyclePhase } from "../../types";
-import { useNavigation } from "@react-navigation/native";
 
 interface PredictiveInsightsCardProps {
   currentPhase: CyclePhase;
@@ -18,7 +15,6 @@ export function PredictiveInsightsCard({
   nextPhase, 
   className = "" 
 }: PredictiveInsightsCardProps) {
-  const navigation = useNavigation();
 
   const getPhaseData = (phase: CyclePhase) => {
     const phaseData = {
@@ -130,19 +126,27 @@ export function PredictiveInsightsCard({
   const upcomingChallenges = getPotentialChallenges(nextPhase);
 
   return (
-    <View className={`bg-white rounded-3xl p-6 shadow-card ${className}`}>
-      <View className="flex-row items-center mb-6">
-        <View className="w-12 h-12 bg-purple-100 rounded-2xl items-center justify-center mr-4">
-          <Text className="text-2xl">🔮</Text>
+    <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
+      <View className="flex-row items-center mb-4">
+        <View className="w-10 h-10 bg-purple-100 rounded-full items-center justify-center mr-3">
+          <Text className="text-xl">🔮</Text>
         </View>
-        <View>
-          <Text className="text-xl font-bold text-black">Coming Up</Text>
-          <Text className="text-sm text-black/60">Prepare for your next phase</Text>
-        </View>
+        <Text className="text-xl font-medium text-black flex-1">
+          Today's Phase Insights
+        </Text>
+      </View>
+
+      <View className="mb-4">
+        <Text className="text-lg font-semibold text-black mb-2">
+          Coming Up: {nextPhaseData.name} Phase
+        </Text>
+        <Text className="text-black leading-6 mb-4">
+          {transitionAdvice.advice}
+        </Text>
       </View>
 
       {/* Phase Transition Timeline */}
-      <View className="bg-stone-50 rounded-2xl p-4 mb-6">
+      <View className="bg-white rounded-xl p-4 mb-4">
         <View className="flex-row items-center justify-between">
           <View className="items-center">
             <View 
@@ -180,58 +184,46 @@ export function PredictiveInsightsCard({
         </View>
       </View>
 
-      {/* Transition Advice */}
-      <LinearGradient
-        colors={nextPhaseData.gradient as any}
-        className="rounded-2xl p-4 mb-6"
-      >
-        <Text className="font-bold text-black mb-2">{transitionAdvice.title}</Text>
-        <Text className="text-sm text-black/80 mb-4">{transitionAdvice.advice}</Text>
-        
-        <Text className="font-bold text-black mb-2">Prepare Now:</Text>
-        {transitionAdvice.preparation.map((item, index) => (
-          <View key={index} className="flex-row items-center mb-1">
-            <View className="w-1.5 h-1.5 bg-black/40 rounded-full mr-3" />
-            <Text className="text-sm text-black/80 flex-1">{item}</Text>
-          </View>
-        ))}
-      </LinearGradient>
+      {/* Preparation Tips */}
+      <View className="bg-white rounded-xl p-4 mb-4">
+        <Text className="text-sm font-semibold text-black mb-3">
+          Prepare Now:
+        </Text>
+        <View className="space-y-2">
+          {transitionAdvice.preparation.map((item, index) => (
+            <View key={index} className="flex-row items-start">
+              <View className="w-1.5 h-1.5 bg-stone-400 rounded-full mt-2 mr-3" />
+              <Text className="text-sm text-black flex-1 leading-5">
+                {item}
+              </Text>
+            </View>
+          ))}
+        </View>
+      </View>
 
       {/* Potential Challenges */}
-      <View className="bg-amber-50 rounded-2xl p-4 mb-6">
-        <View className="flex-row items-center mb-3">
-          <Ionicons name="warning" size={16} color="#f59e0b" />
-          <Text className="font-bold text-black ml-2">Watch Out For</Text>
+      <View className="bg-white rounded-xl p-4">
+        <Text className="text-sm font-semibold text-black mb-3">
+          Watch Out For:
+        </Text>
+        <View className="space-y-2">
+          {upcomingChallenges.slice(0, 2).map((challenge, index) => (
+            <View key={index} className="flex-row items-start">
+              <View className="w-1.5 h-1.5 bg-stone-400 rounded-full mt-2 mr-3" />
+              <View className="flex-1">
+                <Text className="text-sm text-black font-medium leading-5">
+                  {challenge.issue}
+                </Text>
+                <Text className="text-xs text-black/70 leading-4 mt-1">
+                  💡 {challenge.solution}
+                </Text>
+              </View>
+            </View>
+          ))}
         </View>
-        
-        {upcomingChallenges.slice(0, 2).map((challenge, index) => (
-          <View key={index} className="mb-3">
-            <Text className="text-sm font-medium text-amber-800 mb-1">
-              {challenge.issue}
-            </Text>
-            <Text className="text-xs text-amber-700">
-              💡 {challenge.solution}
-            </Text>
-          </View>
-        ))}
       </View>
 
-      {/* Action Buttons */}
-      <View className="flex-row space-x-3">
-        <Pressable 
-          onPress={() => (navigation as any).navigate("Products")}
-          className="flex-1 bg-aura-100 rounded-2xl py-3 items-center"
-        >
-          <Text className="font-medium text-aura-700">Shop for Next Phase</Text>
-        </Pressable>
-        
-        <Pressable 
-          onPress={() => (navigation as any).navigate("Learn")}
-          className="flex-1 bg-stone-100 rounded-2xl py-3 items-center"
-        >
-          <Text className="font-medium text-stone-700">Learn More</Text>
-        </Pressable>
-      </View>
+
     </View>
   );
 }

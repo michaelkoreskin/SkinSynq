@@ -255,52 +255,41 @@ export function EnhancedSkincareInsights({
       </View>
 
       {/* Ingredients Guide - Editorial Style */}
-      <View 
-        className="bg-white rounded-3xl p-6 mb-6"
-        style={{
-          shadowColor: phaseData.color,
-          shadowOffset: { width: 0, height: 3 },
-          shadowOpacity: 0.06,
-          shadowRadius: 10,
-          elevation: 4,
-        }}
-      >
-        <View className="border-l-4 pl-4 mb-5" style={{ borderLeftColor: phaseData.color }}>
-          <Text className="text-xs font-medium uppercase tracking-wider mb-1" style={{ color: phaseData.color }}>
-            Ingredient Spotlight
-          </Text>
-          <Text className="aura-title-small">
-            Your Phase-Perfect Actives
+      <View className="bg-blush-50 rounded-2xl p-6 mb-6 shadow-elevated">
+        <View className="flex-row items-center mb-4">
+          <View 
+            className="w-10 h-10 rounded-full items-center justify-center mr-3"
+            style={{ backgroundColor: `${phaseData.color}20` }}
+          >
+            <Text className="text-xl">{phaseData.emoji}</Text>
+          </View>
+          <Text className="text-xl font-medium text-black flex-1">
+            Today's Ingredient Insights
           </Text>
         </View>
         
-        <View className="flex-row">
-          <View className="flex-1 mr-3">
-            <View className="bg-forest-50 rounded-2xl p-4 mb-3 border border-forest-100">
-              <View className="flex-row items-center mb-3">
-                <Ionicons name="checkmark-circle" size={18} color="#7a8b7e" />
-                <Text className="font-semibold text-forest-800 ml-2">Embrace Now</Text>
-              </View>
-              {phaseData.ingredients.use.map((ingredient, index) => (
-                <Text key={index} className="text-sm text-forest-700 mb-2 leading-relaxed">
-                  <Text className="font-medium">•</Text> <Text className="italic">{ingredient}</Text>
+        <View className="mb-4">
+          <Text className="text-lg font-semibold text-black mb-2">
+            Ingredient Focus
+          </Text>
+          <Text className="text-black leading-6 mb-4">
+            {phaseData.insight}
+          </Text>
+        </View>
+        
+        <View className="bg-white rounded-xl p-4">
+          <Text className="text-sm font-semibold text-black mb-3">
+            Key Focus Areas:
+          </Text>
+          <View className="space-y-2">
+            {phaseData.keyFocus.map((focus, index) => (
+              <View key={index} className="flex-row items-start">
+                <View className="w-1.5 h-1.5 bg-stone-400 rounded-full mt-2 mr-3" />
+                <Text className="text-sm text-black flex-1 leading-5">
+                  {focus}
                 </Text>
-              ))}
-            </View>
-          </View>
-          
-          <View className="flex-1 ml-3">
-            <View className="bg-champagne-50 rounded-2xl p-4 mb-3 border border-champagne-200">
-              <View className="flex-row items-center mb-3">
-                <Ionicons name="pause-circle" size={18} color="#c8967a" />
-                <Text className="font-semibold text-champagne-800 ml-2">Pause For Now</Text>
               </View>
-              {phaseData.ingredients.avoid.map((ingredient, index) => (
-                <Text key={index} className="text-sm text-champagne-700 mb-2 leading-relaxed">
-                  <Text className="font-medium">•</Text> <Text className="italic">{ingredient}</Text>
-                </Text>
-              ))}
-            </View>
+            ))}
           </View>
         </View>
       </View>
@@ -340,10 +329,17 @@ export function EnhancedSkincareInsights({
       )}
 
       {/* Routine Recommendations */}
-      <View className="bg-white rounded-3xl p-6 shadow-card">
+      <View className="bg-blush-50 rounded-2xl p-6 shadow-elevated">
         <View className="flex-row items-center mb-4">
-          <Ionicons name="time" size={24} color={phaseData.color} />
-          <Text className="text-xl font-bold text-black ml-3">Recommended Routine</Text>
+          <View 
+            className="w-10 h-10 rounded-full items-center justify-center mr-3"
+            style={{ backgroundColor: `${phaseData.color}20` }}
+          >
+            <Ionicons name="time" size={20} color={phaseData.color} />
+          </View>
+          <Text className="text-xl font-medium text-black flex-1">
+            Today's Routine Insights
+          </Text>
         </View>
         
         <View className="flex-row">

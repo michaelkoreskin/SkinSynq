@@ -75,7 +75,7 @@ export function ProductRecommendationCard({
   };
 
   return (
-    <View className="bg-white rounded-2xl p-4 mb-4 shadow-md border border-stone-200">
+    <View className="bg-blush-50 rounded-2xl p-6 shadow-elevated mb-4">
       {/* Header */}
       <View className="flex-row justify-between items-start mb-3">
         <View className="flex-1 mr-3">

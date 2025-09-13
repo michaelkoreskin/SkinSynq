@@ -148,24 +148,33 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
   };
 
   return (
-    <View className={`bg-white rounded-2xl p-6 shadow-elevated ${className}`}>
-      <Text className="text-xl font-medium text-black mb-6">
-        Today's Skincare Routine
-      </Text>
+    <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
+      <View className="flex-row items-center mb-4">
+        <View className="w-10 h-10 bg-stone-100 rounded-full items-center justify-center mr-3">
+          <BottleIcon />
+        </View>
+        <Text className="text-xl font-medium text-black flex-1">
+          Today's Skincare Routine
+        </Text>
+      </View>
       
-      <View className="flex-row space-x-6 mb-6">
-        {renderRoutineColumn("Morning", morningSteps)}
-        
-        {/* Divider */}
-        <View className="w-px bg-stone-200" style={{ height: 120 }} />
-        
-        {renderRoutineColumn("Night", nightSteps)}
+      <View className="bg-white rounded-xl p-4 mb-4">
+        <View className="flex-row space-x-6">
+          {renderRoutineColumn("Morning", morningSteps)}
+          
+          {/* Divider */}
+          <View className="w-px bg-stone-200" style={{ height: 120 }} />
+          
+          {renderRoutineColumn("Night", nightSteps)}
+        </View>
       </View>
 
-      <PrimaryButton
-        title="Mark as Complete"
-        onPress={handleMarkComplete}
-      />
+      <View className="bg-white rounded-xl p-4">
+        <PrimaryButton
+          title="Mark as Complete"
+          onPress={handleMarkComplete}
+        />
+      </View>
     </View>
   );
 }

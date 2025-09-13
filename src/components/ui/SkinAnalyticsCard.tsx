@@ -70,7 +70,7 @@ export function SkinAnalyticsCard({ entries, currentPhase, className = "" }: Ski
   const currentStreak = calculateClearSkinStreak(entries);
 
   return (
-    <View className={`bg-white rounded-3xl p-6 shadow-card ${className}`}>
+    <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
       <View className="flex-row items-center justify-between mb-6">
         <View className="flex-row items-center">
           <View className="w-12 h-12 bg-aura-100 rounded-2xl items-center justify-center mr-4">

@@ -202,7 +202,7 @@ export function SkinGoalsProgress({
 
   if (skinGoals.length === 0) {
     return (
-      <View className={`bg-white rounded-3xl p-6 shadow-card ${className}`}>
+      <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
         <View className="items-center py-8">
           <Text className="text-4xl mb-4">🎯</Text>
           <Text className="text-xl font-bold text-black mb-2">Set Your Skin Goals</Text>
@@ -241,7 +241,7 @@ export function SkinGoalsProgress({
             <LinearGradient
               key={goal}
               colors={goalData.gradient as any}
-              className="rounded-3xl p-5 shadow-card"
+              className="rounded-2xl p-5 shadow-elevated"
             >
               <View className="flex-row items-center justify-between mb-4">
                 <View className="flex-row items-center">
@@ -303,7 +303,7 @@ export function SkinGoalsProgress({
       </View>
 
       {/* Overall Progress Summary */}
-      <View className="bg-white rounded-3xl p-6 mt-6 shadow-card">
+      <View className="bg-white rounded-xl p-4 mt-4">
         <Text className="text-lg font-bold text-black mb-4">Overall Progress</Text>
         <View className="flex-row justify-between">
           <View className="items-center">
