@@ -57,6 +57,24 @@ export function CycleCalendar({
     }
   };
 
+  const getWatercolorBackground = (phase: CyclePhase) => {
+    // Create watercolor effect using multiple overlapping circles with low opacity
+    const baseColor = getPhaseColor(phase);
+    const rgb = baseColor.replace('#', '');
+    const r = parseInt(rgb.substring(0, 2), 16);
+    const g = parseInt(rgb.substring(2, 4), 16);
+    const b = parseInt(rgb.substring(4, 6), 16);
+    
+    return {
+      backgroundColor: `rgba(${r}, ${g}, ${b}, 0.08)`,
+      // Add subtle shadow for depth
+      shadowColor: baseColor,
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: 0.1,
+      shadowRadius: 2,
+    };
+  };
+
   const renderDay = (date: Date, index: number) => {
     const dayInfo = getDayInfo(date);
     const isCurrentMonth = isSameMonth(date, currentDate);
@@ -70,24 +88,32 @@ export function CycleCalendar({
     const entry = trackingEntries[0];
     
     const phaseColor = dayInfo ? getPhaseColor(dayInfo.phase) : "transparent";
+    const watercolorStyle = dayInfo ? getWatercolorBackground(dayInfo.phase) : {};
     
     return (
       <Pressable
         key={index}
         onPress={() => onDatePress?.(date)}
-        className={`w-10 h-10 items-center justify-center rounded-full relative ${
-          !isCurrentMonth ? "opacity-30" : ""
-        }`}
         style={{
-          backgroundColor: dayInfo ? `${phaseColor}20` : "transparent",
+          width: 40,
+          height: 40,
+          alignItems: "center",
+          justifyContent: "center",
+          borderRadius: 20,
+          position: "relative",
+          opacity: !isCurrentMonth ? 0.3 : 1,
           borderWidth: isToday ? 2 : 0,
           borderColor: isToday ? phaseColor || "#f472b6" : "transparent",
+          ...watercolorStyle,
         }}
       >
         <Text
-          className={`text-sm font-semibold ${
-            isCurrentMonth ? "text-warm-800" : "text-warm-400"
-          }`}
+          style={{
+            fontSize: 14,
+            fontWeight: "600",
+            color: isCurrentMonth ? "#292524" : "#a8a29e",
+            zIndex: 1,
+          }}
         >
           {dayNumber}
         </Text>
@@ -95,27 +121,49 @@ export function CycleCalendar({
         {/* Period indicator */}
         {entry?.flow && (
           <View
-            className="absolute bottom-0.5 w-1.5 h-1.5 rounded-full"
-            style={{ 
+            style={{
+              position: "absolute",
+              bottom: 2,
+              width: 6,
+              height: 6,
+              borderRadius: 3,
               backgroundColor: entry.flow === "heavy" ? "#dc2626" : 
                               entry.flow === "medium" ? "#ef4444" : 
-                              entry.flow === "light" ? "#f87171" : "#fca5a5"
+                              entry.flow === "light" ? "#f87171" : "#fca5a5",
+              zIndex: 1,
             }}
           />
         )}
         
         {/* Tracking indicator */}
         {hasTracking && !entry?.flow && (
-          <View className="absolute top-0.5 right-0.5 w-1 h-1 rounded-full bg-aura-400" />
+          <View 
+            style={{
+              position: "absolute",
+              top: 2,
+              right: 2,
+              width: 4,
+              height: 4,
+              borderRadius: 2,
+              backgroundColor: "#f472b6",
+              zIndex: 1,
+            }}
+          />
         )}
         
         {/* Mood indicator */}
         {entry?.mood && (
           <View 
-            className="absolute top-0.5 left-0.5 w-1 h-1 rounded-full"
             style={{
+              position: "absolute",
+              top: 2,
+              left: 2,
+              width: 4,
+              height: 4,
+              borderRadius: 2,
               backgroundColor: entry.mood >= 4 ? "#10b981" : 
-                              entry.mood === 3 ? "#f59e0b" : "#ef4444"
+                              entry.mood === 3 ? "#f59e0b" : "#ef4444",
+              zIndex: 1,
             }}
           />
         )}
@@ -126,24 +174,24 @@ export function CycleCalendar({
   const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <View className="bg-white rounded-2xl p-6 shadow-card">
-      <Text className="text-2xl font-bold text-warm-800 mb-6 text-center">
+    <View style={{ backgroundColor: "white", borderRadius: 16, padding: 24, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 3 }}>
+      <Text style={{ fontSize: 24, fontWeight: "bold", color: "#292524", marginBottom: 24, textAlign: "center" }}>
         {format(currentDate, "MMMM yyyy")}
       </Text>
       
       {/* Week day headers */}
-      <View className="flex-row justify-between mb-4">
+      <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 16 }}>
         {weekDays.map((day) => (
-          <View key={day} className="w-10 items-center">
-            <Text className="text-xs font-semibold text-warm-600">{day}</Text>
+          <View key={day} style={{ width: 40, alignItems: "center" }}>
+            <Text style={{ fontSize: 12, fontWeight: "600", color: "#57534e" }}>{day}</Text>
           </View>
         ))}
       </View>
       
       {/* Calendar grid */}
-      <View className="space-y-2">
+      <View style={{ gap: 8 }}>
         {Array.from({ length: Math.ceil(calendarDays.length / 7) }, (_, weekIndex) => (
-          <View key={weekIndex} className="flex-row justify-between">
+          <View key={weekIndex} style={{ flexDirection: "row", justifyContent: "space-between" }}>
             {calendarDays
               .slice(weekIndex * 7, (weekIndex + 1) * 7)
               .map((date, dayIndex) => renderDay(date, weekIndex * 7 + dayIndex))}
@@ -152,24 +200,24 @@ export function CycleCalendar({
       </View>
       
       {/* Legend */}
-      <View className="mt-6 space-y-3">
-        <Text className="text-base font-bold text-warm-800 mb-2">Phase Legend</Text>
-        <View className="flex-row flex-wrap gap-4">
-          <View className="flex-row items-center">
-            <View className="w-3 h-3 rounded-full bg-menstrual mr-2" />
-            <Text className="text-sm text-warm-600 font-medium">Reboot</Text>
+      <View style={{ marginTop: 24, gap: 12 }}>
+        <Text style={{ fontSize: 16, fontWeight: "bold", color: "#292524", marginBottom: 8 }}>Phase Legend</Text>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 16 }}>
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#dc2626", marginRight: 8 }} />
+            <Text style={{ fontSize: 14, color: "#57534e", fontWeight: "500" }}>Reboot</Text>
           </View>
-          <View className="flex-row items-center">
-            <View className="w-3 h-3 rounded-full bg-follicular mr-2" />
-            <Text className="text-sm text-warm-600 font-medium">Reset</Text>
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#16a34a", marginRight: 8 }} />
+            <Text style={{ fontSize: 14, color: "#57534e", fontWeight: "500" }}>Reset</Text>
           </View>
-          <View className="flex-row items-center">
-            <View className="w-3 h-3 rounded-full bg-ovulatory mr-2" />
-            <Text className="text-sm text-warm-600 font-medium">Radiance</Text>
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#f59e0b", marginRight: 8 }} />
+            <Text style={{ fontSize: 14, color: "#57534e", fontWeight: "500" }}>Radiance</Text>
           </View>
-          <View className="flex-row items-center">
-            <View className="w-3 h-3 rounded-full bg-luteal mr-2" />
-            <Text className="text-sm text-warm-600 font-medium">Rescue</Text>
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#7c3aed", marginRight: 8 }} />
+            <Text style={{ fontSize: 14, color: "#57534e", fontWeight: "500" }}>Rescue</Text>
           </View>
         </View>
       </View>

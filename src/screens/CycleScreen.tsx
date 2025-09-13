@@ -16,7 +16,8 @@ import {
   DaysUntilPeriodCard,
   SkinAnalyticsCard,
   PredictiveInsightsCard,
-  DayDetailModal
+  DayDetailModal,
+  CycleFlowTimeline
 } from "../components/ui";
 
 import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculations";
@@ -217,6 +218,14 @@ export default function CycleScreen() {
                 onDatePress={handleDatePress}
               />
             </View>
+          )}
+
+          {/* Timeline Strip */}
+          {profile?.lastPeriodDate && profile?.averageCycleLength && (
+            <CycleFlowTimeline
+              lastPeriodDate={profile.lastPeriodDate}
+              cycleLength={profile.averageCycleLength}
+            />
           )}
         </View>
 

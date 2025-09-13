@@ -5,6 +5,7 @@ export { DropletIcon } from "./DropletIcon";
 export { PhaseIndicator } from "./PhaseIndicator";
 export { CycleDial } from "./CycleDial";
 export { CycleCalendar } from "./CycleCalendar";
+export { CycleFlowTimeline } from "./CycleFlowTimeline";
 export { ProductIcon } from "./ProductIcon";
 export { PeriodTracker } from "./PeriodTracker";
 export { PhaseKitBuilder } from "./PhaseKitBuilder";

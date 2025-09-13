@@ -240,6 +240,16 @@ module.exports = {
         "aura-soft": "linear-gradient(135deg, #fdf2f8, #faf5ff)",
         "aura-vibrant": "linear-gradient(135deg, #f9a8d4, #c084fc, #a855f7)",
         "aura-subtle": "linear-gradient(135deg, #fbcfe8, #e9d5ff)",
+        // Watercolor phase overlays - organic, soft, painterly effects
+        "watercolor-menstrual": "radial-gradient(ellipse 120% 80% at 30% 40%, rgba(220, 38, 38, 0.15) 0%, rgba(220, 38, 38, 0.08) 40%, transparent 70%), radial-gradient(ellipse 100% 60% at 70% 60%, rgba(239, 68, 68, 0.12) 0%, rgba(239, 68, 68, 0.05) 50%, transparent 80%)",
+        "watercolor-follicular": "radial-gradient(ellipse 110% 90% at 40% 30%, rgba(22, 163, 74, 0.15) 0%, rgba(22, 163, 74, 0.08) 45%, transparent 75%), radial-gradient(ellipse 90% 70% at 60% 70%, rgba(34, 197, 94, 0.12) 0%, rgba(34, 197, 94, 0.05) 55%, transparent 85%)",
+        "watercolor-ovulatory": "radial-gradient(ellipse 130% 85% at 35% 45%, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.08) 42%, transparent 72%), radial-gradient(ellipse 95% 65% at 65% 55%, rgba(251, 191, 36, 0.12) 0%, rgba(251, 191, 36, 0.05) 48%, transparent 78%)",
+        "watercolor-luteal": "radial-gradient(ellipse 115% 95% at 45% 35%, rgba(124, 58, 237, 0.15) 0%, rgba(124, 58, 237, 0.08) 38%, transparent 68%), radial-gradient(ellipse 105% 75% at 55% 65%, rgba(139, 92, 246, 0.12) 0%, rgba(139, 92, 246, 0.05) 52%, transparent 82%)",
+        // Timeline flow gradients - horizontal flowing effects
+        "flow-menstrual": "linear-gradient(90deg, rgba(220, 38, 38, 0.2) 0%, rgba(239, 68, 68, 0.15) 30%, rgba(248, 113, 113, 0.1) 60%, rgba(252, 165, 165, 0.05) 100%)",
+        "flow-follicular": "linear-gradient(90deg, rgba(22, 163, 74, 0.2) 0%, rgba(34, 197, 94, 0.15) 30%, rgba(74, 222, 128, 0.1) 60%, rgba(134, 239, 172, 0.05) 100%)",
+        "flow-ovulatory": "linear-gradient(90deg, rgba(245, 158, 11, 0.2) 0%, rgba(251, 191, 36, 0.15) 30%, rgba(253, 224, 71, 0.1) 60%, rgba(254, 240, 138, 0.05) 100%)",
+        "flow-luteal": "linear-gradient(90deg, rgba(124, 58, 237, 0.2) 0%, rgba(139, 92, 246, 0.15) 30%, rgba(167, 139, 250, 0.1) 60%, rgba(196, 181, 253, 0.05) 100%)",
       },
       boxShadow: {
         'card': '0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04)',
