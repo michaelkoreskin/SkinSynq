@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, ScrollView, Pressable, TextInput } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useFloatingTabBarHeight } from "../hooks/useFloatingTabBarHeight";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { format } from "date-fns";
@@ -35,6 +36,7 @@ const flowLevels: { id: FlowLevel; label: string; color: string; dots: number }[
 export default function TrackScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
+  const floatingTabBarHeight = useFloatingTabBarHeight();
   const today = format(new Date(), "yyyy-MM-dd");
   
   const { 
@@ -278,7 +280,7 @@ export default function TrackScreen() {
         <ScrollView 
           className="flex-1 px-6" 
           style={{ paddingTop: insets.top }}
-          contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}
+          contentContainerStyle={{ paddingBottom: floatingTabBarHeight + 24 }}
           showsVerticalScrollIndicator={false}
         >
           <View className="py-6">

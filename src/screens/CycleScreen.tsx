@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, ScrollView, Pressable, Dimensions } from "react-native";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useFloatingTabBarHeight } from "../hooks/useFloatingTabBarHeight";
 import { Ionicons } from "@expo/vector-icons";
 import { addMonths, subMonths, format } from "date-fns";
 import { useNavigation } from "@react-navigation/native";
@@ -25,8 +26,8 @@ import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculatio
 
 export default function CycleScreen() {
   const navigation = useNavigation();
-  const insets = useSafeAreaInsets();
   const width = Dimensions.get("window").width;
+  const floatingTabBarHeight = useFloatingTabBarHeight();
   const dialSize = Math.round(width * 0.65); // Increased to 65% for better text fit
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [showWelcomeMessage, setShowWelcomeMessage] = useState(false);
@@ -77,7 +78,7 @@ export default function CycleScreen() {
   return (
     <AuraBackground variant="soft">
       <SafeAreaView className="flex-1">
-        <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
+        <ScrollView className="flex-1" contentContainerStyle={{ paddingBottom: floatingTabBarHeight + 24 }}>
           {/* Date and Brand Logo with Menu */}
           <View className="items-center mb-6 px-6">
             <Pressable 

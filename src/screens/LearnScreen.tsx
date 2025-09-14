@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, ScrollView, Pressable, Modal, Animated } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useFloatingTabBarHeight } from "../hooks/useFloatingTabBarHeight";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -18,6 +19,7 @@ interface LearnScreenProps {
 export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
   const navigation = useNavigation();
   const profile = useUserStore((state) => state.profile);
+  const floatingTabBarHeight = useFloatingTabBarHeight();
   const [selectedCard, setSelectedCard] = useState<LearnCard | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [fadeAnim] = useState(new Animated.Value(0));
@@ -379,7 +381,11 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
           </View>
           
           {selectedCard && (
-            <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+        <ScrollView 
+          className="flex-1" 
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingBottom: floatingTabBarHeight + 24 }}
+        >
               {/* Article Header */}
               <View className="mx-6 mb-6">
                 <LinearGradient

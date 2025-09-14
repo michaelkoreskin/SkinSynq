@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, ScrollView, Pressable } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useFloatingTabBarHeight } from "../hooks/useFloatingTabBarHeight";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
@@ -12,6 +13,7 @@ import { calculateCycleInfo, PHASE_NAMES } from "../utils/cycleCalculations";
 export default function RoutinesScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
+  const floatingTabBarHeight = useFloatingTabBarHeight();
   const profile = useUserStore((state) => state.profile);
   const cycleInfo = profile?.lastPeriodDate && profile?.averageCycleLength
     ? calculateCycleInfo(profile.lastPeriodDate, profile.averageCycleLength)
@@ -20,7 +22,11 @@ export default function RoutinesScreen() {
   return (
     <AuraBackground variant="soft">
       <SafeAreaView className="flex-1">
-      <ScrollView className="flex-1" style={{ paddingTop: insets.top }}>
+      <ScrollView 
+        className="flex-1" 
+        style={{ paddingTop: insets.top }}
+        contentContainerStyle={{ paddingBottom: floatingTabBarHeight + 24 }}
+      >
         {/* Header */}
         <View className="px-6 py-6">
           <View className="flex-row items-center justify-between mb-2">
