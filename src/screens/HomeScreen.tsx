@@ -6,7 +6,16 @@ import { format } from "date-fns";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { useRoutineStore } from "../state/routineStore";
-import { CycleDial, ProductIcon, AuraBackground, SparkleIcon } from "../components/ui";
+import { useTrackingStore } from "../state/trackingStore";
+import { 
+  CycleDial, 
+  ProductIcon, 
+  AuraBackground, 
+  SparkleIcon,
+  CycleFlowTimeline,
+  SkinAnalyticsCard,
+  TodaysInsightCard
+} from "../components/ui";
 import { calculateCycleInfo } from "../utils/cycleCalculations";
 import LearnScreen from "./LearnScreen";
 
@@ -16,6 +25,7 @@ export default function HomeScreen() {
   const [showLearnModal, setShowLearnModal] = useState(false);
   const profile = useUserStore((state) => state.profile);
   const { getRoutineForPhase } = useRoutineStore();
+  const trackingEntries = useTrackingStore((state) => state.entries);
 
   // Calculate current cycle info
   const cycleInfo = profile?.lastPeriodDate && profile?.averageCycleLength
@@ -55,6 +65,23 @@ export default function HomeScreen() {
               progress={cycleInfo.phaseProgress}
               size={120}
               showDescription={false}
+            />
+          </View>
+        )}
+
+        {/* Today's Insight Editorial Card */}
+        {cycleInfo && (
+          <View className="px-6 mb-6">
+            <TodaysInsightCard phase={cycleInfo.phase} />
+          </View>
+        )}
+
+        {/* Cycle Flow Timeline */}
+        {profile?.lastPeriodDate && profile?.averageCycleLength && (
+          <View className="mb-6">
+            <CycleFlowTimeline
+              lastPeriodDate={profile.lastPeriodDate}
+              cycleLength={profile.averageCycleLength}
             />
           </View>
         )}
@@ -144,6 +171,16 @@ export default function HomeScreen() {
             </View>
           </View>
         </View>
+
+        {/* Skin Analytics Card */}
+        {cycleInfo && trackingEntries.length > 0 && (
+          <View className="px-6 mb-6">
+            <SkinAnalyticsCard 
+              entries={trackingEntries}
+              currentPhase={cycleInfo.phase}
+            />
+          </View>
+        )}
 
         {/* Products Linked Section */}
         <View className="px-6 mb-8">

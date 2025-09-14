@@ -8,12 +8,14 @@ interface RoutineAnalyticsCardProps {
   products: ShelfProduct[];
   skinConcerns: SkinConcern[];
   skinType: string;
+  className?: string;
 }
 
 export function RoutineAnalyticsCard({ 
   products, 
   skinConcerns, 
-  skinType
+  skinType,
+  className = ""
 }: RoutineAnalyticsCardProps) {
   const analysis = analyzeRoutineEffectiveness(products, skinConcerns);
   const recommendations = getProductRecommendations(skinConcerns, skinType, products);
