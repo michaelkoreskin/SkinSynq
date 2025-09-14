@@ -103,6 +103,7 @@ export default function CycleScreen() {
               size={dialSize}
               showDescription={true}
               cycleLength={profile?.averageCycleLength || 28}
+              lastPeriodDate={profile?.lastPeriodDate}
             />
           </View>
         )}

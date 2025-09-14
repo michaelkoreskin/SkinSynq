@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, Dimensions } from "react-native";
 import Svg, { Path, Defs, LinearGradient, Stop, Circle, Text as SvgText, TextPath, RadialGradient } from "react-native-svg";
 import Animated, { 
@@ -8,9 +8,15 @@ import Animated, {
   withRepeat, 
   withSequence,
   interpolate,
-  Easing
+  Easing,
+  withSpring,
+  runOnJS,
+  useAnimatedStyle
 } from "react-native-reanimated";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
+import * as Haptics from "expo-haptics";
 import { CyclePhase } from "../../types";
+import { calculatePhaseWindows } from "../../utils/cycleCalculations";
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
@@ -23,9 +29,10 @@ interface CycleDialProps {
   size?: number;
   showDescription?: boolean;
   cycleLength?: number; // Total cycle length for positioning
+  lastPeriodDate?: string; // For preview calculations
 }
 
-export function CycleDial({ phase, day, size = 420, showDescription = true }: CycleDialProps) {
+export function CycleDial({ phase, day, size = 420, showDescription = true, cycleLength = 28, lastPeriodDate }: CycleDialProps) {
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('window').height;
   const dialSize = Math.min(size, screenWidth - 10, screenHeight * 0.55); // Maximize screen usage
@@ -34,11 +41,49 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
   const radius = dialSize / 2;
   const strokeWidth = 26;
 
+  // Preview state
+  const [isPreviewMode, setIsPreviewMode] = useState(false);
+  const [previewPhase, setPreviewPhase] = useState<CyclePhase>(phase);
+  const [previewDay, setPreviewDay] = useState(day);
+
   // Animation values
   const shimmerProgress = useSharedValue(0);
   const phaseTransition = useSharedValue(0);
+  const glowIntensity = useSharedValue(1);
+  const gestureX = useSharedValue(0);
+  const isGestureActive = useSharedValue(false);
 
-  // Start shimmer animation
+  // Phase preview calculation
+  const calculatePreviewPhase = (swipeDirection: number): { phase: CyclePhase; day: number } => {
+    if (!lastPeriodDate) return { phase, day };
+    
+    const phases: CyclePhase[] = ["menstrual", "follicular", "ovulatory", "luteal"];
+    const currentPhaseIndex = phases.indexOf(phase);
+    
+    let targetPhaseIndex: number;
+    if (swipeDirection > 0) {
+      // Swipe right - go to previous phase
+      targetPhaseIndex = currentPhaseIndex === 0 ? phases.length - 1 : currentPhaseIndex - 1;
+    } else {
+      // Swipe left - go to next phase
+      targetPhaseIndex = currentPhaseIndex === phases.length - 1 ? 0 : currentPhaseIndex + 1;
+    }
+    
+    const targetPhase = phases[targetPhaseIndex];
+    const windows = calculatePhaseWindows(cycleLength);
+    const phaseWindow = windows[targetPhase];
+    
+    // Calculate approximate day in the target phase
+    const phaseMidpoint = Math.round((phaseWindow.start + phaseWindow.end) / 2);
+    
+    return { phase: targetPhase, day: phaseMidpoint };
+  };
+
+  const triggerHapticFeedback = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+  };
+
+  // Start shimmer animation and enhanced glow
   useEffect(() => {
     shimmerProgress.value = withRepeat(
       withSequence(
@@ -48,7 +93,62 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
       -1,
       false
     );
+
+    // Enhanced glow animation for current phase
+    glowIntensity.value = withRepeat(
+      withSequence(
+        withTiming(1.3, { duration: 1500, easing: Easing.inOut(Easing.sin) }),
+        withTiming(1, { duration: 1500, easing: Easing.inOut(Easing.sin) })
+      ),
+      -1,
+      false
+    );
   }, []);
+
+  // Pan gesture for phase preview
+  const panGesture = Gesture.Pan()
+    .onBegin(() => {
+      isGestureActive.value = true;
+    })
+    .onUpdate((event) => {
+      gestureX.value = event.translationX;
+      
+      // Determine swipe direction and calculate preview
+      const swipeThreshold = 50;
+      if (Math.abs(event.translationX) > swipeThreshold) {
+        const direction = event.translationX > 0 ? 1 : -1;
+        const preview = calculatePreviewPhase(direction);
+        
+        runOnJS(setPreviewPhase)(preview.phase);
+        runOnJS(setPreviewDay)(preview.day);
+        runOnJS(setIsPreviewMode)(true);
+      } else {
+        runOnJS(setIsPreviewMode)(false);
+        runOnJS(setPreviewPhase)(phase);
+        runOnJS(setPreviewDay)(day);
+      }
+    })
+    .onEnd((event) => {
+      isGestureActive.value = false;
+      gestureX.value = withSpring(0, { damping: 15, stiffness: 150 });
+      
+      // Reset to current phase
+      runOnJS(setIsPreviewMode)(false);
+      runOnJS(setPreviewPhase)(phase);
+      runOnJS(setPreviewDay)(day);
+      
+      // Trigger haptic feedback if significant swipe
+      if (Math.abs(event.translationX) > 50) {
+        runOnJS(triggerHapticFeedback)();
+      }
+    })
+    .onFinalize(() => {
+      isGestureActive.value = false;
+      gestureX.value = withSpring(0);
+      runOnJS(setIsPreviewMode)(false);
+      runOnJS(setPreviewPhase)(phase);
+      runOnJS(setPreviewDay)(day);
+    });
 
   // Phase transition animation
   useEffect(() => {
@@ -143,6 +243,10 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
 
   const { currentPhase, phaseProgress } = getCurrentPhaseInfo();
   
+  // Use preview values when in preview mode, otherwise use current values
+  const displayPhase = isPreviewMode ? previewPhase : currentPhase;
+  const displayDay = isPreviewMode ? previewDay : day;
+  
   // Create arc path
   const createArcPath = (startAngle: number, endAngle: number) => {
     const startAngleRad = (startAngle - 90) * Math.PI / 180;
@@ -223,9 +327,29 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
     }
   };
 
+  // Animated container style for gesture feedback
+  const animatedContainerStyle = useAnimatedStyle(() => {
+    const scale = interpolate(
+      Math.abs(gestureX.value),
+      [0, 100],
+      [1, 1.02]
+    );
+    
+    return {
+      transform: [
+        { scale },
+        { translateX: gestureX.value * 0.1 } // Subtle horizontal movement
+      ],
+    };
+  });
+
   return (
-    <View className="items-center justify-center" style={{ width: svgSize, height: svgSize }}>
-      <Svg width={svgSize} height={svgSize}>
+    <GestureDetector gesture={panGesture}>
+      <Animated.View 
+        className="items-center justify-center" 
+        style={[{ width: svgSize, height: svgSize }, animatedContainerStyle]}
+      >
+        <Svg width={svgSize} height={svgSize}>
         <Defs>
           {/* Phase-specific luxury gradients */}
           {Object.entries(phaseGradients).map(([phase, colors]) => (
@@ -272,28 +396,47 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
         
         {/* Render gradient halos (silk ribbon effect) */}
         {arcs.map((arc) => {
-          const isCurrentPhase = arc.phase === currentPhase;
+          const isCurrentPhase = arc.phase === displayPhase;
           if (!isCurrentPhase) return null;
           
-
           const haloPath = createArcPath(arc.startAngle, arc.endAngle);
           
+          // Enhanced glow animation props
+          const animatedHaloProps = useAnimatedProps(() => {
+            const glowScale = interpolate(
+              glowIntensity.value,
+              [1, 1.3],
+              [1, 1.2]
+            );
+            
+            const opacity = interpolate(
+              glowIntensity.value,
+              [1, 1.3],
+              [0.6, 0.8]
+            );
+            
+            return {
+              strokeWidth: (strokeWidth + 20) * glowScale,
+              opacity: isPreviewMode ? 0.4 : opacity,
+            };
+          });
+          
           return (
-            <Path
+            <AnimatedPath
               key={`halo-${arc.phase}`}
               d={haloPath}
               stroke={`url(#${arc.phase}Halo)`}
-              strokeWidth={strokeWidth + 20}
               strokeLinecap="round"
               fill="transparent"
-              opacity={0.6}
+              animatedProps={animatedHaloProps}
             />
           );
         })}
 
         {/* Render each arc with luxury gradients */}
         {arcs.map((arc) => {
-          const isCurrentPhase = arc.phase === currentPhase;
+          const isCurrentPhase = arc.phase === displayPhase;
+          const isActualCurrentPhase = arc.phase === currentPhase;
           const arcPath = createArcPath(arc.startAngle, arc.endAngle);
           
           // Animated props for shimmer effect
@@ -304,8 +447,15 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
               [0.9, 1, 0.9]
             );
             
+            let opacity = 0.4;
+            if (isCurrentPhase) {
+              opacity = isPreviewMode ? 0.7 : shimmerOpacity;
+            } else if (isActualCurrentPhase && isPreviewMode) {
+              opacity = 0.5; // Dim the actual current phase when previewing
+            }
+            
             return {
-              strokeOpacity: isCurrentPhase ? shimmerOpacity : 0.4,
+              strokeOpacity: opacity,
             };
           });
           
@@ -324,11 +474,19 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
 
         {/* Phase symbols positioned elegantly */}
         {arcs.map((arc) => {
-          const isCurrentPhase = arc.phase === currentPhase;
+          const isCurrentPhase = arc.phase === displayPhase;
+          const isActualCurrentPhase = arc.phase === currentPhase;
           const symbolRadius = radius + 50;
           const symbolAngleRad = (arc.labelAngle - 90) * Math.PI / 180;
           const symbolX = center + symbolRadius * Math.cos(symbolAngleRad);
           const symbolY = center + symbolRadius * Math.sin(symbolAngleRad);
+          
+          let opacity = 0.5;
+          if (isCurrentPhase) {
+            opacity = 1;
+          } else if (isActualCurrentPhase && isPreviewMode) {
+            opacity = 0.6;
+          }
           
           return (
             <SvgText
@@ -337,7 +495,7 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
               y={symbolY + 8}
               fontSize="24"
               textAnchor="middle"
-              opacity={isCurrentPhase ? 1 : 0.5}
+              opacity={opacity}
             >
               {phaseSymbols[arc.phase as CyclePhase]}
             </SvgText>
@@ -346,14 +504,22 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
         
         {/* Curved text labels */}
         {arcs.map((arc) => {
-          const isCurrentPhase = arc.phase === currentPhase;
+          const isCurrentPhase = arc.phase === displayPhase;
+          const isActualCurrentPhase = arc.phase === currentPhase;
+          
+          let textColor = "#78716c";
+          if (isCurrentPhase) {
+            textColor = "#292524";
+          } else if (isActualCurrentPhase && isPreviewMode) {
+            textColor = "#9ca3af";
+          }
           
           return (
             <SvgText
               key={`label-${arc.phase}`}
               fontSize="16"
               fontWeight="500"
-              fill={isCurrentPhase ? "#292524" : "#78716c"}
+              fill={textColor}
               textAnchor="middle"
             >
               <TextPath href={`#textPath-${arc.phase}`} startOffset="50%">
@@ -403,7 +569,10 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
         }}
       >
         <Text className="aura-heading mb-3 text-center">
-          {phaseLabels[currentPhase]} Phase
+          {phaseLabels[displayPhase]} Phase
+          {isPreviewMode && (
+            <Text className="text-sm text-gray-500 font-normal"> (Preview)</Text>
+          )}
         </Text>
         
         {/* Chic Day Capsule */}
@@ -411,28 +580,37 @@ export function CycleDial({ phase, day, size = 420, showDescription = true }: Cy
           className="mb-4 px-6 py-3 rounded-full bg-white/95"
           style={{
             borderWidth: 1,
-            borderColor: phaseGradients[currentPhase].accent,
-            shadowColor: phaseGradients[currentPhase].accent,
+            borderColor: phaseGradients[displayPhase].accent,
+            shadowColor: phaseGradients[displayPhase].accent,
             shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.15,
+            shadowOpacity: isPreviewMode ? 0.1 : 0.15,
             shadowRadius: 8,
             elevation: 4,
           }}
         >
           <Text 
             className="text-lg font-medium text-center"
-            style={{ color: phaseGradients[currentPhase].accent }}
+            style={{ 
+              color: phaseGradients[displayPhase].accent,
+              opacity: isPreviewMode ? 0.8 : 1
+            }}
           >
-            Day {day} of 28
+            Day {displayDay} of {cycleLength}
           </Text>
         </View>
         
         {showDescription && (
-          <Text className="aura-body text-center leading-6 text-black/80">
-            {phaseDescriptions[currentPhase]}
+          <Text 
+            className="aura-body text-center leading-6"
+            style={{ 
+              color: isPreviewMode ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,0.8)"
+            }}
+          >
+            {phaseDescriptions[displayPhase]}
           </Text>
         )}
       </View>
-    </View>
+      </Animated.View>
+    </GestureDetector>
   );
 }
