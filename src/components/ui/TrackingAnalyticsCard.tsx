@@ -54,37 +54,36 @@ export function TrackingAnalyticsCard({ entries, className = "" }: TrackingAnaly
 
   return (
     <View className={`bg-blush-50 rounded-2xl p-6 ${className}`}>
-      <View className="flex-row items-center mb-6">
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 24 }}>
         <Ionicons name="trending-up-outline" size={24} color="#e07a5f" />
-        <Text className="text-xl font-semibold text-black ml-3">
-          Weekly Trends
+        <Text style={{ fontSize: 18, fontWeight: '600', color: '#000', marginLeft: 12, fontFamily: 'Georgia' }}>
+          Weekly Rhythms
         </Text>
       </View>
 
-      {/* 7-Day Chart */}
-      <View className="bg-white rounded-xl p-4 mb-4">
-        <Text className="font-semibold text-black mb-4">Last 7 Days</Text>
+      {/* 7-Day Elegant Flow */}
+      <View style={{ backgroundColor: '#ffffff', borderRadius: 12, padding: 16, marginBottom: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.04, shadowRadius: 4 }}>
+        <Text style={{ fontFamily: 'Georgia', fontWeight: '600', color: '#000', marginBottom: 16, fontSize: 16 }}>This Week's Flow</Text>
         
         {/* Days Header */}
-        <View className="flex-row justify-between mb-3">
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 12 }}>
           {last7Days.map(date => (
-            <Text key={date} className="text-xs text-black text-center w-10">
+            <Text key={date} style={{ fontSize: 10, color: '#000', textAlign: 'center', width: 40, fontFamily: 'Georgia' }}>
               {format(parseISO(date), 'EEE')}
             </Text>
           ))}
         </View>
 
         {/* Skin Condition Row */}
-        <View className="mb-4">
-          <Text className="text-sm font-medium text-black mb-2">Skin</Text>
-          <View className="flex-row justify-between">
+        <View style={{ marginBottom: 16 }}>
+          <Text style={{ fontSize: 14, fontWeight: '500', color: '#000', marginBottom: 8, fontFamily: 'Georgia' }}>Skin Expression</Text>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             {last7Days.map(date => {
               const entry = getEntryForDate(date);
-              // Get primary condition for display (first condition or legacy single condition)
               const primaryCondition = entry?.skinConditions?.[0] || entry?.skinCondition;
               return (
-                <View key={date} className="w-10 h-10 items-center justify-center">
-                  <Text className="text-lg">
+                <View key={date} style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(196, 164, 132, 0.1)', borderRadius: 20 }}>
+                  <Text style={{ fontSize: 16 }}>
                     {getSkinConditionEmoji(primaryCondition)}
                   </Text>
                 </View>
@@ -95,13 +94,13 @@ export function TrackingAnalyticsCard({ entries, className = "" }: TrackingAnaly
 
         {/* Mood Row */}
         <View>
-          <Text className="text-sm font-medium text-black mb-2">Mood</Text>
-          <View className="flex-row justify-between">
+          <Text style={{ fontSize: 14, fontWeight: '500', color: '#000', marginBottom: 8, fontFamily: 'Georgia' }}>Inner Landscape</Text>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             {last7Days.map(date => {
               const entry = getEntryForDate(date);
               return (
-                <View key={date} className="w-10 h-10 items-center justify-center">
-                  <Text className="text-lg">
+                <View key={date} style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(168, 85, 247, 0.1)', borderRadius: 20 }}>
+                  <Text style={{ fontSize: 16 }}>
                     {getMoodEmoji(entry?.mood)}
                   </Text>
                 </View>
@@ -111,41 +110,41 @@ export function TrackingAnalyticsCard({ entries, className = "" }: TrackingAnaly
         </View>
       </View>
 
-      {/* Trend Insights */}
-      <View className="bg-white rounded-xl p-4">
-        <Text className="font-semibold text-black mb-3">Insights</Text>
+      {/* Narrative Insights */}
+      <View style={{ backgroundColor: '#ffffff', borderRadius: 12, padding: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.04, shadowRadius: 4 }}>
+        <Text style={{ fontFamily: 'Georgia', fontWeight: '600', color: '#000', marginBottom: 12, fontSize: 16 }}>Weekly Reflections</Text>
         
         {skinTrend && (
-          <View className="flex-row items-center mb-2">
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
             <Ionicons 
               name={skinTrend.improving ? "trending-up" : "trending-down"} 
               size={16} 
-              color={skinTrend.improving ? "#10b981" : "#ef4444"} 
+              color={skinTrend.improving ? "#7a9584" : "#d4633a"} 
             />
-            <Text className="text-sm text-black ml-2">
-              Skin condition is {skinTrend.improving ? "improving" : "declining"} this week
+            <Text style={{ fontSize: 14, color: '#000', marginLeft: 8, lineHeight: 20 }}>
+              Your skin is {skinTrend.improving ? "finding its rhythm" : "asking for attention"} this week
             </Text>
           </View>
         )}
 
         {moodTrend && (
-          <View className="flex-row items-center mb-2">
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
             <Ionicons 
               name={moodTrend.improving ? "happy" : "sad"} 
               size={16} 
-              color={moodTrend.improving ? "#10b981" : "#ef4444"} 
+              color={moodTrend.improving ? "#7a9584" : "#d4633a"} 
             />
-            <Text className="text-sm text-black ml-2">
-              Mood is {moodTrend.improving ? "trending up" : "trending down"} this week
+            <Text style={{ fontSize: 14, color: '#000', marginLeft: 8, lineHeight: 20 }}>
+              Your inner landscape is {moodTrend.improving ? "blooming" : "seeking nurturing"} this week
             </Text>
           </View>
         )}
 
         {entries.length < 3 && (
-          <View className="flex-row items-center">
-            <Ionicons name="information-circle" size={16} color="#6b7280" />
-            <Text className="text-sm text-black ml-2">
-              Track for a few more days to see detailed insights
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Ionicons name="information-circle" size={16} color="#c4a484" />
+            <Text style={{ fontSize: 14, color: '#000', marginLeft: 8, lineHeight: 20, fontFamily: 'Georgia' }}>
+              Continue your journey for deeper insights to emerge
             </Text>
           </View>
         )}

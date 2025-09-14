@@ -84,53 +84,61 @@ export function SkinAnalyticsCard({ entries, currentPhase, className = "" }: Ski
             <Text className="text-2xl">📊</Text>
           </View>
           <View>
-            <Text className="text-xl font-bold text-black">Skin Analytics</Text>
-            <Text className="text-sm text-black/60">Your patterns & progress</Text>
+            <Text className="text-xl font-bold text-black" style={{ fontFamily: 'Georgia' }}>Your Skin Story</Text>
+            <Text className="text-sm text-black/60">Patterns in your journey</Text>
           </View>
         </View>
       </View>
 
       {/* Quick Stats */}
       <View className="flex-row mb-6">
-        <View className="flex-1 bg-green-50 rounded-2xl p-4 mr-2">
-          <Text className="text-2xl font-bold text-green-600">{currentStreak}</Text>
-          <Text className="text-sm text-green-700">Clear skin days</Text>
+        <View className="flex-1 bg-gradient-to-br from-sage-50 to-sage-100 rounded-2xl p-4 mr-2 shadow-sm">
+          <Text className="text-2xl font-bold text-sage-600" style={{ fontFamily: 'Georgia' }}>{currentStreak}</Text>
+          <Text className="text-sm text-sage-700">Days of radiance</Text>
         </View>
-        <View className="flex-1 bg-blue-50 rounded-2xl p-4 ml-2">
+        <View className="flex-1 bg-gradient-to-br from-blush-50 to-blush-100 rounded-2xl p-4 ml-2 shadow-sm">
           <Text className="text-2xl">{getSkinConditionEmoji(mostCommonCondition)}</Text>
-          <Text className="text-sm text-blue-700 capitalize">
-            Most common: {mostCommonCondition?.replace('_', ' ') || 'Not tracked'}
+          <Text className="text-sm text-blush-700 capitalize" style={{ fontFamily: 'Georgia' }}>
+            Your skin's current story: {mostCommonCondition?.replace('_', ' ') || 'unwritten'}
           </Text>
         </View>
       </View>
 
-      {/* 14-Day Trend Chart */}
-      <View className="bg-stone-50 rounded-2xl p-4 mb-6">
-        <Text className="font-bold text-black mb-4">Last 14 Days</Text>
+      {/* 14-Day Elegant Visualization */}
+      <View style={{ backgroundColor: '#faf5ff', borderRadius: 16, padding: 16, marginBottom: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 3 }}>
+        <Text style={{ fontFamily: 'Georgia', fontWeight: 'bold', color: '#000', marginBottom: 16, fontSize: 16 }}>Your Recent Journey</Text>
         
         {/* Days Header */}
-        <View className="flex-row justify-between mb-3">
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 12 }}>
           {last14Days.slice(-7).map(date => (
-            <Text key={date} className="text-xs text-black/60 text-center w-8">
+            <Text key={date} style={{ fontSize: 10, color: 'rgba(0,0,0,0.6)', textAlign: 'center', width: 32 }}>
               {format(parseISO(date), 'dd')}
             </Text>
           ))}
         </View>
 
-        {/* Skin Condition Row */}
-        <View className="flex-row justify-between mb-4">
+        {/* Elegant Skin Condition Visualization */}
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 16 }}>
           {last14Days.slice(-7).map(date => {
             const entry = getEntryForDate(date);
-            // Get primary condition for display (first condition or legacy single condition)
             const primaryCondition = entry?.skinConditions?.[0] || entry?.skinCondition;
             const score = getSkinScore(primaryCondition);
             return (
-              <View key={date} className="w-8 h-12 items-center justify-end">
+              <View key={date} style={{ width: 32, height: 48, alignItems: 'center', justifyContent: 'flex-end' }}>
                 <View 
-                  className="w-6 bg-aura-200 rounded-t-lg mb-1"
-                  style={{ height: Math.max(4, score * 8) }}
+                  style={{ 
+                    width: 2, 
+                    backgroundColor: 'rgba(196, 164, 132, 0.8)', 
+                    borderRadius: 1, 
+                    marginBottom: 4,
+                    height: Math.max(4, score * 8),
+                    shadowColor: 'rgba(196, 164, 132, 0.3)',
+                    shadowOffset: { width: 0, height: 1 },
+                    shadowOpacity: 0.8,
+                    shadowRadius: 2
+                  }}
                 />
-                <Text className="text-lg">
+                <Text style={{ fontSize: 16 }}>
                   {getSkinConditionEmoji(primaryCondition)}
                 </Text>
               </View>
@@ -139,51 +147,51 @@ export function SkinAnalyticsCard({ entries, currentPhase, className = "" }: Ski
         </View>
       </View>
 
-      {/* Insights */}
-      <View className="space-y-3">
+      {/* Narrative Insights */}
+      <View style={{ gap: 12 }}>
         {skinTrend && (
-          <View className="bg-blush-50 rounded-2xl p-4">
-            <View className="flex-row items-center mb-2">
+          <View style={{ backgroundColor: '#fdf8f6', borderRadius: 16, padding: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.03, shadowRadius: 2 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
               <Ionicons 
                 name={skinTrend.improving ? "trending-up" : "trending-down"} 
                 size={16} 
-                color={skinTrend.improving ? "#10b981" : "#ef4444"} 
+                color={skinTrend.improving ? "#7a9584" : "#d4633a"} 
               />
-              <Text className="font-bold text-black ml-2">Weekly Trend</Text>
+              <Text style={{ fontFamily: 'Georgia', fontWeight: 'bold', color: '#000', marginLeft: 8 }}>This Week's Story</Text>
             </View>
-            <Text className="text-sm text-black">
-              Your skin is {skinTrend.improving ? "improving" : "having some challenges"} this week. 
+            <Text style={{ fontSize: 14, color: '#000', lineHeight: 20 }}>
+              Your skin is {skinTrend.improving ? "writing a beautiful chapter" : "navigating some complexity"} this week. 
               {skinTrend.improving 
-                ? " Keep up your current routine!" 
-                : " Consider adjusting your routine or checking for triggers."
+                ? " Your current ritual seems to be working harmoniously." 
+                : " Perhaps it's time to listen more closely to what your skin is telling you."
               }
             </Text>
           </View>
         )}
 
         {phaseCorrelation && (
-          <View className="bg-purple-50 rounded-2xl p-4">
-            <View className="flex-row items-center mb-2">
-              <Ionicons name="analytics" size={16} color="#7c3aed" />
-              <Text className="font-bold text-black ml-2">Phase Pattern</Text>
+          <View style={{ backgroundColor: '#faf5ff', borderRadius: 16, padding: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.03, shadowRadius: 2 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+              <Ionicons name="analytics" size={16} color="#a855f7" />
+              <Text style={{ fontFamily: 'Georgia', fontWeight: 'bold', color: '#000', marginLeft: 8 }}>Cyclical Wisdom</Text>
             </View>
-            <Text className="text-sm text-black">
-              Your skin tends to be {phaseCorrelation.bestPhase === currentPhase ? "at its best" : "more challenging"} during the {currentPhase} phase. 
+            <Text style={{ fontSize: 14, color: '#000', lineHeight: 20 }}>
+              Your skin tends to {phaseCorrelation.bestPhase === currentPhase ? "flourish" : "seek extra care"} during your {currentPhase} phase. 
               {phaseCorrelation.bestPhase !== currentPhase && 
-                ` It's typically clearest during your ${phaseCorrelation.bestPhase} phase.`
+                ` It typically finds its most radiant expression during your ${phaseCorrelation.bestPhase} phase.`
               }
             </Text>
           </View>
         )}
 
         {entries.length < 7 && (
-          <View className="bg-yellow-50 rounded-2xl p-4">
-            <View className="flex-row items-center mb-2">
-              <Ionicons name="information-circle" size={16} color="#f59e0b" />
-              <Text className="font-bold text-black ml-2">Keep Tracking</Text>
+          <View style={{ backgroundColor: '#fef7f3', borderRadius: 16, padding: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.03, shadowRadius: 2 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+              <Ionicons name="information-circle" size={16} color="#e07a5f" />
+              <Text style={{ fontFamily: 'Georgia', fontWeight: 'bold', color: '#000', marginLeft: 8 }}>Your Story Unfolds</Text>
             </View>
-            <Text className="text-sm text-black">
-              Track for {7 - entries.length} more days to unlock detailed insights and personalized recommendations.
+            <Text style={{ fontSize: 14, color: '#000', lineHeight: 20 }}>
+              Continue documenting for {7 - entries.length} more days to reveal deeper patterns and personalized wisdom.
             </Text>
           </View>
         )}

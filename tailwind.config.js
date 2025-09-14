@@ -191,6 +191,19 @@ module.exports = {
         follicular: "#16a34a", // bright green
         ovulatory: "#f59e0b", // bright amber/orange
         luteal: "#7c3aed", // bright purple
+        // Sage color palette for analytics
+        sage: {
+          50: "#f6f7f6",
+          100: "#e3e8e3",
+          200: "#c7d2c7",
+          300: "#a4b5a4",
+          400: "#7a9584", // Main sage green
+          500: "#5f7a68",
+          600: "#4f6356",
+          700: "#425248",
+          800: "#38453d",
+          900: "#2d3a32",
+        },
         // Skin condition colors (muted)
         clear: "#7a9584", // muted green
         breakout: "#d4633a", // muted terracotta

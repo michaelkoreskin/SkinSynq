@@ -8,41 +8,36 @@ interface RoutineAnalyticsCardProps {
   products: ShelfProduct[];
   skinConcerns: SkinConcern[];
   skinType: string;
-  className?: string;
 }
 
 export function RoutineAnalyticsCard({ 
   products, 
   skinConcerns, 
-  skinType, 
-  className = "" 
+  skinType
 }: RoutineAnalyticsCardProps) {
   const analysis = analyzeRoutineEffectiveness(products, skinConcerns);
   const recommendations = getProductRecommendations(skinConcerns, skinType, products);
 
-  const getEffectivenessColor = (score: number) => {
-    if (score >= 80) return "text-green-600";
-    if (score >= 60) return "text-yellow-600";
-    return "text-red-600";
-  };
-
-  const getEffectivenessBackground = (score: number) => {
-    if (score >= 80) return "bg-green-50";
-    if (score >= 60) return "bg-yellow-50";
-    return "bg-red-50";
-  };
-
   return (
-    <View className={`bg-blush-50 rounded-2xl p-6 ${className}`}>
-      <View className="flex-row items-center justify-between mb-6">
-        <View className="flex-row items-center">
+    <View style={{ backgroundColor: '#fdf8f6', borderRadius: 16, padding: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 4 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Ionicons name="analytics-outline" size={24} color="#e07a5f" />
-          <Text className="text-xl font-semibold text-black ml-3">
-            Routine Analysis
+          <Text style={{ fontSize: 18, fontWeight: '600', color: '#000', marginLeft: 12, fontFamily: 'Georgia' }}>
+            Routine Harmony
           </Text>
         </View>
-        <View className={`px-3 py-1 rounded-full ${getEffectivenessBackground(analysis.effectiveness)}`}>
-          <Text className={`font-bold ${getEffectivenessColor(analysis.effectiveness)}`}>
+        <View style={{ 
+          paddingHorizontal: 12, 
+          paddingVertical: 4, 
+          borderRadius: 20, 
+          backgroundColor: analysis.effectiveness >= 80 ? 'rgba(122, 149, 132, 0.15)' : analysis.effectiveness >= 60 ? 'rgba(196, 164, 132, 0.15)' : 'rgba(212, 99, 58, 0.15)'
+        }}>
+          <Text style={{ 
+            fontWeight: 'bold', 
+            color: analysis.effectiveness >= 80 ? '#7a9584' : analysis.effectiveness >= 60 ? '#c4a484' : '#d4633a',
+            fontFamily: 'Georgia'
+          }}>
             {Math.round(analysis.effectiveness)}%
           </Text>
         </View>
@@ -50,15 +45,15 @@ export function RoutineAnalyticsCard({
 
       {/* Strengths */}
       {analysis.strengths.length > 0 && (
-        <View className="mb-4">
-          <Text className="font-semibold text-black mb-3 flex-row items-center">
-            <Ionicons name="checkmark-circle" size={16} color="#10b981" />
-            <Text className="ml-2">Strengths</Text>
-          </Text>
+        <View style={{ marginBottom: 16 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+            <Ionicons name="checkmark-circle" size={16} color="#7a9584" />
+            <Text style={{ fontWeight: '600', color: '#000', marginLeft: 8, fontFamily: 'Georgia' }}>What's Working Beautifully</Text>
+          </View>
           {analysis.strengths.map((strength, index) => (
-            <View key={index} className="flex-row items-center mb-2">
-              <View className="w-1.5 h-1.5 bg-green-500 rounded-full mr-3" />
-              <Text className="text-black text-sm flex-1">
+            <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+              <View style={{ width: 6, height: 6, backgroundColor: '#7a9584', borderRadius: 3, marginRight: 12 }} />
+              <Text style={{ color: '#000', fontSize: 14, flex: 1, lineHeight: 20 }}>
                 {strength}
               </Text>
             </View>
@@ -68,15 +63,15 @@ export function RoutineAnalyticsCard({
 
       {/* Gaps */}
       {analysis.gaps.length > 0 && (
-        <View className="mb-4">
-          <Text className="font-semibold text-black mb-3 flex-row items-center">
-            <Ionicons name="alert-circle" size={16} color="#f59e0b" />
-            <Text className="ml-2">Areas for Improvement</Text>
-          </Text>
+        <View style={{ marginBottom: 16 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+            <Ionicons name="alert-circle" size={16} color="#c4a484" />
+            <Text style={{ fontWeight: '600', color: '#000', marginLeft: 8, fontFamily: 'Georgia' }}>Room to Flourish</Text>
+          </View>
           {analysis.gaps.map((gap, index) => (
-            <View key={index} className="flex-row items-center mb-2">
-              <View className="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-3" />
-              <Text className="text-black text-sm flex-1">
+            <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+              <View style={{ width: 6, height: 6, backgroundColor: '#c4a484', borderRadius: 3, marginRight: 12 }} />
+              <Text style={{ color: '#000', fontSize: 14, flex: 1, lineHeight: 20 }}>
                 {gap}
               </Text>
             </View>
@@ -86,14 +81,14 @@ export function RoutineAnalyticsCard({
 
       {/* Missing Products */}
       {recommendations.missing.length > 0 && (
-        <View className="bg-white rounded-xl p-4">
-          <Text className="font-semibold text-black mb-3">
-            Consider Adding:
+        <View style={{ backgroundColor: '#ffffff', borderRadius: 12, padding: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.03, shadowRadius: 2 }}>
+          <Text style={{ fontWeight: '600', color: '#000', marginBottom: 12, fontFamily: 'Georgia' }}>
+            Potential Additions:
           </Text>
           {recommendations.missing.map((missing, index) => (
-            <View key={index} className="flex-row items-center mb-2">
-              <Ionicons name="add-circle-outline" size={16} color="#6b7280" />
-              <Text className="text-black text-sm ml-2 flex-1">
+            <View key={index} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
+              <Ionicons name="add-circle-outline" size={16} color="#e07a5f" />
+              <Text style={{ color: '#000', fontSize: 14, marginLeft: 8, flex: 1, lineHeight: 20 }}>
                 {missing}
               </Text>
             </View>
