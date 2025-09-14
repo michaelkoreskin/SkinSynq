@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text } from "react-native";
 import { CyclePhase } from "../../types";
-import { calculateCycleInfo, getPhaseColor, PHASE_NAMES } from "../../utils/cycleCalculations";
+import { calculateCycleInfo, getPhaseColor, PHASE_NAMES, calculatePhaseWindows } from "../../utils/cycleCalculations";
 
 interface CycleFlowTimelineProps {
   lastPeriodDate: string;
@@ -11,16 +11,41 @@ interface CycleFlowTimelineProps {
 export function CycleFlowTimeline({ lastPeriodDate, cycleLength }: CycleFlowTimelineProps) {
   const cycleInfo = calculateCycleInfo(lastPeriodDate, cycleLength);
   
-  // Calculate phase segments based on cycle length
+  // Use the same phase calculation logic as the rest of the app
+  const phaseWindows = calculatePhaseWindows(cycleLength);
+  
+  // Convert phase windows to segments for timeline visualization (0-based for visual positioning)
   const phaseSegments = [
-    { phase: "menstrual" as CyclePhase, start: 0, duration: 5 },
-    { phase: "follicular" as CyclePhase, start: 5, duration: Math.round(cycleLength * 0.3) - 5 },
-    { phase: "ovulatory" as CyclePhase, start: Math.round(cycleLength * 0.5) - 1, duration: 3 },
-    { phase: "luteal" as CyclePhase, start: Math.round(cycleLength * 0.5) + 2, duration: cycleLength - Math.round(cycleLength * 0.5) - 2 }
+    { 
+      phase: "menstrual" as CyclePhase, 
+      start: phaseWindows.menstrual.start - 1, // Convert to 0-based
+      duration: phaseWindows.menstrual.end - phaseWindows.menstrual.start + 1 
+    },
+    { 
+      phase: "follicular" as CyclePhase, 
+      start: phaseWindows.follicular.start - 1, // Convert to 0-based
+      duration: phaseWindows.follicular.end - phaseWindows.follicular.start + 1 
+    },
+    { 
+      phase: "ovulatory" as CyclePhase, 
+      start: phaseWindows.ovulatory.start - 1, // Convert to 0-based
+      duration: phaseWindows.ovulatory.end - phaseWindows.ovulatory.start + 1 
+    },
+    { 
+      phase: "luteal" as CyclePhase, 
+      start: phaseWindows.luteal.start - 1, // Convert to 0-based
+      duration: phaseWindows.luteal.end - phaseWindows.luteal.start + 1 
+    }
   ];
   
-  // Calculate current position as percentage
-  const currentPosition = (cycleInfo.day / cycleLength) * 100;
+  // Calculate current position as percentage (convert 1-based day to 0-based for positioning)
+  const currentPosition = ((cycleInfo.day - 1) / cycleLength) * 100;
+  
+  // Validation: Ensure phase segments total equals cycle length
+  const totalDuration = phaseSegments.reduce((sum, segment) => sum + segment.duration, 0);
+  if (totalDuration !== cycleLength) {
+    console.warn(`CycleFlowTimeline: Phase segments total (${totalDuration}) doesn't match cycle length (${cycleLength})`);
+  }
   
   const getFlowGradient = (phase: CyclePhase) => {
     const baseColor = getPhaseColor(phase);
@@ -115,7 +140,7 @@ export function CycleFlowTimeline({ lastPeriodDate, cycleLength }: CycleFlowTime
         {/* Current position indicator */}
         <View style={{
           position: "absolute",
-          left: `${currentPosition}%`,
+          left: `${Math.min(Math.max(currentPosition, 0.5), 99.5)}%`, // Clamp to visible range
           top: -4,
           width: 3,
           height: 68,
@@ -125,19 +150,20 @@ export function CycleFlowTimeline({ lastPeriodDate, cycleLength }: CycleFlowTime
           shadowOffset: { width: 0, height: 2 },
           shadowOpacity: 0.2,
           shadowRadius: 4,
-          elevation: 4
+          elevation: 4,
+          marginLeft: -1.5, // Center the line
         }} />
         
         {/* Current position dot */}
         <View style={{
           position: "absolute",
-          left: `${currentPosition}%`,
+          left: `${Math.min(Math.max(currentPosition, 0.5), 99.5)}%`, // Clamp to visible range
           top: 26,
           width: 8,
           height: 8,
           backgroundColor: "#292524",
           borderRadius: 4,
-          marginLeft: -4,
+          marginLeft: -4, // Center the dot
           borderWidth: 2,
           borderColor: "white",
           shadowColor: "#000",
