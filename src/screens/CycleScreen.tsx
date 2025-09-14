@@ -144,48 +144,6 @@ export default function CycleScreen() {
           </View>
         )}
 
-
-
-
-
-        {/* Enhanced Skincare Insights */}
-
-
-        {/* Welcome Message */}
-        {showWelcomeMessage && (
-          <View className="bg-terracotta-50 border border-terracotta-200 rounded-2xl p-4 mb-6 mx-6">
-            <View className="flex-row items-center mb-2">
-              <View className="w-8 h-8 bg-terracotta-400 rounded-full items-center justify-center mr-3">
-                <Ionicons name="checkmark" size={16} color="white" />
-              </View>
-              <Text className="text-black font-medium text-lg">
-                Welcome to köre! 🎉
-              </Text>
-            </View>
-            <Text className="text-black text-sm leading-5">
-              Your personalized cycle tracking is ready. Track your phases and understand your hormonal patterns.
-            </Text>
-          </View>
-        )}
-
-        {/* Quick Stats */}
-        {cycleInfo && daysUntilPeriod !== null && (
-          <View className="px-6 mb-6">
-            <View className="bg-blush-50 rounded-2xl p-4">
-              <View className="flex-row justify-center items-center">
-                <View className="items-center">
-                  <Text className="text-2xl font-medium text-black">
-                    {daysUntilPeriod}
-                  </Text>
-                  <Text className="text-sm text-black text-center">
-                    days until period
-                  </Text>
-                </View>
-              </View>
-            </View>
-          </View>
-        )}
-        
         {/* Calendar Navigation */}
         <View className="px-6">
           <View className="flex-row items-center justify-between mb-4">
