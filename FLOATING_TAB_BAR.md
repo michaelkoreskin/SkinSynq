@@ -1,22 +1,27 @@
-# Floating Pill Navigation Bar
+# Premium Skincare-Inspired Floating Navigation Bar
 
 ## Overview
-The app now features a premium floating pill navigation bar that replaces the traditional solid bottom tab bar. This creates an airy, modern feel that aligns with the app's luxury design aesthetic.
+The app features a luxury floating pill navigation bar with skincare-inspired aesthetics. The design uses off-white/beige/blush translucent backgrounds, custom thin-line icons with micro-details, and elegant gradient ring highlights instead of heavy fills - creating a premium, airy feel that perfectly aligns with the luxury skincare brand aesthetic.
 
 ## Key Features
 
-### 🎨 Design
+### 🎨 Luxury Design
 - **Floating Pill Shape**: Rounded corners with 36px border radius
-- **Premium Shadows**: Soft shadow with 10px offset and 0.08 opacity
-- **Backdrop Blur**: iOS uses native BlurView, Android uses translucent white
+- **Premium Background**: Champagne-50 to Blush-50 gradient with 95% opacity
+- **Frosted Glass Effect**: iOS uses 'extraLight' BlurView, Android uses champagne-tinted translucent background
+- **Luxury Shadows**: Champagne-colored shadow (8px offset, 0.12 opacity, 20px radius)
+- **Elegant Borders**: 0.5px champagne-400 border with 20% opacity
+- **Texture Overlay**: Subtle radial gradient for premium depth
 - **Responsive Sizing**: 16-24px margins based on screen width
 - **72px Height**: Optimal for touch targets and visual balance
 
-### ⚡ Interactions
-- **Haptic Feedback**: Light impact on tab press, medium on long press
-- **Spring Animations**: Smooth scale animations (1.0 → 0.95 → 1.0)
-- **Active States**: Subtle aura-400 background with 8% opacity
-- **Track Button**: Preserved gradient design with enhanced shadow
+### ⚡ Premium Interactions
+- **Gentle Haptic Feedback**: Light impact for all interactions (luxury feel)
+- **Soft Spring Animations**: Refined scale animations (1.0 → 0.98 → 1.0)
+- **Gradient Ring Highlights**: Alternating champagne→blush and sage→gold rings
+- **Ring Animations**: Smooth scale-in with opacity fade (0.8s spring)
+- **Glow Effects**: Subtle outer glow for active states
+- **Track Button**: Enhanced champagne→blush→mystic gradient with luxury shadow
 
 ### 📱 Responsive & Accessible
 - **Safe Area Handling**: Proper bottom insets + 16px margin
@@ -27,8 +32,16 @@ The app now features a premium floating pill navigation bar that replaces the tr
 ## Implementation Details
 
 ### Components
-- `FloatingTabBar.tsx` - Main floating tab bar component
+- `FloatingTabBar.tsx` - Premium floating tab bar with luxury aesthetics
+- `SkincareTabIcons.tsx` - Custom thin-line icons with skincare-inspired micro-details
 - `useFloatingTabBarHeight.ts` - Hook for content padding calculations
+
+### Custom Skincare Icons
+- **Cycle**: Crescent moon with phase indicator dots and micro stars
+- **Routine**: Elegant dropper bottle with liquid drop detail
+- **Products**: Luxury shopping bag with brand tag and fold lines
+- **Learn**: Open book with ribbon bookmark
+- **Track**: Refined plus icon with thinner line weight (2.5px)
 
 ### Updated Screens
 - `CycleScreen.tsx` - Updated ScrollView padding
@@ -43,11 +56,14 @@ The app now features a premium floating pill navigation bar that replaces the tr
 
 ## Design System Integration
 
-### Colors
-- **Active Tint**: `#f472b6` (aura-400)
-- **Inactive Tint**: `#a8a29e` (mystic-400)  
-- **Active Background**: `rgba(244, 114, 182, 0.08)` (aura-400 with 8% opacity)
-- **Track Button**: Preserved original gradient `["#f472b6", "#c084fc", "#a855f7"]`
+### Luxury Color Palette
+- **Active Colors**: Alternating champagne-400 (`#ddb39c`) and sage-500 (`#7a9584`)
+- **Inactive Tint**: Warm-400 (`#a8a29e`) for softer harmony with luxury background
+- **Gradient Rings**: 
+  - Ring 1: Champagne-400 to Blush-400 (`#ddb39c` → `#f472b6`)
+  - Ring 2: Sage-500 to Gold-400 (`#7a9584` → `#edc968`)
+- **Track Button**: Enhanced champagne→blush→mystic gradient (`["#ddb39c", "#f472b6", "#c084fc"]`)
+- **Background**: Champagne-50 to Blush-50 gradient (`#fdfcfa` → `#fdf8f6`)
 
 ### Shadows & Effects
 - **Main Shadow**: `shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.08, shadowRadius: 15`

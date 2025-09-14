@@ -35,4 +35,5 @@ export { TodaysInsightCard } from "./TodaysInsightCard";
 export { IngredientSpotlightCard } from "./IngredientSpotlightCard";
 export { DaysUntilPeriodCard } from "./DaysUntilPeriodCard";
 export { FloatingTabBar } from "./FloatingTabBar";
+export { SkincareTabIcon } from "./SkincareTabIcons";
 export type { CyclePhase } from "./PhaseIndicator";
