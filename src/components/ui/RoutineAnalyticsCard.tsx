@@ -21,10 +21,10 @@ export function RoutineAnalyticsCard({
   const recommendations = getProductRecommendations(skinConcerns, skinType, products);
 
   return (
-    <View style={{ backgroundColor: '#fdf8f6', borderRadius: 16, padding: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 4 }}>
+    <View style={{ backgroundColor: '#ffffff', borderRadius: 16, padding: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 4 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-          <Ionicons name="analytics-outline" size={24} color="#e07a5f" />
+          <Ionicons name="analytics-outline" size={24} color="#7c3aed" />
           <Text style={{ fontSize: 18, fontWeight: '600', color: '#000', marginLeft: 12, fontFamily: 'Georgia' }}>
             Routine Harmony
           </Text>

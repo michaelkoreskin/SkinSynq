@@ -33,7 +33,7 @@ export default function RoutinesScreen() {
               onPress={() => (navigation as any).navigate("ProfileMenu")}
               className="p-2"
             >
-              <Ionicons name="reorder-two-outline" size={24} color="#78716c" />
+              <Ionicons name="reorder-two-outline" size={24} color="#7c3aed" />
             </Pressable>
           </View>
           <Text className="aura-body">
@@ -44,9 +44,9 @@ export default function RoutinesScreen() {
         {/* Routine Analysis */}
         {cycleInfo && (
           <View className="px-6 mb-8">
-            <View className="bg-blush-50 rounded-2xl p-6 border border-blush-100">
+            <View className="bg-white rounded-2xl p-6 shadow-elevated">
               <View className="flex-row items-center mb-4">
-                <Ionicons name="analytics-outline" size={24} color="#e07a5f" />
+                <Ionicons name="analytics-outline" size={24} color="#7c3aed" />
                 <Text className="aura-subtitle ml-3">
                   {PHASE_NAMES[cycleInfo.phase]} Phase
                 </Text>
@@ -58,26 +58,26 @@ export default function RoutinesScreen() {
                 </Text>
                 
                 {/* Completion Stats */}
-                <View className="bg-white rounded-xl p-4">
+                <View className="bg-blush-50 rounded-xl p-4">
                   <View className="flex-row justify-between items-center mb-2">
                     <Text className="aura-body-small">This Week's Completion</Text>
                     <Text className="aura-body-small font-semibold text-black">85%</Text>
                   </View>
-                  <View className="w-full bg-stone-200 rounded-full h-2">
-                    <View className="bg-terracotta-400 h-2 rounded-full" style={{ width: '85%' }} />
+                  <View className="w-full bg-blush-200 rounded-full h-2">
+                    <View className="bg-mystic-500 h-2 rounded-full" style={{ width: '85%' }} />
                   </View>
                 </View>
               </View>
 
               {/* Phase Recommendations */}
-              <View className="bg-white rounded-xl p-4">
+              <View className="bg-sage-50 rounded-xl p-4">
                 <Text className="aura-body-small font-semibold mb-2">
                   Routine Analytics
                 </Text>
                 <Text className="aura-body-small leading-5">
                   Track your consistency and see how your skin responds to different phases.
                 </Text>
-                <Text className="text-sm text-black leading-5 italic">
+                <Text className="text-sm text-black leading-5 italic" style={{ fontFamily: 'Georgia' }}>
                   {cycleInfo.phase === "menstrual" 
                     ? "This is a time for indulgence in barrier care—think ceramides, chamomile, and nourishing oils."
                     : cycleInfo.phase === "follicular"
@@ -105,9 +105,9 @@ export default function RoutinesScreen() {
             </Text>
             <Pressable
               onPress={() => (navigation as any).navigate("Products")}
-              className="bg-terracotta-400 rounded-lg px-4 py-2"
+              className="bg-mystic-500 rounded-lg px-4 py-2"
             >
-              <Text className="text-black font-medium text-sm">
+              <Text className="text-white font-medium text-sm">
                 Manage Products
               </Text>
             </Pressable>
@@ -161,7 +161,7 @@ export default function RoutinesScreen() {
               </Text>
               <Pressable
                 onPress={() => (navigation as any).navigate("Products")}
-                className="bg-aura-500 rounded-lg px-4 py-2"
+                className="bg-mystic-500 rounded-lg px-4 py-2"
               >
                 <Text className="text-white font-medium text-sm">
                   Shop Products
@@ -180,7 +180,7 @@ export default function RoutinesScreen() {
 
         {/* Reset Progress Button */}
         <View className="px-6 mb-8">
-          <Pressable className="bg-sand-200 rounded-xl py-3 items-center">
+          <Pressable className="bg-blush-100 rounded-xl py-3 items-center border border-blush-200">
             <Text className="text-black font-medium">
               Reset Daily Progress
             </Text>
