@@ -162,6 +162,23 @@
     background-clip: text;
   }
 
+  /* Phase mantra styling - elegant and poetic */
+  .phase-mantra {
+    font-family: Georgia, serif;
+    @apply text-lg leading-relaxed;
+    font-style: italic;
+    letter-spacing: 0.025em;
+    color: rgba(0, 0, 0, 0.75);
+  }
+
+  .mantra-quote {
+    @apply text-base leading-relaxed;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.65);
+    letter-spacing: 0.02em;
+  }
+
   /* Enhanced Learn Screen Styles */
   .learn-hero-gradient {
     background: linear-gradient(135deg, #fdf2f8, #faf5ff, #f3e8ff);

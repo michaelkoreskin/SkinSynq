@@ -3,7 +3,7 @@ import { View, Text } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useShelfStore } from "../../state/shelfStore";
 import { ProductStep } from "../../types";
-import { PrimaryButton } from "./PrimaryButton";
+import { LuxuryButton } from "./LuxuryButton";
 
 interface TodaysRoutineCardProps {
   className?: string;
@@ -170,9 +170,10 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
       </View>
 
       <View className="bg-sage-50 rounded-xl p-4">
-        <PrimaryButton
+        <LuxuryButton
           title="Mark as Complete"
           onPress={handleMarkComplete}
+          variant="primary"
         />
       </View>
     </View>

@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text } from "react-native";
 import { CyclePhase } from "../../types";
+import { PHASE_MANTRAS } from "../../utils/cycleCalculations";
 
 interface TodaysInsightCardProps {
   phase: CyclePhase;
@@ -90,6 +91,23 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
         <Text className="text-lg font-semibold text-black mb-2">
           {insights.title}
         </Text>
+        
+        {/* Phase Mantra */}
+        <View className="mb-4 px-4 py-3 bg-blush-50 rounded-xl">
+          <Text 
+            className="mantra-quote text-center"
+            style={{ 
+              fontFamily: 'Georgia', 
+              fontStyle: 'italic',
+              fontSize: 16,
+              color: 'rgba(0, 0, 0, 0.75)',
+              letterSpacing: 0.5
+            }}
+          >
+            "{PHASE_MANTRAS[phase]}"
+          </Text>
+        </View>
+        
         <Text className="text-black leading-6 mb-4">
           {insights.description}
         </Text>

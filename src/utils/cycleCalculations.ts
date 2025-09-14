@@ -22,6 +22,13 @@ export const PHASE_DESCRIPTIONS = {
   luteal: "Your skin needs extra hydration & protection",
 } as const;
 
+export const PHASE_MANTRAS = {
+  menstrual: "Reset, retreat, renew.",
+  follicular: "Strength builds quietly.",
+  ovulatory: "Glow from resilience.",
+  luteal: "Nourish what's tender.",
+} as const;
+
 export const PHASE_DURATIONS = {
   menstrual: 5,    // Days 1-5
   follicular: 8,   // Days 6-13  

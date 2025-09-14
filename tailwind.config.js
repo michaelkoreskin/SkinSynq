@@ -263,6 +263,11 @@ module.exports = {
         "flow-follicular": "linear-gradient(90deg, rgba(22, 163, 74, 0.2) 0%, rgba(34, 197, 94, 0.15) 30%, rgba(74, 222, 128, 0.1) 60%, rgba(134, 239, 172, 0.05) 100%)",
         "flow-ovulatory": "linear-gradient(90deg, rgba(245, 158, 11, 0.2) 0%, rgba(251, 191, 36, 0.15) 30%, rgba(253, 224, 71, 0.1) 60%, rgba(254, 240, 138, 0.05) 100%)",
         "flow-luteal": "linear-gradient(90deg, rgba(124, 58, 237, 0.2) 0%, rgba(139, 92, 246, 0.15) 30%, rgba(167, 139, 250, 0.1) 60%, rgba(196, 181, 253, 0.05) 100%)",
+        // Luxury button gradients - skincare packaging inspired
+        "luxury-primary": "linear-gradient(135deg, #a855f7, #7c3aed, #6b21a8)",
+        "luxury-secondary": "linear-gradient(135deg, #ddb39c, #c8967a, #b07d5f)",
+        "luxury-accent": "linear-gradient(135deg, #7a9584, #5f7a68, #4f6356)",
+        "luxury-sheen": "linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.3) 100%)",
       },
       boxShadow: {
         'card': '0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04)',

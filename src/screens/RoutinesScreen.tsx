@@ -6,7 +6,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 
 import { useShelfStore } from "../state/shelfStore";
-import { RoutineAnalyticsCard, PhaseKitBuilder, ProductCompatibilityCard, AuraBackground, HormonalEducationHub, PhaseProductRecommendations, PhaseProductsCarousel, TodaysRoutineCard } from "../components/ui";
+import { RoutineAnalyticsCard, PhaseKitBuilder, ProductCompatibilityCard, AuraBackground, HormonalEducationHub, PhaseProductRecommendations, PhaseProductsCarousel, TodaysRoutineCard, LuxuryButton, CuratedEditButton } from "../components/ui";
 import { calculateCycleInfo, PHASE_NAMES } from "../utils/cycleCalculations";
 
 export default function RoutinesScreen() {
@@ -89,6 +89,9 @@ export default function RoutinesScreen() {
                 </Text>
               </View>
             </View>
+            
+            {/* Curated Shopping Integration */}
+            <CuratedEditButton phase={cycleInfo.phase} />
           </View>
         )}
 
@@ -103,14 +106,11 @@ export default function RoutinesScreen() {
             <Text className="text-xl font-bold text-black">
               Product Analysis
             </Text>
-            <Pressable
+            <LuxuryButton
+              title="Manage Products"
               onPress={() => (navigation as any).navigate("Products")}
-              className="bg-mystic-500 rounded-lg px-4 py-2"
-            >
-              <Text className="text-white font-medium text-sm">
-                Manage Products
-              </Text>
-            </Pressable>
+              variant="primary"
+            />
           </View>
           <ProductCompatibilityCard 
             products={useShelfStore.getState().products || []}
@@ -159,14 +159,11 @@ export default function RoutinesScreen() {
               <Text className="text-xl font-bold text-black">
                 Your {cycleInfo.phase.charAt(0).toUpperCase() + cycleInfo.phase.slice(1)} Phase Kit
               </Text>
-              <Pressable
+              <LuxuryButton
+                title="Shop Products"
                 onPress={() => (navigation as any).navigate("Products")}
-                className="bg-mystic-500 rounded-lg px-4 py-2"
-              >
-                <Text className="text-white font-medium text-sm">
-                  Shop Products
-                </Text>
-              </Pressable>
+                variant="secondary"
+              />
             </View>
             <PhaseKitBuilder 
               phase={cycleInfo.phase}
@@ -180,11 +177,11 @@ export default function RoutinesScreen() {
 
         {/* Reset Progress Button */}
         <View className="px-6 mb-8">
-          <Pressable className="bg-blush-100 rounded-xl py-3 items-center border border-blush-200">
-            <Text className="text-black font-medium">
-              Reset Daily Progress
-            </Text>
-          </Pressable>
+          <LuxuryButton
+            title="Reset Daily Progress"
+            onPress={() => console.log("Reset progress")}
+            variant="accent"
+          />
         </View>
       </ScrollView>
     </SafeAreaView>
