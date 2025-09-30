@@ -14,6 +14,16 @@ import AddProductScreen from "../screens/AddProductScreen";
 import ProfileMenuScreen from "../screens/ProfileMenuScreen";
 import TrackScreen from "../screens/TrackScreen";
 import LearnScreen from "../screens/LearnScreen";
+// Profile Settings Screens
+import ProfileSettingsScreen from "../screens/ProfileSettingsScreen";
+import HealthProfileScreen from "../screens/HealthProfileScreen";
+import BirthControlScreen from "../screens/BirthControlScreen";
+import SkinTypeConcernsScreen from "../screens/SkinTypeConcernsScreen";
+import GoalsPreferencesScreen from "../screens/GoalsPreferencesScreen";
+import ActivesToleranceScreen from "../screens/ActivesToleranceScreen";
+import SettingsScreen from "../screens/SettingsScreen";
+import SupportScreen from "../screens/SupportScreen";
+import LegalScreen from "../screens/LegalScreen";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -69,6 +79,16 @@ export default function AppNavigator() {
             component={ProfileMenuScreen}
             options={{ presentation: "modal" }}
           />
+          {/* Profile Settings Screens */}
+          <Stack.Screen name="ProfileSettings" component={ProfileSettingsScreen} />
+          <Stack.Screen name="HealthProfile" component={HealthProfileScreen} />
+          <Stack.Screen name="BirthControl" component={BirthControlScreen} />
+          <Stack.Screen name="SkinTypeConcerns" component={SkinTypeConcernsScreen} />
+          <Stack.Screen name="GoalsPreferences" component={GoalsPreferencesScreen} />
+          <Stack.Screen name="ActivesTolerance" component={ActivesToleranceScreen} />
+          <Stack.Screen name="Settings" component={SettingsScreen} />
+          <Stack.Screen name="Support" component={SupportScreen} />
+          <Stack.Screen name="Legal" component={LegalScreen} />
         </>
       )}
     </Stack.Navigator>

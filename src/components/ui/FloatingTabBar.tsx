@@ -287,10 +287,11 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
                   style={[
                     {
                       position: "absolute",
-                      width: 36,
-                      height: 36,
-                      borderRadius: 18,
-                      top: 6,
+                      width: 45,
+                      height: 45,
+                      borderRadius: 50,
+                      top: "50%",
+                      marginTop: -25,
                     },
                     ringAnimatedStyle,
                   ]}
@@ -303,14 +304,14 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
                     style={{
                       width: "100%",
                       height: "100%",
-                      borderRadius: 18,
-                      padding: 2,
+                      borderRadius: 50,
+                      padding: 1,
                     }}
                   >
                     <View
                       style={{
                         flex: 1,
-                        borderRadius: 16,
+                        borderRadius: 10,
                         backgroundColor: "rgba(253, 252, 250, 0.9)", // champagne-50
                       }}
                     />
@@ -348,10 +349,11 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
                 <View
                   style={{
                     position: "absolute",
-                    width: 40,
-                    height: 40,
-                    borderRadius: 20,
-                    top: 4,
+                    width: 55,
+                    height: 55,
+                    borderRadius: 50,
+                    top: "50%",
+                    marginTop: -30,
                     backgroundColor: isChampagneRing ? "#ddb39c" : "#7a9584",
                     opacity: 0.1,
                     zIndex: 0,

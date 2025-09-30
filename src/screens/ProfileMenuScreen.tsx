@@ -85,10 +85,13 @@ export default function ProfileMenuScreen() {
               <Text className="text-xl font-semibold text-black">
                 Köre Profile
               </Text>
-              <Text className="text-sm text-black mt-1">
-                Cycle day {profile?.lastPeriodDate ? "tracking" : "not set"}
+              <Text className="text-sm text-stone-600 mt-1">
+                {profile?.lastPeriodDate ? "Cycle tracking active" : "Set up your cycle"}
               </Text>
             </View>
+            <Pressable onPress={() => (navigation as any).navigate("ProfileSettings")}>
+              <Ionicons name="create-outline" size={20} color="#a855f7" />
+            </Pressable>
           </View>
         </View>
 
@@ -98,19 +101,19 @@ export default function ProfileMenuScreen() {
             icon="person-outline"
             title="Profile Settings"
             subtitle="Name, email, and basic information"
-            onPress={() => {}}
+            onPress={() => (navigation as any).navigate("ProfileSettings")}
           />
           <MenuItem
             icon="medical-outline"
             title="Health Profile"
             subtitle="Cycle length, skin type, and health data"
-            onPress={() => {}}
+            onPress={() => (navigation as any).navigate("HealthProfile")}
           />
           <MenuItem
             icon="shield-outline"
             title="Birth Control Usage"
             subtitle="Current method and settings"
-            onPress={() => {}}
+            onPress={() => (navigation as any).navigate("BirthControl")}
           />
         </Section>
 
@@ -120,19 +123,19 @@ export default function ProfileMenuScreen() {
             icon="body-outline"
             title="Skin Type & Concerns"
             subtitle="Fitzpatrick type, sensitivity, and concerns"
-            onPress={() => {}}
+            onPress={() => (navigation as any).navigate("SkinTypeConcerns")}
           />
           <MenuItem
             icon="sunny-outline"
             title="Goals & Preferences"
             subtitle="Skincare goals and product preferences"
-            onPress={() => {}}
+            onPress={() => (navigation as any).navigate("GoalsPreferences")}
           />
           <MenuItem
             icon="warning-outline"
             title="Actives & Tolerance"
             subtitle="Ingredient tolerance and safety settings"
-            onPress={() => {}}
+            onPress={() => (navigation as any).navigate("ActivesTolerance")}
           />
         </Section>
 
@@ -142,7 +145,7 @@ export default function ProfileMenuScreen() {
             icon="notifications-outline"
             title="Reminders & Notifications"
             subtitle="Routine reminders and app notifications"
-            onPress={() => {}}
+            onPress={() => (navigation as any).navigate("NotificationSettings")}
           />
           <MenuItem
             icon="analytics-outline"
@@ -154,7 +157,7 @@ export default function ProfileMenuScreen() {
             icon="settings-outline"
             title="Settings"
             subtitle="App preferences and data management"
-            onPress={() => {}}
+            onPress={() => (navigation as any).navigate("Settings")}
           />
         </Section>
 
@@ -164,13 +167,13 @@ export default function ProfileMenuScreen() {
             icon="help-circle-outline"
             title="Support"
             subtitle="Help center and contact support"
-            onPress={() => {}}
+            onPress={() => (navigation as any).navigate("Support")}
           />
           <MenuItem
             icon="document-text-outline"
             title="Legal"
             subtitle="Privacy policy and terms of service"
-            onPress={() => {}}
+            onPress={() => (navigation as any).navigate("Legal")}
           />
           <MenuItem
             icon="share-outline"
