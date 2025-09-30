@@ -588,13 +588,17 @@ function TransformationScreen({ onNext }: { onNext: () => void }) {
   return (
     <View className="flex-1">
       {/* Peach-Pink Gradient Background */}
-      <LinearGradient
-        colors={["#fed7aa", "#fecaca", "#fbb6ce", "#f9a8d4"]}
-        locations={[0, 0.3, 0.7, 1]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={{ flex: 1 }}
-      />
+      <View className="absolute inset-0 items-center justify-center">
+        <View className="w-[120%] h-[120%] rounded-full overflow-hidden">
+          <LinearGradient
+            colors={["#fed7aa", "#fecaca", "#fbb6ce", "#f9a8d4"]}
+            locations={[0, 0.3, 0.7, 1]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={{ flex: 1 }}
+          />
+        </View>
+      </View>
       
       {/* Subtle Sparkle Overlay */}
       <View className="absolute inset-0">
@@ -852,13 +856,17 @@ function TrustScreen({ onNext }: { onNext: () => void }) {
   return (
     <View className="flex-1">
       {/* Clean white → lavender gradient */}
-      <LinearGradient
-        colors={["#ffffff", "#faf5ff", "#f3e8ff", "#e9d5ff"]}
-        locations={[0, 0.3, 0.7, 1]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 0, y: 1 }}
-        style={{ flex: 1 }}
-      />
+      <View className="absolute inset-0 items-center justify-center">
+        <View className="w-[120%] h-[120%] rounded-full overflow-hidden">
+        `<LinearGradient
+          colors={["#ffffff", "#faf5ff", "#f3e8ff", "#e9d5ff"]}
+          locations={[0, 0.3, 0.7, 1]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 0, y: 1 }}
+          style={{ flex: 1 }}
+        />`
+        </View>
+      </View>
 
       <SafeAreaView className="flex-1">
         <View className="flex-1 px-8 justify-between py-12">
@@ -884,7 +892,7 @@ function TrustScreen({ onNext }: { onNext: () => void }) {
               onPress={onNext}
               className="bg-violet-900 rounded-full px-8 py-4 shadow-lg min-w-[280px]"
             >
-              <Text className="aura-subtitle text-center text-black">
+              <Text className="aura-subtitle text-center text-white">
                 Start with Köre →
               </Text>
             </Pressable>

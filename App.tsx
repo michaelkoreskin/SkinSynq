@@ -8,6 +8,7 @@ import { setBackgroundColorAsync } from "expo-system-ui";
 import { useRoutineStore } from "./src/state/routineStore";
 import { generateMockRoutines } from "./src/data/mockRoutines";
 import { setupNotificationListeners } from "./src/services/notificationService";
+import "./global.css";
 
 /*
 IMPORTANT NOTICE: DO NOT REMOVE
