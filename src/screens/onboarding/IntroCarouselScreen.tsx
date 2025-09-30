@@ -113,7 +113,7 @@ function BrandWelcomeScreen({ onNext }: { onNext: () => void }) {
         <View className="flex-1 px-8 justify-between py-12">
           {/* Header */}
           <View className="items-center mt-16">
-            <Text className="aura-title-large text-center mb-6 text-black">
+            <Text className="aura-title-large text-center mb-6 text-white">
               Welcome to Köre SkinSync
             </Text>
           </View>
@@ -858,13 +858,13 @@ function TrustScreen({ onNext }: { onNext: () => void }) {
       {/* Clean white → lavender gradient */}
       <View className="absolute inset-0 items-center justify-center">
         <View className="w-[120%] h-[120%] rounded-full overflow-hidden">
-        `<LinearGradient
-          colors={["#ffffff", "#faf5ff", "#f3e8ff", "#e9d5ff"]}
-          locations={[0, 0.3, 0.7, 1]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 0, y: 1 }}
-          style={{ flex: 1 }}
-        />`
+          <LinearGradient
+            colors={["#ffffff", "#faf5ff", "#f3e8ff", "#e9d5ff"]}
+            locations={[0, 0.3, 0.7, 1]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 0, y: 1 }}
+            style={{ flex: 1 }}
+          />
         </View>
       </View>
 

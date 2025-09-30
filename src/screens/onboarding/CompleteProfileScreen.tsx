@@ -12,7 +12,6 @@ import { NotificationService } from "../../services/notificationService";
 import { AuraBackground } from "../../components/ui";
 
 export default function CompleteProfileScreen() {
-  const [name, setName] = useState("");
   const [isCompleting, setIsCompleting] = useState(false);
   
   const navigation = useNavigation();
@@ -50,16 +49,9 @@ export default function CompleteProfileScreen() {
   };
 
   const handleComplete = async () => {
-    if (!name.trim()) {
-      Alert.alert("Name Required", "Please enter your name to continue.");
-      return;
-    }
-
     setIsCompleting(true);
     
     try {
-      // Update profile with name
-      updateProfile({ name: name.trim() });
       
       // Calculate and set initial cycle data
       const { phase, day } = calculateCurrentPhase();
@@ -128,26 +120,10 @@ export default function CompleteProfileScreen() {
             Almost ready!
           </Text>
           <Text className="text-base text-black/90 text-center leading-6">
-            Just one more step to personalize your Köre experience.
+            Your profile is complete. Let's start your hormone-synced skincare journey!
           </Text>
         </View>
 
-        {/* Name Input */}
-        <View className="mb-8">
-          <Text className="text-lg font-semibold text-black mb-4">
-            What should we call you?
-          </Text>
-          <TextInput
-            value={name}
-            onChangeText={setName}
-            placeholder="Enter your name"
-            placeholderTextColor="#9e9e9e"
-            className="bg-white/90 border-2 border-white/30 rounded-2xl px-4 py-4 text-lg text-black"
-            autoCapitalize="words"
-            autoCorrect={false}
-            maxLength={50}
-          />
-        </View>
 
         {/* Summary */}
         <View className="bg-white/80 border border-white/30 rounded-2xl p-4 mb-8">
@@ -178,15 +154,15 @@ export default function CompleteProfileScreen() {
         {/* Complete Button */}
         <Pressable
           onPress={handleComplete}
-          disabled={isCompleting || !name.trim()}
+          disabled={isCompleting}
           className={`rounded-full px-8 py-4 w-full items-center ${
-            isCompleting || !name.trim()
+            isCompleting
               ? "bg-white/40"
               : "bg-white/95 active:bg-white shadow-lg"
           }`}
         >
           <Text className={`font-semibold text-lg ${
-            isCompleting || !name.trim() ? "text-black/60" : "text-aura-600"
+            isCompleting ? "text-black/60" : "text-aura-600"
           }`}>
             {isCompleting ? "Setting up..." : "Start Your Journey"}
           </Text>

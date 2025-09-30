@@ -78,12 +78,12 @@ export default function ProfileMenuScreen() {
           <View className="flex-row items-center">
             <View className="w-16 h-16 rounded-full bg-blush-100 items-center justify-center mr-4">
               <Text className="text-2xl font-medium text-black">
-                {profile?.name ? profile.name.charAt(0).toUpperCase() : "U"}
+                K
               </Text>
             </View>
             <View className="flex-1">
               <Text className="text-xl font-semibold text-black">
-                {profile?.name || "User"}
+                Köre Profile
               </Text>
               <Text className="text-sm text-black mt-1">
                 Cycle day {profile?.lastPeriodDate ? "tracking" : "not set"}

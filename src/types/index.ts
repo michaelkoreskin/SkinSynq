@@ -76,8 +76,7 @@ export type PMSSymptom =
   | "sleep_changes";
 
 export interface UserProfile {
-  name: string;
-  // New onboarding fields
+  // Onboarding fields
   skinGoals: SkinGoal[];
   skinType: SkinType;
   lastPeriodDate: string; // ISO date string

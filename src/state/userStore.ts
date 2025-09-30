@@ -20,7 +20,6 @@ interface UserState {
 }
 
 const defaultProfile: UserProfile = {
-  name: "",
   skinGoals: [],
   skinType: "normal",
   lastPeriodDate: "",
