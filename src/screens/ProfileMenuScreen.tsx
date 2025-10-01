@@ -1,9 +1,14 @@
 import React from "react";
-import { View, Text, ScrollView, Pressable } from "react-native";
+import { View, Text, ScrollView, Pressable, Alert } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
+import { useCycleStore } from "../state/cycleStore";
+import { useRoutineStore } from "../state/routineStore";
+import { useTrackingStore } from "../state/trackingStore";
+import { useShelfStore } from "../state/shelfStore";
+import { useSettingsStore } from "../state/settingsStore";
 
 interface MenuItemProps {
   icon: keyof typeof Ionicons.glyphMap;
@@ -57,9 +62,37 @@ export default function ProfileMenuScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const profile = useUserStore((state) => state.profile);
+  const resetProfile = useUserStore((state) => state.resetProfile);
 
   const handleClose = () => {
     navigation.goBack();
+  };
+
+  const handleSignOut = () => {
+    Alert.alert(
+      "Sign Out",
+      "Are you sure you want to sign out? All your data will be cleared.",
+      [
+        {
+          text: "Cancel",
+          style: "cancel"
+        },
+        {
+          text: "Sign Out",
+          style: "destructive",
+          onPress: () => {
+            // Reset all stores
+            resetProfile();
+            
+            // Navigate back to onboarding
+            navigation.reset({
+              index: 0,
+              routes: [{ name: 'Onboarding' as never }],
+            });
+          }
+        }
+      ]
+    );
   };
 
   return (
@@ -186,11 +219,21 @@ export default function ProfileMenuScreen() {
         {/* Sign Out */}
         <View className="px-6 mt-4">
           <Pressable 
-            onPress={() => {}}
-            className="bg-red-50 rounded-xl py-4 items-center border border-red-100"
+            onPress={handleSignOut}
+            className="bg-red-50 rounded-xl py-4 items-center border border-red-100 active:bg-red-100"
           >
-            <Text className="text-red-600 font-medium">Sign Out</Text>
+            <View className="flex-row items-center">
+              <Ionicons name="log-out-outline" size={20} color="#dc2626" />
+              <Text className="text-red-600 font-semibold text-base ml-2">Sign Out</Text>
+            </View>
           </Pressable>
+        </View>
+        
+        {/* App Version */}
+        <View className="items-center mt-6 mb-4">
+          <Text className="text-xs text-stone-400">
+            Köre v1.0.0
+          </Text>
         </View>
       </ScrollView>
     </SafeAreaView>
