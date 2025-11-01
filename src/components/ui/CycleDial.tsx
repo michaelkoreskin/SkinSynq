@@ -415,13 +415,13 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
             </React.Fragment>
           ))}
           
-          {/* Comet trail gradient - fades from full green at dot to transparent at start */}
+          {/* Comet trail gradient - darkest at dot (100%), fades counter-clockwise to transparent */}
           <LinearGradient id="cometTrail" x1="0%" y1="0%" x2="100%" y2="0%">
-            <Stop offset="0%" stopColor="rgba(1, 50, 32, 0)" stopOpacity="0" />
-            <Stop offset="15%" stopColor="rgba(1, 50, 32, 0.3)" stopOpacity="0.3" />
-            <Stop offset="30%" stopColor="rgba(1, 50, 32, 0.6)" stopOpacity="0.6" />
-            <Stop offset="60%" stopColor="#013220" stopOpacity="0.85" />
-            <Stop offset="100%" stopColor="#013220" stopOpacity="1" />
+            <Stop offset="0%" stopColor="#013220" stopOpacity="1" />
+            <Stop offset="40%" stopColor="#013220" stopOpacity="0.85" />
+            <Stop offset="70%" stopColor="rgba(1, 50, 32, 0.6)" stopOpacity="0.6" />
+            <Stop offset="85%" stopColor="rgba(1, 50, 32, 0.3)" stopOpacity="0.3" />
+            <Stop offset="100%" stopColor="rgba(1, 50, 32, 0)" stopOpacity="0" />
           </LinearGradient>
 
           {/* Gold outline for day capsule */}
