@@ -110,10 +110,10 @@ export function CycleCalendar({
         <Text
           style={{
             fontSize: 14,
-            fontWeight: "600",
+            fontWeight: "700",
             color: isCurrentMonth ? "#292524" : "#a8a29e",
             zIndex: 1,
-            fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+            fontFamily: "Helvetica Neue"
           }}
         >
           {dayNumber}
@@ -178,11 +178,11 @@ export function CycleCalendar({
     <View style={{ backgroundColor: "white", borderRadius: 16, padding: 24, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 3 }}>
       <Text style={{
         fontSize: 24,
-        fontWeight: "bold",
+        fontWeight: "700",
         color: "#292524",
         marginBottom: 24,
         textAlign: "center",
-        fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+        fontFamily: "Helvetica Neue"
       }}>
         {format(currentDate, "MMMM yyyy")}
       </Text>
@@ -193,9 +193,9 @@ export function CycleCalendar({
           <View key={day} style={{ width: 40, alignItems: "center" }}>
             <Text style={{
               fontSize: 12,
-              fontWeight: "600",
+              fontWeight: "700",
               color: "#57534e",
-              fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+              fontFamily: "Helvetica Neue"
             }}>{day}</Text>
           </View>
         ))}
@@ -216,10 +216,10 @@ export function CycleCalendar({
       <View style={{ marginTop: 24, gap: 12 }}>
         <Text style={{
           fontSize: 16,
-          fontWeight: "bold",
+          fontWeight: "700",
           color: "#292524",
           marginBottom: 8,
-          fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+          fontFamily: "Helvetica Neue"
         }}>Phase Legend</Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 16 }}>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -227,8 +227,8 @@ export function CycleCalendar({
             <Text style={{
               fontSize: 14,
               color: "#57534e",
-              fontWeight: "500",
-              fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+              fontWeight: "700",
+              fontFamily: "Helvetica Neue"
             }}>Reboot</Text>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -236,8 +236,8 @@ export function CycleCalendar({
             <Text style={{
               fontSize: 14,
               color: "#57534e",
-              fontWeight: "500",
-              fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+              fontWeight: "700",
+              fontFamily: "Helvetica Neue"
             }}>Reset</Text>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -245,8 +245,8 @@ export function CycleCalendar({
             <Text style={{
               fontSize: 14,
               color: "#57534e",
-              fontWeight: "500",
-              fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+              fontWeight: "700",
+              fontFamily: "Helvetica Neue"
             }}>Radiance</Text>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -254,8 +254,8 @@ export function CycleCalendar({
             <Text style={{
               fontSize: 14,
               color: "#57534e",
-              fontWeight: "500",
-              fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+              fontWeight: "700",
+              fontFamily: "Helvetica Neue"
             }}>Rescue</Text>
           </View>
         </View>
