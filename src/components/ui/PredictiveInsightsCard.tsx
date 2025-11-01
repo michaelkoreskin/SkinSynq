@@ -19,27 +19,27 @@ export function PredictiveInsightsCard({
   const getPhaseData = (phase: CyclePhase) => {
     const phaseData = {
       menstrual: {
-        emoji: "🌙",
+        emoji: "",
         name: "Reboot",
         color: "#dc2626",
         gradient: ["#fef2f2", "#fce7f3"]
       },
       follicular: {
-        emoji: "🌱", 
+        emoji: "",
         name: "Reset",
         color: "#16a34a",
         gradient: ["#f0fdf4", "#dcfce7"]
       },
       ovulatory: {
-        emoji: "✨",
-        name: "Radiance", 
+        emoji: "",
+        name: "Radiance",
         color: "#f59e0b",
         gradient: ["#fffbeb", "#fef3c7"]
       },
       luteal: {
-        emoji: "🔥",
+        emoji: "",
         name: "Rescue",
-        color: "#7c3aed", 
+        color: "#7c3aed",
         gradient: ["#faf5ff", "#f3e8ff"]
       }
     };
@@ -127,11 +127,8 @@ export function PredictiveInsightsCard({
 
   return (
     <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
-      <View className="flex-row items-center mb-4">
-        <View className="w-10 h-10 bg-purple-100 rounded-full items-center justify-center mr-3">
-          <Text className="text-xl">🔮</Text>
-        </View>
-        <Text className="text-xl font-medium text-black flex-1">
+      <View className="mb-4">
+        <Text className="text-xl font-medium text-black text-center">
           Today's Phase Insights
         </Text>
       </View>
@@ -215,7 +212,7 @@ export function PredictiveInsightsCard({
                   {challenge.issue}
                 </Text>
                 <Text className="text-xs text-black/70 leading-4 mt-1">
-                  💡 {challenge.solution}
+                  {challenge.solution}
                 </Text>
               </View>
             </View>

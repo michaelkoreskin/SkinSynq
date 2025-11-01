@@ -23,12 +23,12 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
             "Avoid harsh actives and exfoliation",
             "Prioritize hydration and barrier repair"
           ],
-          icon: "🌙",
+          icon: "",
           color: "#e07a5f"
         };
       case "follicular":
         return {
-          title: "Reset Phase Focus", 
+          title: "Reset Phase Focus",
           description: "Rising estrogen makes your skin more resilient. Perfect time for active treatments.",
           insight: "Your skin is resilient now. Embrace potent actives with confidence.",
           tips: [
@@ -37,7 +37,7 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
             "Focus on renewal and brightening",
             "Your skin can handle stronger treatments"
           ],
-          icon: "🌱",
+          icon: "",
           color: "#d4c4b0"
         };
       case "ovulatory":
@@ -51,7 +51,7 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
             "Maintain hydration for that glow",
             "Don't change what's working well"
           ],
-          icon: "✨",
+          icon: "",
           color: "#f2cc8f"
         };
       case "luteal":
@@ -65,7 +65,7 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
             "Consider spot treatments for breakouts",
             "Gentle exfoliation to prevent clogged pores"
           ],
-          icon: "🔥",
+          icon: "",
           color: "#a8a29e"
         };
     }
@@ -75,14 +75,8 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
 
   return (
     <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
-      <View className="flex-row items-center mb-4">
-        <View 
-          className="w-10 h-10 rounded-full items-center justify-center mr-3"
-          style={{ backgroundColor: `${insights.color}20` }}
-        >
-          <Text className="text-xl">{insights.icon}</Text>
-        </View>
-        <Text className="text-xl font-medium text-black flex-1">
+      <View className="mb-4">
+        <Text className="text-xl font-medium text-black text-center">
           Today's Skincare Insights
         </Text>
       </View>

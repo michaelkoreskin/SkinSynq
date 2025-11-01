@@ -23,14 +23,14 @@ export function EnhancedSkincareInsights({
       menstrual: {
         title: "Reboot Phase",
         subtitle: "A Time for Gentle Indulgence",
-        emoji: "🌙",
+        emoji: "",
         gradient: ["#f7ede8", "#fdf8f6"],
         color: "#7a8b7e",
         description: "Your skin craves tenderness now. This is nature's invitation to slow down and nurture.",
         insight: "Expected during this phase. Focus on barrier repair with ceramides & gentle oils.",
         keyFocus: [
           "Strengthen skin barrier",
-          "Reduce inflammation", 
+          "Reduce inflammation",
           "Gentle hydration",
           "Mindful self-care"
         ],
@@ -45,9 +45,9 @@ export function EnhancedSkincareInsights({
         }
       },
       follicular: {
-        title: "Reset Phase", 
+        title: "Reset Phase",
         subtitle: "Your Skin's Renaissance",
-        emoji: "🌱",
+        emoji: "",
         gradient: ["#f2ebe2", "#fdfcfa"],
         color: "#ddb39c",
         description: "Rising estrogen transforms your skin into a canvas ready for transformation. This is your moment of renewal.",
@@ -71,7 +71,7 @@ export function EnhancedSkincareInsights({
       ovulatory: {
         title: "Radiance Phase",
         subtitle: "Your Natural Luminosity Peak",
-        emoji: "✨",
+        emoji: "",
         gradient: ["#faf0c4", "#fdf9e7"],
         color: "#edc968",
         description: "Peak estrogen bestows you with that coveted inner glow. Your skin has never looked more luminous.",
@@ -94,8 +94,8 @@ export function EnhancedSkincareInsights({
       },
       luteal: {
         title: "Rescue Phase",
-        subtitle: "Balanced Prevention & Care", 
-        emoji: "🔥",
+        subtitle: "Balanced Prevention & Care",
+        emoji: "",
         gradient: ["#e8dcc8", "#f9f6f1"],
         color: "#c8967a",
         description: "Your skin requires thoughtful attention now. Progesterone brings changes that call for gentle, preventive care.",
@@ -356,7 +356,7 @@ export function EnhancedSkincareInsights({
           
           <View className="flex-1 ml-2">
             <View className="bg-purple-50 rounded-2xl p-4">
-              <Text className="font-bold text-purple-800 mb-3">🌙 Evening</Text>
+              <Text className="font-bold text-purple-800 mb-3">Evening</Text>
               {phaseData.routine.evening.map((step, index) => (
                 <Text key={index} className="text-sm text-purple-700 mb-1">
                   {index + 1}. {step}
