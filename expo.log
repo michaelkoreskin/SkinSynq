@@ -6,6 +6,7 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1382ms index.ts (1931 modules)
-iOS Bundled 713ms index.ts (1951 modules)
+iOS Bundled 1388ms index.ts (1951 modules)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 77.7% (1339/1519)
+iOS Bundled 686ms index.ts (1951 modules)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6

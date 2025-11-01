@@ -110,7 +110,7 @@ export function CycleCalendar({
         <Text
           style={{
             fontSize: 14,
-            fontWeight: "700",
+            fontWeight: "500",
             color: isCurrentMonth ? "#292524" : "#a8a29e",
             zIndex: 1,
             fontFamily: "Helvetica Neue"
@@ -178,7 +178,7 @@ export function CycleCalendar({
     <View style={{ backgroundColor: "white", borderRadius: 16, padding: 24, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 3 }}>
       <Text style={{
         fontSize: 24,
-        fontWeight: "700",
+        fontWeight: "500",
         color: "#292524",
         marginBottom: 24,
         textAlign: "center",
@@ -193,7 +193,7 @@ export function CycleCalendar({
           <View key={day} style={{ width: 40, alignItems: "center" }}>
             <Text style={{
               fontSize: 12,
-              fontWeight: "700",
+              fontWeight: "500",
               color: "#57534e",
               fontFamily: "Helvetica Neue"
             }}>{day}</Text>
@@ -216,7 +216,7 @@ export function CycleCalendar({
       <View style={{ marginTop: 24, gap: 12 }}>
         <Text style={{
           fontSize: 16,
-          fontWeight: "700",
+          fontWeight: "500",
           color: "#292524",
           marginBottom: 8,
           fontFamily: "Helvetica Neue"
@@ -227,7 +227,7 @@ export function CycleCalendar({
             <Text style={{
               fontSize: 14,
               color: "#57534e",
-              fontWeight: "700",
+              fontWeight: "500",
               fontFamily: "Helvetica Neue"
             }}>Reboot</Text>
           </View>
@@ -236,7 +236,7 @@ export function CycleCalendar({
             <Text style={{
               fontSize: 14,
               color: "#57534e",
-              fontWeight: "700",
+              fontWeight: "500",
               fontFamily: "Helvetica Neue"
             }}>Reset</Text>
           </View>
@@ -245,7 +245,7 @@ export function CycleCalendar({
             <Text style={{
               fontSize: 14,
               color: "#57534e",
-              fontWeight: "700",
+              fontWeight: "500",
               fontFamily: "Helvetica Neue"
             }}>Radiance</Text>
           </View>
@@ -254,7 +254,7 @@ export function CycleCalendar({
             <Text style={{
               fontSize: 14,
               color: "#57534e",
-              fontWeight: "700",
+              fontWeight: "500",
               fontFamily: "Helvetica Neue"
             }}>Rescue</Text>
           </View>
