@@ -14,13 +14,13 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        'sans': ['system-ui', '-apple-system', 'sans-serif'],
-        'serif': ['Georgia', 'serif'],
-        'display': ['Georgia', 'serif'],
-        'wordmark': ['Georgia', 'serif'],
-        'heading': ['Georgia', 'serif'],
-        'black-mango': ['Georgia', 'serif'],
-        'giaza': ['system-ui', '-apple-system', 'sans-serif'],
+        'sans': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        'serif': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        'display': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        'wordmark': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        'heading': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        'black-mango': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        'giaza': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
       },
       colors: {
         ivory: "#f9f7f4",

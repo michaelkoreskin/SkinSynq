@@ -16,76 +16,89 @@
 */
 
 @layer components {
-  /* Typography Hierarchy - Clean Sans-Serif */
+  /* Typography Hierarchy - Helvetica Neue Light */
 
   /* Main titles - thin to medium weight for elegance */
   .aura-title {
     @apply text-4xl font-normal text-stone-900 leading-tight tracking-tight;
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
   }
 
   .aura-title-large {
-    @apply text-5xl font-light text-stone-900 leading-tight tracking-tight;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-5xl text-stone-900 leading-tight tracking-tight;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
   }
 
   .aura-title-small {
-    @apply text-2xl font-normal text-stone-900 leading-snug tracking-tight;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-2xl text-stone-900 leading-snug tracking-tight;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
   }
 
   .aura-heading {
-    @apply text-3xl font-normal text-stone-900 leading-tight tracking-tight;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-3xl text-stone-900 leading-tight tracking-tight;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
   }
 
   /* Onboarding headlines */
   .onboarding-headline {
-    @apply text-4xl font-light text-stone-900 leading-tight mb-6;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-4xl text-stone-900 leading-tight mb-6;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
     letter-spacing: -0.02em;
   }
 
   .onboarding-subheadline {
-    @apply text-2xl font-light text-stone-800 leading-snug mb-6;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-2xl text-stone-800 leading-snug mb-6;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
   }
 
   /* Subtitles - medium weight */
   .aura-subtitle {
-    @apply text-lg font-medium text-stone-800 leading-relaxed;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-lg text-stone-800 leading-relaxed;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
   }
 
   .aura-subtitle-large {
-    @apply text-xl font-medium text-stone-800 leading-relaxed;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-xl text-stone-800 leading-relaxed;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
   }
 
   /* Body text - normal weight */
   .onboarding-body {
-    @apply text-lg font-normal text-stone-700 leading-relaxed;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-lg text-stone-700 leading-relaxed;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
   }
 
   .onboarding-body-small {
-    @apply text-base font-normal text-stone-600 leading-relaxed;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-base text-stone-600 leading-relaxed;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
   }
 
   .aura-body {
-    @apply text-base font-normal text-stone-700 leading-relaxed;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-base text-stone-700 leading-relaxed;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
   }
 
   .aura-body-small {
-    @apply text-sm font-normal text-stone-600 leading-relaxed;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-sm text-stone-600 leading-relaxed;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
   }
 
   .aura-caption {
-    @apply text-xs font-medium text-stone-500 leading-normal tracking-wide uppercase;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-xs text-stone-500 leading-normal tracking-wide uppercase;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
   }
 
   /* Minimal cards with light shadows only */
@@ -99,7 +112,9 @@
 
   /* Flat minimal buttons - no gradients */
   .aura-button {
-    @apply bg-champagne-400 text-white font-medium py-4 px-8 rounded-full shadow-sm;
+    @apply bg-champagne-400 text-white py-4 px-8 rounded-full shadow-sm;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
     transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -109,7 +124,9 @@
   }
 
   .aura-button-secondary {
-    @apply bg-white text-stone-900 font-medium py-4 px-8 rounded-full border border-stone-200 shadow-sm;
+    @apply bg-white text-stone-900 py-4 px-8 rounded-full border border-stone-200 shadow-sm;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
   }
 
   .aura-button-secondary:active {
@@ -119,7 +136,9 @@
 
   /* Minimal onboarding CTA */
   .onboarding-cta {
-    @apply bg-champagne-400 text-white font-medium py-5 px-10 rounded-full shadow-sm;
+    @apply bg-champagne-400 text-white py-5 px-10 rounded-full shadow-sm;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
     min-height: 56px;
     display: flex;
     align-items: center;
@@ -150,21 +169,24 @@
 
   /* Brand logo - clean sans-serif, no gradients */
   .brand-logo {
-    font-family: system-ui, -apple-system, sans-serif;
-    @apply text-5xl font-light leading-tight text-stone-900;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    @apply text-5xl leading-tight text-stone-900;
+    font-weight: 300;
     letter-spacing: -0.03em;
   }
 
   /* Phase mantra - removed italic serif, using clean sans-serif */
   .phase-mantra {
-    font-family: system-ui, -apple-system, sans-serif;
-    @apply text-lg leading-relaxed font-light text-stone-700;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    @apply text-lg leading-relaxed text-stone-700;
+    font-weight: 300;
     letter-spacing: 0.01em;
   }
 
   .mantra-quote {
-    @apply text-base leading-relaxed font-light text-stone-600;
-    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-base leading-relaxed text-stone-600;
+    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
     letter-spacing: 0.01em;
   }
 
