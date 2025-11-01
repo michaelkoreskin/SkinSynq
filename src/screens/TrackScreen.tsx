@@ -10,20 +10,20 @@ import { SkinCondition, MoodLevel, FlowLevel } from "../types";
 import { TrackingAnalyticsCard, AuraBackground } from "../components/ui";
 
 const skinConditions: { id: SkinCondition; label: string; color: string; emoji: string }[] = [
-  { id: "clear", label: "Clear", color: "#10b981", emoji: "✨" },
-  { id: "breakout", label: "Breakout", color: "#ef4444", emoji: "😔" },
-  { id: "dry", label: "Dry", color: "#f59e0b", emoji: "🏜️" },
-  { id: "oily", label: "Oily", color: "#3b82f6", emoji: "💧" },
-  { id: "sensitive", label: "Sensitive", color: "#f97316", emoji: "🌸" },
-  { id: "irritated", label: "Irritated", color: "#dc2626", emoji: "🔥" },
+  { id: "clear", label: "Clear", color: "#10b981", emoji: "" },
+  { id: "breakout", label: "Breakout", color: "#ef4444", emoji: "" },
+  { id: "dry", label: "Dry", color: "#f59e0b", emoji: "" },
+  { id: "oily", label: "Oily", color: "#3b82f6", emoji: "" },
+  { id: "sensitive", label: "Sensitive", color: "#f97316", emoji: "" },
+  { id: "irritated", label: "Irritated", color: "#dc2626", emoji: "" },
 ];
 
 const moodLevels: { level: MoodLevel; label: string; color: string; emoji: string }[] = [
-  { level: 1, label: "Terrible", color: "#dc2626", emoji: "😢" },
-  { level: 2, label: "Poor", color: "#f97316", emoji: "😕" },
-  { level: 3, label: "Okay", color: "#f59e0b", emoji: "😐" },
-  { level: 4, label: "Good", color: "#10b981", emoji: "😊" },
-  { level: 5, label: "Great", color: "#059669", emoji: "😍" },
+  { level: 1, label: "Terrible", color: "#dc2626", emoji: "" },
+  { level: 2, label: "Poor", color: "#f97316", emoji: "" },
+  { level: 3, label: "Okay", color: "#f59e0b", emoji: "" },
+  { level: 4, label: "Good", color: "#10b981", emoji: "" },
+  { level: 5, label: "Great", color: "#059669", emoji: "" },
 ];
 
 const flowLevels: { id: FlowLevel; label: string; color: string; dots: number }[] = [
@@ -105,7 +105,7 @@ export default function TrackScreen() {
     <View className="bg-blush-50 rounded-2xl p-6 shadow-elevated mb-8">
       <View className="flex-row items-center mb-4">
         <View className="w-10 h-10 bg-aura-100 rounded-full items-center justify-center mr-3">
-          <Text className="text-xl">🔍</Text>
+          <Ionicons name="search-outline" size={20} color="#7d7a75" />
         </View>
         <Text className="text-xl font-medium text-black flex-1">
           Today's Skin Check
@@ -159,9 +159,9 @@ export default function TrackScreen() {
   const renderMoodSelector = () => (
     <View className="aura-card mb-8">
       <Text className="aura-title-small mb-6">
-        How are you feeling? 💭
+        How are you feeling?
       </Text>
-      
+
       <View className="flex-row justify-between px-2">
         {moodLevels.map((mood) => {
           const isSelected = todayEntry?.mood === mood.level;
@@ -170,14 +170,12 @@ export default function TrackScreen() {
               key={mood.level}
               onPress={() => handleMoodSelect(mood.level)}
               className={`w-16 h-16 rounded-2xl border-2 items-center justify-center ${
-                isSelected 
-                  ? "border-aura-400 bg-white shadow-lg" 
+                isSelected
+                  ? "border-aura-400 bg-white shadow-lg"
                   : "border-mystic-200 bg-white"
               }`}
             >
-              <Text className="text-2xl">
-                {mood.emoji}
-              </Text>
+              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: mood.color }} />
             </Pressable>
           );
         })}
@@ -196,7 +194,7 @@ export default function TrackScreen() {
   const renderFlowSelector = () => (
     <View className="aura-card mb-8">
       <Text className="aura-title-small mb-6">
-        Period flow today? 🩸
+        Period flow today?
       </Text>
       
       <View className="space-y-4">
@@ -238,26 +236,26 @@ export default function TrackScreen() {
   const renderNotesSection = () => (
     <View className="aura-card mb-8">
       <Text className="aura-title-small mb-6">
-        Notes & Observations 📝
+        Notes & Observations
       </Text>
-      
+
       <TextInput
         value={notes}
         onChangeText={setNotes}
-        placeholder="How did your skin feel today? Any changes you noticed? ✨"
+        placeholder="How did your skin feel today? Any changes you noticed?"
         placeholderTextColor="#a8a29e"
         multiline
         numberOfLines={4}
         className="bg-white rounded-2xl p-4 text-black mb-4 border-2 border-mystic-200 text-base"
         textAlignVertical="top"
       />
-      
+
       {todayEntry?.notes && (
         <View className="bg-white rounded-2xl p-4 mb-4 border-2 border-mystic-200">
           <Text className="text-black leading-6">{todayEntry.notes}</Text>
         </View>
       )}
-      
+
       <Pressable
         onPress={handleSaveNotes}
         disabled={!notes.trim()}
@@ -268,7 +266,7 @@ export default function TrackScreen() {
         <Text className={`font-semibold text-base ${
           notes.trim() ? "text-white" : "text-black"
         }`}>
-          Save Notes 💾
+          Save Notes
         </Text>
       </Pressable>
     </View>
@@ -287,10 +285,10 @@ export default function TrackScreen() {
             <View className="flex-row items-center justify-between mb-3">
               <View className="flex-1">
                 <Text className="aura-title">
-                  Daily Check-in 📊
+                  Daily Check-in
                 </Text>
               </View>
-              <Pressable 
+              <Pressable
                 onPress={() => (navigation as any).navigate("ProfileMenu")}
                 className="p-2"
               >
