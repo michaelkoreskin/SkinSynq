@@ -6,10 +6,33 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1348ms index.ts (1945 modules)
-iOS ./index.ts ▓▓▓▓▓▓▓▓░░░░░░░░ 54.1% (648/881)
-iOS Bundled 665ms index.ts (1859 modules)
+iOS Bundled 1318ms index.ts (1951 modules)
+iOS Bundled 681ms index.ts (1796 modules)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+ ERROR  Warning: Error: Rendered fewer hooks than expected. This may be caused by an accidental early return statement.
+
+This error is located at:
+
+[0m [90m 33 |[39m }
+ [90m 34 |[39m
+[31m[1m>[22m[39m[90m 35 |[39m [36mexport[39m [36mfunction[39m [33mCycleDial[39m({ phase[33m,[39m day[33m,[39m size [33m=[39m [35m420[39m[33m,[39m showDescription [33m=[39m [36mtrue[39m[33m,[39m cycleLength [33m=[39m [35m28[39m[33m,[39m lastPeriodDate }[33m:[39m [33mCycleDialProps[39m) {
+ [90m    |[39m                                  [31m[1m^[22m[39m
+ [90m 36 |[39m   [36mconst[39m screenWidth [33m=[39m [33mDimensions[39m[33m.[39m[36mget[39m([32m'window'[39m)[33m.[39mwidth[33m;[39m
+ [90m 37 |[39m   [36mconst[39m screenHeight [33m=[39m [33mDimensions[39m[33m.[39m[36mget[39m([32m'window'[39m)[33m.[39mheight[33m;[39m
+ [90m 38 |[39m   [36mconst[39m dialSize [33m=[39m [33mMath[39m[33m.[39mmin(size[33m,[39m screenWidth [33m-[39m [35m10[39m[33m,[39m screenHeight [33m*[39m [35m0.55[39m)[33m;[39m [90m// Maximize screen usage[39m[0m
+
+Call Stack
+  CycleDial (src/components/ui/CycleDial.tsx:35:34)
+  Wrapper (<anonymous>)
+  RNCSafeAreaView (<anonymous>)
+  SparkleIcon (src/components/ui/SparkleIcon.tsx:18:47)
+  handleDatePress (src/screens/CycleScreen.tsx:68:43)
+  MainTabNavigator (<anonymous>)
+  ScreenContentWrapper (<anonymous>)
+  RNSScreenStack (<anonymous>)
+  AppNavigator (src/navigation/AppNavigator.tsx:66:31)
+  RNCSafeAreaProvider (<anonymous>)
+  App (App.tsx:35:52)
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 71ms index.ts (1 module)
+iOS Bundled 67ms index.ts (1 module)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6

@@ -105,6 +105,31 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
     );
   }, []);
 
+  // Animated props for progress mark (comet head)
+  const animatedMarkProps = useAnimatedProps(() => {
+    const scale = interpolate(
+      shimmerProgress.value,
+      [0, 0.5, 1],
+      [1, 1.15, 1]
+    );
+
+    return {
+      r: 8 * scale, // Larger, more prominent dot
+    };
+  });
+
+  const animatedGlowProps = useAnimatedProps(() => {
+    const scale = interpolate(
+      shimmerProgress.value,
+      [0, 0.5, 1],
+      [1, 1.15, 1]
+    );
+
+    return {
+      r: 12 * scale, // Outer glow
+    };
+  });
+
   // Pan gesture for phase preview
   const panGesture = Gesture.Pan()
     .onBegin(() => {
@@ -273,17 +298,35 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
   // Calculate progress mark position within current phase
   const getProgressMarkPosition = () => {
     const currentArc = arcs.find(arc => arc.phase === currentPhase);
-    if (!currentArc) return { x: center, y: center };
-    
+    if (!currentArc) return { x: center, y: center, angle: 0 };
+
     const phaseAngleRange = currentArc.endAngle - currentArc.startAngle;
     const progressAngle = currentArc.startAngle + (phaseProgress * phaseAngleRange);
     const markAngleRad = (progressAngle - 90) * Math.PI / 180;
     const markRadius = radius;
-    
+
     return {
       x: center + markRadius * Math.cos(markAngleRad),
-      y: center + markRadius * Math.sin(markAngleRad)
+      y: center + markRadius * Math.sin(markAngleRad),
+      angle: progressAngle
     };
+  };
+
+  // Calculate the cumulative progress angle from cycle start (day 1)
+  const getCumulativeProgressAngle = () => {
+    // Start from menstrual phase at 270 degrees (top-left)
+    // Each phase has 90 degrees (360 / 4 phases)
+    const dayRatio = (day - 1) / (cycleLength - 1); // 0 to 1 for full cycle
+    const totalProgressAngle = dayRatio * 360; // 0 to 360 degrees
+    return 270 + totalProgressAngle; // Start at 270 (top-left)
+  };
+
+  // Create comet trail arc path from cycle start to current position
+  const createCometTrailPath = () => {
+    const currentProgressAngle = getCumulativeProgressAngle();
+    const trailStartAngle = 270; // Always start from beginning (top-left)
+
+    return createArcPath(trailStartAngle, currentProgressAngle);
   };
   
 
@@ -376,6 +419,15 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
             </React.Fragment>
           ))}
           
+          {/* Comet trail gradient - fades from transparent to deep green */}
+          <LinearGradient id="cometTrail" x1="0%" y1="0%" x2="100%" y2="0%">
+            <Stop offset="0%" stopColor="rgba(1, 50, 32, 0)" stopOpacity="0" />
+            <Stop offset="40%" stopColor="rgba(1, 50, 32, 0.3)" stopOpacity="0.3" />
+            <Stop offset="70%" stopColor="rgba(1, 50, 32, 0.6)" stopOpacity="0.6" />
+            <Stop offset="85%" stopColor="#013220" stopOpacity="0.85" />
+            <Stop offset="100%" stopColor="#013220" stopOpacity="1" />
+          </LinearGradient>
+
           {/* Gold outline for day capsule */}
           <LinearGradient id="goldOutline" x1="0%" y1="0%" x2="100%" y2="100%">
             <Stop offset="0%" stopColor="#edc968" />
@@ -394,103 +446,40 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
           ))}
         </Defs>
         
-        {/* Render gradient halos (silk ribbon effect) */}
+        {/* Base circle - light gray background for full cycle */}
         {arcs.map((arc) => {
-          const isCurrentPhase = arc.phase === displayPhase;
-          if (!isCurrentPhase) return null;
-          
-          const haloPath = createArcPath(arc.startAngle, arc.endAngle);
-          
-          // Enhanced glow animation props
-          const animatedHaloProps = useAnimatedProps(() => {
-            const glowScale = interpolate(
-              glowIntensity.value,
-              [1, 1.3],
-              [1, 1.2]
-            );
-            
-            const opacity = interpolate(
-              glowIntensity.value,
-              [1, 1.3],
-              [0.6, 0.8]
-            );
-            
-            return {
-              strokeWidth: (strokeWidth + 20) * glowScale,
-              opacity: isPreviewMode ? 0.4 : opacity,
-            };
-          });
-          
-          return (
-            <AnimatedPath
-              key={`halo-${arc.phase}`}
-              d={haloPath}
-              stroke={`url(#${arc.phase}Halo)`}
-              strokeLinecap="round"
-              fill="transparent"
-              animatedProps={animatedHaloProps}
-            />
-          );
-        })}
-
-        {/* Render shadow arcs for depth */}
-        {arcs.map((arc) => {
-          const isCurrentPhase = arc.phase === displayPhase;
           const arcPath = createArcPath(arc.startAngle, arc.endAngle);
-
-          if (!isCurrentPhase) return null;
 
           return (
             <Path
-              key={`shadow-${arc.phase}`}
+              key={`base-${arc.phase}`}
               d={arcPath}
-              stroke="rgba(1, 50, 32, 0.15)"
+              stroke="rgba(200, 200, 200, 0.2)"
               strokeWidth={strokeWidth}
               strokeLinecap="round"
               fill="transparent"
-              transform="translate(0, 3)"
             />
           );
         })}
 
-        {/* Render each arc with luxury gradients */}
-        {arcs.map((arc) => {
-          const isCurrentPhase = arc.phase === displayPhase;
-          const isActualCurrentPhase = arc.phase === currentPhase;
-          const arcPath = createArcPath(arc.startAngle, arc.endAngle);
+        {/* Comet trail shadow - subtle depth effect */}
+        <Path
+          d={createCometTrailPath()}
+          stroke="rgba(1, 50, 32, 0.15)"
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          fill="transparent"
+          transform="translate(0, 3)"
+        />
 
-          // Animated props for shimmer effect
-          const animatedProps = useAnimatedProps(() => {
-            const shimmerOpacity = interpolate(
-              shimmerProgress.value,
-              [0, 0.5, 1],
-              [0.9, 1, 0.9]
-            );
-
-            let opacity = 0.4;
-            if (isCurrentPhase) {
-              opacity = isPreviewMode ? 0.7 : shimmerOpacity;
-            } else if (isActualCurrentPhase && isPreviewMode) {
-              opacity = 0.5; // Dim the actual current phase when previewing
-            }
-
-            return {
-              strokeOpacity: opacity,
-            };
-          });
-
-          return (
-            <AnimatedPath
-              key={arc.phase}
-              d={arcPath}
-              stroke={isCurrentPhase ? `url(#${arc.phase}Gradient)` : `url(#${arc.phase}Inactive)`}
-              strokeWidth={strokeWidth}
-              strokeLinecap="round"
-              fill="transparent"
-              animatedProps={animatedProps}
-            />
-          );
-        })}
+        {/* Comet trail - gradient from transparent to full green */}
+        <Path
+          d={createCometTrailPath()}
+          stroke="url(#cometTrail)"
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          fill="transparent"
+        />
 
         {/* Phase symbols positioned elegantly */}
         {arcs.map((arc) => {
@@ -549,31 +538,29 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
           );
         })}
         
-        {/* Animated progress mark within current phase */}
+        {/* Animated progress mark - comet head */}
         {(() => {
           const markPos = getProgressMarkPosition();
-          
-          const animatedMarkProps = useAnimatedProps(() => {
-            const scale = interpolate(
-              shimmerProgress.value,
-              [0, 0.5, 1],
-              [1, 1.2, 1]
-            );
-            
-            return {
-              r: 6 * scale,
-            };
-          });
-          
+
           return (
-            <AnimatedCircle
-              cx={markPos.x}
-              cy={markPos.y}
-              fill="#ddb39c"
-              stroke="#FFFFFF"
-              strokeWidth="2"
-              animatedProps={animatedMarkProps}
-            />
+            <>
+              {/* Outer glow */}
+              <AnimatedCircle
+                cx={markPos.x}
+                cy={markPos.y}
+                fill="rgba(1, 50, 32, 0.3)"
+                animatedProps={animatedGlowProps}
+              />
+              {/* Main dot */}
+              <AnimatedCircle
+                cx={markPos.x}
+                cy={markPos.y}
+                fill="#013220"
+                stroke="#FFFFFF"
+                strokeWidth="2.5"
+                animatedProps={animatedMarkProps}
+              />
+            </>
           );
         })()}
       </Svg>
