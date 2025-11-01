@@ -23,15 +23,7 @@ export function SkinAnalyticsCard({ entries, currentPhase, className = "" }: Ski
   };
 
   const getSkinConditionEmoji = (condition?: SkinCondition) => {
-    switch (condition) {
-      case 'clear': return '✨';
-      case 'breakout': return '😔';
-      case 'dry': return '🏜️';
-      case 'oily': return '💧';
-      case 'sensitive': return '🌸';
-      case 'irritated': return '🔥';
-      default: return '❓';
-    }
+    return "";
   };
 
   const getSkinScore = (condition?: SkinCondition): number => {
@@ -78,16 +70,9 @@ export function SkinAnalyticsCard({ entries, currentPhase, className = "" }: Ski
 
   return (
     <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
-      <View className="flex-row items-center justify-between mb-6">
-        <View className="flex-row items-center">
-          <View className="w-12 h-12 bg-aura-100 rounded-2xl items-center justify-center mr-4">
-            <Text className="text-2xl">📊</Text>
-          </View>
-          <View>
-            <Text className="text-xl font-bold text-black" style={{ fontFamily: 'Georgia' }}>Your Skin Story</Text>
-            <Text className="text-sm text-black/60">Patterns in your journey</Text>
-          </View>
-        </View>
+      <View className="mb-6">
+        <Text className="text-xl font-bold text-black text-center" style={{ fontFamily: 'Georgia' }}>Your Skin Story</Text>
+        <Text className="text-sm text-black/60 text-center mt-1">Patterns in your journey</Text>
       </View>
 
       {/* Quick Stats */}

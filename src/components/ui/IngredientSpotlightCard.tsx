@@ -22,7 +22,7 @@ export function IngredientSpotlightCard({ phase, className = "" }: IngredientSpo
             "Calms irritation and sensitivity",
             "Provides long-lasting hydration"
           ],
-          icon: "🌙",
+          icon: "",
           color: "#e07a5f"
         };
       case "follicular":
@@ -36,7 +36,7 @@ export function IngredientSpotlightCard({ phase, className = "" }: IngredientSpo
             "Stimulates collagen production",
             "Prevents and treats acne"
           ],
-          icon: "🌱",
+          icon: "",
           color: "#d4c4b0"
         };
       case "ovulatory":
@@ -50,7 +50,7 @@ export function IngredientSpotlightCard({ phase, className = "" }: IngredientSpo
             "Supports collagen synthesis",
             "Controls oil without over-drying"
           ],
-          icon: "✨",
+          icon: "",
           color: "#f2cc8f"
         };
       case "luteal":
@@ -64,7 +64,7 @@ export function IngredientSpotlightCard({ phase, className = "" }: IngredientSpo
             "Reduces inflammation",
             "Maintains skin barrier function"
           ],
-          icon: "🔥",
+          icon: "",
           color: "#a8a29e"
         };
     }
@@ -74,14 +74,8 @@ export function IngredientSpotlightCard({ phase, className = "" }: IngredientSpo
 
   return (
     <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
-      <View className="flex-row items-center mb-4">
-        <View 
-          className="w-10 h-10 rounded-full items-center justify-center mr-3"
-          style={{ backgroundColor: `${ingredients.color}20` }}
-        >
-          <Text className="text-xl">{ingredients.icon}</Text>
-        </View>
-        <Text className="text-xl font-medium text-black flex-1">
+      <View className="mb-4">
+        <Text className="text-xl font-medium text-black text-center">
           Today's Ingredient Spotlight
         </Text>
       </View>
