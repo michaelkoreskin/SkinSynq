@@ -182,27 +182,27 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
     luteal: "Thoughtful prevention and balanced care"
   };
 
-  // Luxury gradient colors for each phase
+  // Luxury gradient colors for each phase - updated to deep green #013220
   const phaseGradients = {
     menstrual: {
-      primary: ["#9aab9d", "#7a8b7e", "#5f6f63"], // Deep forest green
-      halo: ["#9aab9d", "#bcc9be", "rgba(156, 171, 157, 0.1)"],
-      accent: "#7a8b7e"
+      primary: ["#013220", "#013220", "#013220"], // Deep green
+      halo: ["#013220", "rgba(1, 50, 32, 0.6)", "rgba(1, 50, 32, 0.1)"],
+      accent: "#013220"
     },
     follicular: {
-      primary: ["#ddb39c", "#c8967a", "#b07d5f"], // Champagne-beige
-      halo: ["#ddb39c", "#f0ddd4", "rgba(221, 179, 156, 0.1)"],
-      accent: "#ddb39c"
+      primary: ["#013220", "#013220", "#013220"], // Deep green
+      halo: ["#013220", "rgba(1, 50, 32, 0.6)", "rgba(1, 50, 32, 0.1)"],
+      accent: "#013220"
     },
     ovulatory: {
-      primary: ["#edc968", "#d4af37", "#b8941f"], // Muted gold
-      halo: ["#edc968", "#faf0c4", "rgba(237, 201, 104, 0.1)"],
-      accent: "#edc968"
+      primary: ["#013220", "#013220", "#013220"], // Deep green
+      halo: ["#013220", "rgba(1, 50, 32, 0.6)", "rgba(1, 50, 32, 0.1)"],
+      accent: "#013220"
     },
     luteal: {
-      primary: ["#c8967a", "#b07d5f", "#8f6347"], // Warm bronze
-      halo: ["#c8967a", "#e8dcc8", "rgba(200, 150, 122, 0.1)"],
-      accent: "#c8967a"
+      primary: ["#013220", "#013220", "#013220"], // Deep green
+      halo: ["#013220", "rgba(1, 50, 32, 0.6)", "rgba(1, 50, 32, 0.1)"],
+      accent: "#013220"
     }
   };
 
@@ -433,12 +433,32 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
           );
         })}
 
+        {/* Render shadow arcs for depth */}
+        {arcs.map((arc) => {
+          const isCurrentPhase = arc.phase === displayPhase;
+          const arcPath = createArcPath(arc.startAngle, arc.endAngle);
+
+          if (!isCurrentPhase) return null;
+
+          return (
+            <Path
+              key={`shadow-${arc.phase}`}
+              d={arcPath}
+              stroke="rgba(1, 50, 32, 0.15)"
+              strokeWidth={strokeWidth}
+              strokeLinecap="round"
+              fill="transparent"
+              transform="translate(0, 3)"
+            />
+          );
+        })}
+
         {/* Render each arc with luxury gradients */}
         {arcs.map((arc) => {
           const isCurrentPhase = arc.phase === displayPhase;
           const isActualCurrentPhase = arc.phase === currentPhase;
           const arcPath = createArcPath(arc.startAngle, arc.endAngle);
-          
+
           // Animated props for shimmer effect
           const animatedProps = useAnimatedProps(() => {
             const shimmerOpacity = interpolate(
@@ -446,19 +466,19 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
               [0, 0.5, 1],
               [0.9, 1, 0.9]
             );
-            
+
             let opacity = 0.4;
             if (isCurrentPhase) {
               opacity = isPreviewMode ? 0.7 : shimmerOpacity;
             } else if (isActualCurrentPhase && isPreviewMode) {
               opacity = 0.5; // Dim the actual current phase when previewing
             }
-            
+
             return {
               strokeOpacity: opacity,
             };
           });
-          
+
           return (
             <AnimatedPath
               key={arc.phase}
