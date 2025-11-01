@@ -287,9 +287,9 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
                   style={[
                     {
                       position: "absolute",
-                      width: 45,
-                      height: 45,
-                      borderRadius: 50,
+                      width: 50,
+                      height: 50,
+                      borderRadius: 25,
                       top: "50%",
                       marginTop: -25,
                     },
@@ -302,17 +302,20 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                     style={{
-                      width: "100%",
-                      height: "100%",
-                      borderRadius: 50,
-                      padding: 1,
+                      width: 50,
+                      height: 50,
+                      borderRadius: 25,
+                      padding: 2.5,
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
                     <View
                       style={{
-                        flex: 1,
-                        borderRadius: 10,
-                        backgroundColor: "rgba(253, 252, 250, 0.9)", // champagne-50
+                        width: 45,
+                        height: 45,
+                        borderRadius: 22.5,
+                        backgroundColor: "rgba(253, 252, 250, 0.95)", // champagne-50
                       }}
                     />
                   </LinearGradient>

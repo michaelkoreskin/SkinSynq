@@ -1,0 +1,62 @@
++ exec gosu vibecode node node_modules/.bin/expo start --localhost
+env: load .env
+env: export EXPO_PUBLIC_VIBECODE_OPENAI_API_KEY EXPO_PUBLIC_VIBECODE_ANTHROPIC_API_KEY EXPO_PUBLIC_VIBECODE_GROK_API_KEY EXPO_PUBLIC_VIBECODE_GOOGLE_API_KEY EXPO_PUBLIC_VIBECODE_ELEVENLABS_API_KEY
+Starting project at /home/user/workspace
+Starting Metro Bundler
+Waiting on http://localhost:8081
+Logs for your project will appear below.
+Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS ./index.ts ▓▓▓░░░░░░░░░░░░░ 19.1% (179/410)
+iOS ./index.ts ▓▓▓▓▓▓░░░░░░░░░░ 43.6% (540/826)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓░░░░░░░ 58.5% ( 826/1195)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░ 82.8% (1429/1570)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 94.1% (1789/1844)
+iOS Bundled 19074ms index.ts (1951 modules)
+ LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+ ERROR  ReanimatedError: Object is not a function, js engine: reanimated
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
