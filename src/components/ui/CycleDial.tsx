@@ -312,21 +312,17 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
     };
   };
 
-  // Calculate the cumulative progress angle from cycle start (day 1)
-  const getCumulativeProgressAngle = () => {
-    // Start from menstrual phase at 270 degrees (top-left)
-    // Each phase has 90 degrees (360 / 4 phases)
-    const dayRatio = (day - 1) / (cycleLength - 1); // 0 to 1 for full cycle
-    const totalProgressAngle = dayRatio * 360; // 0 to 360 degrees
-    return 270 + totalProgressAngle; // Start at 270 (top-left)
-  };
-
-  // Create comet trail arc path from cycle start to current position
+  // Create comet trail arc path from current phase start to current position
   const createCometTrailPath = () => {
-    const currentProgressAngle = getCumulativeProgressAngle();
-    const trailStartAngle = 270; // Always start from beginning (top-left)
+    const currentArc = arcs.find(arc => arc.phase === currentPhase);
+    if (!currentArc) return createArcPath(270, 270); // Empty path if no arc found
 
-    return createArcPath(trailStartAngle, currentProgressAngle);
+    // Calculate current progress angle within the phase
+    const phaseAngleRange = currentArc.endAngle - currentArc.startAngle;
+    const currentProgressAngle = currentArc.startAngle + (phaseProgress * phaseAngleRange);
+
+    // Trail starts from the beginning of the current phase
+    return createArcPath(currentArc.startAngle, currentProgressAngle);
   };
   
 
