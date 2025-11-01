@@ -51,28 +51,28 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
   const getPhaseData = (phase: string) => {
     const phaseData = {
       menstrual: {
-        emoji: "🌙",
+        emoji: "",
         gradient: ["#fef7f3", "#fce7f3"],
         title: "Reboot & Restore",
         subtitle: "Gentle care for your sensitive skin",
         color: "#dc2626"
       },
       follicular: {
-        emoji: "🌱",
+        emoji: "",
         gradient: ["#f0fdf4", "#dcfce7"],
         title: "Reset & Renew",
         subtitle: "Perfect time for active ingredients",
         color: "#16a34a"
       },
       ovulatory: {
-        emoji: "✨",
+        emoji: "",
         gradient: ["#fffbeb", "#fef3c7"],
         title: "Radiance & Glow",
         subtitle: "Maintain your natural luminosity",
         color: "#f59e0b"
       },
       luteal: {
-        emoji: "🔥",
+        emoji: "",
         gradient: ["#faf5ff", "#f3e8ff"],
         title: "Rescue & Control",
         subtitle: "Manage oil and prevent breakouts",
@@ -83,38 +83,38 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
   };
 
   const categories = [
-    { 
-      id: "all", 
-      label: "All Topics", 
-      emoji: "📚", 
+    {
+      id: "all",
+      label: "All Topics",
+      emoji: "",
       gradient: ["#fdf2f8", "#faf5ff"],
       description: "Everything you need to know"
     },
-    { 
-      id: "cycle", 
-      label: "Your Cycle", 
-      emoji: "🩸", 
+    {
+      id: "cycle",
+      label: "Your Cycle",
+      emoji: "",
       gradient: ["#fef7f3", "#fce7f3"],
       description: "Understanding your phases"
     },
-    { 
-      id: "hormones", 
-      label: "Hormones", 
-      emoji: "🧬", 
+    {
+      id: "hormones",
+      label: "Hormones",
+      emoji: "",
       gradient: ["#f0fdf4", "#dcfce7"],
       description: "The science behind changes"
     },
-    { 
-      id: "skincare", 
-      label: "Skincare", 
-      emoji: "🧴", 
+    {
+      id: "skincare",
+      label: "Skincare",
+      emoji: "",
       gradient: ["#fffbeb", "#fef3c7"],
       description: "Phase-specific routines"
     },
-    { 
-      id: "wellness", 
-      label: "Wellness", 
-      emoji: "💆‍♀️", 
+    {
+      id: "wellness",
+      label: "Wellness",
+      emoji: "",
       gradient: ["#faf5ff", "#f3e8ff"],
       description: "Holistic health tips"
     },
@@ -226,13 +226,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
   );
 
   const getContentEmoji = (card: LearnCard) => {
-    const emojiMap = {
-      cycle: card.phase === "menstrual" ? "🌙" : card.phase === "follicular" ? "🌱" : card.phase === "ovulatory" ? "✨" : "🔥",
-      hormones: "🧬",
-      skincare: "🧴",
-      wellness: "💆‍♀️"
-    };
-    return emojiMap[card.category as keyof typeof emojiMap] || "📖";
+    return "";
   };
 
   const getReadingTime = (content: string) => {
@@ -280,7 +274,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
                   </Text>
                 </View>
                 <Text className="text-xs text-black/60">
-                  📖 {getReadingTime(card.content)}
+                  {getReadingTime(card.content)}
                 </Text>
               </View>
             </View>
@@ -334,7 +328,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
                     </Text>
                   </View>
                   <Text className="text-xs text-black/50">
-                    📖 {getReadingTime(card.content)}
+                    {getReadingTime(card.content)}
                   </Text>
                 </View>
                 
@@ -412,7 +406,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
                         )}
                       </View>
                       <Text className="text-xs text-black/60">
-                        📖 {getReadingTime(selectedCard.content)}
+                        {getReadingTime(selectedCard.content)}
                       </Text>
                     </View>
                   </View>
@@ -441,7 +435,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
                 <Text className="aura-subtitle mb-4">Related Articles</Text>
                 <View className="bg-white/60 rounded-2xl p-4">
                   <Text className="text-black/60 text-center">
-                    More related content coming soon! 🌟
+                    More related content coming soon
                   </Text>
                 </View>
               </View>
@@ -501,8 +495,8 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
               sortedContent.map((card, index) => renderContentCard(card, index))
             ) : (
               <View className="mx-6 bg-white rounded-2xl p-8 items-center shadow-card">
-                <Text className="text-4xl mb-4">📚</Text>
-                <Text className="font-bold text-black text-lg mb-2">No articles found</Text>
+                <Ionicons name="book-outline" size={48} color="#b8b5b0" />
+                <Text className="font-bold text-black text-lg mb-2 mt-4">No articles found</Text>
                 <Text className="text-black/60 text-center">
                   Try selecting a different category to explore more content.
                 </Text>
