@@ -2,190 +2,179 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 
-  Clean, modern, feminine interface with elegant typography
-  
-  NOTE: This CSS has been optimized for React Native compatibility:
-  - Removed complex font-face declarations that cause Metro parsing issues
-  - Simplified to use system fonts only
-  - Removed backdrop-blur-sm (not supported in React Native)
-  - Replaced complex box-shadow with Tailwind shadow utilities
-  - All properties are now React Native compatible
+/*
+  High-End Wellness & Fitness Brand Design System
+
+  Principles:
+  - Minimalistic, clean layouts with generous white space
+  - Soft neutrals: cream, off-white, champagne, sage, warm gray, pastel pink
+  - Subtle gold and rose-gold accents for interactive states
+  - Modern sans-serif typography (thin to medium weights)
+  - Flat design with smooth edges and light shadows
+  - Line icons with thin stroke weight
+  - Smooth, fluid transitions (no bouncy animations)
 */
 
 @layer components {
-  /* Typography Hierarchy - Big bold titles → medium subtitles → small explanatory text */
-  
-  /* Large, bold headings with system serif for luxury feel */
+  /* Typography Hierarchy - Clean Sans-Serif */
+
+  /* Main titles - thin to medium weight for elegance */
   .aura-title {
-    @apply text-4xl font-semibold text-black leading-tight;
-    font-family: Georgia, serif;
-    letter-spacing: -0.02em;
+    @apply text-4xl font-normal text-stone-900 leading-tight tracking-tight;
+    font-family: system-ui, -apple-system, sans-serif;
   }
-  
+
   .aura-title-large {
-    @apply text-5xl font-semibold text-black leading-tight;
-    font-family: Georgia, serif;
-    letter-spacing: -0.03em;
+    @apply text-5xl font-light text-stone-900 leading-tight tracking-tight;
+    font-family: system-ui, -apple-system, sans-serif;
   }
-  
+
   .aura-title-small {
-    @apply text-2xl font-semibold text-black leading-tight;
-    font-family: Georgia, serif;
-    letter-spacing: -0.01em;
+    @apply text-2xl font-normal text-stone-900 leading-snug tracking-tight;
+    font-family: system-ui, -apple-system, sans-serif;
   }
-  
+
   .aura-heading {
-    @apply text-3xl font-semibold text-black leading-tight;
-    font-family: Georgia, serif;
-    letter-spacing: -0.02em;
+    @apply text-3xl font-normal text-stone-900 leading-tight tracking-tight;
+    font-family: system-ui, -apple-system, sans-serif;
   }
-  
-  /* Onboarding specific headline styles */
+
+  /* Onboarding headlines */
   .onboarding-headline {
-    @apply text-4xl font-semibold text-black leading-tight mb-4;
-    font-family: Georgia, serif;
+    @apply text-4xl font-light text-stone-900 leading-tight mb-6;
+    font-family: system-ui, -apple-system, sans-serif;
     letter-spacing: -0.02em;
   }
-  
+
   .onboarding-subheadline {
-    @apply text-2xl font-medium text-black leading-snug mb-6;
-    font-family: Georgia, serif;
-    letter-spacing: -0.01em;
+    @apply text-2xl font-light text-stone-800 leading-snug mb-6;
+    font-family: system-ui, -apple-system, sans-serif;
   }
-  
-  /* Medium subtitles with clean sans-serif */
+
+  /* Subtitles - medium weight */
   .aura-subtitle {
-    @apply text-lg font-medium text-black leading-relaxed;
+    @apply text-lg font-medium text-stone-800 leading-relaxed;
     font-family: system-ui, -apple-system, sans-serif;
   }
-  
+
   .aura-subtitle-large {
-    @apply text-xl font-medium text-black leading-relaxed;
+    @apply text-xl font-medium text-stone-800 leading-relaxed;
     font-family: system-ui, -apple-system, sans-serif;
   }
-  
-  /* Onboarding body text - clean and modern */
+
+  /* Body text - normal weight */
   .onboarding-body {
-    @apply text-lg font-normal text-black/80 leading-relaxed;
+    @apply text-lg font-normal text-stone-700 leading-relaxed;
     font-family: system-ui, -apple-system, sans-serif;
   }
-  
+
   .onboarding-body-small {
-    @apply text-base font-normal text-black/70 leading-relaxed;
+    @apply text-base font-normal text-stone-600 leading-relaxed;
     font-family: system-ui, -apple-system, sans-serif;
   }
-  
-  /* Small explanatory text */
+
   .aura-body {
-    @apply text-base font-normal text-black leading-relaxed;
+    @apply text-base font-normal text-stone-700 leading-relaxed;
     font-family: system-ui, -apple-system, sans-serif;
   }
-  
+
   .aura-body-small {
-    @apply text-sm font-normal text-black leading-relaxed;
+    @apply text-sm font-normal text-stone-600 leading-relaxed;
     font-family: system-ui, -apple-system, sans-serif;
   }
-  
+
   .aura-caption {
-    @apply text-xs font-medium text-black leading-normal;
+    @apply text-xs font-medium text-stone-500 leading-normal tracking-wide uppercase;
     font-family: system-ui, -apple-system, sans-serif;
   }
-  
-  /* Luxury cards with Tailwind shadow utilities */
+
+  /* Minimal cards with light shadows only */
   .aura-card {
-    @apply bg-white/95 rounded-3xl p-6 shadow-elevated;
+    @apply bg-white rounded-2xl p-8 shadow-card;
   }
-  
+
   .aura-card-soft {
-    @apply bg-white/98 rounded-2xl p-4 shadow-card;
+    @apply bg-white rounded-xl p-6 shadow-sm;
   }
-  
-  /* Luxury buttons with champagne accents */
+
+  /* Flat minimal buttons - no gradients */
   .aura-button {
-    background: linear-gradient(135deg, #ddb39c, #c8967a);
-    @apply text-white font-semibold py-4 px-8 rounded-2xl shadow-floating;
-    transition: all 0.2s ease;
+    @apply bg-champagne-400 text-white font-medium py-4 px-8 rounded-full shadow-sm;
+    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
   }
-  
+
   .aura-button:active {
-    transform: translateY(1px);
-    @apply shadow-elevated;
+    @apply bg-champagne-500 shadow-none;
+    transform: scale(0.98);
   }
-  
+
   .aura-button-secondary {
-    @apply bg-white/98 text-black font-semibold py-4 px-8 rounded-2xl border border-champagne-200 shadow-card;
+    @apply bg-white text-stone-900 font-medium py-4 px-8 rounded-full border border-stone-200 shadow-sm;
   }
-  
-  /* Luxury onboarding CTA button */
+
+  .aura-button-secondary:active {
+    @apply bg-stone-50 shadow-none;
+    transform: scale(0.98);
+  }
+
+  /* Minimal onboarding CTA */
   .onboarding-cta {
-    background: linear-gradient(135deg, #ddb39c, #edc968, #c8967a);
-    @apply text-white font-semibold py-4 px-8 rounded-full shadow-floating;
+    @apply bg-champagne-400 text-white font-medium py-5 px-10 rounded-full shadow-sm;
     min-height: 56px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
-    letter-spacing: 0.025em;
-    transition: all 0.3s ease;
-  }
-  
-  .onboarding-cta:active {
-    transform: translateY(2px);
-    @apply shadow-elevated;
-  }
-  
-  .onboarding-cta:disabled {
-    background: rgba(255, 255, 255, 0.3);
-    @apply text-white/60;
-  }
-  
-  /* Minimal visual cues */
-  .aura-icon-accent {
-    color: #a855f7;
-  }
-  
-  .aura-dot {
-    @apply w-2 h-2 bg-aura-400 rounded-full;
-  }
-  
-  /* Brand logo text - luxury styling with system fonts */
-  .brand-logo {
-    font-family: system-ui, -apple-system, sans-serif;
-    @apply text-5xl font-bold leading-tight;
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    text-transform: lowercase;
-    background: linear-gradient(135deg, #7a8b7e, #ddb39c, #edc968);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-size: 17px;
+    letter-spacing: 0.01em;
+    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  /* Phase mantra styling - elegant and poetic */
+  .onboarding-cta:active {
+    @apply bg-champagne-500 shadow-none;
+    transform: scale(0.98);
+  }
+
+  .onboarding-cta:disabled {
+    @apply bg-stone-200 text-stone-400;
+  }
+
+  /* Minimal icon accent - subtle gold */
+  .aura-icon-accent {
+    color: #c9a886;
+  }
+
+  /* Clean minimal dot indicator */
+  .aura-dot {
+    @apply w-1.5 h-1.5 bg-champagne-400 rounded-full;
+  }
+
+  /* Brand logo - clean sans-serif, no gradients */
+  .brand-logo {
+    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-5xl font-light leading-tight text-stone-900;
+    letter-spacing: -0.03em;
+  }
+
+  /* Phase mantra - removed italic serif, using clean sans-serif */
   .phase-mantra {
-    font-family: Georgia, serif;
-    @apply text-lg leading-relaxed;
-    font-style: italic;
-    letter-spacing: 0.025em;
-    color: rgba(0, 0, 0, 0.75);
+    font-family: system-ui, -apple-system, sans-serif;
+    @apply text-lg leading-relaxed font-light text-stone-700;
+    letter-spacing: 0.01em;
   }
 
   .mantra-quote {
-    @apply text-base leading-relaxed;
-    font-family: Georgia, serif;
-    font-style: italic;
-    color: rgba(0, 0, 0, 0.65);
-    letter-spacing: 0.02em;
+    @apply text-base leading-relaxed font-light text-stone-600;
+    font-family: system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.01em;
   }
 
-  /* Enhanced Learn Screen Styles */
+  /* Learn screen - minimal, clean */
   .learn-hero-gradient {
-    background: linear-gradient(135deg, #fdf2f8, #faf5ff, #f3e8ff);
+    @apply bg-aura-50;
   }
 
   .learn-category-card {
-    transition: all 0.2s ease-in-out;
+    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .learn-category-card:active {
@@ -193,36 +182,35 @@
   }
 
   .learn-content-card {
-    transition: all 0.2s ease-in-out;
+    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .learn-content-card:active {
     transform: scale(0.99);
   }
 
-  /* Floating animation for decorative elements */
+  /* Smooth transitions only - no bouncy animations */
   .floating-element {
-    animation: float 3s ease-in-out infinite;
+    animation: float 4s ease-in-out infinite;
   }
 
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-6px); }
   }
 
-  /* Pulse animation for interactive elements */
   .pulse-gentle {
-    animation: pulseGentle 2s ease-in-out infinite;
+    animation: pulseGentle 3s ease-in-out infinite;
   }
 
   @keyframes pulseGentle {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
+    50% { opacity: 0.85; }
   }
 
-  /* Glass effect without backdrop-filter (not supported in React Native) */
+  /* Minimal glass effect - subtle only */
   .glass-effect {
-    background: rgba(255, 255, 255, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.3);
   }
 }

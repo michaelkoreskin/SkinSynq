@@ -1,13 +1,9 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Text, Pressable, ViewStyle } from "react-native";
-import Animated, { 
-  useSharedValue, 
-  useAnimatedStyle, 
-  withTiming, 
-  withRepeat,
-  withSequence,
-  interpolate,
-  Easing
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming
 } from "react-native-reanimated";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -21,83 +17,51 @@ interface LuxuryButtonProps {
   style?: ViewStyle;
 }
 
-export function LuxuryButton({ 
-  title, 
-  onPress, 
+export function LuxuryButton({
+  title,
+  onPress,
   variant = "primary",
-  disabled = false, 
+  disabled = false,
   className = "",
-  style 
+  style
 }: LuxuryButtonProps) {
   const scale = useSharedValue(1);
-  const opacity = useSharedValue(1);
-  const sheenProgress = useSharedValue(0);
-
-  // Start sheen animation
-  useEffect(() => {
-    sheenProgress.value = withRepeat(
-      withSequence(
-        withTiming(0, { duration: 0 }),
-        withTiming(1, { duration: 2000, easing: Easing.inOut(Easing.quad) }),
-        withTiming(1, { duration: 2000 }) // Hold at end
-      ),
-      -1,
-      false
-    );
-  }, []);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
-    opacity: opacity.value,
   }));
 
-  const sheenAnimatedStyle = useAnimatedStyle(() => {
-    const translateX = interpolate(
-      sheenProgress.value,
-      [0, 1],
-      [-100, 100]
-    );
-    
-    return {
-      transform: [{ translateX }],
-      opacity: interpolate(
-        sheenProgress.value,
-        [0, 0.3, 0.7, 1],
-        [0, 0.6, 0.6, 0]
-      ),
-    };
-  });
-
   const handlePressIn = () => {
-    scale.value = withTiming(0.98, { duration: 100 });
-    opacity.value = withTiming(0.94, { duration: 100 });
+    scale.value = withTiming(0.98, { duration: 150 });
   };
 
   const handlePressOut = () => {
-    scale.value = withTiming(1, { duration: 100 });
-    opacity.value = withTiming(1, { duration: 100 });
+    scale.value = withTiming(1, { duration: 150 });
   };
 
+  // Flat, minimal colors - no gradients
   const getVariantStyles = () => {
     switch (variant) {
       case "primary":
         return {
-          background: "linear-gradient(135deg, #a855f7, #7c3aed, #6b21a8)",
+          backgroundColor: "#d9cbb9", // Soft champagne
           textColor: "#ffffff",
         };
       case "secondary":
         return {
-          background: "linear-gradient(135deg, #ddb39c, #c8967a, #b07d5f)",
-          textColor: "#ffffff",
+          backgroundColor: "#ffffff",
+          textColor: "#7d7a75", // Charcoal gray
+          borderColor: "#ebe8e4",
+          borderWidth: 1,
         };
       case "accent":
         return {
-          background: "linear-gradient(135deg, #7a9584, #5f7a68, #4f6356)",
+          backgroundColor: "#b5c0b8", // Soft sage
           textColor: "#ffffff",
         };
       default:
         return {
-          background: "linear-gradient(135deg, #a855f7, #7c3aed, #6b21a8)",
+          backgroundColor: "#d9cbb9",
           textColor: "#ffffff",
         };
     }
@@ -114,17 +78,18 @@ export function LuxuryButton({
       style={[
         {
           height: 48,
-          borderRadius: 999, // Pill shape
+          borderRadius: 24,
           justifyContent: "center",
           alignItems: "center",
           paddingHorizontal: 24,
-          overflow: "hidden",
-          position: "relative",
+          backgroundColor: disabled ? "#ebe8e4" : variantStyles.backgroundColor,
+          borderWidth: variantStyles.borderWidth || 0,
+          borderColor: variantStyles.borderColor,
           shadowColor: "#000",
-          shadowOffset: { width: 0, height: 4 },
-          shadowOpacity: 0.15,
+          shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: 0.04,
           shadowRadius: 8,
-          elevation: 4,
+          elevation: 2,
         },
         animatedStyle,
         style,
@@ -132,59 +97,13 @@ export function LuxuryButton({
       ]}
       className={className}
     >
-      {/* Gradient Background */}
-      <Animated.View
+      <Text
         style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          borderRadius: 999,
-          backgroundColor: disabled ? "#e7e5e4" : "#a855f7", // Fallback color
-        }}
-      />
-      
-      {/* Gradient Background (using inline styles for React Native compatibility) */}
-      <Animated.View
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          borderRadius: 999,
-          backgroundColor: disabled ? "#e7e5e4" : 
-            variant === "primary" ? "#a855f7" :
-            variant === "secondary" ? "#ddb39c" :
-            "#7a9584",
-        }}
-      />
-
-      {/* Sheen Effect */}
-      {!disabled && (
-        <Animated.View
-          style={[
-            {
-              position: "absolute",
-              top: 0,
-              left: -50,
-              right: -50,
-              bottom: 0,
-              backgroundColor: "rgba(255, 255, 255, 0.3)",
-              borderRadius: 999,
-            },
-            sheenAnimatedStyle,
-          ]}
-        />
-      )}
-
-      <Text 
-        style={{
-          fontSize: 16,
-          fontWeight: "600",
-          color: disabled ? "#78716c" : variantStyles.textColor,
-          letterSpacing: 0.5,
+          fontSize: 15,
+          fontWeight: "500",
+          color: disabled ? "#b8b5b0" : variantStyles.textColor,
+          letterSpacing: 0.3,
+          fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
         {title}

@@ -1,11 +1,10 @@
 import React from "react";
 import { View, Text, Pressable, Dimensions, Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { LinearGradient } from "expo-linear-gradient";
 import { BlurView } from "expo-blur";
-import Animated, { 
-  useAnimatedStyle, 
-  withSpring, 
+import Animated, {
+  useAnimatedStyle,
+  withSpring,
   useSharedValue,
   interpolate
 } from "react-native-reanimated";
@@ -23,12 +22,12 @@ interface FloatingTabBarProps {
 export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
   const insets = useSafeAreaInsets();
   const { width } = Dimensions.get("window");
-  
+
   // Calculate responsive dimensions
   const horizontalMargin = width > 400 ? 24 : 16;
-  const tabBarHeight = 72;
+  const tabBarHeight = 68;
   const bottomOffset = insets.bottom + 16;
-  
+
   // Animation values for each tab
   const tabAnimations = state.routes.map(() => useSharedValue(0));
   const ringAnimations = state.routes.map(() => useSharedValue(0));
@@ -38,7 +37,7 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
     state.routes.forEach((_: any, index: number) => {
       const isFocused = state.index === index;
       ringAnimations[index].value = withSpring(isFocused ? 1 : 0, {
-        damping: 20,
+        damping: 25,
         stiffness: 300
       });
     });
@@ -56,10 +55,8 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
   };
 
   const handleTabPress = (route: any, index: number, isFocused: boolean) => {
-    // Softer haptic feedback for luxury feel
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    
-    // Softer press animation (0.98 instead of 0.95)
+
     tabAnimations[index].value = withSpring(1, { damping: 20, stiffness: 400 }, () => {
       tabAnimations[index].value = withSpring(0, { damping: 20, stiffness: 400 });
     });
@@ -76,7 +73,6 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
   };
 
   const handleTabLongPress = (route: any) => {
-    // Gentle haptic for luxury feel
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     navigation.emit({
       type: "tabLongPress",
@@ -92,74 +88,43 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
         left: horizontalMargin,
         right: horizontalMargin,
         height: tabBarHeight,
-        borderRadius: 36,
+        borderRadius: 34,
         overflow: "hidden",
-        shadowColor: "#ddb39c", // champagne shadow
-        shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.12,
-        shadowRadius: 20,
-        elevation: 8,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.06,
+        shadowRadius: 16,
+        elevation: 4,
         borderWidth: 0.5,
-        borderColor: "rgba(221, 179, 156, 0.2)", // champagne-400 with opacity
+        borderColor: "rgba(0, 0, 0, 0.06)",
       }}
     >
-      {/* Luxury gradient background */}
-      <LinearGradient
-        colors={["#fdfcfa", "#fdf8f6"]} // champagne-50 to blush-50
-        locations={[0, 1]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
+      {/* Clean white background - minimal and flat */}
+      <View
         style={{
           position: "absolute",
           top: 0,
           left: 0,
           right: 0,
           bottom: 0,
-          opacity: 0.95,
+          backgroundColor: "#ffffff",
         }}
       />
 
-      {/* Backdrop blur effect */}
-      {Platform.OS === "ios" ? (
+      {/* Subtle blur for iOS */}
+      {Platform.OS === "ios" && (
         <BlurView
-          intensity={85}
-          tint="extraLight"
+          intensity={20}
+          tint="light"
           style={{
             position: "absolute",
             top: 0,
             left: 0,
             right: 0,
             bottom: 0,
-          }}
-        />
-      ) : (
-        <View
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: "rgba(253, 252, 250, 0.92)", // champagne-50 with opacity
           }}
         />
       )}
-
-      {/* Subtle texture overlay */}
-      <LinearGradient
-        colors={["rgba(221, 179, 156, 0.08)", "transparent"]}
-        locations={[0, 0.5]}
-        start={{ x: 0.3, y: 0.4 }}
-        end={{ x: 0.7, y: 0.6 }}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          opacity: 0.6,
-        }}
-      />
 
       {/* Tab buttons container */}
       <View
@@ -174,20 +139,20 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
           const isFocused = state.index === index;
           const isTrackButton = route.name === "Track";
 
-          // Animated style for tab press (softer scale for luxury feel)
+          // Animated style for tab press
           const animatedTabStyle = useAnimatedStyle(() => {
             const scale = interpolate(
               tabAnimations[index].value,
               [0, 1],
-              [1, 0.98]
+              [1, 0.95]
             );
-            
+
             return {
               transform: [{ scale }],
             };
           });
 
-          // Special handling for Track button
+          // Special handling for Track button - minimal champagne accent
           if (isTrackButton) {
             return (
               <AnimatedPressable
@@ -204,63 +169,48 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
                   animatedTabStyle,
                 ]}
               >
-                <LinearGradient
-                  colors={["#ddb39c", "#f472b6", "#c084fc"]} // champagne to blush to mystic
-                  locations={[0, 0.6, 1]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
+                <View
                   style={{
-                    width: 56,
-                    height: 40,
-                    borderRadius: 20,
+                    width: 52,
+                    height: 38,
+                    borderRadius: 19,
                     alignItems: "center",
                     justifyContent: "center",
-                    shadowColor: "#ddb39c",
-                    shadowOffset: { width: 0, height: 6 },
-                    shadowOpacity: 0.25,
-                    shadowRadius: 12,
-                    elevation: 8,
+                    backgroundColor: "#d9cbb9",
+                    shadowColor: "#c9a886",
+                    shadowOffset: { width: 0, height: 2 },
+                    shadowOpacity: 0.15,
+                    shadowRadius: 8,
+                    elevation: 3,
                   }}
                 >
                   <SkincareTabIcon
                     type="track"
                     focused={true}
-                    size={24}
+                    size={22}
                     color="white"
                   />
-                </LinearGradient>
+                </View>
               </AnimatedPressable>
             );
           }
 
-          // Regular tab buttons with gradient ring system
+          // Regular tab buttons with minimal ring
           const ringAnimatedStyle = useAnimatedStyle(() => {
-            const scale = interpolate(
-              ringAnimations[index].value,
-              [0, 1],
-              [0.8, 1]
-            );
             const opacity = interpolate(
               ringAnimations[index].value,
               [0, 1],
               [0, 1]
             );
-            
+
             return {
-              transform: [{ scale }],
               opacity,
             };
           });
 
-          // Alternate gradient rings: champagne→blush and sage→gold
-          const isChampagneRing = index % 2 === 0;
-          const ringColors = isChampagneRing 
-            ? ["#ddb39c", "#f472b6"] as const // champagne to blush
-            : ["#7a9584", "#edc968"] as const; // sage to gold
-
-          const iconColor = isFocused 
-            ? (isChampagneRing ? "#ddb39c" : "#7a9584") 
-            : "#a8a29e"; // warm-400
+          // Subtle champagne ring for active state
+          const ringColor = "#d9cbb9";
+          const iconColor = isFocused ? "#7d7a75" : "#b8b5b0";
 
           return (
             <AnimatedPressable
@@ -274,14 +224,14 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
                   justifyContent: "center",
                   paddingVertical: 8,
                   paddingHorizontal: 4,
-                  borderRadius: 24,
+                  borderRadius: 20,
                   marginHorizontal: 2,
                   position: "relative",
                 },
                 animatedTabStyle,
               ]}
             >
-              {/* Gradient ring for active state - surrounds icon and text */}
+              {/* Minimal ring for active state - flat design */}
               {isFocused && (
                 <Animated.View
                   style={[
@@ -291,31 +241,13 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
                       left: 0,
                       right: 0,
                       bottom: 0,
-                      borderRadius: 24,
+                      borderRadius: 20,
+                      borderWidth: 1.5,
+                      borderColor: ringColor,
                     },
                     ringAnimatedStyle,
                   ]}
-                >
-                  <LinearGradient
-                    colors={ringColors}
-                    locations={[0, 1]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={{
-                      flex: 1,
-                      borderRadius: 24,
-                      padding: 2.5,
-                    }}
-                  >
-                    <View
-                      style={{
-                        flex: 1,
-                        borderRadius: 21.5,
-                        backgroundColor: "rgba(253, 252, 250, 0.95)", // champagne-50
-                      }}
-                    />
-                  </LinearGradient>
-                </Animated.View>
+                />
               )}
 
               {/* Icon */}
@@ -337,56 +269,16 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
                   textAlign: "center",
                   marginTop: 2,
                   zIndex: 2,
+                  fontFamily: "system-ui, -apple-system, sans-serif",
                 }}
                 numberOfLines={1}
               >
                 {route.name}
               </Text>
-
-              {/* Subtle glow effect for active state */}
-              {isFocused && (
-                <View
-                  style={{
-                    position: "absolute",
-                    width: 55,
-                    height: 55,
-                    borderRadius: 50,
-                    top: "50%",
-                    marginTop: -30,
-                    backgroundColor: isChampagneRing ? "#ddb39c" : "#7a9584",
-                    opacity: 0.1,
-                    zIndex: 0,
-                  }}
-                />
-              )}
             </AnimatedPressable>
           );
         })}
       </View>
-
-      {/* Luxury inner shadow for depth */}
-      <View
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 1,
-          backgroundColor: "rgba(221, 179, 156, 0.15)", // champagne-400 inner shadow
-        }}
-      />
-      
-      {/* Bottom highlight */}
-      <View
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: 0.5,
-          backgroundColor: "rgba(255, 255, 255, 0.8)",
-        }}
-      />
     </View>
   );
 }

@@ -23,31 +23,31 @@ module.exports = {
         'giaza': ['system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
-        ivory: "#F2EFDE",
-        // Aura gradient colors inspired by the image
+        ivory: "#f9f7f4",
+        // Refined neutrals - cream and off-white base
         aura: {
-          50: "#fdf2f8",   // Very light pink
-          100: "#fce7f3",  // Light pink
-          200: "#fbcfe8",  // Soft pink
-          300: "#f9a8d4",  // Medium pink
-          400: "#f472b6",  // Bright pink
-          500: "#ec4899",  // Deep pink
-          600: "#db2777",  // Darker pink
-          700: "#be185d",  // Very dark pink
-          800: "#9d174d",  // Deep magenta
-          900: "#831843",  // Darkest pink
+          50: "#fdfcfb",   // Cream white
+          100: "#faf8f6",  // Off-white
+          200: "#f5f3f0",  // Light cream
+          300: "#ebe8e4",  // Soft beige
+          400: "#d6d3ce",  // Muted beige
+          500: "#b8b5b0",  // Warm gray
+          600: "#9a9792",  // Deep warm gray
+          700: "#7d7a75",  // Charcoal gray
+          800: "#5f5d59",  // Dark charcoal
+          900: "#3e3c39",  // Near black
         },
         mystic: {
-          50: "#faf5ff",   // Very light purple
-          100: "#f3e8ff",  // Light purple
-          200: "#e9d5ff",  // Soft purple
-          300: "#d8b4fe",  // Medium purple
-          400: "#c084fc",  // Bright purple
-          500: "#a855f7",  // Deep purple
-          600: "#9333ea",  // Darker purple
-          700: "#7c3aed",  // Very dark purple
-          800: "#6b21a8",  // Deep violet
-          900: "#581c87",  // Darkest purple
+          50: "#faf9f8",   // Subtle off-white
+          100: "#f5f4f2",  // Pale neutral
+          200: "#ebe9e6",  // Light stone
+          300: "#d8d5d0",  // Soft stone
+          400: "#bbb7b1",  // Warm stone
+          500: "#9d9891",  // Medium stone
+          600: "#7f7b75",  // Deep stone
+          700: "#62605b",  // Charcoal stone
+          800: "#494743",  // Dark stone
+          900: "#2f2e2c",  // Near black stone
         },
         // Teal colors for Track button
         teal: {
@@ -62,44 +62,44 @@ module.exports = {
           800: "#115e59",
           900: "#134e4a",
         },
-        // Primary blush gradient palette - refined for luxury
+        // Primary pastel pink accent - muted and soft
         blush: {
-          50: "#fdf8f6",  // Softer gradient end
-          100: "#f7ede8", // Champagne-beige gradient start
-          200: "#f0ddd4",
-          300: "#e8c8b8",
-          400: "#ddb39c", // Muted champagne accent
-          500: "#c8967a",
-          600: "#b07d5f",
-          700: "#8f6347",
-          800: "#6b4a35",
-          900: "#4a3225",
+          50: "#faf8f7",  // Nearly white
+          100: "#f5f1ef", // Pale blush
+          200: "#ede5e1",
+          300: "#e0d2cb",
+          400: "#d4bdb3", // Muted rose
+          500: "#c4a69a",
+          600: "#b08f81",
+          700: "#987668",
+          800: "#7a5e52",
+          900: "#5c483d",
       },
-        // Luxury accent colors
-        accent: "#ddb39c", // Champagne-beige
+        // Luxury accent colors - subtle gold/rose gold
+        accent: "#c9a886", // Muted champagne
         champagne: {
           50: "#fdfcfa",
-          100: "#f9f6f1",
-          200: "#f2ebe2",
-          300: "#e8dcc8",
-          400: "#ddb39c", // Main champagne
-          500: "#c8967a",
-          600: "#b07d5f",
-          700: "#8f6347",
-          800: "#6b4a35",
-          900: "#4a3225",
+          100: "#f9f7f3",
+          200: "#f2ede6",
+          300: "#e8dfd4",
+          400: "#d9cbb9", // Soft champagne
+          500: "#c9a886", // Main champagne
+          600: "#b38e6c",
+          700: "#997556",
+          800: "#7a5d44",
+          900: "#5c4633",
         },
         gold: {
-          50: "#fefdf8",
-          100: "#fdf9e7",
-          200: "#faf0c4",
-          300: "#f5e197",
-          400: "#edc968", // Muted gold
-          500: "#d4af37",
-          600: "#b8941f",
-          700: "#967818",
-          800: "#785f19",
-          900: "#644f1a",
+          50: "#fdfcf8",
+          100: "#faf7ee",
+          200: "#f5eed9",
+          300: "#ede0bb",
+          400: "#e0cb93", // Soft gold
+          500: "#cfb574",
+          600: "#b89a58",
+          700: "#9c8048",
+          800: "#7d663a",
+          900: "#5e4c2c",
         },
         forest: {
           50: "#f7f8f7",
@@ -194,18 +194,18 @@ module.exports = {
         follicular: "#16a34a", // bright green
         ovulatory: "#f59e0b", // bright amber/orange
         luteal: "#7c3aed", // bright purple
-        // Sage color palette for analytics
+        // Minimalist sage green - muted and sophisticated
         sage: {
-          50: "#f6f7f6",
-          100: "#e3e8e3",
-          200: "#c7d2c7",
-          300: "#a4b5a4",
-          400: "#7a9584", // Main sage green
-          500: "#5f7a68",
-          600: "#4f6356",
-          700: "#425248",
-          800: "#38453d",
-          900: "#2d3a32",
+          50: "#f8f9f8",
+          100: "#f0f2f0",
+          200: "#e1e5e2",
+          300: "#cfd6d1",
+          400: "#b5c0b8", // Soft sage
+          500: "#99a89d",
+          600: "#7d8c82",
+          700: "#657169",
+          800: "#4f5954",
+          900: "#3a423e",
         },
         // Skin condition colors (muted)
         clear: "#7a9584", // muted green
@@ -246,31 +246,9 @@ module.exports = {
         '5xl': '32px',
       },
       backgroundImage: {
-        "sand-gradient": "linear-gradient(135deg, #f5f1eb, #fafaf9)",
-        "terracotta-soft": "linear-gradient(135deg, #fef7f3, #fafaf9)",
-        "phase-menstrual": "linear-gradient(135deg, #fef7f3, #e07a5f)",
-        "phase-follicular": "linear-gradient(135deg, #f9f7f4, #d4c4b0)",
-        "phase-ovulatory": "linear-gradient(135deg, #fef7f3, #f2cc8f)",
-        "phase-luteal": "linear-gradient(135deg, #f5f5f4, #a8a29e)",
-        "aura-main": "linear-gradient(135deg, #fce7f3, #e9d5ff, #d8b4fe)",
-        "aura-soft": "linear-gradient(135deg, #fdf2f8, #faf5ff)",
-        "aura-vibrant": "linear-gradient(135deg, #f9a8d4, #c084fc, #a855f7)",
-        "aura-subtle": "linear-gradient(135deg, #fbcfe8, #e9d5ff)",
-        // Watercolor phase overlays - organic, soft, painterly effects
-        "watercolor-menstrual": "radial-gradient(ellipse 120% 80% at 30% 40%, rgba(220, 38, 38, 0.15) 0%, rgba(220, 38, 38, 0.08) 40%, transparent 70%), radial-gradient(ellipse 100% 60% at 70% 60%, rgba(239, 68, 68, 0.12) 0%, rgba(239, 68, 68, 0.05) 50%, transparent 80%)",
-        "watercolor-follicular": "radial-gradient(ellipse 110% 90% at 40% 30%, rgba(22, 163, 74, 0.15) 0%, rgba(22, 163, 74, 0.08) 45%, transparent 75%), radial-gradient(ellipse 90% 70% at 60% 70%, rgba(34, 197, 94, 0.12) 0%, rgba(34, 197, 94, 0.05) 55%, transparent 85%)",
-        "watercolor-ovulatory": "radial-gradient(ellipse 130% 85% at 35% 45%, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.08) 42%, transparent 72%), radial-gradient(ellipse 95% 65% at 65% 55%, rgba(251, 191, 36, 0.12) 0%, rgba(251, 191, 36, 0.05) 48%, transparent 78%)",
-        "watercolor-luteal": "radial-gradient(ellipse 115% 95% at 45% 35%, rgba(124, 58, 237, 0.15) 0%, rgba(124, 58, 237, 0.08) 38%, transparent 68%), radial-gradient(ellipse 105% 75% at 55% 65%, rgba(139, 92, 246, 0.12) 0%, rgba(139, 92, 246, 0.05) 52%, transparent 82%)",
-        // Timeline flow gradients - horizontal flowing effects
-        "flow-menstrual": "linear-gradient(90deg, rgba(220, 38, 38, 0.2) 0%, rgba(239, 68, 68, 0.15) 30%, rgba(248, 113, 113, 0.1) 60%, rgba(252, 165, 165, 0.05) 100%)",
-        "flow-follicular": "linear-gradient(90deg, rgba(22, 163, 74, 0.2) 0%, rgba(34, 197, 94, 0.15) 30%, rgba(74, 222, 128, 0.1) 60%, rgba(134, 239, 172, 0.05) 100%)",
-        "flow-ovulatory": "linear-gradient(90deg, rgba(245, 158, 11, 0.2) 0%, rgba(251, 191, 36, 0.15) 30%, rgba(253, 224, 71, 0.1) 60%, rgba(254, 240, 138, 0.05) 100%)",
-        "flow-luteal": "linear-gradient(90deg, rgba(124, 58, 237, 0.2) 0%, rgba(139, 92, 246, 0.15) 30%, rgba(167, 139, 250, 0.1) 60%, rgba(196, 181, 253, 0.05) 100%)",
-        // Luxury button gradients - skincare packaging inspired
-        "luxury-primary": "linear-gradient(135deg, #a855f7, #7c3aed, #6b21a8)",
-        "luxury-secondary": "linear-gradient(135deg, #ddb39c, #c8967a, #b07d5f)",
-        "luxury-accent": "linear-gradient(135deg, #7a9584, #5f7a68, #4f6356)",
-        "luxury-sheen": "linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.3) 100%)",
+        // Removed heavy gradients - using subtle, minimal gradients only
+        "luxury-subtle": "linear-gradient(180deg, #fdfcfb 0%, #faf8f6 100%)",
+        "cream-gradient": "linear-gradient(180deg, #faf8f6 0%, #f5f3f0 100%)",
       },
       boxShadow: {
         'card': '0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04)',
