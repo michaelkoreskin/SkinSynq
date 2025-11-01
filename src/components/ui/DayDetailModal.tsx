@@ -14,20 +14,20 @@ interface DayDetailModalProps {
 }
 
 const skinConditions: { id: SkinCondition; label: string; color: string; emoji: string }[] = [
-  { id: "clear", label: "Clear", color: "#10b981", emoji: "✨" },
-  { id: "breakout", label: "Breakout", color: "#ef4444", emoji: "😔" },
-  { id: "dry", label: "Dry", color: "#f59e0b", emoji: "🏜️" },
-  { id: "oily", label: "Oily", color: "#3b82f6", emoji: "💧" },
-  { id: "sensitive", label: "Sensitive", color: "#f97316", emoji: "🌸" },
-  { id: "irritated", label: "Irritated", color: "#dc2626", emoji: "🔥" },
+  { id: "clear", label: "Clear", color: "#10b981", emoji: "" },
+  { id: "breakout", label: "Breakout", color: "#ef4444", emoji: "" },
+  { id: "dry", label: "Dry", color: "#f59e0b", emoji: "" },
+  { id: "oily", label: "Oily", color: "#3b82f6", emoji: "" },
+  { id: "sensitive", label: "Sensitive", color: "#f97316", emoji: "" },
+  { id: "irritated", label: "Irritated", color: "#dc2626", emoji: "" },
 ];
 
 const moodLevels: { level: MoodLevel; label: string; color: string; emoji: string }[] = [
-  { level: 1, label: "Terrible", color: "#dc2626", emoji: "😢" },
-  { level: 2, label: "Poor", color: "#f97316", emoji: "😕" },
-  { level: 3, label: "Okay", color: "#f59e0b", emoji: "😐" },
-  { level: 4, label: "Good", color: "#10b981", emoji: "😊" },
-  { level: 5, label: "Great", color: "#059669", emoji: "😍" },
+  { level: 1, label: "Terrible", color: "#dc2626", emoji: "" },
+  { level: 2, label: "Poor", color: "#f97316", emoji: "" },
+  { level: 3, label: "Okay", color: "#f59e0b", emoji: "" },
+  { level: 4, label: "Good", color: "#10b981", emoji: "" },
+  { level: 5, label: "Great", color: "#059669", emoji: "" },
 ];
 
 const flowLevels: { id: FlowLevel; label: string; color: string; dots: number }[] = [
@@ -151,7 +151,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
             {/* Period Tracking */}
             <View className="bg-white rounded-2xl p-6 mb-6 mt-6">
               <Text className="text-lg font-bold text-black mb-4">
-                Period Tracking 🩸
+                Period Tracking
               </Text>
               
               {/* Period Start Toggle */}
@@ -216,7 +216,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
             {/* Skin Condition */}
             <View className="bg-white rounded-2xl p-6 mb-6">
               <Text className="text-lg font-bold text-black mb-4">
-                Skin Condition 🌟
+                Skin Condition
               </Text>
               <View className="flex-row flex-wrap gap-3">
                 {skinConditions.map((condition) => (
@@ -234,7 +234,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                         : "border-stone-200 bg-stone-50"
                     }`}
                   >
-                    <Text className="text-2xl mb-2">{condition.emoji}</Text>
+                    <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: condition.color, marginBottom: 8 }} />
                     <Text className={`text-sm font-medium text-center ${
                       selectedSkinCondition === condition.id ? "text-aura-700" : "text-black"
                     }`}>
@@ -248,7 +248,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
             {/* Mood */}
             <View className="bg-white rounded-2xl p-6 mb-6">
               <Text className="text-lg font-bold text-black mb-4">
-                Mood 💭
+                Mood
               </Text>
               <View className="flex-row justify-between px-2">
                 {moodLevels.map((mood) => (
@@ -264,7 +264,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                         : "border-stone-200 bg-stone-50"
                     }`}
                   >
-                    <Text className="text-2xl">{mood.emoji}</Text>
+                    <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: mood.color }} />
                   </Pressable>
                 ))}
               </View>
@@ -280,7 +280,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
             {/* Notes */}
             <View className="bg-white rounded-2xl p-6 mb-8">
               <Text className="text-lg font-bold text-black mb-4">
-                Notes & Observations 📝
+                Notes & Observations
               </Text>
               <TextInput
                 value={notes}

@@ -166,12 +166,12 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
     luteal: "Rescue"
   };
 
-  // Elegant phase symbols
+  // Elegant phase symbols - removed emojis for minimal design
   const phaseSymbols = {
-    menstrual: "🌙", // crescent moon
-    follicular: "🌱", // sprout
-    ovulatory: "☀️", // sun
-    luteal: "🌸" // bloom
+    menstrual: "",
+    follicular: "",
+    ovulatory: "",
+    luteal: ""
   };
 
   // Phase descriptions for skin-focused content

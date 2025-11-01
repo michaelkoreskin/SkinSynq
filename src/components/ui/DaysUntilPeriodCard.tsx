@@ -13,7 +13,7 @@ export function DaysUntilPeriodCard({ daysUntilPeriod, className = "" }: DaysUnt
       return {
         title: "Period Day",
         subtitle: "Your period has started",
-        icon: "🩸",
+        icon: "",
         color: "#dc2626",
         bgColor: "#fef2f2"
       };
@@ -21,7 +21,7 @@ export function DaysUntilPeriodCard({ daysUntilPeriod, className = "" }: DaysUnt
       return {
         title: "Period Soon",
         subtitle: "Get ready - your period is coming",
-        icon: "⏰",
+        icon: "",
         color: "#f59e0b",
         bgColor: "#fffbeb"
       };
@@ -29,7 +29,7 @@ export function DaysUntilPeriodCard({ daysUntilPeriod, className = "" }: DaysUnt
       return {
         title: "Period This Week",
         subtitle: "Start preparing for your period",
-        icon: "📅",
+        icon: "",
         color: "#3b82f6",
         bgColor: "#eff6ff"
       };
@@ -37,7 +37,7 @@ export function DaysUntilPeriodCard({ daysUntilPeriod, className = "" }: DaysUnt
       return {
         title: "Period Tracking",
         subtitle: "Days until your next period",
-        icon: "🔮",
+        icon: "",
         color: "#7c3aed",
         bgColor: "#faf5ff"
       };

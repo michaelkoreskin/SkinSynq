@@ -139,7 +139,7 @@ export default function CycleScreen() {
                 <Ionicons name="checkmark" size={16} color="white" />
               </View>
               <Text className="text-black font-medium text-lg">
-                Welcome to köre! 🎉
+                Welcome to köre
               </Text>
             </View>
             <Text className="text-black text-sm leading-5">
