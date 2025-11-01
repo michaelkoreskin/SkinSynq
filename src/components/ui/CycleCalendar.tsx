@@ -113,6 +113,7 @@ export function CycleCalendar({
             fontWeight: "600",
             color: isCurrentMonth ? "#292524" : "#a8a29e",
             zIndex: 1,
+            fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
           }}
         >
           {dayNumber}
@@ -175,19 +176,31 @@ export function CycleCalendar({
 
   return (
     <View style={{ backgroundColor: "white", borderRadius: 16, padding: 24, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 3 }}>
-      <Text style={{ fontSize: 24, fontWeight: "bold", color: "#292524", marginBottom: 24, textAlign: "center" }}>
+      <Text style={{
+        fontSize: 24,
+        fontWeight: "bold",
+        color: "#292524",
+        marginBottom: 24,
+        textAlign: "center",
+        fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+      }}>
         {format(currentDate, "MMMM yyyy")}
       </Text>
-      
+
       {/* Week day headers */}
       <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 16 }}>
         {weekDays.map((day) => (
           <View key={day} style={{ width: 40, alignItems: "center" }}>
-            <Text style={{ fontSize: 12, fontWeight: "600", color: "#57534e" }}>{day}</Text>
+            <Text style={{
+              fontSize: 12,
+              fontWeight: "600",
+              color: "#57534e",
+              fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+            }}>{day}</Text>
           </View>
         ))}
       </View>
-      
+
       {/* Calendar grid */}
       <View style={{ gap: 8 }}>
         {Array.from({ length: Math.ceil(calendarDays.length / 7) }, (_, weekIndex) => (
@@ -198,26 +211,52 @@ export function CycleCalendar({
           </View>
         ))}
       </View>
-      
+
       {/* Legend */}
       <View style={{ marginTop: 24, gap: 12 }}>
-        <Text style={{ fontSize: 16, fontWeight: "bold", color: "#292524", marginBottom: 8 }}>Phase Legend</Text>
+        <Text style={{
+          fontSize: 16,
+          fontWeight: "bold",
+          color: "#292524",
+          marginBottom: 8,
+          fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+        }}>Phase Legend</Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 16 }}>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
             <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#dc2626", marginRight: 8 }} />
-            <Text style={{ fontSize: 14, color: "#57534e", fontWeight: "500" }}>Reboot</Text>
+            <Text style={{
+              fontSize: 14,
+              color: "#57534e",
+              fontWeight: "500",
+              fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+            }}>Reboot</Text>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
             <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#16a34a", marginRight: 8 }} />
-            <Text style={{ fontSize: 14, color: "#57534e", fontWeight: "500" }}>Reset</Text>
+            <Text style={{
+              fontSize: 14,
+              color: "#57534e",
+              fontWeight: "500",
+              fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+            }}>Reset</Text>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
             <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#f59e0b", marginRight: 8 }} />
-            <Text style={{ fontSize: 14, color: "#57534e", fontWeight: "500" }}>Radiance</Text>
+            <Text style={{
+              fontSize: 14,
+              color: "#57534e",
+              fontWeight: "500",
+              fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+            }}>Radiance</Text>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
             <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#7c3aed", marginRight: 8 }} />
-            <Text style={{ fontSize: 14, color: "#57534e", fontWeight: "500" }}>Rescue</Text>
+            <Text style={{
+              fontSize: 14,
+              color: "#57534e",
+              fontWeight: "500",
+              fontFamily: "HelveticaNeue-Bold, Helvetica Neue Bold, Helvetica Neue, Helvetica, Arial, sans-serif"
+            }}>Rescue</Text>
           </View>
         </View>
       </View>
