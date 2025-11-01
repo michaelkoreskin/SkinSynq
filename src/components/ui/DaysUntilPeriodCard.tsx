@@ -48,18 +48,12 @@ export function DaysUntilPeriodCard({ daysUntilPeriod, className = "" }: DaysUnt
 
   return (
     <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
-      <View className="flex-row items-center mb-4">
-        <View 
-          className="w-10 h-10 rounded-full items-center justify-center mr-3"
-          style={{ backgroundColor: `${statusInfo.color}20` }}
-        >
-          <Text className="text-xl">{statusInfo.icon}</Text>
-        </View>
-        <Text className="text-xl font-medium text-black flex-1">
+      <View className="mb-4">
+        <Text className="text-xl font-medium text-black text-center">
           {statusInfo.title}
         </Text>
       </View>
-      
+
       <View className="bg-white rounded-xl p-4">
         <View className="flex-row items-center justify-center">
           <View className="items-center">
@@ -67,7 +61,7 @@ export function DaysUntilPeriodCard({ daysUntilPeriod, className = "" }: DaysUnt
               {Math.max(0, daysUntilPeriod)}
             </Text>
             <Text className="text-lg text-black text-center">
-              {daysUntilPeriod <= 0 ? "Period started" : 
+              {daysUntilPeriod <= 0 ? "Period started" :
                daysUntilPeriod === 1 ? "day until period" : "days until period"}
             </Text>
             <Text className="text-sm text-black/60 text-center mt-2">
