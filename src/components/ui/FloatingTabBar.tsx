@@ -281,17 +281,17 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
                 animatedTabStyle,
               ]}
             >
-              {/* Gradient ring for active state */}
+              {/* Gradient ring for active state - surrounds icon and text */}
               {isFocused && (
                 <Animated.View
                   style={[
                     {
                       position: "absolute",
-                      width: 50,
-                      height: 50,
-                      borderRadius: 25,
-                      top: "50%",
-                      marginTop: -25,
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      borderRadius: 24,
                     },
                     ringAnimatedStyle,
                   ]}
@@ -302,19 +302,15 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                     style={{
-                      width: 50,
-                      height: 50,
-                      borderRadius: 25,
+                      flex: 1,
+                      borderRadius: 24,
                       padding: 2.5,
-                      alignItems: "center",
-                      justifyContent: "center",
                     }}
                   >
                     <View
                       style={{
-                        width: 45,
-                        height: 45,
-                        borderRadius: 22.5,
+                        flex: 1,
+                        borderRadius: 21.5,
                         backgroundColor: "rgba(253, 252, 250, 0.95)", // champagne-50
                       }}
                     />
