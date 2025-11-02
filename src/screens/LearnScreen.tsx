@@ -191,8 +191,11 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
               className="w-[48%] mb-4"
             >
               <View
-                style={{ backgroundColor: isSelected ? 'rgba(1, 50, 32, 0.25)' : 'rgba(1, 50, 32, 0.12)' }}
-                className="rounded-2xl p-6 shadow-card items-center justify-center"
+                style={{
+                  backgroundColor: isSelected ? 'rgba(1, 50, 32, 0.25)' : 'rgba(1, 50, 32, 0.12)',
+                  minHeight: 120
+                }}
+                className="rounded-2xl py-6 px-4 shadow-card items-center justify-center"
               >
                 <Text className="text-3xl mb-2">{category.emoji}</Text>
                 <Text className="font-bold text-center mb-1 text-black text-base">
