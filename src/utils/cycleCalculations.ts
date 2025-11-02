@@ -142,10 +142,10 @@ export function getDaysUntilPeriod(lastPeriodDate: string, cycleLength: number =
 
 export function getPhaseColor(phase: CyclePhase): string {
   const colors = {
-    menstrual: "#DB7C67", // Reboot - coral/salmon
-    follicular: "#013220", // Reset - deep green
-    ovulatory: "#6C867D", // Radiance - sage green (swapped with Rescue)
-    luteal: "#5C4F4C", // Rescue - brownish gray (swapped with Radiance)
+    menstrual: "#99C99C", // Reboot - light green
+    follicular: "#A7D3F2", // Reset - light blue
+    ovulatory: "#1A2A6C", // Radiance - dark blue
+    luteal: "#013220", // Rescue - deep green
   };
   return colors[phase];
 }
