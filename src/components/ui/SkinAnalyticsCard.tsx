@@ -90,7 +90,7 @@ export function SkinAnalyticsCard({ entries, currentPhase, className = "" }: Ski
       </View>
 
       {/* 14-Day Elegant Visualization */}
-      <View style={{ backgroundColor: '#faf5ff', borderRadius: 16, padding: 16, marginBottom: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 3 }}>
+      <View style={{ backgroundColor: '#FFFFF7', borderRadius: 16, padding: 16, marginBottom: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 3 }}>
         <Text style={{ fontFamily: 'Georgia', fontWeight: 'bold', color: '#000', marginBottom: 16, fontSize: 16 }}>Your Recent Journey</Text>
         
         {/* Days Header */}

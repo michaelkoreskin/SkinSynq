@@ -5,8 +5,8 @@ Starting project at /home/user/workspace
 Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
-Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 3015ms index.ts (1964 modules)
+iOS Bundled 1349ms index.ts (1958 modules)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 677ms index.ts (1872 modules)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
- LOG  Selected product: cat_moisturizer_1
