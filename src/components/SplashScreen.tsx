@@ -90,10 +90,11 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    ...StyleSheet.absoluteFillObject,
     backgroundColor: "#FFFFF7", // Clean off-white background
     justifyContent: "center",
     alignItems: "center",
+    zIndex: 9999,
   },
   logoContainer: {
     marginBottom: 32,
