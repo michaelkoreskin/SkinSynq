@@ -197,8 +197,8 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
                   justifyContent: 'center',
                   alignItems: 'center',
                   paddingHorizontal: 12,
-                  paddingTop: 16,
-                  paddingBottom: 32,
+                  paddingTop: 6,
+                  paddingBottom: 42,
                 }}
                 className="rounded-2xl shadow-card"
               >
