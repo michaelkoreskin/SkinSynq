@@ -223,7 +223,7 @@ export function CycleCalendar({
         }}>Phase Legend</Text>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 16 }}>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
-            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#dc2626", marginRight: 8 }} />
+            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#DB7C67", marginRight: 8 }} />
             <Text style={{
               fontSize: 14,
               color: "#57534e",
@@ -232,7 +232,7 @@ export function CycleCalendar({
             }}>Reboot</Text>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
-            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#16a34a", marginRight: 8 }} />
+            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#013220", marginRight: 8 }} />
             <Text style={{
               fontSize: 14,
               color: "#57534e",
@@ -241,7 +241,7 @@ export function CycleCalendar({
             }}>Reset</Text>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
-            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#f59e0b", marginRight: 8 }} />
+            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#5C4F4C", marginRight: 8 }} />
             <Text style={{
               fontSize: 14,
               color: "#57534e",
@@ -250,7 +250,7 @@ export function CycleCalendar({
             }}>Radiance</Text>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center" }}>
-            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#7c3aed", marginRight: 8 }} />
+            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: "#6C867D", marginRight: 8 }} />
             <Text style={{
               fontSize: 14,
               color: "#57534e",
