@@ -329,40 +329,41 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
   
   // Create curved text paths for each phase label - ensuring readability
   const createCurvedTextPath = (startAngle: number, endAngle: number, phaseName: string) => {
-    // Consistent spacing for all labels to match Rescue and Radiance
-    const textRadius = radius + 35;
     const midAngle = (startAngle + endAngle) / 2;
 
-    // For bottom labels (Rescue and Radiance), reverse the path to keep text readable
+    // For bottom labels (Rescue and Radiance), keep original spacing
     const isBottomLabel = phaseName === "luteal" || phaseName === "ovulatory";
-    
+
+    // Adjust spacing: bottom labels at radius + 35, top labels (Reboot/Reset) at radius + 40 (5 pixels more)
+    const textRadius = isBottomLabel ? radius + 35 : radius + 40;
+
     if (isBottomLabel) {
       // Create reversed arc for bottom text to remain upright
       const textStartAngle = midAngle + 25;
       const textEndAngle = midAngle - 25;
-      
+
       const startAngleRad = (textStartAngle - 90) * Math.PI / 180;
       const endAngleRad = (textEndAngle - 90) * Math.PI / 180;
-      
+
       const x1 = center + textRadius * Math.cos(startAngleRad);
       const y1 = center + textRadius * Math.sin(startAngleRad);
       const x2 = center + textRadius * Math.cos(endAngleRad);
       const y2 = center + textRadius * Math.sin(endAngleRad);
-      
+
       return `M ${x1} ${y1} A ${textRadius} ${textRadius} 0 0 0 ${x2} ${y2}`;
     } else {
-      // Normal arc for top text
+      // Normal arc for top text (Reboot and Reset)
       const textStartAngle = midAngle - 25;
       const textEndAngle = midAngle + 25;
-      
+
       const startAngleRad = (textStartAngle - 90) * Math.PI / 180;
       const endAngleRad = (textEndAngle - 90) * Math.PI / 180;
-      
+
       const x1 = center + textRadius * Math.cos(startAngleRad);
       const y1 = center + textRadius * Math.sin(startAngleRad);
       const x2 = center + textRadius * Math.cos(endAngleRad);
       const y2 = center + textRadius * Math.sin(endAngleRad);
-      
+
       return `M ${x1} ${y1} A ${textRadius} ${textRadius} 0 0 1 ${x2} ${y2}`;
     }
   };
