@@ -235,8 +235,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
         >
           <View className="flex-row items-start justify-between mb-4">
             <View className="flex-1">
-              <View className="flex-row items-center mb-3">
-                <Text className="text-3xl mr-3">{getContentEmoji(card)}</Text>
+              <View className="flex-row items-start mb-3">
                 <View className="rounded-full px-3 py-1" style={{ backgroundColor: '#FFFFF7' }}>
                   <Text className="text-xs font-bold text-black uppercase tracking-wide">
                     Featured
@@ -282,14 +281,13 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
         <View className="rounded-2xl p-5 shadow-card" style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
           <View className="flex-row items-start justify-between">
             <View className="flex-1">
-              <View className="flex-row items-center mb-3">
-                <Text className="text-2xl mr-3">{getContentEmoji(card)}</Text>
+              <View className="flex-row items-start mb-3">
                 <View className="flex-1">
                   <Text className="font-bold text-black text-base leading-tight mb-1">
                     {card.title}
                   </Text>
                   {isPhaseRelevant && (
-                    <View className="rounded-full px-2 py-1 self-start" style={{ backgroundColor: '#FFFFF7' }}>
+                    <View className="rounded-full px-2 py-1 self-start mt-1" style={{ backgroundColor: '#FFFFF7' }}>
                       <Text className="text-xs font-bold text-black">
                         Perfect for your {card.phase} phase
                       </Text>
