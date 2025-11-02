@@ -189,16 +189,16 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
               key={category.id}
               onPress={() => setSelectedCategory(category.id)}
               className="w-[48%] mb-4"
-              style={{ aspectRatio: 1 }}
             >
               <View
                 style={{
                   backgroundColor: isSelected ? 'rgba(1, 50, 32, 0.25)' : 'rgba(1, 50, 32, 0.12)',
-                  flex: 1,
+                  minHeight: 120,
                   justifyContent: 'center',
                   alignItems: 'center',
                   paddingHorizontal: 12,
-                  paddingVertical: 16,
+                  paddingTop: 16,
+                  paddingBottom: 32,
                 }}
                 className="rounded-2xl shadow-card"
               >
