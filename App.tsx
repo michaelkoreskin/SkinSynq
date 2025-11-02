@@ -1,9 +1,10 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import AppNavigator from "./src/navigation/AppNavigator";
+import SplashScreen from "./src/components/SplashScreen";
 import { setBackgroundColorAsync } from "expo-system-ui";
 import { useRoutineStore } from "./src/state/routineStore";
 import { generateMockRoutines } from "./src/data/mockRoutines";
@@ -34,6 +35,7 @@ const openai_api_key = Constants.expoConfig.extra.apikey;
 export default function App() {
   const { routines, setRoutines } = useRoutineStore();
   const navigationRef = useRef(null);
+  const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
     // Initialize mock routines if none exist
@@ -46,7 +48,7 @@ export default function App() {
   useEffect(() => {
     // Set up notification listeners
     let subscription: any;
-    
+
     if (navigationRef.current) {
       subscription = setupNotificationListeners(navigationRef.current);
     }
@@ -60,6 +62,14 @@ export default function App() {
     // Clean neutral background for high-end aesthetic
     try { setBackgroundColorAsync("#faf8f6"); } catch {}
   }, []);
+
+  const handleSplashFinish = () => {
+    setShowSplash(false);
+  };
+
+  if (showSplash) {
+    return <SplashScreen onFinish={handleSplashFinish} />;
+  }
 
   return (
     <GestureHandlerRootView className="flex-1 bg-aura-100">

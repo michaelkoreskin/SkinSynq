@@ -1,0 +1,124 @@
+import React, { useEffect, useRef } from "react";
+import { View, Text, Animated, StyleSheet } from "react-native";
+
+interface SplashScreenProps {
+  onFinish: () => void;
+}
+
+export default function SplashScreen({ onFinish }: SplashScreenProps) {
+  // Animation values
+  const logoOpacity = useRef(new Animated.Value(0)).current;
+  const textOpacity = useRef(new Animated.Value(0)).current;
+  const containerOpacity = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    // Sequence of animations
+    Animated.sequence([
+      // 1. Fade in logo (0-600ms)
+      Animated.timing(logoOpacity, {
+        toValue: 1,
+        duration: 600,
+        useNativeDriver: true,
+      }),
+      // 2. Fade in text (600-1200ms)
+      Animated.timing(textOpacity, {
+        toValue: 1,
+        duration: 400,
+        useNativeDriver: true,
+      }),
+      // 3. Hold (1200-2200ms)
+      Animated.delay(1000),
+      // 4. Fade out text (2200-2600ms)
+      Animated.timing(textOpacity, {
+        toValue: 0,
+        duration: 400,
+        useNativeDriver: true,
+      }),
+      // 5. Fade out entire screen (2600-3000ms)
+      Animated.timing(containerOpacity, {
+        toValue: 0,
+        duration: 400,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      // Animation complete, notify parent
+      onFinish();
+    });
+  }, [logoOpacity, textOpacity, containerOpacity, onFinish]);
+
+  return (
+    <Animated.View
+      style={[
+        styles.container,
+        {
+          opacity: containerOpacity,
+        },
+      ]}
+    >
+      {/* Logo - Placeholder Text until user adds logo */}
+      <Animated.View
+        style={[
+          styles.logoContainer,
+          {
+            opacity: logoOpacity,
+          },
+        ]}
+      >
+        <Text style={styles.logoText}>KORE</Text>
+        <Text style={styles.logoSubtext}>SKIN ESSENTIALS</Text>
+      </Animated.View>
+
+      {/* Text */}
+      <Animated.View
+        style={[
+          styles.textContainer,
+          {
+            opacity: textOpacity,
+          },
+        ]}
+      >
+        <Text style={styles.text}>generating your skin insights</Text>
+      </Animated.View>
+    </Animated.View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#faf8f6", // Soft cream matching app aesthetic
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  logoContainer: {
+    marginBottom: 32,
+    alignItems: "center",
+  },
+  logoText: {
+    fontFamily: "System",
+    fontSize: 48,
+    fontWeight: "300",
+    color: "#2c2c2c",
+    letterSpacing: 8,
+    marginBottom: 4,
+  },
+  logoSubtext: {
+    fontFamily: "System",
+    fontSize: 12,
+    fontWeight: "400",
+    color: "#6a6a6a",
+    letterSpacing: 3,
+  },
+  textContainer: {
+    paddingHorizontal: 40,
+    marginTop: 20,
+  },
+  text: {
+    fontFamily: "System",
+    fontSize: 16,
+    fontWeight: "400",
+    color: "#4a4a4a",
+    letterSpacing: 0.5,
+    textAlign: "center",
+  },
+});
