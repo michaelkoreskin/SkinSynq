@@ -5,11 +5,9 @@ Starting project at /home/user/workspace
 Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 1489ms index.ts (1953 modules)
 Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 71.5% ( 912/1082)
-iOS Bundling failed 5881ms index.ts (1950 modules)
-Unable to resolve "../../assets/images/kore-logo.png" from "src/components/SplashScreen.tsx"
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundling failed 562ms index.ts (1860 modules)
-Unable to resolve "../../assets/images/kore-logo.png" from "src/components/SplashScreen.tsx"
+iOS Bundled 721ms index.ts (1890 modules)
+ LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
