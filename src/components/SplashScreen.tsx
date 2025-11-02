@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { View, Text, Animated, StyleSheet } from "react-native";
+import { Image } from "expo-image";
 
 interface SplashScreenProps {
   onFinish: () => void;
@@ -55,7 +56,7 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
         },
       ]}
     >
-      {/* Logo - Placeholder Text until user adds logo */}
+      {/* Logo - Kore Icon */}
       <Animated.View
         style={[
           styles.logoContainer,
@@ -64,8 +65,12 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
           },
         ]}
       >
-        <Text style={styles.logoText}>KORE</Text>
-        <Text style={styles.logoSubtext}>SKIN ESSENTIALS</Text>
+        <Image
+          source={require("../../assets/images/kore-logo.png")}
+          style={styles.logo}
+          contentFit="contain"
+          priority="high"
+        />
       </Animated.View>
 
       {/* Text */}
@@ -77,7 +82,7 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
           },
         ]}
       >
-        <Text style={styles.text}>generating your skin insights</Text>
+        <Text style={styles.text}>Generating your skin insights</Text>
       </Animated.View>
     </Animated.View>
   );
@@ -86,7 +91,7 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#faf8f6", // Soft cream matching app aesthetic
+    backgroundColor: "#FFFFF7", // Clean off-white background
     justifyContent: "center",
     alignItems: "center",
   },
@@ -94,20 +99,9 @@ const styles = StyleSheet.create({
     marginBottom: 32,
     alignItems: "center",
   },
-  logoText: {
-    fontFamily: "System",
-    fontSize: 48,
-    fontWeight: "300",
-    color: "#2c2c2c",
-    letterSpacing: 8,
-    marginBottom: 4,
-  },
-  logoSubtext: {
-    fontFamily: "System",
-    fontSize: 12,
-    fontWeight: "400",
-    color: "#6a6a6a",
-    letterSpacing: 3,
+  logo: {
+    width: 160,
+    height: 160,
   },
   textContainer: {
     paddingHorizontal: 40,

@@ -8,10 +8,10 @@ A premium skincare tracking and routine management application built with React 
 A polished, luxury-brand splash screen has been implemented with the following features:
 
 **Design:**
-- Clean, neutral background (#faf8f6 - soft cream) matching the app aesthetic
-- Elegant text-based logo: "KORE" with "SKIN ESSENTIALS" subtitle
-- Tagline: "generating your skin insights" with modern sans-serif typography
-- Minimalist, premium feel with no harsh motion or loud effects
+- Clean, off-white background (#FFFFF7)
+- Beautiful Kore "S" icon centered on screen (160x160)
+- Tagline: "Generating your skin insights" with modern sans-serif typography
+- Minimalist, premium feel with soft, elegant animations
 
 **Animation Sequence (3 seconds total):**
 1. Logo fades in smoothly (0-600ms)
@@ -28,25 +28,8 @@ A polished, luxury-brand splash screen has been implemented with the following f
 
 **Files:**
 - `/src/components/SplashScreen.tsx` - Main splash screen component
+- `/assets/images/kore-logo.png` - Kore brand icon
 - `/App.tsx` - Updated to show splash on app launch
-
-### Adding a Custom Logo (Optional)
-
-The splash screen currently displays a minimal text-based logo. To add a custom image logo:
-
-1. Use the **IMAGES tab** in the Vibecode app to upload or generate your logo
-2. Save it as `kore-logo.png` in the `/assets/images/` folder
-3. Update `/src/components/SplashScreen.tsx`:
-   - Import: `import { Image } from "expo-image";`
-   - Replace the text logo section with:
-     ```tsx
-     <Image
-       source={require("../../assets/images/kore-logo.png")}
-       style={{ width: 180, height: 180 }}
-       contentFit="contain"
-       priority="high"
-     />
-     ```
 
 ## App Structure
 
