@@ -73,7 +73,7 @@ export function IngredientSpotlightCard({ phase, className = "" }: IngredientSpo
   const ingredients = getPhaseIngredients(phase);
 
   return (
-    <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
+    <View className={`rounded-2xl p-6 shadow-elevated ${className}`} style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
       <View className="mb-4">
         <Text className="text-xl font-medium text-black text-center">
           Today's Ingredient Spotlight
@@ -89,7 +89,7 @@ export function IngredientSpotlightCard({ phase, className = "" }: IngredientSpo
         </Text>
       </View>
 
-      <View className="bg-white rounded-xl p-4">
+      <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
         <Text className="text-sm font-semibold text-black mb-3">
           Key Benefits:
         </Text>

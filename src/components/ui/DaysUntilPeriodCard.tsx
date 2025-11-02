@@ -47,14 +47,14 @@ export function DaysUntilPeriodCard({ daysUntilPeriod, className = "" }: DaysUnt
   const statusInfo = getStatusInfo(daysUntilPeriod);
 
   return (
-    <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
+    <View className={`rounded-2xl p-6 shadow-elevated ${className}`} style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
       <View className="mb-4">
         <Text className="text-xl font-medium text-black text-center">
           {statusInfo.title}
         </Text>
       </View>
 
-      <View className="bg-white rounded-xl p-4">
+      <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
         <View className="flex-row items-center justify-center">
           <View className="items-center">
             <Text className="text-4xl font-bold text-black mb-2">

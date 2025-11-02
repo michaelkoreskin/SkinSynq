@@ -84,7 +84,7 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
   return (
     <View
       className={`rounded-2xl p-6 shadow-elevated ${className}`}
-      style={{ backgroundColor: hexToRgba(insights.color, 0.15) }}
+      style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}
     >
       <View className="mb-4">
         <Text className="text-xl font-medium text-black text-center">
@@ -121,7 +121,7 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
         </Text>
       </View>
 
-      <View className="bg-white rounded-xl p-4">
+      <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
         <Text className="text-sm font-semibold text-black mb-3">
           Key Focus Areas:
         </Text>

@@ -69,7 +69,7 @@ export function SkinAnalyticsCard({ entries, currentPhase, className = "" }: Ski
   const currentStreak = calculateClearSkinStreak(entries);
 
   return (
-    <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
+    <View className={`rounded-2xl p-6 shadow-elevated ${className}`} style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
       <View className="mb-6">
         <Text className="text-xl font-bold text-black text-center" style={{ fontFamily: 'Georgia' }}>Your Skin Story</Text>
         <Text className="text-sm text-black/60 text-center mt-1">Patterns in your journey</Text>
