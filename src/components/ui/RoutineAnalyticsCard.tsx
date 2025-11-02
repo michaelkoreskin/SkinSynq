@@ -25,20 +25,20 @@ export function RoutineAnalyticsCard({
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Ionicons name="analytics-outline" size={24} color="#7c3aed" />
-          <Text style={{ fontSize: 18, fontWeight: '600', color: '#000', marginLeft: 12, fontFamily: 'Georgia' }}>
+          <Text style={{ fontSize: 24, color: '#292524', marginLeft: 12, fontFamily: 'HelveticaNeue-Light', fontWeight: '300', lineHeight: 28, letterSpacing: -0.5 }}>
             Routine Harmony
           </Text>
         </View>
-        <View style={{ 
-          paddingHorizontal: 12, 
-          paddingVertical: 4, 
-          borderRadius: 20, 
+        <View style={{
+          paddingHorizontal: 12,
+          paddingVertical: 4,
+          borderRadius: 20,
           backgroundColor: analysis.effectiveness >= 80 ? 'rgba(122, 149, 132, 0.15)' : analysis.effectiveness >= 60 ? 'rgba(196, 164, 132, 0.15)' : 'rgba(212, 99, 58, 0.15)'
         }}>
-          <Text style={{ 
-            fontWeight: 'bold', 
+          <Text style={{
+            fontWeight: 'bold',
             color: analysis.effectiveness >= 80 ? '#7a9584' : analysis.effectiveness >= 60 ? '#c4a484' : '#d4633a',
-            fontFamily: 'Georgia'
+            fontFamily: 'HelveticaNeue-Light'
           }}>
             {Math.round(analysis.effectiveness)}%
           </Text>

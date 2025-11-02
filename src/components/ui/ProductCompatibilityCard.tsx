@@ -47,7 +47,7 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
       <View className={`bg-blush-50 rounded-2xl p-6 ${className}`}>
         <View className="flex-row items-center mb-4">
           <Ionicons name="flask-outline" size={24} color="#e07a5f" />
-          <Text className="text-xl font-semibold text-black ml-3">
+          <Text className="aura-title-small ml-3">
             Product Compatibility
           </Text>
         </View>
@@ -63,7 +63,7 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
       <View className="flex-row items-center justify-between mb-6">
         <View className="flex-row items-center">
           <Ionicons name="flask-outline" size={24} color="#e07a5f" />
-          <Text className="text-xl font-semibold text-black ml-3">
+          <Text className="aura-title-small ml-3">
             Compatibility Analysis
           </Text>
         </View>

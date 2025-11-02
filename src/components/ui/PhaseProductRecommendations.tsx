@@ -132,7 +132,7 @@ export function PhaseProductRecommendations({
         <View className="flex-row items-center justify-between mb-6">
           <View className="flex-row items-center">
             <View>
-              <Text className="text-xl font-bold text-black" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Your Products</Text>
+              <Text className="aura-title-small">Your Products</Text>
               <Text className="text-sm text-black/70" style={{ fontFamily: 'HelveticaNeue' }}>Optimized for {phase} phase</Text>
             </View>
           </View>

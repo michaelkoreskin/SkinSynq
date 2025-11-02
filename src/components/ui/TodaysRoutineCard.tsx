@@ -153,7 +153,7 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
         <View className="w-10 h-10 bg-mystic-100 rounded-full items-center justify-center mr-3">
           <BottleIcon />
         </View>
-        <Text className="text-xl font-medium text-black flex-1" style={{ fontFamily: 'Georgia' }}>
+        <Text className="aura-title-small flex-1">
           Today's Skincare Routine
         </Text>
       </View>

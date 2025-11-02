@@ -107,7 +107,7 @@ export default function RoutinesScreen() {
         {/* Product Analysis - Moved Up */}
         <View className="px-6 mb-8">
           <View className="flex-row items-center justify-between mb-4">
-            <Text className="text-xl font-bold text-black">
+            <Text className="aura-title-small">
               Product Analysis
             </Text>
             <LuxuryButton
@@ -160,7 +160,7 @@ export default function RoutinesScreen() {
         {cycleInfo && (
           <View className="px-6 mb-8">
             <View className="flex-row items-center justify-between mb-4">
-              <Text className="text-xl font-bold text-black">
+              <Text className="aura-title-small">
                 Your {cycleInfo.phase.charAt(0).toUpperCase() + cycleInfo.phase.slice(1)} Phase Kit
               </Text>
               <LuxuryButton

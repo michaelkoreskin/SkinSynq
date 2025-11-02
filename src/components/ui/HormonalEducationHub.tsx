@@ -94,7 +94,7 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
         <View className="flex-row items-center justify-between mb-6">
           <View className="flex-row items-center">
             <View>
-              <Text className="text-xl font-bold text-black" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Learn & Understand</Text>
+              <Text className="aura-title-small">Learn & Understand</Text>
               <Text className="text-sm text-black/70" style={{ fontFamily: 'HelveticaNeue' }}>Hormone science made simple</Text>
             </View>
           </View>
