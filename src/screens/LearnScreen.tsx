@@ -142,16 +142,13 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
           className="rounded-2xl p-6 shadow-soft"
         >
           <View className="mb-4">
-            <View className="flex-row items-center mb-2">
-              <Text className="text-4xl mr-3">{phaseData.emoji}</Text>
-              <View>
-                <Text className="text-xs font-medium text-black/60 uppercase tracking-wide">
-                  Your {cycleInfo.phase} Phase
-                </Text>
-                <Text className="text-xl font-medium text-black" style={{ color: phaseData.color }}>
-                  {phaseData.title}
-                </Text>
-              </View>
+            <View className="items-start mb-2">
+              <Text className="text-xs font-medium text-black/60 uppercase tracking-wide mb-1">
+                Your {cycleInfo.phase} Phase
+              </Text>
+              <Text className="text-xl font-medium text-black">
+                {phaseData.title}
+              </Text>
             </View>
             <Text className="text-base text-black/80 leading-6">
               {phaseData.subtitle}
