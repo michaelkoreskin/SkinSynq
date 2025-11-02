@@ -73,8 +73,19 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
 
   const insights = getPhaseInsights(phase);
 
+  // Convert hex color to rgba with opacity for background
+  const hexToRgba = (hex: string, opacity: number) => {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+  };
+
   return (
-    <View className={`bg-blush-50 rounded-2xl p-6 shadow-elevated ${className}`}>
+    <View
+      className={`rounded-2xl p-6 shadow-elevated ${className}`}
+      style={{ backgroundColor: hexToRgba(insights.color, 0.15) }}
+    >
       <View className="mb-4">
         <Text className="text-xl font-medium text-black text-center">
           Today's Skincare Insights
@@ -85,9 +96,12 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
         <Text className="text-lg font-semibold text-black mb-2">
           {insights.title}
         </Text>
-        
+
         {/* Phase Mantra */}
-        <View className="mb-4 px-4 py-3 bg-blush-50 rounded-xl">
+        <View
+          className="mb-4 px-4 py-3 rounded-xl"
+          style={{ backgroundColor: hexToRgba(insights.color, 0.1) }}
+        >
           <Text 
             className="mantra-quote text-center"
             style={{ 
