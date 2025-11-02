@@ -46,7 +46,7 @@ export default function HomeScreen() {
               onPress={() => (navigation as any).navigate("ProfileMenu")}
               className="p-2 absolute right-4 top-0"
             >
-              <Ionicons name="reorder-two-outline" size={24} color="#7c3aed" />
+              <Ionicons name="reorder-two-outline" size={24} color="#013220" />
             </Pressable>
             <Text className="aura-body-small mb-2">
               {format(new Date(), "EEEE, MMMM d, yyyy")}

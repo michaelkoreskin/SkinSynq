@@ -462,7 +462,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
               onPress={() => (navigation as any).navigate("ProfileMenu")}
               className="p-2"
             >
-              <Ionicons name="reorder-two-outline" size={24} color="#7c3aed" />
+              <Ionicons name="reorder-two-outline" size={24} color="#013220" />
             </Pressable>
           )}
           {onClose && <View className="w-6" />}

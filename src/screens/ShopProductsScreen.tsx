@@ -345,7 +345,7 @@ export default function ShopProductsScreen() {
                   onPress={() => (navigation as any).navigate("ProfileMenu")}
                   className="p-2"
                 >
-                  <Ionicons name="reorder-two-outline" size={24} color="#7c3aed" />
+                  <Ionicons name="reorder-two-outline" size={24} color="#013220" />
                 </Pressable>
               </View>
             </View>
