@@ -169,7 +169,7 @@
 
   /* Brand logo - clean sans-serif, no gradients */
   .brand-logo {
-    font-family: 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Optima', 'Optima Nova', 'Palatino', 'HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     @apply text-5xl leading-tight text-stone-900;
     font-weight: 300;
     letter-spacing: -0.03em;
