@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from "react";
 import { View, Text, Animated, StyleSheet } from "react-native";
-import { Image } from "expo-image";
 
 interface SplashScreenProps {
   onFinish: () => void;
@@ -56,7 +55,7 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
         },
       ]}
     >
-      {/* Logo - Kore Icon */}
+      {/* Logo - Elegant S Icon */}
       <Animated.View
         style={[
           styles.logoContainer,
@@ -65,12 +64,9 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
           },
         ]}
       >
-        <Image
-          source={require("../../assets/images/kore-logo.png")}
-          style={styles.logo}
-          contentFit="contain"
-          priority="high"
-        />
+        <View style={styles.iconCircle}>
+          <Text style={styles.iconText}>S</Text>
+        </View>
       </Animated.View>
 
       {/* Text */}
@@ -99,9 +95,25 @@ const styles = StyleSheet.create({
     marginBottom: 32,
     alignItems: "center",
   },
-  logo: {
+  iconCircle: {
     width: 160,
     height: 160,
+    borderRadius: 40,
+    backgroundColor: "#1a5f4f", // Deep green matching the icon
+    justifyContent: "center",
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
+    elevation: 8,
+  },
+  iconText: {
+    fontFamily: "System",
+    fontSize: 96,
+    fontWeight: "300",
+    color: "#FFFFF7",
+    letterSpacing: -2,
   },
   textContainer: {
     paddingHorizontal: 40,
