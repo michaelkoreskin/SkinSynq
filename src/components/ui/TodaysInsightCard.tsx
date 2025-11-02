@@ -24,7 +24,7 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
             "Prioritize hydration and barrier repair"
           ],
           icon: "",
-          color: "#e07a5f"
+          color: "#99C99C"
         };
       case "follicular":
         return {
@@ -38,7 +38,7 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
             "Your skin can handle stronger treatments"
           ],
           icon: "",
-          color: "#d4c4b0"
+          color: "#A7D3F2"
         };
       case "ovulatory":
         return {
@@ -52,7 +52,7 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
             "Don't change what's working well"
           ],
           icon: "",
-          color: "#f2cc8f"
+          color: "#1A2A6C"
         };
       case "luteal":
         return {
@@ -66,7 +66,7 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
             "Gentle exfoliation to prevent clogged pores"
           ],
           icon: "",
-          color: "#a8a29e"
+          color: "#013220"
         };
     }
   };
