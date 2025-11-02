@@ -330,7 +330,7 @@ export default function ShopProductsScreen() {
           <View className="px-6 py-6">
             <View className="flex-row items-center justify-between mb-3">
               <View className="flex-1">
-                <Text className="text-3xl font-bold text-black">
+                <Text className="aura-title">
                   Products & Shop
                 </Text>
               </View>
