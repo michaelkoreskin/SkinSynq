@@ -144,8 +144,8 @@ export function getPhaseColor(phase: CyclePhase): string {
   const colors = {
     menstrual: "#DB7C67", // Reboot - coral/salmon
     follicular: "#013220", // Reset - deep green
-    ovulatory: "#5C4F4C", // Radiance - brownish gray
-    luteal: "#6C867D", // Rescue - sage green
+    ovulatory: "#6C867D", // Radiance - sage green (swapped with Rescue)
+    luteal: "#5C4F4C", // Rescue - brownish gray (swapped with Radiance)
   };
   return colors[phase];
 }
