@@ -64,13 +64,13 @@ export function CycleCalendar({
     const r = parseInt(rgb.substring(0, 2), 16);
     const g = parseInt(rgb.substring(2, 4), 16);
     const b = parseInt(rgb.substring(4, 6), 16);
-    
+
     return {
-      backgroundColor: `rgba(${r}, ${g}, ${b}, 0.08)`,
+      backgroundColor: `rgba(${r}, ${g}, ${b}, 0.12)`, // Increased from 0.08 to 0.12 (50% more vibrant)
       // Add subtle shadow for depth
       shadowColor: baseColor,
       shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.1,
+      shadowOpacity: 0.15, // Increased from 0.1 to 0.15 for more depth
       shadowRadius: 2,
     };
   };
