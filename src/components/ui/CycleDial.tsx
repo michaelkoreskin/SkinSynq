@@ -334,8 +334,8 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
     // For bottom labels (Rescue and Radiance), keep original spacing
     const isBottomLabel = phaseName === "luteal" || phaseName === "ovulatory";
 
-    // Adjust spacing: bottom labels at radius + 35, top labels (Reboot/Reset) at radius + 27
-    const textRadius = isBottomLabel ? radius + 35 : radius + 27;
+    // Adjust spacing: bottom labels at radius + 35, top labels (Reboot/Reset) at radius + 25
+    const textRadius = isBottomLabel ? radius + 35 : radius + 25;
 
     if (isBottomLabel) {
       // Create reversed arc for bottom text to remain upright
