@@ -53,16 +53,6 @@ export default function ProfileScreen() {
       <View className="space-y-4">
         <View className="flex-row items-center">
           <View className="w-8 h-8 bg-sand-200 rounded-full items-center justify-center mr-4">
-            <Ionicons name="person" size={16} color="#78716c" />
-          </View>
-          <View className="flex-1">
-            <Text className="text-black font-medium">Name</Text>
-            <Text className="text-black">{profile?.name || "Not set"}</Text>
-          </View>
-        </View>
-        
-        <View className="flex-row items-center">
-          <View className="w-8 h-8 bg-sand-200 rounded-full items-center justify-center mr-4">
             <Ionicons name="calendar" size={16} color="#78716c" />
           </View>
           <View className="flex-1">

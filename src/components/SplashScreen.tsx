@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { View, Text, Animated, StyleSheet } from "react-native";
-import { Image } from "expo-image";
+import KoreLogo from "./KoreLogo";
 
 interface SplashScreenProps {
   onFinish: () => void;
@@ -65,12 +65,7 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
           },
         ]}
       >
-        <Image
-          source={require("../../assets/images/kore-logo.png")}
-          style={styles.logo}
-          contentFit="contain"
-          priority="high"
-        />
+        <KoreLogo width={160} height={160} />
       </Animated.View>
 
       {/* Text */}
@@ -98,10 +93,6 @@ const styles = StyleSheet.create({
   logoContainer: {
     marginBottom: 32,
     alignItems: "center",
-  },
-  logo: {
-    width: 160,
-    height: 160,
   },
   textContainer: {
     paddingHorizontal: 40,

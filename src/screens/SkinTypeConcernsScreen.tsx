@@ -4,8 +4,9 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
+import { SkinType } from "../types";
 
-const skinTypes = [
+const skinTypes: Array<{ id: SkinType; name: string; description: string }> = [
   { id: "dry", name: "Dry", description: "Flaky, tight feeling" },
   { id: "oily", name: "Oily", description: "Shiny, enlarged pores" },
   { id: "combination", name: "Combination", description: "Mix of dry and oily" },

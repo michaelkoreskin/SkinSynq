@@ -7,7 +7,6 @@ export function testPhaseKitBuilder() {
   
   // Mock user profile
   const mockProfile: UserProfile = {
-    name: "Test User",
     skinGoals: ["clear_breakouts", "more_glow"],
     skinType: "combination",
     lastPeriodDate: "2024-01-01T00:00:00.000Z",

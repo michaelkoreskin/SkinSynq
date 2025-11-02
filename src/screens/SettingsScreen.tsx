@@ -8,7 +8,7 @@ import { useSettingsStore } from "../state/settingsStore";
 export default function SettingsScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
-  const { settings, updateNotificationSettings } = useSettingsStore();
+  const { notifications, updateNotificationSettings } = useSettingsStore();
   
   const [darkMode, setDarkMode] = useState(false);
   const [analytics, setAnalytics] = useState(true);
