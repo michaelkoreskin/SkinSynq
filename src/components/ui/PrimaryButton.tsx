@@ -57,11 +57,11 @@ export function PrimaryButton({
       ]}
       className={className}
     >
-      <Text 
+      <Text
         style={{
           fontSize: 16,
           fontWeight: "500",
-          color: disabled ? "#78716c" : "#292524", // stone-500 or stone-800
+          color: disabled ? "#78716c" : "#000000", // stone-500 or black
         }}
       >
         {title}

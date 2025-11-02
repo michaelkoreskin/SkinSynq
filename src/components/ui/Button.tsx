@@ -34,7 +34,7 @@ export function Button({
 
   const textVariantClasses = {
     primary: "text-black font-semibold",
-    secondary: "text-warm-800 font-medium",
+    secondary: "text-black font-medium",
     ghost: "text-black font-medium",
     evergreen: "text-black font-semibold",
   };

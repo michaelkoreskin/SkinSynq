@@ -45,24 +45,24 @@ export function LuxuryButton({
       case "primary":
         return {
           backgroundColor: "#d9cbb9", // Soft champagne
-          textColor: "#ffffff",
+          textColor: "#000000",
         };
       case "secondary":
         return {
           backgroundColor: "#ffffff",
-          textColor: "#7d7a75", // Charcoal gray
+          textColor: "#000000",
           borderColor: "#ebe8e4",
           borderWidth: 1,
         };
       case "accent":
         return {
           backgroundColor: "#b5c0b8", // Soft sage
-          textColor: "#ffffff",
+          textColor: "#000000",
         };
       default:
         return {
           backgroundColor: "#d9cbb9",
-          textColor: "#ffffff",
+          textColor: "#000000",
         };
     }
   };
