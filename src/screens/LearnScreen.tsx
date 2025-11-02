@@ -141,26 +141,21 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
           style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}
           className="rounded-2xl p-6 shadow-soft"
         >
-          <View className="flex-row items-center justify-between mb-4">
-            <View className="flex-1">
-              <View className="flex-row items-center mb-2">
-                <Text className="text-4xl mr-3">{phaseData.emoji}</Text>
-                <View>
-                  <Text className="text-xs font-medium text-black/60 uppercase tracking-wide">
-                    Your {cycleInfo.phase} Phase
-                  </Text>
-                  <Text className="text-xl font-medium text-black" style={{ color: phaseData.color }}>
-                    {phaseData.title}
-                  </Text>
-                </View>
+          <View className="mb-4">
+            <View className="flex-row items-center mb-2">
+              <Text className="text-4xl mr-3">{phaseData.emoji}</Text>
+              <View>
+                <Text className="text-xs font-medium text-black/60 uppercase tracking-wide">
+                  Your {cycleInfo.phase} Phase
+                </Text>
+                <Text className="text-xl font-medium text-black" style={{ color: phaseData.color }}>
+                  {phaseData.title}
+                </Text>
               </View>
-              <Text className="text-base text-black/80 leading-6">
-                {phaseData.subtitle}
-              </Text>
             </View>
-            <View className="w-16 h-16 rounded-2xl items-center justify-center" style={{ backgroundColor: '#FFFFF7' }}>
-              <Text className="text-2xl">{phaseData.emoji}</Text>
-            </View>
+            <Text className="text-base text-black/80 leading-6">
+              {phaseData.subtitle}
+            </Text>
           </View>
 
           <Pressable
