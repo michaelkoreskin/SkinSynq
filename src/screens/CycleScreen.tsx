@@ -8,9 +8,9 @@ import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 import { useTrackingStore } from "../state/trackingStore";
 
-import { 
-  CycleCalendar, 
-  CycleDial, 
+import {
+  CycleCalendar,
+  CycleDial,
   AuraBackground,
   TodaysInsightCard,
   IngredientSpotlightCard,
@@ -18,7 +18,6 @@ import {
   SkinAnalyticsCard,
   PredictiveInsightsCard,
   DayDetailModal,
-  CycleFlowTimeline,
   CuratedEditButton
 } from "../components/ui";
 
@@ -180,14 +179,6 @@ export default function CycleScreen() {
                 onDatePress={handleDatePress}
               />
             </View>
-          )}
-
-          {/* Timeline Strip */}
-          {profile?.lastPeriodDate && profile?.averageCycleLength && (
-            <CycleFlowTimeline
-              lastPeriodDate={profile.lastPeriodDate}
-              cycleLength={profile.averageCycleLength}
-            />
           )}
         </View>
 
