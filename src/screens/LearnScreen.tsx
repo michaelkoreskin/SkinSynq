@@ -439,7 +439,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
               <Ionicons name="close" size={24} color="#7c3aed" />
             </Pressable>
           )}
-          <Text className="text-2xl font-medium text-black">Learn</Text>
+          <Text className="aura-title">Learn</Text>
           {!onClose && (
             <Pressable
               onPress={() => (navigation as any).navigate("ProfileMenu")}
