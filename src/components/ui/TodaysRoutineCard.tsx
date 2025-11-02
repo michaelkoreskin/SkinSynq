@@ -148,7 +148,7 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
   };
 
   return (
-    <View className={`rounded-2xl p-8 shadow-elevated ${className}`} style={{ backgroundColor: 'rgba(1, 50, 32, 0.25)' }}>
+    <View className={`rounded-2xl p-8 shadow-elevated ${className}`} style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
       <View className="flex-row items-center mb-6">
         <View className="w-10 h-10 bg-mystic-100 rounded-full items-center justify-center mr-4">
           <BottleIcon />
@@ -158,7 +158,7 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
         </Text>
       </View>
 
-      <View className="rounded-xl p-5 mb-5" style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
+      <View className="rounded-xl p-5 mb-5" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
         <View className="flex-row space-x-6">
           {renderRoutineColumn("Morning", morningSteps)}
 
@@ -169,7 +169,7 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
         </View>
       </View>
 
-      <View className="rounded-xl p-5" style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
+      <View className="rounded-xl p-5" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
         <LuxuryButton
           title="Mark as Complete"
           onPress={handleMarkComplete}

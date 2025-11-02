@@ -6,25 +6,4 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1335ms index.ts (1964 modules)
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 767ms index.ts (1958 modules)
- LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
- ERROR  SyntaxError: /home/user/workspace/src/components/ui/PhaseProductRecommendations.tsx: Expected corresponding JSX closing tag for <View>. (236:6)
-
-  234 |           </View>
-  235 |         )}
-> 236 |       </LinearGradient>
-      |       ^
-  237 |     </View>
-  238 |   );
-  239 | }
- ERROR  [Error: TransformError SyntaxError: /home/user/workspace/src/components/ui/PhaseProductRecommendations.tsx: Expected corresponding JSX closing tag for <View>. (236:6)
-
-[0m [90m 234 |[39m           [33m<[39m[33m/[39m[33mView[39m[33m>[39m
- [90m 235 |[39m         )}
-[31m[1m>[22m[39m[90m 236 |[39m       [33m<[39m[33m/[39m[33mLinearGradient[39m[33m>[39m
- [90m     |[39m       [31m[1m^[22m[39m
- [90m 237 |[39m     [33m<[39m[33m/[39m[33mView[39m[33m>[39m
- [90m 238 |[39m   )[33m;[39m
- [90m 239 |[39m }[0m]
+iOS Bundled 1674ms index.ts (1964 modules)

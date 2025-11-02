@@ -21,7 +21,7 @@ export function RoutineAnalyticsCard({
   const recommendations = getProductRecommendations(skinConcerns, skinType, products);
 
   return (
-    <View style={{ backgroundColor: 'rgba(1, 50, 32, 0.25)', borderRadius: 16, padding: 32, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 4 }}>
+    <View style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)', borderRadius: 16, padding: 32, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 4 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
           <Ionicons name="analytics-outline" size={24} color="#7c3aed" />
@@ -83,7 +83,7 @@ export function RoutineAnalyticsCard({
 
       {/* Missing Products */}
       {recommendations.missing.length > 0 && (
-        <View style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)', borderRadius: 12, padding: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.03, shadowRadius: 2 }}>
+        <View style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)', borderRadius: 12, padding: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.03, shadowRadius: 2 }}>
           <Text style={{ fontWeight: '600', color: '#000', marginBottom: 12, fontFamily: 'HelveticaNeue-Light' }}>
             Potential Additions:
           </Text>
