@@ -21,25 +21,25 @@ export function PredictiveInsightsCard({
       menstrual: {
         emoji: "",
         name: "Reboot",
-        color: "#dc2626",
+        color: "#99C99C",
         gradient: ["#fef2f2", "#fce7f3"]
       },
       follicular: {
         emoji: "",
         name: "Reset",
-        color: "#16a34a",
+        color: "#A7D3F2",
         gradient: ["#f0fdf4", "#dcfce7"]
       },
       ovulatory: {
         emoji: "",
         name: "Radiance",
-        color: "#f59e0b",
+        color: "#1A2A6C",
         gradient: ["#fffbeb", "#fef3c7"]
       },
       luteal: {
         emoji: "",
         name: "Rescue",
-        color: "#7c3aed",
+        color: "#013220",
         gradient: ["#faf5ff", "#f3e8ff"]
       }
     };
