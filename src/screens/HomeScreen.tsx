@@ -52,7 +52,7 @@ export default function HomeScreen() {
               {format(new Date(), "EEEE, MMMM d, yyyy")}
             </Text>
             <Text className="brand-logo">
-              köre
+              köre SkinSync
             </Text>
           </View>
         
