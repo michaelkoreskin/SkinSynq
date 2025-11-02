@@ -443,22 +443,16 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
             />
           ))}
         </Defs>
-        
-        {/* Base circle - light gray background for full cycle */}
-        {arcs.map((arc) => {
-          const arcPath = createArcPath(arc.startAngle, arc.endAngle);
 
-          return (
-            <Path
-              key={`base-${arc.phase}`}
-              d={arcPath}
-              stroke="rgba(200, 200, 200, 0.2)"
-              strokeWidth={strokeWidth}
-              strokeLinecap="round"
-              fill="transparent"
-            />
-          );
-        })}
+        {/* Base circle - seamless circular track for full cycle */}
+        <Circle
+          cx={center}
+          cy={center}
+          r={radius}
+          stroke="rgba(200, 200, 200, 0.2)"
+          strokeWidth={strokeWidth}
+          fill="transparent"
+        />
 
         {/* Comet trail shadow - subtle depth effect */}
         <Path
