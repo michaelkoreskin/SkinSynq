@@ -48,21 +48,21 @@ export default function RoutinesScreen() {
         {/* Routine Analysis */}
         {cycleInfo && (
           <View className="px-6 mb-8">
-            <View className="bg-white rounded-2xl p-6 shadow-elevated">
+            <View className="rounded-2xl p-6 shadow-elevated" style={{ backgroundColor: 'rgba(1, 50, 32, 0.25)' }}>
               <View className="flex-row items-center mb-4">
                 <Ionicons name="analytics-outline" size={24} color="#7c3aed" />
                 <Text className="aura-subtitle ml-3">
                   {PHASE_NAMES[cycleInfo.phase]} Phase
                 </Text>
               </View>
-              
+
               <View className="mb-4">
                 <Text className="text-black leading-6 mb-3">
                   Your routines are optimized for the {PHASE_NAMES[cycleInfo.phase]} phase
                 </Text>
-                
+
                 {/* Completion Stats */}
-                <View className="bg-blush-50 rounded-xl p-4">
+                <View className="rounded-xl p-4" style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
                   <View className="flex-row justify-between items-center mb-2">
                     <Text className="aura-body-small">This Week's Completion</Text>
                     <Text className="aura-body-small font-semibold text-black">85%</Text>
@@ -74,7 +74,7 @@ export default function RoutinesScreen() {
               </View>
 
               {/* Phase Recommendations */}
-              <View className="bg-sage-50 rounded-xl p-4">
+              <View className="rounded-xl p-4" style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
                 <Text className="aura-body-small font-semibold mb-2">
                   Routine Analytics
                 </Text>
@@ -82,7 +82,7 @@ export default function RoutinesScreen() {
                   Track your consistency and see how your skin responds to different phases.
                 </Text>
                 <Text className="text-sm text-black leading-5 italic" style={{ fontFamily: 'Georgia' }}>
-                  {cycleInfo.phase === "menstrual" 
+                  {cycleInfo.phase === "menstrual"
                     ? "This is a time for indulgence in barrier care—think ceramides, chamomile, and nourishing oils."
                     : cycleInfo.phase === "follicular"
                     ? "Your skin is primed for transformation. Embrace potent actives with confidence."
@@ -93,7 +93,7 @@ export default function RoutinesScreen() {
                 </Text>
               </View>
             </View>
-            
+
             {/* Curated Shopping Integration */}
             <CuratedEditButton phase={cycleInfo.phase} />
           </View>

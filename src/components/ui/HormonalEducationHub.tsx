@@ -87,10 +87,7 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
 
   return (
     <View className={className}>
-      <LinearGradient
-        colors={phaseEducation.gradient as any}
-        className="rounded-3xl p-8 shadow-card"
-      >
+      <View className="rounded-3xl p-8 shadow-card" style={{ backgroundColor: 'rgba(1, 50, 32, 0.25)' }}>
         <View className="flex-row items-center justify-between mb-8 px-2">
           <View className="flex-row items-center flex-1 mr-4">
             <View className="flex-1">
@@ -100,14 +97,14 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
           </View>
           <Pressable
             onPress={() => (navigation as any).navigate("Learn")}
-            className="bg-white/80 rounded-full px-5 py-2.5"
+            className="rounded-full px-5 py-2.5" style={{ backgroundColor: 'rgba(255, 255, 255, 0.8)' }}
           >
             <Text className="text-sm font-medium text-black" style={{ fontFamily: 'HelveticaNeue-Medium' }}>More</Text>
           </Pressable>
         </View>
 
         {/* Did You Know */}
-        <View className="bg-white/60 rounded-2xl p-5 mb-6">
+        <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
           <View className="flex-row items-center mb-3">
             <Text className="font-bold text-black" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Did You Know?</Text>
           </View>
@@ -129,7 +126,7 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
             }}
           >
             {phaseEducation.quickTips.map((tip, index) => (
-              <View key={index} className="bg-white/80 rounded-2xl p-5 mr-3" style={{ width: 280 }}>
+              <View key={index} className="rounded-2xl p-5 mr-3" style={{ width: 280, backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
                 <View className="flex-row items-center mb-3">
                   <View
                     className="w-6 h-6 rounded-full items-center justify-center mr-3"
@@ -160,7 +157,7 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
         </View>
 
         {/* Myth Buster */}
-        <View className="bg-red-50 rounded-2xl p-5">
+        <View className="rounded-2xl p-5" style={{ backgroundColor: 'rgba(239, 68, 68, 0.1)' }}>
           <View className="flex-row items-center mb-4">
             <Text className="font-bold text-red-800" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Myth Buster</Text>
           </View>
@@ -177,7 +174,7 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
             </Text>
           </View>
         </View>
-      </LinearGradient>
+      </View>
     </View>
   );
 }

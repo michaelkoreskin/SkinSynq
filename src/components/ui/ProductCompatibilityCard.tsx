@@ -44,7 +44,7 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
 
   if (products.length < 2) {
     return (
-      <View className={`bg-blush-50 rounded-2xl p-8 ${className}`}>
+      <View className={`rounded-2xl p-8 ${className}`} style={{ backgroundColor: 'rgba(1, 50, 32, 0.25)' }}>
         <View className="flex-row items-center mb-5">
           <Ionicons name="flask-outline" size={24} color="#e07a5f" />
           <Text className="aura-title-small ml-4">
@@ -59,7 +59,7 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
   }
 
   return (
-    <View className={`bg-blush-50 rounded-2xl p-8 ${className}`}>
+    <View className={`rounded-2xl p-8 ${className}`} style={{ backgroundColor: 'rgba(1, 50, 32, 0.25)' }}>
       <View className="flex-row items-center justify-between mb-8">
         <View className="flex-row items-center flex-1">
           <Ionicons name="flask-outline" size={24} color="#e07a5f" />
@@ -75,7 +75,7 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
       </View>
 
       {/* Overall Status */}
-      <View className="bg-white rounded-xl p-4 mb-4">
+      <View className="rounded-xl p-4 mb-4" style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
         <View className="flex-row items-center mb-2">
           <Ionicons 
             name={compatibility.compatible ? "checkmark-circle" : "warning"} 
@@ -100,11 +100,11 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
           <Text className="font-semibold text-black mb-3">Ingredient Interactions:</Text>
           <ScrollView className="max-h-32">
             {compatibility.interactions.map((interaction, index) => (
-              <View key={index} className="bg-white rounded-xl p-3 mb-2">
+              <View key={index} className="rounded-xl p-3 mb-2" style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
                 <View className="flex-row items-start">
-                  <Ionicons 
-                    name={getInteractionIcon(interaction.type) as any} 
-                    size={16} 
+                  <Ionicons
+                    name={getInteractionIcon(interaction.type) as any}
+                    size={16}
                     color={getInteractionColor(interaction.type)}
                     style={{ marginTop: 2 }}
                   />

@@ -125,10 +125,7 @@ export function PhaseProductRecommendations({
 
   return (
     <View className={className}>
-      <LinearGradient
-        colors={phaseData.gradient as any}
-        className="rounded-3xl p-8 shadow-card"
-      >
+      <View className="rounded-3xl p-8 shadow-card" style={{ backgroundColor: 'rgba(1, 50, 32, 0.25)' }}>
         <View className="flex-row items-center justify-between mb-8 px-2">
           <View className="flex-row items-center flex-1 mr-4">
             <View className="flex-1">
@@ -138,7 +135,7 @@ export function PhaseProductRecommendations({
           </View>
           <Pressable
             onPress={() => (navigation as any).navigate("Products")}
-            className="bg-white/80 rounded-full px-5 py-2.5"
+            className="rounded-full px-5 py-2.5" style={{ backgroundColor: 'rgba(255, 255, 255, 0.8)' }}
           >
             <Text className="text-sm font-medium text-black" style={{ fontFamily: 'HelveticaNeue-Medium' }}>Manage</Text>
           </Pressable>
@@ -154,7 +151,7 @@ export function PhaseProductRecommendations({
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View className="flex-row space-x-3">
                 {categorizedProducts.optimal.map(product => (
-                  <View key={product.id} className="bg-white/80 rounded-2xl p-5 min-w-[160px]">
+                  <View key={product.id} className="rounded-2xl p-5 min-w-[160px]" style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
                     <Text className="font-medium text-black text-sm mb-2" numberOfLines={1}>
                       {product.name}
                     </Text>
@@ -185,7 +182,7 @@ export function PhaseProductRecommendations({
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View className="flex-row space-x-3">
                 {categorizedProducts.avoid.map(product => (
-                  <View key={product.id} className="bg-white/80 rounded-2xl p-5 min-w-[160px]">
+                  <View key={product.id} className="rounded-2xl p-5 min-w-[160px]" style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
                     <Text className="font-medium text-black text-sm mb-2" numberOfLines={1}>
                       {product.name}
                     </Text>
@@ -202,7 +199,7 @@ export function PhaseProductRecommendations({
 
         {/* Missing Products */}
         {categorizedProducts.missing.length > 0 && (
-          <View className="bg-white/60 rounded-2xl p-5">
+          <View className="rounded-2xl p-5" style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
             <View className="flex-row items-center mb-4">
               <Ionicons name="add-circle" size={20} color={phaseData.color} />
               <Text className="font-bold text-black ml-3">Consider Adding</Text>
@@ -229,14 +226,14 @@ export function PhaseProductRecommendations({
         {/* All products are optimal */}
         {categorizedProducts.optimal.length === userProducts.length &&
          categorizedProducts.missing.length === 0 && (
-          <View className="bg-white/60 rounded-2xl p-5 items-center">
+          <View className="rounded-2xl p-5 items-center" style={{ backgroundColor: 'rgba(1, 50, 32, 0.15)' }}>
             <Text className="font-bold text-black mb-2" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Perfect Routine!</Text>
             <Text className="text-sm text-black/70 text-center" style={{ fontFamily: 'HelveticaNeue' }}>
               Your products are perfectly suited for your {phase} phase.
             </Text>
           </View>
         )}
-      </LinearGradient>
+      </View>
     </View>
   );
 }
