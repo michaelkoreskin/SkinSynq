@@ -158,7 +158,7 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
         </Text>
       </View>
 
-      <View className="rounded-xl p-5 mb-5" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+      <View className="rounded-xl p-5 mb-5" style={{ backgroundColor: '#FFFFF7' }}>
         <View className="flex-row space-x-6">
           {renderRoutineColumn("Morning", morningSteps)}
 
@@ -169,7 +169,7 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
         </View>
       </View>
 
-      <View className="rounded-xl p-5" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+      <View className="rounded-xl p-5" style={{ backgroundColor: '#FFFFF7' }}>
         <LuxuryButton
           title="Mark as Complete"
           onPress={handleMarkComplete}

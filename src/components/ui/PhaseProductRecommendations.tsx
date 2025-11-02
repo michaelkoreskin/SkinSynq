@@ -151,7 +151,7 @@ export function PhaseProductRecommendations({
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View className="flex-row space-x-3">
                 {categorizedProducts.optimal.map(product => (
-                  <View key={product.id} className="rounded-2xl p-5 min-w-[160px]" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+                  <View key={product.id} className="rounded-2xl p-5 min-w-[160px]" style={{ backgroundColor: '#FFFFF7' }}>
                     <Text className="font-medium text-black text-sm mb-2" numberOfLines={1}>
                       {product.name}
                     </Text>
@@ -182,7 +182,7 @@ export function PhaseProductRecommendations({
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View className="flex-row space-x-3">
                 {categorizedProducts.avoid.map(product => (
-                  <View key={product.id} className="rounded-2xl p-5 min-w-[160px]" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+                  <View key={product.id} className="rounded-2xl p-5 min-w-[160px]" style={{ backgroundColor: '#FFFFF7' }}>
                     <Text className="font-medium text-black text-sm mb-2" numberOfLines={1}>
                       {product.name}
                     </Text>
@@ -199,7 +199,7 @@ export function PhaseProductRecommendations({
 
         {/* Missing Products */}
         {categorizedProducts.missing.length > 0 && (
-          <View className="rounded-2xl p-5" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+          <View className="rounded-2xl p-5" style={{ backgroundColor: '#FFFFF7' }}>
             <View className="flex-row items-center mb-4">
               <Ionicons name="add-circle" size={20} color={phaseData.color} />
               <Text className="font-bold text-black ml-3">Consider Adding</Text>
@@ -226,7 +226,7 @@ export function PhaseProductRecommendations({
         {/* All products are optimal */}
         {categorizedProducts.optimal.length === userProducts.length &&
          categorizedProducts.missing.length === 0 && (
-          <View className="rounded-2xl p-5 items-center" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+          <View className="rounded-2xl p-5 items-center" style={{ backgroundColor: '#FFFFF7' }}>
             <Text className="font-bold text-black mb-2" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Perfect Routine!</Text>
             <Text className="text-sm text-black/70 text-center" style={{ fontFamily: 'HelveticaNeue' }}>
               Your products are perfectly suited for your {phase} phase.

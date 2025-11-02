@@ -62,7 +62,7 @@ export default function RoutinesScreen() {
                 </Text>
 
                 {/* Completion Stats */}
-                <View className="rounded-xl p-4" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+                <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
                   <View className="flex-row justify-between items-center mb-2">
                     <Text className="aura-body-small">This Week's Completion</Text>
                     <Text className="aura-body-small font-semibold text-black">85%</Text>
@@ -74,7 +74,7 @@ export default function RoutinesScreen() {
               </View>
 
               {/* Phase Recommendations */}
-              <View className="rounded-xl p-4" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+              <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
                 <Text className="aura-body-small font-semibold mb-2">
                   Routine Analytics
                 </Text>

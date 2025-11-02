@@ -104,7 +104,7 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
         </View>
 
         {/* Did You Know */}
-        <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+        <View className="rounded-2xl p-5 mb-6" style={{ backgroundColor: '#FFFFF7' }}>
           <View className="flex-row items-center mb-3">
             <Text className="font-bold text-black" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Did You Know?</Text>
           </View>
@@ -126,7 +126,7 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
             }}
           >
             {phaseEducation.quickTips.map((tip, index) => (
-              <View key={index} className="rounded-2xl p-5 mr-3" style={{ width: 280, backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+              <View key={index} className="rounded-2xl p-5 mr-3" style={{ width: 280, backgroundColor: '#FFFFF7' }}>
                 <View className="flex-row items-center mb-3">
                   <View
                     className="w-6 h-6 rounded-full items-center justify-center mr-3"

@@ -75,7 +75,7 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
       </View>
 
       {/* Overall Status */}
-      <View className="rounded-xl p-4 mb-4" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+      <View className="rounded-xl p-4 mb-4" style={{ backgroundColor: '#FFFFF7' }}>
         <View className="flex-row items-center mb-2">
           <Ionicons 
             name={compatibility.compatible ? "checkmark-circle" : "warning"} 
@@ -100,7 +100,7 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
           <Text className="font-semibold text-black mb-3">Ingredient Interactions:</Text>
           <ScrollView className="max-h-32">
             {compatibility.interactions.map((interaction, index) => (
-              <View key={index} className="rounded-xl p-3 mb-2" style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)' }}>
+              <View key={index} className="rounded-xl p-3 mb-2" style={{ backgroundColor: '#FFFFF7' }}>
                 <View className="flex-row items-start">
                   <Ionicons
                     name={getInteractionIcon(interaction.type) as any}

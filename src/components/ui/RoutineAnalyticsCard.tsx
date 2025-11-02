@@ -83,7 +83,7 @@ export function RoutineAnalyticsCard({
 
       {/* Missing Products */}
       {recommendations.missing.length > 0 && (
-        <View style={{ backgroundColor: 'rgba(1, 50, 32, 0.08)', borderRadius: 12, padding: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.03, shadowRadius: 2 }}>
+        <View style={{ backgroundColor: '#FFFFF7', borderRadius: 12, padding: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.03, shadowRadius: 2 }}>
           <Text style={{ fontWeight: '600', color: '#000', marginBottom: 12, fontFamily: 'HelveticaNeue-Light' }}>
             Potential Additions:
           </Text>
