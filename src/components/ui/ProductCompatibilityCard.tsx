@@ -44,10 +44,10 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
 
   if (products.length < 2) {
     return (
-      <View className={`bg-blush-50 rounded-2xl p-6 ${className}`}>
-        <View className="flex-row items-center mb-4">
+      <View className={`bg-blush-50 rounded-2xl p-8 ${className}`}>
+        <View className="flex-row items-center mb-5">
           <Ionicons name="flask-outline" size={24} color="#e07a5f" />
-          <Text className="aura-title-small ml-3">
+          <Text className="aura-title-small ml-4">
             Product Compatibility
           </Text>
         </View>
@@ -59,15 +59,15 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
   }
 
   return (
-    <View className={`bg-blush-50 rounded-2xl p-6 ${className}`}>
-      <View className="flex-row items-center justify-between mb-6">
-        <View className="flex-row items-center">
+    <View className={`bg-blush-50 rounded-2xl p-8 ${className}`}>
+      <View className="flex-row items-center justify-between mb-8">
+        <View className="flex-row items-center flex-1">
           <Ionicons name="flask-outline" size={24} color="#e07a5f" />
-          <Text className="aura-title-small ml-3">
+          <Text className="aura-title-small ml-4">
             Compatibility Analysis
           </Text>
         </View>
-        <View className={`px-3 py-1 rounded-full ${getScoreBackground(compatibility.score)}`}>
+        <View className={`px-4 py-2 rounded-full ${getScoreBackground(compatibility.score)}`}>
           <Text className={`font-bold ${getScoreColor(compatibility.score)}`}>
             {compatibility.score}/100
           </Text>

@@ -127,18 +127,18 @@ export function PhaseProductRecommendations({
     <View className={className}>
       <LinearGradient
         colors={phaseData.gradient as any}
-        className="rounded-3xl p-6 shadow-card"
+        className="rounded-3xl p-8 shadow-card"
       >
-        <View className="flex-row items-center justify-between mb-6">
-          <View className="flex-row items-center">
+        <View className="flex-row items-center justify-between mb-8">
+          <View className="flex-row items-center flex-1 mr-4">
             <View>
               <Text className="aura-title-small">Your Products</Text>
-              <Text className="text-sm text-black/70" style={{ fontFamily: 'HelveticaNeue' }}>Optimized for {phase} phase</Text>
+              <Text className="text-sm text-black/70 mt-1" style={{ fontFamily: 'HelveticaNeue' }}>Optimized for {phase} phase</Text>
             </View>
           </View>
           <Pressable
             onPress={() => (navigation as any).navigate("Products")}
-            className="bg-white/80 rounded-full px-4 py-2"
+            className="bg-white/80 rounded-full px-5 py-2.5"
           >
             <Text className="text-sm font-medium text-black" style={{ fontFamily: 'HelveticaNeue-Medium' }}>Manage</Text>
           </Pressable>
@@ -147,18 +147,18 @@ export function PhaseProductRecommendations({
         {/* Optimal Products */}
         {categorizedProducts.optimal.length > 0 && (
           <View className="mb-6">
-            <View className="flex-row items-center mb-3">
+            <View className="flex-row items-center mb-4 px-1">
               <Ionicons name="checkmark-circle" size={20} color="#10b981" />
-              <Text className="font-bold text-black ml-2">Perfect for Now ({categorizedProducts.optimal.length})</Text>
+              <Text className="font-bold text-black ml-3">Perfect for Now ({categorizedProducts.optimal.length})</Text>
             </View>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View className="flex-row space-x-3">
                 {categorizedProducts.optimal.map(product => (
-                  <View key={product.id} className="bg-white/80 rounded-2xl p-3 min-w-[140px]">
-                    <Text className="font-medium text-black text-sm mb-1" numberOfLines={1}>
+                  <View key={product.id} className="bg-white/80 rounded-2xl p-5 min-w-[160px]">
+                    <Text className="font-medium text-black text-sm mb-2" numberOfLines={1}>
                       {product.name}
                     </Text>
-                    <Text className="text-xs text-black/60 mb-2">{product.brand}</Text>
+                    <Text className="text-xs text-black/60 mb-3">{product.brand}</Text>
                     <View className="flex-row flex-wrap">
                       {product.actives.slice(0, 2).map(active => (
                         <View key={active} className="bg-green-100 rounded-full px-2 py-1 mr-1 mb-1">
@@ -178,18 +178,18 @@ export function PhaseProductRecommendations({
         {/* Products to Use with Caution */}
         {categorizedProducts.avoid.length > 0 && (
           <View className="mb-6">
-            <View className="flex-row items-center mb-3">
+            <View className="flex-row items-center mb-4 px-1">
               <Ionicons name="warning" size={20} color="#f59e0b" />
-              <Text className="font-bold text-black ml-2">Use Carefully ({categorizedProducts.avoid.length})</Text>
+              <Text className="font-bold text-black ml-3">Use Carefully ({categorizedProducts.avoid.length})</Text>
             </View>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View className="flex-row space-x-3">
                 {categorizedProducts.avoid.map(product => (
-                  <View key={product.id} className="bg-white/80 rounded-2xl p-3 min-w-[140px]">
-                    <Text className="font-medium text-black text-sm mb-1" numberOfLines={1}>
+                  <View key={product.id} className="bg-white/80 rounded-2xl p-5 min-w-[160px]">
+                    <Text className="font-medium text-black text-sm mb-2" numberOfLines={1}>
                       {product.name}
                     </Text>
-                    <Text className="text-xs text-black/60 mb-2">{product.brand}</Text>
+                    <Text className="text-xs text-black/60 mb-3">{product.brand}</Text>
                     <Text className="text-xs text-amber-700">
                       Consider reducing frequency
                     </Text>
@@ -202,20 +202,20 @@ export function PhaseProductRecommendations({
 
         {/* Missing Products */}
         {categorizedProducts.missing.length > 0 && (
-          <View className="bg-white/60 rounded-2xl p-4">
-            <View className="flex-row items-center mb-3">
+          <View className="bg-white/60 rounded-2xl p-5">
+            <View className="flex-row items-center mb-4">
               <Ionicons name="add-circle" size={20} color={phaseData.color} />
-              <Text className="font-bold text-black ml-2">Consider Adding</Text>
+              <Text className="font-bold text-black ml-3">Consider Adding</Text>
             </View>
             {categorizedProducts.missing.map(step => (
-              <View key={step} className="mb-3">
-                <Text className="font-medium text-black capitalize mb-1">{step}</Text>
-                <Text className="text-sm text-black/70 mb-2">
+              <View key={step} className="mb-4">
+                <Text className="font-medium text-black capitalize mb-2">{step}</Text>
+                <Text className="text-sm text-black/70 mb-3">
                   {getMissingProductAdvice(step, phase)}
                 </Text>
-                <Pressable 
+                <Pressable
                   onPress={() => (navigation as any).navigate("Products")}
-                  className="bg-white rounded-full px-3 py-1 self-start"
+                  className="bg-white rounded-full px-4 py-2 self-start"
                 >
                   <Text className="text-xs font-medium" style={{ color: phaseData.color }}>
                     Shop {step}s →
@@ -229,8 +229,8 @@ export function PhaseProductRecommendations({
         {/* All products are optimal */}
         {categorizedProducts.optimal.length === userProducts.length &&
          categorizedProducts.missing.length === 0 && (
-          <View className="bg-white/60 rounded-2xl p-4 items-center">
-            <Text className="font-bold text-black mb-1" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Perfect Routine!</Text>
+          <View className="bg-white/60 rounded-2xl p-5 items-center">
+            <Text className="font-bold text-black mb-2" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Perfect Routine!</Text>
             <Text className="text-sm text-black/70 text-center" style={{ fontFamily: 'HelveticaNeue' }}>
               Your products are perfectly suited for your {phase} phase.
             </Text>

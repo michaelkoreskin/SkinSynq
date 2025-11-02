@@ -89,25 +89,25 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
     <View className={className}>
       <LinearGradient
         colors={phaseEducation.gradient as any}
-        className="rounded-3xl p-6 shadow-card"
+        className="rounded-3xl p-8 shadow-card"
       >
-        <View className="flex-row items-center justify-between mb-6">
-          <View className="flex-row items-center">
+        <View className="flex-row items-center justify-between mb-8">
+          <View className="flex-row items-center flex-1 mr-4">
             <View>
               <Text className="aura-title-small">Learn & Understand</Text>
-              <Text className="text-sm text-black/70" style={{ fontFamily: 'HelveticaNeue' }}>Hormone science made simple</Text>
+              <Text className="text-sm text-black/70 mt-1" style={{ fontFamily: 'HelveticaNeue' }}>Hormone science made simple</Text>
             </View>
           </View>
           <Pressable
             onPress={() => (navigation as any).navigate("Learn")}
-            className="bg-white/80 rounded-full px-4 py-2"
+            className="bg-white/80 rounded-full px-5 py-2.5"
           >
             <Text className="text-sm font-medium text-black" style={{ fontFamily: 'HelveticaNeue-Medium' }}>More</Text>
           </Pressable>
         </View>
 
         {/* Did You Know */}
-        <View className="bg-white/60 rounded-2xl p-4 mb-6">
+        <View className="bg-white/60 rounded-2xl p-5 mb-6">
           <View className="flex-row items-center mb-3">
             <Text className="font-bold text-black" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Did You Know?</Text>
           </View>
@@ -118,9 +118,9 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
 
         {/* Quick Tips Carousel */}
         <View className="mb-6">
-          <Text className="font-bold text-black mb-3">Quick Science Facts</Text>
-          <ScrollView 
-            horizontal 
+          <Text className="font-bold text-black mb-4 px-1">Quick Science Facts</Text>
+          <ScrollView
+            horizontal
             showsHorizontalScrollIndicator={false}
             pagingEnabled
             onMomentumScrollEnd={(event) => {
@@ -129,10 +129,10 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
             }}
           >
             {phaseEducation.quickTips.map((tip, index) => (
-              <View key={index} className="bg-white/80 rounded-2xl p-4 mr-3" style={{ width: 280 }}>
-                <View className="flex-row items-center mb-2">
-                  <View 
-                    className="w-6 h-6 rounded-full items-center justify-center mr-2"
+              <View key={index} className="bg-white/80 rounded-2xl p-5 mr-3" style={{ width: 280 }}>
+                <View className="flex-row items-center mb-3">
+                  <View
+                    className="w-6 h-6 rounded-full items-center justify-center mr-3"
                     style={{ backgroundColor: phaseEducation.color + "40" }}
                   >
                     <Text className="text-xs font-bold text-white">{index + 1}</Text>
@@ -145,9 +145,9 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
               </View>
             ))}
           </ScrollView>
-          
+
           {/* Dots indicator */}
-          <View className="flex-row justify-center mt-3">
+          <View className="flex-row justify-center mt-4">
             {phaseEducation.quickTips.map((_, index) => (
               <View
                 key={index}
@@ -160,18 +160,18 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
         </View>
 
         {/* Myth Buster */}
-        <View className="bg-red-50 rounded-2xl p-4">
-          <View className="flex-row items-center mb-3">
+        <View className="bg-red-50 rounded-2xl p-5">
+          <View className="flex-row items-center mb-4">
             <Text className="font-bold text-red-800" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Myth Buster</Text>
           </View>
-          <View className="mb-3">
-            <Text className="text-sm font-medium text-red-700 mb-1" style={{ fontFamily: 'HelveticaNeue-Medium' }}>Myth:</Text>
+          <View className="mb-4">
+            <Text className="text-sm font-medium text-red-700 mb-2" style={{ fontFamily: 'HelveticaNeue-Medium' }}>Myth:</Text>
             <Text className="text-sm text-red-600 italic" style={{ fontFamily: 'HelveticaNeue' }}>
               "{phaseEducation.mythBuster.myth}"
             </Text>
           </View>
           <View>
-            <Text className="text-sm font-medium text-green-700 mb-1" style={{ fontFamily: 'HelveticaNeue-Medium' }}>Truth:</Text>
+            <Text className="text-sm font-medium text-green-700 mb-2" style={{ fontFamily: 'HelveticaNeue-Medium' }}>Truth:</Text>
             <Text className="text-sm text-green-600" style={{ fontFamily: 'HelveticaNeue' }}>
               {phaseEducation.mythBuster.truth}
             </Text>

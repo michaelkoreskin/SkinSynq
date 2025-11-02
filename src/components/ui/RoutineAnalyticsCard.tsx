@@ -21,17 +21,17 @@ export function RoutineAnalyticsCard({
   const recommendations = getProductRecommendations(skinConcerns, skinType, products);
 
   return (
-    <View style={{ backgroundColor: '#ffffff', borderRadius: 16, padding: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 4 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+    <View style={{ backgroundColor: '#ffffff', borderRadius: 16, padding: 32, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 4 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
           <Ionicons name="analytics-outline" size={24} color="#7c3aed" />
-          <Text style={{ fontSize: 24, color: '#292524', marginLeft: 12, fontFamily: 'HelveticaNeue-Light', fontWeight: '300', lineHeight: 28, letterSpacing: -0.5 }}>
+          <Text style={{ fontSize: 24, color: '#292524', marginLeft: 16, fontFamily: 'HelveticaNeue-Light', fontWeight: '300', lineHeight: 28, letterSpacing: -0.5 }}>
             Routine Harmony
           </Text>
         </View>
         <View style={{
-          paddingHorizontal: 12,
-          paddingVertical: 4,
+          paddingHorizontal: 16,
+          paddingVertical: 8,
           borderRadius: 20,
           backgroundColor: analysis.effectiveness >= 80 ? 'rgba(122, 149, 132, 0.15)' : analysis.effectiveness >= 60 ? 'rgba(196, 164, 132, 0.15)' : 'rgba(212, 99, 58, 0.15)'
         }}>
