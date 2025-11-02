@@ -84,13 +84,6 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
 
   const categories = [
     {
-      id: "all",
-      label: "All Topics",
-      emoji: "",
-      gradient: ["#fdf2f8", "#faf5ff"],
-      description: "Everything you need to know"
-    },
-    {
       id: "cycle",
       label: "Your Cycle",
       emoji: "",
@@ -138,17 +131,15 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
   const renderHeroSection = () => {
     if (!cycleInfo) return null;
     const phaseData = getPhaseData(cycleInfo.phase);
-    
+
     return (
-      <Animated.View 
+      <Animated.View
         style={{ opacity: fadeAnim, transform: [{ scale: scaleAnim }] }}
-        className="mx-6 mb-8"
+        className="mx-6 mb-6"
       >
-        <LinearGradient
-          colors={phaseData.gradient as any}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          className="rounded-3xl p-6 shadow-soft"
+        <View
+          style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}
+          className="rounded-2xl p-6 shadow-soft"
         >
           <View className="flex-row items-center justify-between mb-4">
             <View className="flex-1">
@@ -158,37 +149,38 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
                   <Text className="text-xs font-medium text-black/60 uppercase tracking-wide">
                     Your {cycleInfo.phase} Phase
                   </Text>
-                  <Text className="aura-title-small" style={{ color: phaseData.color }}>
+                  <Text className="text-xl font-medium text-black" style={{ color: phaseData.color }}>
                     {phaseData.title}
                   </Text>
                 </View>
               </View>
-              <Text className="aura-body text-black/80">
+              <Text className="text-base text-black/80 leading-6">
                 {phaseData.subtitle}
               </Text>
             </View>
-            <View className="w-16 h-16 bg-white/30 rounded-2xl items-center justify-center">
+            <View className="w-16 h-16 rounded-2xl items-center justify-center" style={{ backgroundColor: '#FFFFF7' }}>
               <Text className="text-2xl">{phaseData.emoji}</Text>
             </View>
           </View>
-          
-          <Pressable 
+
+          <Pressable
             onPress={() => setSelectedCategory(cycleInfo.phase)}
-            className="bg-white/90 rounded-2xl py-3 px-4 flex-row items-center justify-between shadow-card"
+            className="rounded-2xl py-3 px-4 flex-row items-center justify-between shadow-card"
+            style={{ backgroundColor: '#FFFFF7' }}
           >
             <Text className="font-semibold text-black">
               Learn about your {cycleInfo.phase} phase
             </Text>
             <Ionicons name="arrow-forward" size={16} color="#000" />
           </Pressable>
-        </LinearGradient>
+        </View>
       </Animated.View>
     );
   };
 
   const renderCategoryGrid = () => (
-    <View className="px-6 mb-8">
-      <Text className="aura-title-small mb-6">Explore Topics</Text>
+    <View className="px-6 mb-6">
+      <Text className="text-xl font-medium text-black mb-4">Explore Topics</Text>
       <View className="flex-row flex-wrap justify-between">
         {categories.map((category) => {
           const isSelected = selectedCategory === category.id;
@@ -196,28 +188,22 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
             <Pressable
               key={category.id}
               onPress={() => setSelectedCategory(category.id)}
-              className="w-[48%] mb-4 learn-category-card"
+              className="w-[48%] mb-4"
             >
-              <LinearGradient
-                colors={isSelected ? ["#f472b6", "#c084fc"] : category.gradient as any}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                className={`rounded-2xl p-4 shadow-card ${isSelected ? 'shadow-floating' : ''}`}
+              <View
+                style={{ backgroundColor: isSelected ? 'rgba(1, 50, 32, 0.25)' : 'rgba(1, 50, 32, 0.12)' }}
+                className="rounded-2xl p-4 shadow-card"
               >
                 <View className="items-center">
                   <Text className="text-3xl mb-2">{category.emoji}</Text>
-                  <Text className={`font-bold text-center mb-1 ${
-                    isSelected ? 'text-white' : 'text-black'
-                  }`}>
+                  <Text className="font-bold text-center mb-1 text-black text-base">
                     {category.label}
                   </Text>
-                  <Text className={`text-xs text-center ${
-                    isSelected ? 'text-white/80' : 'text-black/60'
-                  }`}>
+                  <Text className="text-xs text-center text-black/60">
                     {category.description}
                   </Text>
                 </View>
-              </LinearGradient>
+              </View>
             </Pressable>
           );
         })}
@@ -238,37 +224,35 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
 
   const renderFeaturedCard = (card: LearnCard, index: number) => {
     if (index !== 0) return null;
-    
+
     return (
       <Pressable
         key={`featured-${card.id}`}
         onPress={() => setSelectedCard(card)}
-        className="mx-6 mb-6"
+        className="mx-6 mb-4"
       >
-        <LinearGradient
-          colors={["#fdf2f8", "#faf5ff", "#f3e8ff"] as any}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          className="rounded-3xl p-6 shadow-floating"
+        <View
+          style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}
+          className="rounded-2xl p-6 shadow-card"
         >
           <View className="flex-row items-start justify-between mb-4">
             <View className="flex-1">
               <View className="flex-row items-center mb-3">
                 <Text className="text-3xl mr-3">{getContentEmoji(card)}</Text>
-                <View className="bg-white/60 rounded-full px-3 py-1">
-                  <Text className="text-xs font-bold text-aura-600 uppercase tracking-wide">
+                <View className="rounded-full px-3 py-1" style={{ backgroundColor: '#FFFFF7' }}>
+                  <Text className="text-xs font-bold text-black uppercase tracking-wide">
                     Featured
                   </Text>
                 </View>
               </View>
-              <Text className="aura-title-small mb-3 text-black">
+              <Text className="text-xl font-medium mb-3 text-black">
                 {card.title}
               </Text>
-              <Text className="aura-body text-black/70 mb-4">
+              <Text className="text-base text-black/70 mb-4 leading-6">
                 {card.summary}
               </Text>
               <View className="flex-row items-center">
-                <View className="bg-white/80 rounded-full px-3 py-1 mr-2">
+                <View className="rounded-full px-3 py-1 mr-2" style={{ backgroundColor: '#FFFFF7' }}>
                   <Text className="text-xs font-medium text-black capitalize">
                     {card.category}
                   </Text>
@@ -279,7 +263,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
               </View>
             </View>
           </View>
-        </LinearGradient>
+        </View>
       </Pressable>
     );
   };
@@ -290,39 +274,39 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
     }
 
     const isPhaseRelevant = cycleInfo?.phase && card.phase === cycleInfo.phase;
-    
+
     return (
       <Pressable
         key={card.id}
         onPress={() => setSelectedCard(card)}
-        className="mx-6 mb-4 learn-content-card"
+        className="mx-6 mb-4"
       >
-        <View className={`bg-white rounded-2xl p-5 shadow-card ${isPhaseRelevant ? 'border-2 border-aura-200' : ''}`}>
+        <View className="rounded-2xl p-5 shadow-card" style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
           <View className="flex-row items-start justify-between">
             <View className="flex-1">
               <View className="flex-row items-center mb-3">
                 <Text className="text-2xl mr-3">{getContentEmoji(card)}</Text>
                 <View className="flex-1">
-                  <Text className="font-bold text-black text-lg leading-tight mb-1">
+                  <Text className="font-bold text-black text-base leading-tight mb-1">
                     {card.title}
                   </Text>
                   {isPhaseRelevant && (
-                    <View className="bg-aura-100 rounded-full px-2 py-1 self-start">
-                      <Text className="text-xs font-bold text-aura-600">
+                    <View className="rounded-full px-2 py-1 self-start" style={{ backgroundColor: '#FFFFF7' }}>
+                      <Text className="text-xs font-bold text-black">
                         Perfect for your {card.phase} phase
                       </Text>
                     </View>
                   )}
                 </View>
               </View>
-              
-              <Text className="aura-body-small text-black/70 mb-4 leading-relaxed">
+
+              <Text className="text-sm text-black/70 mb-4 leading-relaxed">
                 {card.summary}
               </Text>
-              
+
               <View className="flex-row items-center justify-between">
                 <View className="flex-row items-center">
-                  <View className="bg-stone-100 rounded-full px-3 py-1 mr-2">
+                  <View className="rounded-full px-3 py-1 mr-2" style={{ backgroundColor: '#FFFFF7' }}>
                     <Text className="text-xs font-medium text-black capitalize">
                       {card.category}
                     </Text>
@@ -331,13 +315,13 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
                     {getReadingTime(card.content)}
                   </Text>
                 </View>
-                
+
                 <View className="flex-row items-center">
                   <Pressable className="mr-3">
-                    <Ionicons 
-                      name={card.isFavorite ? "heart" : "heart-outline"} 
-                      size={20} 
-                      color={card.isFavorite ? "#f472b6" : "#a8a29e"} 
+                    <Ionicons
+                      name={card.isFavorite ? "heart" : "heart-outline"}
+                      size={20}
+                      color={card.isFavorite ? "#f472b6" : "#a8a29e"}
                     />
                   </Pressable>
                   <Ionicons name="chevron-forward" size={16} color="#a8a29e" />
@@ -382,23 +366,21 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
         >
               {/* Article Header */}
               <View className="mx-6 mb-6">
-                <LinearGradient
-                  colors={["#fdf2f8", "#faf5ff"] as any}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  className="rounded-3xl p-6 shadow-card"
+                <View
+                  style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}
+                  className="rounded-2xl p-6 shadow-card"
                 >
                   <View className="flex-row items-center mb-4">
                     <Text className="text-4xl mr-4">{getContentEmoji(selectedCard)}</Text>
                     <View className="flex-1">
                       <View className="flex-row items-center mb-2">
-                        <View className="bg-white/80 rounded-full px-3 py-1 mr-2">
-                          <Text className="text-xs font-bold text-aura-600 capitalize">
+                        <View className="rounded-full px-3 py-1 mr-2" style={{ backgroundColor: '#FFFFF7' }}>
+                          <Text className="text-xs font-bold text-black capitalize">
                             {selectedCard.category}
                           </Text>
                         </View>
                         {selectedCard.phase && (
-                          <View className="bg-white/60 rounded-full px-3 py-1">
+                          <View className="rounded-full px-3 py-1" style={{ backgroundColor: '#FFFFF7' }}>
                             <Text className="text-xs font-medium text-black capitalize">
                               {selectedCard.phase} phase
                             </Text>
@@ -410,31 +392,31 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
                       </Text>
                     </View>
                   </View>
-                  
-                  <Text className="aura-title-small text-black mb-3">
+
+                  <Text className="text-xl font-medium text-black mb-3">
                     {selectedCard.title}
                   </Text>
-                  
-                  <Text className="aura-body text-black/80">
+
+                  <Text className="text-base text-black/80 leading-6">
                     {selectedCard.summary}
                   </Text>
-                </LinearGradient>
+                </View>
               </View>
-              
+
               {/* Article Content */}
               <View className="mx-6 mb-8">
-                <View className="bg-white rounded-3xl p-6 shadow-card">
+                <View className="rounded-2xl p-6 shadow-card" style={{ backgroundColor: '#FFFFF7' }}>
                   <Text className="text-black leading-8 text-base">
                     {selectedCard.content}
                   </Text>
                 </View>
               </View>
-              
+
               {/* Related Articles */}
               <View className="mx-6 mb-8">
-                <Text className="aura-subtitle mb-4">Related Articles</Text>
-                <View className="bg-white/60 rounded-2xl p-4">
-                  <Text className="text-black/60 text-center">
+                <Text className="text-lg font-medium text-black mb-4">Related Articles</Text>
+                <View className="rounded-2xl p-4" style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
+                  <Text className="text-black/60 text-center text-base">
                     More related content coming soon
                   </Text>
                 </View>
@@ -450,15 +432,15 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
     <AuraBackground variant="soft">
       <SafeAreaView className="flex-1">
         {/* Header */}
-        <View className="flex-row items-center justify-between px-6 py-4">
+        <View className="flex-row items-center justify-between px-6 py-4 mb-2">
           {onClose && (
             <Pressable onPress={onClose}>
               <Ionicons name="close" size={24} color="#7c3aed" />
             </Pressable>
           )}
-          <Text className="aura-title">Learn</Text>
+          <Text className="text-2xl font-medium text-black">Learn</Text>
           {!onClose && (
-            <Pressable 
+            <Pressable
               onPress={() => (navigation as any).navigate("ProfileMenu")}
               className="p-2"
             >
@@ -483,21 +465,21 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
           {/* Content Section */}
           <View className="mb-6">
             <View className="flex-row items-center justify-between px-6 mb-4">
-              <Text className="aura-title-small">
+              <Text className="text-xl font-medium text-black">
                 {selectedCategory === "all" ? "For You" : categories.find(c => c.id === selectedCategory)?.label}
               </Text>
               <Text className="text-sm text-black/50">
                 {sortedContent.length} article{sortedContent.length !== 1 ? 's' : ''}
               </Text>
             </View>
-            
+
             {sortedContent.length > 0 ? (
               sortedContent.map((card, index) => renderContentCard(card, index))
             ) : (
-              <View className="mx-6 bg-white rounded-2xl p-8 items-center shadow-card">
+              <View className="mx-6 rounded-2xl p-8 items-center shadow-card" style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
                 <Ionicons name="book-outline" size={48} color="#b8b5b0" />
-                <Text className="font-bold text-black text-lg mb-2 mt-4">No articles found</Text>
-                <Text className="text-black/60 text-center">
+                <Text className="font-bold text-black text-base mb-2 mt-4">No articles found</Text>
+                <Text className="text-black/60 text-center text-sm">
                   Try selecting a different category to explore more content.
                 </Text>
               </View>
