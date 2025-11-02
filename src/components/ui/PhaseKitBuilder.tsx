@@ -128,7 +128,7 @@ export function PhaseKitBuilder({ phase, onProductSelect }: PhaseKitBuilderProps
   );
 
   return (
-    <View className={`rounded-2xl p-6 border ${PHASE_COLORS[phase]}`}>
+    <View className="rounded-2xl p-6" style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)', borderWidth: 1, borderColor: 'rgba(1, 50, 32, 0.2)' }}>
       <View className="flex-row items-center justify-between mb-6">
         <Text className="aura-title-small flex-1 mr-4">
           Your {phase} phase kit
