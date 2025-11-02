@@ -9,7 +9,7 @@ A polished, luxury-brand splash screen has been implemented with the following f
 
 **Design:**
 - Clean, off-white background (#FFFFF7)
-- Beautiful Kore "S" icon centered on screen (160x160)
+- Official Kore "S" logo with deep green rounded square (#1a5f4f)
 - Tagline: "Generating your skin insights" with modern sans-serif typography
 - Minimalist, premium feel with soft, elegant animations
 
@@ -22,13 +22,14 @@ A polished, luxury-brand splash screen has been implemented with the following f
 
 **Technical Details:**
 - Uses React Native's Animated API with native driver for smooth 60fps performance
+- SVG logo rendered with react-native-svg for crisp display on all screen sizes
 - Seamless transition to main app with no jump cuts
 - Works identically on both iOS and Android
 - No stuttering or lag thanks to native animations
 
 **Files:**
-- `/src/components/SplashScreen.tsx` - Main splash screen component
-- `/assets/images/kore-logo.png` - Kore brand icon
+- `/src/components/SplashScreen.tsx` - Main splash screen component with inline SVG logo
+- `/assets/images/kore-logo.svg` - Kore brand icon (SVG format)
 - `/App.tsx` - Updated to show splash on app launch
 
 ## App Structure
