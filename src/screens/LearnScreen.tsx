@@ -189,13 +189,18 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
               key={category.id}
               onPress={() => setSelectedCategory(category.id)}
               className="w-[48%] mb-4"
+              style={{ aspectRatio: 1 }}
             >
               <View
                 style={{
                   backgroundColor: isSelected ? 'rgba(1, 50, 32, 0.25)' : 'rgba(1, 50, 32, 0.12)',
-                  minHeight: 120
+                  flex: 1,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  paddingHorizontal: 12,
+                  paddingVertical: 16,
                 }}
-                className="rounded-2xl py-6 px-4 shadow-card items-center justify-center"
+                className="rounded-2xl shadow-card"
               >
                 <Text className="text-3xl mb-2">{category.emoji}</Text>
                 <Text className="font-bold text-center mb-1 text-black text-base">
