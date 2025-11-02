@@ -131,19 +131,16 @@ export function PhaseProductRecommendations({
       >
         <View className="flex-row items-center justify-between mb-6">
           <View className="flex-row items-center">
-            <View className="w-12 h-12 bg-white/60 rounded-2xl items-center justify-center mr-4">
-              <Text className="text-2xl">🧴</Text>
-            </View>
             <View>
-              <Text className="text-xl font-bold text-black">Your Products</Text>
-              <Text className="text-sm text-black/70">Optimized for {phase} phase</Text>
+              <Text className="text-xl font-bold text-black" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Your Products</Text>
+              <Text className="text-sm text-black/70" style={{ fontFamily: 'HelveticaNeue' }}>Optimized for {phase} phase</Text>
             </View>
           </View>
-          <Pressable 
+          <Pressable
             onPress={() => (navigation as any).navigate("Products")}
             className="bg-white/80 rounded-full px-4 py-2"
           >
-            <Text className="text-sm font-medium text-black">Manage</Text>
+            <Text className="text-sm font-medium text-black" style={{ fontFamily: 'HelveticaNeue-Medium' }}>Manage</Text>
           </Pressable>
         </View>
 
@@ -230,12 +227,11 @@ export function PhaseProductRecommendations({
         )}
 
         {/* All products are optimal */}
-        {categorizedProducts.optimal.length === userProducts.length && 
+        {categorizedProducts.optimal.length === userProducts.length &&
          categorizedProducts.missing.length === 0 && (
           <View className="bg-white/60 rounded-2xl p-4 items-center">
-            <Text className="text-2xl mb-2">🎉</Text>
-            <Text className="font-bold text-black mb-1">Perfect Routine!</Text>
-            <Text className="text-sm text-black/70 text-center">
+            <Text className="font-bold text-black mb-1" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Perfect Routine!</Text>
+            <Text className="text-sm text-black/70 text-center" style={{ fontFamily: 'HelveticaNeue' }}>
               Your products are perfectly suited for your {phase} phase.
             </Text>
           </View>

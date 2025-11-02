@@ -93,29 +93,25 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
       >
         <View className="flex-row items-center justify-between mb-6">
           <View className="flex-row items-center">
-            <View className="w-12 h-12 bg-white/60 rounded-2xl items-center justify-center mr-4">
-              <Text className="text-2xl">🧠</Text>
-            </View>
             <View>
-              <Text className="text-xl font-bold text-black">Learn & Understand</Text>
-              <Text className="text-sm text-black/70">Hormone science made simple</Text>
+              <Text className="text-xl font-bold text-black" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Learn & Understand</Text>
+              <Text className="text-sm text-black/70" style={{ fontFamily: 'HelveticaNeue' }}>Hormone science made simple</Text>
             </View>
           </View>
-          <Pressable 
+          <Pressable
             onPress={() => (navigation as any).navigate("Learn")}
             className="bg-white/80 rounded-full px-4 py-2"
           >
-            <Text className="text-sm font-medium text-black">More</Text>
+            <Text className="text-sm font-medium text-black" style={{ fontFamily: 'HelveticaNeue-Medium' }}>More</Text>
           </Pressable>
         </View>
 
         {/* Did You Know */}
         <View className="bg-white/60 rounded-2xl p-4 mb-6">
           <View className="flex-row items-center mb-3">
-            <Text className="text-2xl mr-3">💡</Text>
-            <Text className="font-bold text-black">Did You Know?</Text>
+            <Text className="font-bold text-black" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Did You Know?</Text>
           </View>
-          <Text className="text-sm text-black leading-relaxed">
+          <Text className="text-sm text-black leading-relaxed" style={{ fontFamily: 'HelveticaNeue' }}>
             {phaseEducation.didYouKnow}
           </Text>
         </View>
@@ -166,18 +162,17 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
         {/* Myth Buster */}
         <View className="bg-red-50 rounded-2xl p-4">
           <View className="flex-row items-center mb-3">
-            <Text className="text-2xl mr-3">🚫</Text>
-            <Text className="font-bold text-red-800">Myth Buster</Text>
+            <Text className="font-bold text-red-800" style={{ fontFamily: 'HelveticaNeue-Bold' }}>Myth Buster</Text>
           </View>
           <View className="mb-3">
-            <Text className="text-sm font-medium text-red-700 mb-1">Myth:</Text>
-            <Text className="text-sm text-red-600 italic">
+            <Text className="text-sm font-medium text-red-700 mb-1" style={{ fontFamily: 'HelveticaNeue-Medium' }}>Myth:</Text>
+            <Text className="text-sm text-red-600 italic" style={{ fontFamily: 'HelveticaNeue' }}>
               "{phaseEducation.mythBuster.myth}"
             </Text>
           </View>
           <View>
-            <Text className="text-sm font-medium text-green-700 mb-1">Truth:</Text>
-            <Text className="text-sm text-green-600">
+            <Text className="text-sm font-medium text-green-700 mb-1" style={{ fontFamily: 'HelveticaNeue-Medium' }}>Truth:</Text>
+            <Text className="text-sm text-green-600" style={{ fontFamily: 'HelveticaNeue' }}>
               {phaseEducation.mythBuster.truth}
             </Text>
           </View>
