@@ -329,9 +329,10 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
   
   // Create curved text paths for each phase label - ensuring readability
   const createCurvedTextPath = (startAngle: number, endAngle: number, phaseName: string) => {
-    const textRadius = radius + 35; // Increased from 30 to 35 for more consistent spacing
+    // Consistent spacing for all labels to match Rescue and Radiance
+    const textRadius = radius + 35;
     const midAngle = (startAngle + endAngle) / 2;
-    
+
     // For bottom labels (Rescue and Radiance), reverse the path to keep text readable
     const isBottomLabel = phaseName === "luteal" || phaseName === "ovulatory";
     
