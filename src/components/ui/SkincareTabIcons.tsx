@@ -19,32 +19,16 @@ export function SkincareTabIcon({
 
   const renderCycleIcon = () => (
     <Svg width={size} height={size} viewBox={viewBox} fill="none">
-      <Defs>
-        <LinearGradient id="moonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <Stop offset="0%" stopColor={color} stopOpacity="0.8" />
-          <Stop offset="100%" stopColor={color} stopOpacity="0.4" />
-        </LinearGradient>
-      </Defs>
-      
-      {/* Main crescent moon */}
+      {/* Simple crescent moon */}
       <Path
-        d="M12 2C8.5 2 5.5 4.5 5.5 8C5.5 11.5 8.5 14 12 14C13.5 14 14.8 13.4 15.8 12.5C14.2 13.2 12.4 13 11 12C9 10.5 8.5 8 9.5 6C10.2 4.8 11.2 4 12.5 3.8C12.3 2.8 12.2 2 12 2Z"
+        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
         stroke={color}
         strokeWidth={strokeWidth}
-        fill={focused ? "url(#moonGradient)" : "none"}
+        fill={focused ? color : "none"}
         strokeLinecap="round"
         strokeLinejoin="round"
+        opacity={focused ? 0.9 : 1}
       />
-      
-      {/* Micro-detail: tiny stars */}
-      <Circle cx="18" cy="6" r="0.8" fill={color} opacity="0.6" />
-      <Circle cx="16" cy="4" r="0.5" fill={color} opacity="0.4" />
-      <Circle cx="19" cy="9" r="0.6" fill={color} opacity="0.5" />
-      
-      {/* Phase indicator dots */}
-      <Circle cx="4" cy="12" r="1" stroke={color} strokeWidth="0.8" fill={focused ? color : "none"} opacity="0.7" />
-      <Circle cx="4" cy="15" r="0.8" stroke={color} strokeWidth="0.8" fill="none" opacity="0.5" />
-      <Circle cx="4" cy="18" r="0.6" stroke={color} strokeWidth="0.8" fill="none" opacity="0.3" />
     </Svg>
   );
 
