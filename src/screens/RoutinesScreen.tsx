@@ -97,11 +97,11 @@ export default function RoutinesScreen() {
           </View>
         )}
 
-        {/* Product Analysis - Moved Up */}
+        {/* Combined Routine Analysis & Product Compatibility */}
         <View className="px-6 mb-8">
           <View className="flex-row items-center justify-between mb-4">
             <Text className="aura-title-small">
-              Product Analysis
+              Routine Optimization
             </Text>
             <LuxuryButton
               title="Manage Products"
@@ -109,10 +109,26 @@ export default function RoutinesScreen() {
               variant="primary"
             />
           </View>
-          <ProductCompatibilityCard
-            products={useShelfStore.getState().products || []}
-            className="mb-6"
-          />
+
+          {/* Combined Card */}
+          <View className="rounded-2xl p-6 shadow-elevated" style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
+            {/* Routine Harmony Section */}
+            <RoutineAnalyticsCard
+              products={useShelfStore.getState().products || []}
+              skinConcerns={profile?.skinConcerns || []}
+              skinType={profile?.skinType || "normal"}
+              className="mb-6"
+            />
+
+            {/* Divider */}
+            <View className="h-px bg-blush-200 my-6" />
+
+            {/* Product Compatibility Section */}
+            <ProductCompatibilityCard
+              products={useShelfStore.getState().products || []}
+              className=""
+            />
+          </View>
         </View>
 
         {/* Phase Product Recommendations - Recommended Routine */}
@@ -124,16 +140,6 @@ export default function RoutinesScreen() {
             />
           </View>
         )}
-
-        {/* Enhanced Routine Analytics */}
-        <View className="px-6 mb-8">
-          <RoutineAnalyticsCard 
-            products={useShelfStore.getState().products || []}
-            skinConcerns={profile?.skinConcerns || []}
-            skinType={profile?.skinType || "normal"}
-            className="mb-6"
-          />
-        </View>
 
         {/* Phase Kit Builder */}
         {cycleInfo && (
