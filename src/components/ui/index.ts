@@ -38,4 +38,5 @@ export { DaysUntilPeriodCard } from "./DaysUntilPeriodCard";
 export { FloatingTabBar } from "./FloatingTabBar";
 export { SkincareTabIcon } from "./SkincareTabIcons";
 export { SkinTrendGraph } from "./SkinTrendGraph";
+export { CorrelationInsights } from "./CorrelationInsights";
 export type { CyclePhase } from "./PhaseIndicator";

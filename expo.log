@@ -6,11 +6,6 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1311ms index.ts (1971 modules)
-Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 823ms index.ts (1937 modules)
- LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 61ms index.ts (1 module)
+iOS Bundled 1060ms index.ts (1909 modules)
+iOS Bundled 539ms index.ts (1889 modules)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6

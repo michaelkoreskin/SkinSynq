@@ -4,7 +4,63 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Skin Trend Graph on Insights Page (Latest)
+### Correlation Insights Component (Latest)
+The Insights page now includes intelligent pattern analysis that discovers personalized correlations in your skin data:
+
+**Key Features:**
+- **Automated Pattern Detection:** Analyzes your tracking data to find meaningful correlations
+- **Phase-Based Analysis:** Identifies which cycle phases affect your skin the most
+- **Confidence Levels:** Each insight shows high, medium, or low confidence based on data quantity
+- **Multiple Insight Types:**
+  - **Patterns:** Predictive insights like "Breakouts increase 2-3 days before Rescue phase"
+  - **Correlations:** Phase-specific trends like "Breakouts peak during Rescue phase"
+  - **Observations:** Positive findings like "Clearest skin during Radiance phase"
+
+**Discovered Insights:**
+1. **Breakout Patterns by Phase**
+   - Identifies which cycle phase you experience the most breakouts
+   - Explains hormonal reasons behind the pattern
+
+2. **Pre-Luteal Breakout Detection**
+   - Detects if you get breakouts 2-3 days before luteal phase
+   - Suggests preventive treatment timing
+
+3. **Clear Skin Sweet Spot**
+   - Identifies when your skin is at its best
+   - Celebrates your optimal phase
+
+4. **Sensitivity Patterns**
+   - Tracks when your skin becomes more sensitive or irritated
+   - Recommends gentler products during those times
+
+5. **Oil Production Trends**
+   - Identifies phases with increased oil production
+   - Links to hormonal explanations (progesterone)
+
+**Smart Empty State:**
+- Shows helpful message if less than 7 days tracked
+- Encourages consistent tracking for better insights
+
+**Design:**
+- Color-coded insight types (red for warnings, green for positive, yellow/orange for observations)
+- Icon badges for each insight category
+- Confidence badges to show data reliability
+- Clean card layout with detailed descriptions
+
+**Technical Details:**
+- Analyzes entries by cycle phase using date calculations
+- Counts occurrences of each skin condition per phase
+- Compares phases to find statistical peaks
+- Detects pre-phase patterns (2-3 days before transitions)
+- Minimum 7 days of data required for insights
+- Shows top 4 most relevant insights
+
+**Files:**
+- `/src/components/ui/CorrelationInsights.tsx` - New correlation analysis component
+- `/src/screens/InsightsScreen.tsx` - Updated to include as second element
+- `/src/components/ui/index.ts` - Exports the new component
+
+### Skin Trend Graph on Insights Page
 The Insights page now features a comprehensive skin trend graph as the first element, showing your skin health over time:
 
 **Key Features:**
