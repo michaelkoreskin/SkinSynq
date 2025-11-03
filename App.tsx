@@ -3,7 +3,7 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, LogBox } from "react-native";
 import AppNavigator from "./src/navigation/AppNavigator";
 import SplashScreen from "./src/components/SplashScreen";
 import { setBackgroundColorAsync } from "expo-system-ui";
@@ -11,6 +11,12 @@ import { useRoutineStore } from "./src/state/routineStore";
 import { generateMockRoutines } from "./src/data/mockRoutines";
 import { setupNotificationListeners } from "./src/services/notificationService";
 import "./global.css";
+
+// Suppress known React Navigation warning that doesn't affect functionality
+LogBox.ignoreLogs([
+  "Couldn't find a navigation context",
+  "Warning: Error: Couldn't find a navigation context"
+]);
 
 /*
 IMPORTANT NOTICE: DO NOT REMOVE

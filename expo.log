@@ -6,9 +6,14 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1782ms index.ts (1978 modules)
-iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 79.3% (1527/1715)
-iOS Bundled 671ms index.ts (1961 modules)
+iOS Bundled 1809ms index.ts (1978 modules)
+Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 972ms index.ts (1912 modules)
+ LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 72ms index.ts (1 module)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
  ERROR  Warning: Error: Couldn't find a navigation context. Have you wrapped your app with 'NavigationContainer'? See https://reactnavigation.org/docs/getting-started for setup instructions.
 
@@ -24,9 +29,8 @@ This error is located at:
 
 Call Stack
   Wrapper (<anonymous>)
-  RNCSafeAreaView (<anonymous>)
   AuraBackground (src/components/ui/AuraBackground.tsx:22:11)
-  TrackScreen (src/screens/TrackScreen.tsx:48:35)
+  TrackScreen (src/screens/TrackScreen.tsx:47:35)
   MainTabNavigator (<anonymous>)
   ScreenContentWrapper (<anonymous>)
   RNSScreenStack (<anonymous>)
