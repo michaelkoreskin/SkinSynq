@@ -33,7 +33,7 @@ export default function RoutinesScreen() {
                 Routines
               </Text>
             </View>
-            <Pressable 
+            <Pressable
               onPress={() => (navigation as any).navigate("ProfileMenu")}
               className="p-2"
             >
@@ -44,6 +44,18 @@ export default function RoutinesScreen() {
             Your personalized skincare routines for each cycle phase
           </Text>
         </View>
+
+        {/* Today's Routines - Using TodaysRoutineCard */}
+        <View className="px-6 mb-8">
+          <TodaysRoutineCard />
+        </View>
+
+        {/* Curated Shopping Integration */}
+        {cycleInfo && (
+          <View className="px-6 mb-8">
+            <CuratedEditButton phase={cycleInfo.phase} />
+          </View>
+        )}
 
         {/* Routine Analysis */}
         {cycleInfo && (
@@ -82,16 +94,8 @@ export default function RoutinesScreen() {
                 </Text>
               </View>
             </View>
-
-            {/* Curated Shopping Integration */}
-            <CuratedEditButton phase={cycleInfo.phase} />
           </View>
         )}
-
-        {/* Today's Routines - Using TodaysRoutineCard */}
-        <View className="px-6 mb-8">
-          <TodaysRoutineCard />
-        </View>
 
         {/* Product Analysis - Moved Up */}
         <View className="px-6 mb-8">
