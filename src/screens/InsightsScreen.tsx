@@ -8,8 +8,9 @@ import { LinearGradient } from "expo-linear-gradient";
 import { educationalContent, getContentByCategory } from "../data/educationalContent";
 import { LearnCard } from "../types";
 import { useUserStore } from "../state/userStore";
+import { useTrackingStore } from "../state/trackingStore";
 import { calculateCycleInfo } from "../utils/cycleCalculations";
-import { AuraBackground } from "../components/ui";
+import { AuraBackground, SkinTrendGraph } from "../components/ui";
 
 interface InsightsScreenProps {
   visible?: boolean;
@@ -19,6 +20,7 @@ interface InsightsScreenProps {
 export default function InsightsScreen({ visible, onClose }: InsightsScreenProps) {
   const navigation = useNavigation();
   const profile = useUserStore((state) => state.profile);
+  const trackingEntries = useTrackingStore((state) => state.entries);
   const floatingTabBarHeight = useFloatingTabBarHeight();
   const [selectedCard, setSelectedCard] = useState<LearnCard | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -451,7 +453,12 @@ export default function InsightsScreen({ visible, onClose }: InsightsScreenProps
           <View className="absolute top-20 right-8 w-4 h-4 bg-aura-200 rounded-full floating-element opacity-30" />
           <View className="absolute top-40 left-12 w-2 h-2 bg-mystic-300 rounded-full floating-element opacity-40" />
           <View className="absolute top-60 right-16 w-3 h-3 bg-blush-200 rounded-full floating-element opacity-25" />
-          
+
+          {/* Skin Trend Graph - First element */}
+          <View className="px-6 mb-6">
+            <SkinTrendGraph entries={trackingEntries} />
+          </View>
+
           {/* Hero Section */}
           {cycleInfo && !onClose && renderHeroSection()}
           

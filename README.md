@@ -4,7 +4,44 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Learn Page Renamed to Insights (Latest)
+### Skin Trend Graph on Insights Page (Latest)
+The Insights page now features a comprehensive skin trend graph as the first element, showing your skin health over time:
+
+**Key Features:**
+- **30-Day Trend Graph:** Beautiful SVG-based line chart showing skin score over the last 30 days
+- **Skin Score Calculation:** Automatically calculates a score (1-10) based on tracked skin conditions
+  - Clear = 10 (Excellent)
+  - Oily/Dry = 6-7 (Good)
+  - Sensitive = 5 (Fair)
+  - Breakout = 3 (Poor)
+  - Irritated = 2 (Very Poor)
+- **Average Score Card:** Displays your average skin score with a quality label
+- **Trend Analysis:** Shows if your skin is improving, declining, or stable with arrow indicators
+- **Days Tracked Counter:** Shows how many days you've tracked in the last 30 days
+- **Visual Graph:** Smooth line chart with shaded area, data points, and grid lines
+- **Score Guide:** Quick reference guide explaining the scoring system
+
+**Design:**
+- Clean, minimal chart design with custom SVG rendering
+- Consistent with app's color scheme (deep green #013220)
+- Stats cards with cream background (#FFFFF7)
+- Responsive layout that adapts to screen size
+- Empty state with helpful message for new users
+
+**Technical Details:**
+- Built with react-native-svg for custom SVG rendering
+- Uses date-fns for date manipulation and formatting
+- Calculates scores from multiple skin conditions per day
+- Compares first half vs second half of period for trend analysis
+- Automatically processes last 30 days of tracking data
+- Type-safe with full TypeScript support
+
+**Files:**
+- `/src/components/ui/SkinTrendGraph.tsx` - New graph component
+- `/src/screens/InsightsScreen.tsx` - Updated to include graph as first element
+- `/src/components/ui/index.ts` - Exports the new component
+
+### Learn Page Renamed to Insights
 The "Learn" tab has been renamed to "Insights" to better reflect the educational and personalized content:
 
 **Changes Made:**

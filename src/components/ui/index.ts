@@ -37,4 +37,5 @@ export { IngredientSpotlightCard } from "./IngredientSpotlightCard";
 export { DaysUntilPeriodCard } from "./DaysUntilPeriodCard";
 export { FloatingTabBar } from "./FloatingTabBar";
 export { SkincareTabIcon } from "./SkincareTabIcons";
+export { SkinTrendGraph } from "./SkinTrendGraph";
 export type { CyclePhase } from "./PhaseIndicator";
