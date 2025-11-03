@@ -1,5 +1,6 @@
-import React from "react";
-import { View, Text } from "react-native";
+import React, { useState } from "react";
+import { View, Text, Pressable } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { CyclePhase } from "../../types";
 
 interface IngredientSpotlightCardProps {
@@ -8,6 +9,7 @@ interface IngredientSpotlightCardProps {
 }
 
 export function IngredientSpotlightCard({ phase, className = "" }: IngredientSpotlightCardProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
   
   const getPhaseIngredients = (currentPhase: CyclePhase) => {
     switch (currentPhase) {
@@ -72,38 +74,77 @@ export function IngredientSpotlightCard({ phase, className = "" }: IngredientSpo
 
   const ingredients = getPhaseIngredients(phase);
 
+  // Get short preview (first sentence or first 60 characters)
+  const getPreview = (text: string) => {
+    const firstSentence = text.split('.')[0];
+    if (firstSentence.length > 60) {
+      return text.substring(0, 60) + '...';
+    }
+    return firstSentence + '.';
+  };
+
   return (
-    <View className={`rounded-2xl p-6 shadow-elevated ${className}`} style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
-      <View className="mb-4">
-        <Text className="text-xl font-medium text-black text-center">
-          Today's Ingredient Spotlight
+    <Pressable
+      onPress={() => setIsExpanded(!isExpanded)}
+      className={`rounded-2xl p-6 shadow-elevated ${className}`}
+      style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}
+    >
+      {/* Header with expand/collapse indicator */}
+      <View className="flex-row items-center justify-between mb-4">
+        <Text className="text-lg font-semibold text-black flex-1">
+          Ingredient Spotlight
         </Text>
-      </View>
-      
-      <View className="mb-4">
-        <Text className="text-lg font-semibold text-black mb-2">
-          {ingredients.keyIngredient}
-        </Text>
-        <Text className="text-black leading-6 mb-4">
-          {ingredients.description}
-        </Text>
+        <Ionicons
+          name={isExpanded ? "chevron-up" : "chevron-down"}
+          size={20}
+          color="#013220"
+        />
       </View>
 
-      <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
-        <Text className="text-sm font-semibold text-black mb-3">
-          Key Benefits:
+      {/* Always show ingredient name and preview */}
+      <View className="mb-2">
+        <Text className="text-base font-medium text-black mb-2">
+          {ingredients.keyIngredient}
         </Text>
-        <View className="space-y-2">
-          {ingredients.benefits.map((benefit, index) => (
-            <View key={index} className="flex-row items-start">
-              <View className="w-1.5 h-1.5 bg-stone-400 rounded-full mt-2 mr-3" />
-              <Text className="text-sm text-black flex-1 leading-5">
-                {benefit}
-              </Text>
-            </View>
-          ))}
-        </View>
+
+        {!isExpanded && (
+          <Text className="text-sm text-black leading-5">
+            {getPreview(ingredients.description)}
+          </Text>
+        )}
       </View>
-    </View>
+
+      {/* Expanded content */}
+      {isExpanded && (
+        <>
+          <Text className="text-black leading-6 mb-4">
+            {ingredients.description}
+          </Text>
+
+          <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
+            <Text className="text-sm font-semibold text-black mb-3">
+              Key Benefits:
+            </Text>
+            <View className="space-y-2">
+              {ingredients.benefits.map((benefit, index) => (
+                <View key={index} className="flex-row items-start">
+                  <View className="w-1.5 h-1.5 bg-stone-400 rounded-full mt-2 mr-3" />
+                  <Text className="text-sm text-black flex-1 leading-5">
+                    {benefit}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        </>
+      )}
+
+      {/* Tap to expand hint */}
+      {!isExpanded && (
+        <Text className="text-xs text-gray-500 mt-2 text-center">
+          Tap to read more
+        </Text>
+      )}
+    </Pressable>
   );
 }

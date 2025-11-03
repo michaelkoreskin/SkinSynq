@@ -1,5 +1,6 @@
-import React from "react";
-import { View, Text } from "react-native";
+import React, { useState } from "react";
+import { View, Text, Pressable } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { CyclePhase } from "../../types";
 import { PHASE_MANTRAS } from "../../utils/cycleCalculations";
 
@@ -9,6 +10,7 @@ interface TodaysInsightCardProps {
 }
 
 export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
   
   const getPhaseInsights = (currentPhase: CyclePhase) => {
     switch (currentPhase) {
@@ -81,61 +83,96 @@ export function TodaysInsightCard({ phase, className = "" }: TodaysInsightCardPr
     return `rgba(${r}, ${g}, ${b}, ${opacity})`;
   };
 
+  // Get short preview (first sentence or first 60 characters)
+  const getPreview = (text: string) => {
+    const firstSentence = text.split('.')[0];
+    if (firstSentence.length > 60) {
+      return text.substring(0, 60) + '...';
+    }
+    return firstSentence + '.';
+  };
+
   return (
-    <View
+    <Pressable
+      onPress={() => setIsExpanded(!isExpanded)}
       className={`rounded-2xl p-6 shadow-elevated ${className}`}
       style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}
     >
-      <View className="mb-4">
-        <Text className="text-xl font-medium text-black text-center">
-          Today's Skincare Insights
+      {/* Header with expand/collapse indicator */}
+      <View className="flex-row items-center justify-between mb-4">
+        <Text className="text-lg font-semibold text-black flex-1">
+          Why This Phase
         </Text>
+        <Ionicons
+          name={isExpanded ? "chevron-up" : "chevron-down"}
+          size={20}
+          color="#013220"
+        />
       </View>
-      
-      <View className="mb-4">
-        <Text className="text-lg font-semibold text-black mb-2">
+
+      {/* Always show title and preview */}
+      <View className="mb-2">
+        <Text className="text-base font-medium text-black mb-2">
           {insights.title}
         </Text>
 
-        {/* Phase Mantra */}
-        <View
-          className="mb-4 px-4 py-3 rounded-xl"
-          style={{ backgroundColor: hexToRgba(insights.color, 0.1) }}
-        >
-          <Text 
-            className="mantra-quote text-center"
-            style={{ 
-              fontFamily: 'Georgia', 
-              fontStyle: 'italic',
-              fontSize: 16,
-              color: 'rgba(0, 0, 0, 0.75)',
-              letterSpacing: 0.5
-            }}
-          >
-            "{PHASE_MANTRAS[phase]}"
+        {!isExpanded && (
+          <Text className="text-sm text-black leading-5">
+            {getPreview(insights.description)}
           </Text>
-        </View>
-        
-        <Text className="text-black leading-6 mb-4">
-          {insights.description}
-        </Text>
+        )}
       </View>
 
-      <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
-        <Text className="text-sm font-semibold text-black mb-3">
-          Key Focus Areas:
-        </Text>
-        <View className="space-y-2">
-          {insights.tips.map((tip, index) => (
-            <View key={index} className="flex-row items-start">
-              <View className="w-1.5 h-1.5 bg-stone-400 rounded-full mt-2 mr-3" />
-              <Text className="text-sm text-black flex-1 leading-5">
-                {tip}
-              </Text>
+      {/* Expanded content */}
+      {isExpanded && (
+        <>
+          {/* Phase Mantra */}
+          <View
+            className="mb-4 px-4 py-3 rounded-xl"
+            style={{ backgroundColor: hexToRgba(insights.color, 0.1) }}
+          >
+            <Text
+              className="mantra-quote text-center"
+              style={{
+                fontFamily: 'Georgia',
+                fontStyle: 'italic',
+                fontSize: 16,
+                color: 'rgba(0, 0, 0, 0.75)',
+                letterSpacing: 0.5
+              }}
+            >
+              "{PHASE_MANTRAS[phase]}"
+            </Text>
+          </View>
+
+          <Text className="text-black leading-6 mb-4">
+            {insights.description}
+          </Text>
+
+          <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
+            <Text className="text-sm font-semibold text-black mb-3">
+              Key Focus Areas:
+            </Text>
+            <View className="space-y-2">
+              {insights.tips.map((tip, index) => (
+                <View key={index} className="flex-row items-start">
+                  <View className="w-1.5 h-1.5 bg-stone-400 rounded-full mt-2 mr-3" />
+                  <Text className="text-sm text-black flex-1 leading-5">
+                    {tip}
+                  </Text>
+                </View>
+              ))}
             </View>
-          ))}
-        </View>
-      </View>
-    </View>
+          </View>
+        </>
+      )}
+
+      {/* Tap to expand hint */}
+      {!isExpanded && (
+        <Text className="text-xs text-gray-500 mt-2 text-center">
+          Tap to read more
+        </Text>
+      )}
+    </Pressable>
   );
 }

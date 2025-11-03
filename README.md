@@ -4,7 +4,42 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Enhanced Today's Routine Card (Latest)
+### Collapsible Cycle Page Sections (Latest)
+The cycle page information cards now feature collapsible sections to reduce scrolling and improve readability:
+
+**Key Features:**
+- **Collapsed by Default:** Long text sections start collapsed with a preview
+- **Short Preview:** Shows first sentence or first 60 characters when collapsed
+- **Tap to Expand:** Tap anywhere on the card to reveal full content
+- **Visual Indicators:** Chevron up/down icons show expand/collapse state
+- **"Tap to read more" Hint:** Subtle text prompt encourages interaction
+
+**Affected Sections:**
+1. **Why This Phase Card:**
+   - Shows phase title and short description preview
+   - Expands to show full mantra, description, and key focus areas
+
+2. **Ingredient Spotlight Card:**
+   - Shows ingredient name and short description preview
+   - Expands to show full description and all key benefits
+
+**Design:**
+- Clean, minimal collapsed state saves vertical space
+- Smooth toggle between collapsed and expanded states
+- Maintains consistent styling with rest of app
+- Easy to scan when collapsed, detailed when expanded
+
+**Technical Details:**
+- Uses React state to track expansion status
+- Pressable component enables full card interaction
+- Smart preview truncation for optimal readability
+- Ionicons chevrons indicate current state
+
+**Files:**
+- `/src/components/ui/TodaysInsightCard.tsx` - Now collapsible with preview
+- `/src/components/ui/IngredientSpotlightCard.tsx` - Now collapsible with preview
+
+### Enhanced Today's Routine Card
 The routine page now features a completely redesigned Today's Routine card with intelligent features:
 
 **Key Features:**
