@@ -9,13 +9,13 @@ import { useTrackingStore } from "../state/trackingStore";
 import { SkinCondition, MoodLevel, FlowLevel } from "../types";
 import { TrackingAnalyticsCard, AuraBackground } from "../components/ui";
 
-const skinConditions: { id: SkinCondition; label: string; color: string; emoji: string }[] = [
-  { id: "clear", label: "Clear", color: "#10b981", emoji: "" },
-  { id: "breakout", label: "Breakout", color: "#ef4444", emoji: "" },
-  { id: "dry", label: "Dry", color: "#f59e0b", emoji: "" },
-  { id: "oily", label: "Oily", color: "#3b82f6", emoji: "" },
-  { id: "sensitive", label: "Sensitive", color: "#f97316", emoji: "" },
-  { id: "irritated", label: "Irritated", color: "#dc2626", emoji: "" },
+const skinConditions: { id: SkinCondition; label: string; color: string; icon: string }[] = [
+  { id: "clear", label: "Clear", color: "#10b981", icon: "checkmark-circle-outline" },
+  { id: "breakout", label: "Breakout", color: "#ef4444", icon: "alert-circle-outline" },
+  { id: "dry", label: "Dry", color: "#f59e0b", icon: "flame-outline" },
+  { id: "oily", label: "Oily", color: "#3b82f6", icon: "water-outline" },
+  { id: "sensitive", label: "Sensitive", color: "#f97316", icon: "warning-outline" },
+  { id: "irritated", label: "Irritated", color: "#dc2626", icon: "flash-outline" },
 ];
 
 const moodLevels: { level: MoodLevel; label: string; color: string; emoji: string }[] = [
@@ -130,14 +130,17 @@ export default function TrackScreen() {
                 key={condition.id}
                 onPress={() => handleSkinConditionToggle(condition.id)}
                 className={`flex-1 min-w-[100px] p-4 rounded-2xl border-2 items-center min-h-[90px] justify-center ${
-                  isSelected 
-                    ? "border-aura-400 bg-aura-50 shadow-lg" 
+                  isSelected
+                    ? "border-aura-400 bg-aura-50 shadow-lg"
                     : "border-stone-200 bg-white"
                 }`}
               >
-                <Text className="text-2xl mb-2">
-                  {condition.emoji}
-                </Text>
+                <Ionicons
+                  name={condition.icon as any}
+                  size={32}
+                  color={isSelected ? condition.color : "#78716c"}
+                  style={{ marginBottom: 8 }}
+                />
                 <Text className={`text-sm font-medium text-center ${
                   isSelected ? "text-aura-700" : "text-black"
                 }`}>
