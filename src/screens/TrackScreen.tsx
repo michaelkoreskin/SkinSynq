@@ -302,16 +302,23 @@ export default function TrackScreen() {
             {format(new Date(), "EEEE, MMMM d")}
           </Text>
         </View>
-        
-        {/* Analytics Card */}
-        <TrackingAnalyticsCard 
+
+        {/* 1. Today's Skin Check */}
+        {renderSkinConditionSelector()}
+
+        {/* 2. Period Flow Today */}
+        {renderFlowSelector()}
+
+        {/* 3. How Are You Feeling */}
+        {renderMoodSelector()}
+
+        {/* 4. Weekly Rhythms - Analytics Card */}
+        <TrackingAnalyticsCard
           entries={useTrackingStore.getState().entries || []}
           className="mb-8"
         />
-        
-        {renderSkinConditionSelector()}
-        {renderMoodSelector()}
-        {renderFlowSelector()}
+
+        {/* 5. Notes and Observations */}
         {renderNotesSection()}
       </ScrollView>
     </SafeAreaView>
