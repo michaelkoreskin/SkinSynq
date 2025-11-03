@@ -1,9 +1,10 @@
-import React from "react";
-import { View, Text } from "react-native";
+import React, { useState } from "react";
+import { View, Text, Pressable } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useShelfStore } from "../../state/shelfStore";
 import { ProductStep } from "../../types";
 import { LuxuryButton } from "./LuxuryButton";
+import { Ionicons } from "@expo/vector-icons";
 
 interface TodaysRoutineCardProps {
   className?: string;
@@ -61,7 +62,27 @@ const TubeIcon = ({ size = 16 }: { size?: number }) => (
 
 export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
   const getProductsByStep = useShelfStore((state) => state.getProductsByStep);
-  
+
+  // State for tracking completion of each step
+  const [completedSteps, setCompletedSteps] = useState<Set<string>>(new Set());
+
+  const toggleStepCompletion = (routine: 'morning' | 'night', step: ProductStep) => {
+    const stepKey = `${routine}-${step}`;
+    setCompletedSteps(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(stepKey)) {
+        newSet.delete(stepKey);
+      } else {
+        newSet.add(stepKey);
+      }
+      return newSet;
+    });
+  };
+
+  const isStepCompleted = (routine: 'morning' | 'night', step: ProductStep) => {
+    return completedSteps.has(`${routine}-${step}`);
+  };
+
   const getStepIcon = (step: ProductStep) => {
     switch (step) {
       case "cleanser":
@@ -117,14 +138,31 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
   const morningSteps: ProductStep[] = ["cleanser", "treatment", "spf"];
   const nightSteps: ProductStep[] = ["cleanser", "treatment", "moisturizer"];
 
-  const renderRoutineColumn = (title: string, steps: ProductStep[]) => (
+  const renderRoutineColumn = (title: string, steps: ProductStep[], routine: 'morning' | 'night') => (
     <View className="flex-1">
       <Text className="text-base font-medium text-black mb-4 text-center">
         {title}
       </Text>
       <View className="space-y-4">
         {steps.map((step) => (
-          <View key={step} className="flex-row items-center">
+          <Pressable
+            key={step}
+            className="flex-row items-center"
+            onPress={() => toggleStepCompletion(routine, step)}
+          >
+            {/* Completion Bubble */}
+            <View
+              className="w-6 h-6 rounded-full border-2 mr-3 items-center justify-center"
+              style={{
+                borderColor: isStepCompleted(routine, step) ? '#7c3aed' : '#d1d5db',
+                backgroundColor: isStepCompleted(routine, step) ? '#7c3aed' : 'transparent'
+              }}
+            >
+              {isStepCompleted(routine, step) && (
+                <Ionicons name="checkmark" size={16} color="white" />
+              )}
+            </View>
+
             <View className="mr-3">
               {getStepIcon(step)}
             </View>
@@ -136,15 +174,19 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
                 {getProductText(step)}
               </Text>
             </View>
-          </View>
+          </Pressable>
         ))}
       </View>
     </View>
   );
 
   const handleMarkComplete = () => {
-    // TODO: Implement routine completion logic
-    console.log("Routine marked as complete");
+    // Mark all steps as complete
+    const allSteps = new Set<string>();
+    morningSteps.forEach(step => allSteps.add(`morning-${step}`));
+    nightSteps.forEach(step => allSteps.add(`night-${step}`));
+    setCompletedSteps(allSteps);
+    console.log("All routines marked as complete");
   };
 
   return (
@@ -160,12 +202,12 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
 
       <View className="rounded-xl p-5 mb-5" style={{ backgroundColor: '#FFFFF7' }}>
         <View className="flex-row space-x-6">
-          {renderRoutineColumn("Morning", morningSteps)}
+          {renderRoutineColumn("Morning", morningSteps, 'morning')}
 
           {/* Divider */}
           <View className="w-px bg-blush-200" style={{ height: 120 }} />
 
-          {renderRoutineColumn("Night", nightSteps)}
+          {renderRoutineColumn("Night", nightSteps, 'night')}
         </View>
       </View>
 
