@@ -125,20 +125,13 @@ export default function RoutinesScreen() {
         {/* Phase Product Recommendations - Recommended Routine */}
         {cycleInfo && useShelfStore.getState().products && useShelfStore.getState().products.length > 0 && (
           <View className="px-6 mb-8">
-            <PhaseProductRecommendations 
+            <PhaseProductRecommendations
               phase={cycleInfo.phase}
               userProducts={useShelfStore.getState().products}
             />
           </View>
         )}
 
-        {/* Your Products - Phase-appropriate products from shelf */}
-        {cycleInfo && (
-          <View className="px-6 mb-8">
-            <PhaseProductsCarousel phase={cycleInfo.phase} />
-          </View>
-        )}
-        
         {/* Enhanced Routine Analytics */}
         <View className="px-6 mb-8">
           <RoutineAnalyticsCard 
