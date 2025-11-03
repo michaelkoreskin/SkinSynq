@@ -3,11 +3,12 @@ import { View, Text, ScrollView, Pressable, TextInput, Alert } from "react-nativ
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
-import { AuraBackground, ProductRecommendationCard, ProductCompatibilityCard, RoutineAnalyticsCard } from "../components/ui";
+import { AuraBackground, ProductRecommendationCard, ProductCompatibilityCard, RoutineAnalyticsCard, ProductCarousel } from "../components/ui";
 import { useUserStore } from "../state/userStore";
 import { useShelfStore } from "../state/shelfStore";
 import { mockRecommendedProducts, getRecommendationsForUser, analyzeRoutineGaps } from "../data/mockProductRecommendations";
 import { populateShelfWithMockData } from "../data/mockShelfData";
+import { exfoliatorProducts, cleanserProducts, moisturizerProducts, serumProducts } from "../data/shopProducts";
 import { RecommendedProduct, ShelfProduct, ProductStep } from "../types";
 import { calculateCycleInfo } from "../utils/cycleCalculations";
 
@@ -30,10 +31,10 @@ export default function ShopProductsScreen() {
   const insets = useSafeAreaInsets();
   const profile = useUserStore((state) => state.profile);
   const { products: shelfProducts, addProduct, deleteProduct, searchProducts, getProductsByStep } = useShelfStore();
-  
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<ProductStep | "all">("all");
-  const [viewMode, setViewMode] = useState<"discover" | "myProducts">("discover");
+  const [viewMode, setViewMode] = useState<"shop" | "discover" | "myProducts">("shop");
   const [showOnlyRecommended, setShowOnlyRecommended] = useState(true);
 
   // Development helper - add mock data if shelf is empty
@@ -358,6 +359,18 @@ export default function ShopProductsScreen() {
           <View className="px-6 mb-4">
             <View className="bg-white rounded-xl p-1 flex-row border border-stone-200">
               <Pressable
+                onPress={() => setViewMode("shop")}
+                className={`flex-1 py-3 rounded-lg items-center ${
+                  viewMode === "shop" ? "bg-aura-500" : ""
+                }`}
+              >
+                <Text className={`font-medium ${
+                  viewMode === "shop" ? "text-white" : "text-stone-600"
+                }`}>
+                  Shop
+                </Text>
+              </Pressable>
+              <Pressable
                 onPress={() => setViewMode("discover")}
                 className={`flex-1 py-3 rounded-lg items-center ${
                   viewMode === "discover" ? "bg-aura-500" : ""
@@ -366,7 +379,7 @@ export default function ShopProductsScreen() {
                 <Text className={`font-medium ${
                   viewMode === "discover" ? "text-white" : "text-stone-600"
                 }`}>
-                  Discover Products
+                  Discover
                 </Text>
               </Pressable>
               <Pressable
@@ -378,30 +391,32 @@ export default function ShopProductsScreen() {
                 <Text className={`font-medium ${
                   viewMode === "myProducts" ? "text-white" : "text-stone-600"
                 }`}>
-                  My Products ({shelfProducts.length})
+                  My Shelf ({shelfProducts.length})
                 </Text>
               </Pressable>
             </View>
           </View>
 
           {/* Search Bar */}
-          <View className="px-6 mb-4">
-            <View className="bg-white rounded-xl p-4 flex-row items-center border border-stone-200">
-              <Ionicons name="search" size={20} color="#9ca3af" />
-              <TextInput
-                value={searchQuery}
-                onChangeText={setSearchQuery}
-                placeholder={viewMode === "discover" ? "Search products, brands, or ingredients..." : "Search your products..."}
-                placeholderTextColor="#9ca3af"
-                className="flex-1 ml-3 text-black text-base"
-              />
-              {searchQuery.length > 0 && (
-                <Pressable onPress={() => setSearchQuery("")}>
-                  <Ionicons name="close-circle" size={20} color="#9ca3af" />
-                </Pressable>
-              )}
+          {viewMode !== "shop" && (
+            <View className="px-6 mb-4">
+              <View className="bg-white rounded-xl p-4 flex-row items-center border border-stone-200">
+                <Ionicons name="search" size={20} color="#9ca3af" />
+                <TextInput
+                  value={searchQuery}
+                  onChangeText={setSearchQuery}
+                  placeholder={viewMode === "discover" ? "Search products, brands, or ingredients..." : "Search your products..."}
+                  placeholderTextColor="#9ca3af"
+                  className="flex-1 ml-3 text-black text-base"
+                />
+                {searchQuery.length > 0 && (
+                  <Pressable onPress={() => setSearchQuery("")}>
+                    <Ionicons name="close-circle" size={20} color="#9ca3af" />
+                  </Pressable>
+                )}
+              </View>
             </View>
-          </View>
+          )}
 
           {/* Filter Toggle for Discover Mode */}
           {viewMode === "discover" && (
@@ -425,7 +440,17 @@ export default function ShopProductsScreen() {
           )}
 
           {/* Category Tabs */}
-          {renderCategoryTabs()}
+          {viewMode !== "shop" && renderCategoryTabs()}
+
+          {/* Shop Mode - Product Carousels */}
+          {viewMode === "shop" && (
+            <View className="mt-4">
+              <ProductCarousel title="Cleansers" products={cleanserProducts} />
+              <ProductCarousel title="Exfoliators" products={exfoliatorProducts} />
+              <ProductCarousel title="Serums" products={serumProducts} />
+              <ProductCarousel title="Moisturizers" products={moisturizerProducts} />
+            </View>
+          )}
 
           <View className="px-6">
             {/* My Products Analysis - only show in myProducts mode */}

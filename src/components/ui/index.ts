@@ -17,6 +17,7 @@ export { ProductCompatibilityCard } from "./ProductCompatibilityCard";
 export { RoutineAnalyticsCard } from "./RoutineAnalyticsCard";
 export { TrackingAnalyticsCard } from "./TrackingAnalyticsCard";
 export { PhaseProductsCarousel } from "./PhaseProductsCarousel";
+export { ProductCarousel } from "./ProductCarousel";
 export { ScalePress, FadeIn, SlideUp } from "./AnimatedPressable";
 export { AuraBackground } from "./AuraBackground";
 export { SparkleIcon } from "./SparkleIcon";
