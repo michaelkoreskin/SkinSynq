@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { View, Text, ScrollView, Pressable, TextInput } from "react-native";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useFloatingTabBarHeight } from "../hooks/useFloatingTabBarHeight";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -46,7 +45,6 @@ const pmsSymptoms: { id: PMSSymptom; label: string; icon: string }[] = [
 
 export default function TrackScreen() {
   const navigation = useNavigation();
-  const insets = useSafeAreaInsets();
   const floatingTabBarHeight = useFloatingTabBarHeight();
   const today = format(new Date(), "yyyy-MM-dd");
 
@@ -532,11 +530,10 @@ export default function TrackScreen() {
 
   return (
     <AuraBackground variant="soft">
-      <SafeAreaView className="flex-1">
-        <ScrollView 
-          className="flex-1 px-6" 
-          style={{ paddingTop: insets.top }}
-          contentContainerStyle={{ paddingBottom: floatingTabBarHeight + 24 }}
+      <View className="flex-1">
+        <ScrollView
+          className="flex-1 px-6"
+          contentContainerStyle={{ paddingBottom: floatingTabBarHeight + 24, paddingTop: 60 }}
           showsVerticalScrollIndicator={false}
         >
           <View className="py-6">
@@ -582,7 +579,7 @@ export default function TrackScreen() {
         {/* 7. Notes and Observations */}
         {renderNotesSection()}
       </ScrollView>
-    </SafeAreaView>
+    </View>
     </AuraBackground>
   );
 }
