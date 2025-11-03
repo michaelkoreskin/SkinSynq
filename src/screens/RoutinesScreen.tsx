@@ -7,7 +7,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
 
 import { useShelfStore } from "../state/shelfStore";
-import { RoutineAnalyticsCard, PhaseKitBuilder, ProductCompatibilityCard, AuraBackground, HormonalEducationHub, PhaseProductRecommendations, PhaseProductsCarousel, TodaysRoutineCard, LuxuryButton, CuratedEditButton } from "../components/ui";
+import { RoutineAnalyticsCard, PhaseKitBuilder, ProductCompatibilityCard, AuraBackground, PhaseProductRecommendations, PhaseProductsCarousel, TodaysRoutineCard, LuxuryButton, CuratedEditButton } from "../components/ui";
 import { calculateCycleInfo, PHASE_NAMES } from "../utils/cycleCalculations";
 
 export default function RoutinesScreen() {
@@ -109,18 +109,11 @@ export default function RoutinesScreen() {
               variant="primary"
             />
           </View>
-          <ProductCompatibilityCard 
+          <ProductCompatibilityCard
             products={useShelfStore.getState().products || []}
             className="mb-6"
           />
         </View>
-
-        {/* Hormonal Education Hub - Ingredient Guide */}
-        {cycleInfo && (
-          <View className="px-6 mb-8">
-            <HormonalEducationHub phase={cycleInfo.phase} />
-          </View>
-        )}
 
         {/* Phase Product Recommendations - Recommended Routine */}
         {cycleInfo && useShelfStore.getState().products && useShelfStore.getState().products.length > 0 && (
