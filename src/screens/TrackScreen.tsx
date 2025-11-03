@@ -103,7 +103,7 @@ export default function TrackScreen() {
 
   const renderSkinConditionSelector = () => (
     <View className="bg-blush-50 rounded-2xl p-6 shadow-elevated mb-8">
-      <View className="flex-row items-center mb-4">
+      <View className="flex-row items-center mb-6">
         <View className="w-10 h-10 bg-aura-100 rounded-full items-center justify-center mr-3">
           <Ionicons name="search-outline" size={20} color="#7d7a75" />
         </View>
@@ -111,17 +111,17 @@ export default function TrackScreen() {
           Today's Skin Check
         </Text>
       </View>
-      
-      <View className="mb-4">
-        <Text className="text-lg font-semibold text-black mb-2">
+
+      <View className="mb-6">
+        <Text className="text-lg font-semibold text-black mb-3">
           How's your skin today?
         </Text>
-        <Text className="text-black leading-6 mb-4">
+        <Text className="text-black leading-6">
           Select all that apply - you can choose multiple conditions
         </Text>
       </View>
-      
-      <View className="bg-white rounded-xl p-4">
+
+      <View className="bg-white rounded-xl p-5">
         <View className="flex-row flex-wrap gap-3">
           {skinConditions.map((condition) => {
             const isSelected = selectedSkinConditions.includes(condition.id);

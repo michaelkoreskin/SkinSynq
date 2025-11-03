@@ -6,10 +6,22 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1378ms index.ts (1903 modules)
-iOS Bundled 679ms index.ts (1834 modules)
+iOS Bundled 1406ms index.ts (1966 modules)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 76.2% (1439/1649)
+iOS Bundled 668ms index.ts (1899 modules)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
- LOG  Selected product: cat_cleanser_1
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 114ms index.ts (1 module)
+ ERROR  Warning: useInsertionEffect must not schedule updates.
+
+[0m [90m  7 |[39m }
+ [90m  8 |[39m
+[31m[1m>[22m[39m[90m  9 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mSplashScreen[39m({ onFinish }[33m:[39m [33mSplashScreenProps[39m) {
+ [90m    |[39m                                                [31m[1m^[22m[39m
+ [90m 10 |[39m   [90m// Animation values[39m
+ [90m 11 |[39m   [36mconst[39m logoOpacity [33m=[39m useRef([36mnew[39m [33mAnimated[39m[33m.[39m[33mValue[39m([35m0[39m))[33m.[39mcurrent[33m;[39m
+ [90m 12 |[39m   [36mconst[39m textOpacity [33m=[39m useRef([36mnew[39m [33mAnimated[39m[33m.[39m[33mValue[39m([35m0[39m))[33m.[39mcurrent[33m;[39m[0m
+
+Call Stack
+  SplashScreen (src/components/SplashScreen.tsx:9:48)
+  App (App.tsx:37:52)
+iOS Bundled 66ms index.ts (1 module)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
