@@ -13,6 +13,9 @@ import ShopProductsScreen from "../screens/ShopProductsScreen";
 import AddProductScreen from "../screens/AddProductScreen";
 import ProfileMenuScreen from "../screens/ProfileMenuScreen";
 import TrackScreen from "../screens/TrackScreen";
+import TrackSymptomsScreen from "../screens/TrackSymptomsScreen";
+import TrackSkinScreen from "../screens/TrackSkinScreen";
+import TrackPeriodScreen from "../screens/TrackPeriodScreen";
 import LearnScreen from "../screens/InsightsScreen";
 // Profile Settings Screens
 import ProfileSettingsScreen from "../screens/ProfileSettingsScreen";
@@ -74,11 +77,15 @@ export default function AppNavigator() {
         <>
           <Stack.Screen name="Main" component={MainTabNavigator} />
           <Stack.Screen name="Home" component={HomeScreen} />
-          <Stack.Screen 
-            name="ProfileMenu" 
+          <Stack.Screen
+            name="ProfileMenu"
             component={ProfileMenuScreen}
             options={{ presentation: "modal" }}
           />
+          {/* Tracking Screens */}
+          <Stack.Screen name="TrackSymptoms" component={TrackSymptomsScreen} />
+          <Stack.Screen name="TrackSkin" component={TrackSkinScreen} />
+          <Stack.Screen name="TrackPeriod" component={TrackPeriodScreen} />
           {/* Profile Settings Screens */}
           <Stack.Screen name="ProfileSettings" component={ProfileSettingsScreen} />
           <Stack.Screen name="HealthProfile" component={HealthProfileScreen} />

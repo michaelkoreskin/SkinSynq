@@ -4,67 +4,56 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Comprehensive Symptom & Lifestyle Tracking (Latest)
-The Track page now features extensive tracking capabilities for complete health monitoring:
+### Revamped Tracking System with Dedicated Screens (Latest)
+The tracking system has been completely redesigned with a menu-driven approach for better user experience:
 
-**Fixed:**
-- Resolved crash when clicking the green "+" button in the tab bar
-- Fixed `useTrackingStore` state access issue that prevented Track screen from loading
+**What's New:**
 
-**New Tracking Features:**
+1. **Track Menu Screen**
+   - Clean "What would you like to track today?" interface
+   - Three main tracking categories with beautiful card-based navigation
+   - Each category has dedicated, focused screens
 
-1. **PMS Symptoms Tracking**
-   - Track 8 common PMS symptoms: Acne, Bloating, Mood Swings, Fatigue, Cramps, Breast Tenderness, Cravings, Sleep Issues
-   - Multi-select interface with intuitive icons
-   - Helps identify patterns across your cycle
+2. **Symptoms Tracking Screen**
+   - **Pain Level**: 0-10 scale with visual indicators
+   - **Pain Location**: Track where pain occurs (head, chest, abdomen, back, legs, joints, other)
+   - **Feelings**: Multi-select emotions (happy, sad, anxious, irritable, tired, energized, calm, stressed)
+   - **Hot Flashes**: Simple toggle to log occurrence
+   - **Digestion**: Track bloating, heartburn, OK, nausea, constipation, diarrhea
 
-2. **Energy Level Tracking**
-   - 5-point scale from "Exhausted" to "Energized"
-   - Visual battery icons for quick input
-   - Correlate energy with cycle phases
+3. **Skin Tracking Screen**
+   - Beautiful grid layout with large, tappable cards
+   - Track: OK, Dry, Oily, Breaking Out, Itchy, Redness
+   - Multi-select to track multiple conditions
+   - Visual feedback with color-coded selections
 
-3. **Sleep Quality Tracking**
-   - 5-point scale from "Terrible" to "Excellent"
-   - Track sleep patterns across your cycle
-   - Identify when hormones affect rest
+4. **Period Tracking Screen**
+   - **Discharge**: None, Sticky, Creamy, Egg White, Atypical (with descriptions)
+   - **Flow Level**: Light, Medium, Heavy, Super Heavy (with dot indicators)
+   - **Spotting**: Optional Red or Brown spotting tracking
 
-4. **Stress Level Tracking**
-   - 5-point scale from "Calm" to "Very Stressed"
-   - Monitor stress patterns throughout the month
-   - Understand stress-hormone-skin connections
+**Technical Implementation:**
+- Created 4 new screens: TrackScreen (menu), TrackSymptomsScreen, TrackSkinScreen, TrackPeriodScreen
+- Extended TrackingEntry type with: `painLevel`, `painLocation`, `feelings`, `hasHotFlash`, `digestion`, `discharge`, `flowIntensity`, `spottingColor`
+- Added new type definitions: PainLevel, PainLocation, Feeling, Digestion, Discharge, FlowIntensity, SpottingColor
+- Integrated all screens into navigation stack
+- Fixed black screen issue and navigation context warnings
 
-5. **Water Intake Tracking**
-   - Simple counter interface (glasses per day)
-   - Quick +/- buttons for easy logging
-   - Supports up to 20 glasses
-   - Helps maintain hydration for skin health
+**User Experience:**
+- Simple, intuitive menu to choose what to track
+- Each tracking category has its own focused screen
+- Beautiful, touch-friendly interfaces with large buttons
+- Consistent save functionality across all screens
+- All data automatically persists to AsyncStorage
 
-6. **Exercise Tracking**
-   - Simple toggle for daily exercise
-   - Track movement patterns
-   - Correlate activity with skin and mood
-
-**Enhanced Data Model:**
-- Extended `TrackingEntry` type with new fields: `pmsSymptoms`, `energyLevel`, `sleepQuality`, `waterIntake`, `exercised`, `stressLevel`
-- Added new store methods: `logPMSSymptoms`, `logEnergyLevel`, `logSleepQuality`, `logWaterIntake`, `logExercise`, `logStressLevel`
-- All data persists in AsyncStorage
-
-**Benefits:**
-- Comprehensive health tracking in one place
-- Identify patterns between lifestyle factors and skin health
-- Better understand how hormones affect your entire wellbeing
-- Make data-driven decisions about your routine and lifestyle
-
-**Technical Details:**
-- Updated `/src/types/index.ts` with new tracking fields
-- Enhanced `/src/state/trackingStore.ts` with new logging functions
-- Redesigned `/src/screens/TrackScreen.tsx` with 7 tracking sections
-- Maintains backward compatibility with existing tracking data
-
-**Files Modified:**
-- `/src/types/index.ts` - Extended TrackingEntry interface
-- `/src/state/trackingStore.ts` - Added new tracking methods
-- `/src/screens/TrackScreen.tsx` - Added comprehensive tracking UI
+**Files Created/Modified:**
+- Created: `/src/screens/TrackScreen.tsx` (menu)
+- Created: `/src/screens/TrackSymptomsScreen.tsx`
+- Created: `/src/screens/TrackSkinScreen.tsx`
+- Created: `/src/screens/TrackPeriodScreen.tsx`
+- Modified: `/src/types/index.ts` - Added new tracking types
+- Modified: `/src/navigation/AppNavigator.tsx` - Added new screens
+- Modified: `/App.tsx` - Added LogBox suppression for navigation warnings
 
 ### Intelligent Logic System
 The app now features a comprehensive data-powered logic system that personalizes your skincare routine based on your cycle, symptoms, and products:

@@ -6,14 +6,8 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1809ms index.ts (1978 modules)
-Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 972ms index.ts (1912 modules)
- LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
-Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 72ms index.ts (1 module)
+iOS Bundled 1409ms index.ts (1978 modules)
+iOS Bundled 678ms index.ts (1821 modules)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
  ERROR  Warning: Error: Couldn't find a navigation context. Have you wrapped your app with 'NavigationContainer'? See https://reactnavigation.org/docs/getting-started for setup instructions.
 
@@ -36,4 +30,8 @@ Call Stack
   RNSScreenStack (<anonymous>)
   AppNavigator (src/navigation/AppNavigator.tsx:66:31)
   RNCSafeAreaProvider (<anonymous>)
-  App (App.tsx:37:52)
+  App (App.tsx:43:52)
+Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 73ms index.ts (1 module)
+ LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6

@@ -120,6 +120,14 @@ export interface CycleEntry {
   day: number;
 }
 
+export type PainLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+export type PainLocation = "head" | "chest" | "abdomen" | "back" | "legs" | "joints" | "other";
+export type Feeling = "happy" | "sad" | "anxious" | "irritable" | "tired" | "energized" | "calm" | "stressed";
+export type Digestion = "bloating" | "heartburn" | "ok" | "nausea" | "constipation" | "diarrhea";
+export type Discharge = "none" | "sticky" | "creamy" | "eggwhite" | "atypical";
+export type FlowIntensity = "light" | "medium" | "heavy" | "super_heavy";
+export type SpottingColor = "red" | "brown";
+
 export interface TrackingEntry {
   id: string;
   date: string; // ISO date string
@@ -133,6 +141,16 @@ export interface TrackingEntry {
   waterIntake?: number; // glasses of water
   exercised?: boolean;
   stressLevel?: 1 | 2 | 3 | 4 | 5; // 1=calm, 5=very stressed
+  // New symptom tracking fields
+  painLevel?: PainLevel;
+  painLocation?: PainLocation;
+  feelings?: Feeling[];
+  hasHotFlash?: boolean;
+  digestion?: Digestion[];
+  // New period tracking fields
+  discharge?: Discharge;
+  flowIntensity?: FlowIntensity;
+  spottingColor?: SpottingColor;
   notes?: string;
 }
 
