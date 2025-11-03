@@ -214,15 +214,25 @@ export default function TrackScreen() {
               }`}
             >
               <View className="flex-row mr-4">
-                {Array.from({ length: 4 }, (_, i) => (
-                  <View
-                    key={i}
-                    className="w-3 h-3 rounded-full mr-1"
-                    style={{
-                      backgroundColor: i < flow.dots ? (isSelected ? flow.color : '#d6d3d1') : "#e7e5e4"
-                    }}
-                  />
-                ))}
+                {Array.from({ length: 4 }, (_, i) => {
+                  // Red gradient for filled dots based on flow level
+                  const getRedGradient = (index: number, totalDots: number) => {
+                    if (index >= totalDots) return "#fecaca"; // Very light red for empty dots
+                    // Red gradient from light to dark
+                    const redShades = ["#fca5a5", "#f87171", "#ef4444", "#dc2626"];
+                    return redShades[index];
+                  };
+
+                  return (
+                    <View
+                      key={i}
+                      className="w-3 h-3 rounded-full mr-1"
+                      style={{
+                        backgroundColor: getRedGradient(i, flow.dots)
+                      }}
+                    />
+                  );
+                })}
               </View>
               <Text className={`font-semibold ${
                 isSelected ? "text-black" : "text-black"
