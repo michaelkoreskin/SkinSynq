@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { View, Text, ScrollView, Pressable, TextInput, Switch, Alert } from "react-native";
+import { View, Text, ScrollView, Pressable, TextInput, Switch, Alert, Modal } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
+import { BarCodeScanner, BarCodeScannerResult } from 'expo-barcode-scanner';
 import { useShelfStore } from "../state/shelfStore";
 import { ProductStep, ActiveIngredient, ShelfProduct } from "../types";
 import { AuraBackground } from "../components/ui";
@@ -43,7 +44,7 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
   const navigation = useNavigation();
   const existingProduct = route?.params?.product;
   const isEditing = !!existingProduct;
-  
+
   const [brand, setBrand] = useState(existingProduct?.brand || "");
   const [name, setName] = useState(existingProduct?.name || "");
   const [selectedStep, setSelectedStep] = useState<ProductStep>(existingProduct?.step || "cleanser");
@@ -54,9 +55,37 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
   const [pregnancySafe, setPregnancySafe] = useState(existingProduct?.pregnancySafe || false);
   const [notes, setNotes] = useState(existingProduct?.notes || "");
   const [imageUri, setImageUri] = useState(existingProduct?.imageUri || "");
-  
+  const [showScanner, setShowScanner] = useState(false);
+  const [hasPermission, setHasPermission] = useState<boolean | null>(null);
+
   const addProduct = useShelfStore((state) => state.addProduct);
   const updateProduct = useShelfStore((state) => state.updateProduct);
+
+  const requestCameraPermission = async () => {
+    const { status } = await BarCodeScanner.requestPermissionsAsync();
+    setHasPermission(status === 'granted');
+    return status === 'granted';
+  };
+
+  const handleBarCodeScanned = ({ type, data }: BarCodeScannerResult) => {
+    setShowScanner(false);
+    Alert.alert(
+      "Barcode Scanned",
+      `Barcode: ${data}\n\nNote: Product lookup is not yet implemented. Please enter product details manually.`,
+      [{ text: "OK" }]
+    );
+    // TODO: Implement product lookup API using the barcode data
+    // For now, just show the barcode and let user enter details manually
+  };
+
+  const handleScanBarcode = async () => {
+    const granted = await requestCameraPermission();
+    if (granted) {
+      setShowScanner(true);
+    } else {
+      Alert.alert("Permission Denied", "Camera permission is required to scan barcodes.");
+    }
+  };
 
   const toggleActive = (active: ActiveIngredient) => {
     setSelectedActives(prev =>
@@ -138,6 +167,22 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
           <Text className="aura-body mb-8">
             {isEditing ? "Update your product details" : "Add a new product to your shelf"}
           </Text>
+
+          {/* Barcode Scanner Button */}
+          <View className="mb-6">
+            <Pressable
+              onPress={handleScanBarcode}
+              className="bg-mystic-100 rounded-xl p-4 flex-row items-center justify-center border-2 border-mystic-300"
+            >
+              <Ionicons name="barcode-outline" size={24} color="#013220" />
+              <Text className="text-black font-medium text-base ml-3">
+                Scan Product Barcode
+              </Text>
+            </Pressable>
+            <Text className="text-sm text-black mt-2 text-center">
+              Quickly add products by scanning their barcode
+            </Text>
+          </View>
 
           {/* Product Image */}
           <View className="mb-6">
@@ -352,6 +397,41 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
           </Pressable>
         </View>
       </ScrollView>
+
+      {/* Barcode Scanner Modal */}
+      <Modal
+        visible={showScanner}
+        animationType="slide"
+        onRequestClose={() => setShowScanner(false)}
+      >
+        <View className="flex-1 bg-black">
+          <SafeAreaView className="flex-1">
+            <View className="flex-1">
+              <BarCodeScanner
+                onBarCodeScanned={handleBarCodeScanned}
+                style={{ flex: 1 }}
+              />
+              <View className="absolute top-4 left-0 right-0 px-6">
+                <View className="bg-white rounded-xl p-4">
+                  <Text className="text-black font-medium text-center">
+                    Point camera at product barcode
+                  </Text>
+                </View>
+              </View>
+              <View className="absolute bottom-8 left-0 right-0 px-6">
+                <Pressable
+                  onPress={() => setShowScanner(false)}
+                  className="bg-white rounded-xl px-8 py-4 items-center"
+                >
+                  <Text className="text-black font-medium text-lg">
+                    Cancel
+                  </Text>
+                </Pressable>
+              </View>
+            </View>
+          </SafeAreaView>
+        </View>
+      </Modal>
     </SafeAreaView>
     </AuraBackground>
   );

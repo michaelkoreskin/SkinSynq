@@ -6,10 +6,42 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1768ms index.ts (1966 modules)
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 696ms index.ts (1966 modules)
+iOS Bundled 1441ms index.ts (1966 modules)
+iOS Bundled 1489ms index.ts (1 module)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+ ERROR  Warning: Error: Couldn't find a navigation context. Have you wrapped your app with 'NavigationContainer'? See https://reactnavigation.org/docs/getting-started for setup instructions.
+
+This error is located at:
+
+[0m [90m 20 |[39m
+ [90m 21 |[39m [36mexport[39m [36mfunction[39m [33mAuraBackground[39m({
+[31m[1m>[22m[39m[90m 22 |[39m   children[33m,[39m
+ [90m    |[39m           [31m[1m^[22m[39m
+ [90m 23 |[39m   variant [33m=[39m [32m"main"[39m[33m,[39m
+ [90m 24 |[39m   className[33m,[39m
+ [90m 25 |[39m   style[0m
+
+Call Stack
+  Wrapper (<anonymous>)
+  RNCSafeAreaView (<anonymous>)
+  AuraBackground (src/components/ui/AuraBackground.tsx:22:11)
+  TrackScreen (src/screens/TrackScreen.tsx:37:35)
+  MainTabNavigator (<anonymous>)
+  ScreenContentWrapper (<anonymous>)
+  RNSScreenStack (<anonymous>)
+  AppNavigator (src/navigation/AppNavigator.tsx:66:31)
+  RNCSafeAreaProvider (<anonymous>)
+  App (App.tsx:37:52)
+Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 73ms index.ts (1 module)
+iOS Bundled 66ms index.ts (1 module)
+iOS Bundled 62ms index.ts (1 module)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+ ERROR  Error: Cannot find native module 'ExpoBarCodeScanner', js engine: hermes
+ ERROR  Error: Cannot find native module 'ExpoBarCodeScanner', js engine: hermes
+iOS Bundled 69ms index.ts (1 module)
+ ERROR  [runtime not ready]: Error: Cannot find native module 'ExpoBarCodeScanner', js engine: hermes
+iOS Bundled 70ms index.ts (1 module)
+iOS Bundled 63ms index.ts (1 module)
+ ERROR  [runtime not ready]: Error: Cannot find native module 'ExpoBarCodeScanner', js engine: hermes
