@@ -47,7 +47,7 @@ export default function RoutinesScreen() {
 
         {/* Today's Routines - Using TodaysRoutineCard */}
         <View className="px-6 mb-8">
-          <TodaysRoutineCard />
+          <TodaysRoutineCard phase={cycleInfo?.phase || "follicular"} />
         </View>
 
         {/* Curated Shopping Integration */}

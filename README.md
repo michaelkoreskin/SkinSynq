@@ -4,6 +4,36 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
+### Enhanced Today's Routine Card (Latest)
+The routine page now features a completely redesigned Today's Routine card with intelligent features:
+
+**Key Features:**
+- **AM/PM Toggle:** Clean toggle switch to view morning or night routine
+- **Auto-Switch:** Automatically shows AM routine (5am-5pm) or PM routine (5pm-5am) based on time of day
+- **Swipeable Interface:** Swipe left/right to switch between morning and night routines
+- **Phase-Based Banner:** Small banner explaining why specific products are recommended based on current cycle phase
+- **Consistency Tracking:** Displays streak counter showing consecutive days of routine completion
+- **Individual Step Tracking:** Check off each product in your routine as you use it
+- **Smart Completion:** "Mark Complete" button saves progress and updates streak
+
+**Design:**
+- Minimal, clean checklist interface
+- Simple checkboxes for each product step
+- Phase-specific explanations for product recommendations
+- Fire icon with streak counter for motivation
+- Integrated with cycle phase calculations
+
+**Technical Details:**
+- Uses AsyncStorage to persist completion history
+- Calculates streaks based on daily completion tracking
+- Pan responder for swipe gestures
+- Animated transitions between AM/PM views
+- Auto-detects time of day for smart defaults
+
+**Files:**
+- `/src/components/ui/TodaysRoutineCard.tsx` - Enhanced routine card with all new features
+- `/src/screens/RoutinesScreen.tsx` - Updated to pass cycle phase information
+
 ### Animated Splash Screen
 A polished, luxury-brand splash screen has been implemented with the following features:
 
