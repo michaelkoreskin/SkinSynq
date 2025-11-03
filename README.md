@@ -4,7 +4,76 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Hormone/Symptom Correlation Boxes (Latest)
+### Routine Consistency Score (Latest)
+The Insights page now features a gamified habit tracking component showing your routine consistency:
+
+**Key Features:**
+- **Overall Consistency Score:** Large circular display showing your 0-100% consistency score with color-coded border
+- **Current Streak Tracking:** Shows consecutive days of routine completion with dynamic icons:
+  - Trophy (14+ days) - Green
+  - Flame (7-13 days) - Orange
+  - Star (3-6 days) - Blue
+  - Calendar (0-2 days) - Gray
+- **Weekly Completion:** Shows percentage completion for the last 7 days
+- **Longest Streak Badge:** Celebrates your best streak achievement
+- **Total Days Tracked:** Displays cumulative days of tracking
+- **Motivational Messages:** Dynamic encouragement that adapts to your progress
+- **Milestone Tracking:** Progress messages toward next streak milestone (7, 14, 30 days)
+
+**Scoring Algorithm:**
+```typescript
+Overall Score (0-100%) =
+  - Current Streak: Up to 40 points (max at 30 days)
+  - Weekly Completion: Up to 40 points (100% weekly = 40 points)
+  - Total Days Tracked: Up to 20 points (max at 60 days)
+```
+
+**Performance Colors:**
+- **Green (≥75%):** Outstanding consistency
+- **Orange (50-74%):** Good progress
+- **Gray (<50%):** Building momentum
+
+**Motivational Messages:**
+- 90%+: "Outstanding consistency! 🌟"
+- 75-89%: "Great job — keep going!"
+- 60-74%: "Good progress — stay consistent!"
+- 40-59%: "You're building momentum!"
+- 20-39%: "Keep tracking daily!"
+- <20%: "Start your consistency journey!"
+
+**Dynamic Footer:**
+- Shows days remaining to next milestone (7, 14, or 30 days)
+- Encourages streak continuation
+- Celebrates achievements at major milestones
+
+**Design:**
+- Large circular percentage display with colored border
+- Stats grid showing current streak and weekly completion
+- Additional badges for longest streak and total days
+- Cream-colored stat cards (#FFFFF7) on soft green background
+- Icon badges with color coding for visual hierarchy
+- Empty state for users who haven't started tracking
+
+**Technical Details:**
+- Reads from AsyncStorage 'routine-completion-history' key
+- Calculates current streak by checking consecutive days backward from today/yesterday
+- Computes longest streak across entire tracking history
+- Weekly completion based on last 7 days
+- Handles edge cases (today vs yesterday start, gaps in tracking)
+- Type-safe with full TypeScript support
+- Efficient calculation with single pass through data
+
+**Data Requirements:**
+- Minimum: None (shows empty state with encouragement)
+- Optimal: 7+ days for meaningful insights
+- Reads boolean completion status per date from AsyncStorage
+
+**Files:**
+- `/src/components/ui/RoutineConsistencyScore.tsx` - New consistency tracking component
+- `/src/screens/InsightsScreen.tsx` - Updated to include as fourth element
+- `/src/components/ui/index.ts` - Exports the new component
+
+### Hormone/Symptom Correlation Boxes
 The Insights page now features quick, easy-to-scan correlation boxes showing hormone-symptom connections:
 
 **Key Features:**

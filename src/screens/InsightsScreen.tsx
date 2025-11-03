@@ -10,7 +10,7 @@ import { LearnCard } from "../types";
 import { useUserStore } from "../state/userStore";
 import { useTrackingStore } from "../state/trackingStore";
 import { calculateCycleInfo } from "../utils/cycleCalculations";
-import { AuraBackground, SkinTrendGraph, CorrelationInsights, HormoneSymptomCorrelations } from "../components/ui";
+import { AuraBackground, SkinTrendGraph, CorrelationInsights, HormoneSymptomCorrelations, RoutineConsistencyScore } from "../components/ui";
 
 interface InsightsScreenProps {
   visible?: boolean;
@@ -475,6 +475,11 @@ export default function InsightsScreen({ visible, onClose }: InsightsScreenProps
               lastPeriodDate={profile?.lastPeriodDate}
               averageCycleLength={profile?.averageCycleLength}
             />
+          </View>
+
+          {/* Routine Consistency Score - Fourth element */}
+          <View className="px-6 mb-6">
+            <RoutineConsistencyScore />
           </View>
 
           {/* Hero Section */}

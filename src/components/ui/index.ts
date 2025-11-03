@@ -40,4 +40,5 @@ export { SkincareTabIcon } from "./SkincareTabIcons";
 export { SkinTrendGraph } from "./SkinTrendGraph";
 export { CorrelationInsights } from "./CorrelationInsights";
 export { HormoneSymptomCorrelations } from "./HormoneSymptomCorrelations";
+export { RoutineConsistencyScore } from "./RoutineConsistencyScore";
 export type { CyclePhase } from "./PhaseIndicator";
