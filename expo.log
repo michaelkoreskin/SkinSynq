@@ -5,30 +5,31 @@ Starting project at /home/user/workspace
 Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
+Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1338ms index.ts (1977 modules)
-iOS Bundled 529ms index.ts (1907 modules)
+iOS Bundled 3080ms index.ts (1978 modules)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 56ms index.ts (1 module)
+iOS Bundled 53ms index.ts (1 module)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
  ERROR  Warning: Error: Couldn't find a navigation context. Have you wrapped your app with 'NavigationContainer'? See https://reactnavigation.org/docs/getting-started for setup instructions.
 
 This error is located at:
 
-[0m [90m 14 |[39m   main[33m:[39m [32m"#faf8f6"[39m[33m,[39m      [90m// Off-white cream[39m
- [90m 15 |[39m   soft[33m:[39m [32m"#fdfcfb"[39m[33m,[39m      [90m// Cream white[39m
-[31m[1m>[22m[39m[90m 16 |[39m   vibrant[33m:[39m [32m"#f5f3f0"[39m[33m,[39m   [90m// Light cream[39m
- [90m    |[39m                     [31m[1m^[22m[39m
- [90m 17 |[39m   subtle[33m:[39m [32m"#faf8f6"[39m[33m,[39m    [90m// Off-white cream[39m
- [90m 18 |[39m   onboarding[33m:[39m [32m"#fdfcfb"[39m[33m,[39m [90m// Cream white[39m
- [90m 19 |[39m }[33m;[39m[0m
+[0m [90m 20 |[39m
+ [90m 21 |[39m [36mexport[39m [36mfunction[39m [33mAuraBackground[39m({
+[31m[1m>[22m[39m[90m 22 |[39m   children[33m,[39m
+ [90m    |[39m           [31m[1m^[22m[39m
+ [90m 23 |[39m   variant [33m=[39m [32m"main"[39m[33m,[39m
+ [90m 24 |[39m   className[33m,[39m
+ [90m 25 |[39m   style[0m
 
 Call Stack
   Wrapper (<anonymous>)
   RNCSafeAreaView (<anonymous>)
-  <global> (src/components/ui/AuraBackground.tsx:16:21)
-  <global> (src/screens/TrackScreen.tsx:32:60)
+  AuraBackground (src/components/ui/AuraBackground.tsx:22:11)
+  TrackScreen (src/screens/TrackScreen.tsx:37:35)
   MainTabNavigator (<anonymous>)
   ScreenContentWrapper (<anonymous>)
   RNSScreenStack (<anonymous>)

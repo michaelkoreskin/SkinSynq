@@ -4,6 +4,71 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
+### Intelligent Logic System (Latest)
+The app now features a comprehensive data-powered logic system that personalizes your skincare routine based on your cycle, symptoms, and products:
+
+**Data Sources:**
+1. **Menstrual Cycle Dates** - Tracks period start dates to determine current cycle phase
+2. **Skin Symptoms** - Daily tracking of dryness, breakouts, irritation, sensitivity, oiliness, and clear skin
+3. **Product List + Active Ingredients** - Your shelf of products with their active ingredients (retinoids, AHAs, BHAs, etc.)
+4. **Daily Routine Completion** - AM/PM routine tracking to monitor consistency
+5. **Product Trials** - Testing period tracking with reactions to new products
+
+**Core Logic Rules:**
+
+**1. Cycle → Phase Determination**
+- Reboot (Menstrual, Days 1-5): Skin is most sensitive, needs gentle care
+- Reset (Follicular, Days 6-13): Skin is strongest, perfect for active treatments
+- Radiance (Ovulatory, Days 14-16): Maintain your natural glow
+- Rescue (Luteal, Days 17-28): Increased oil production, needs targeted support
+
+**2. Phase → Routine Intensity**
+Active ingredient frequency automatically adjusts by phase:
+- **Reboot Phase**: Retinoids 1x/week, BHA 1x/week, avoid AHAs
+- **Reset Phase**: Retinoids every other night, AHAs 2x/week, BHA every other night
+- **Radiance Phase**: Retinoids every other night, AHAs 2x/week, BHA 2x/week
+- **Rescue Phase**: Retinoids every other night, AHAs 1x/week, BHA every other night (oil control focus)
+
+**3. Symptom-Triggered Insights**
+When symptoms are logged, the system:
+- Identifies patterns by cycle phase (e.g., "Breakouts peak during Rescue phase")
+- Provides personalized insights explaining the hormonal connection
+- Offers specific recommendations for each symptom-phase combination
+- Triggers warnings for consecutive days of irritation (3+ days)
+
+**4. Ingredient Conflict Detection**
+Automatically detects conflicting ingredients:
+- **High Severity**: Retinoid + AHA, Retinoid + BHA, Retinoid + Benzoyl Peroxide
+- **Medium Severity**: AHA + BHA, AHA + Vitamin C, BHA + Benzoyl Peroxide
+- **Low Severity**: Niacinamide + Vitamin C (safe for most)
+
+**Auto-Separation Logic**:
+- Conflicting ingredients automatically separated into AM/PM routines
+- Retinoids always PM (light-sensitive)
+- Vitamin C always AM (daytime antioxidant protection)
+- Benzoyl peroxide AM (prevents pillow bleaching)
+- User receives warnings with recommendations for safe usage
+
+**5. Product Trial Tracking**
+- Marks products as "on trial" with start date
+- Tracks reactions during testing period
+- Compares skin before/after product introduction
+- Generates impact analysis (helping, hurting, or neutral)
+
+**Technical Implementation:**
+- `/src/types/index.ts` - Extended types for conflicts, intensity, insights, and trials
+- `/src/utils/ingredientConflicts.ts` - Conflict detection and routine separation logic
+- `/src/utils/routineIntensity.ts` - Phase-based active ingredient frequency rules
+- `/src/utils/symptomInsights.ts` - Pattern analysis and personalized recommendations
+- Integrates with existing TrackingStore, ShelfStore, and CycleStore
+
+**Benefits:**
+- Reduces irritation by adjusting actives during sensitive phases
+- Maximizes efficacy by increasing actives when skin is strongest
+- Prevents product conflicts that can cause irritation or reduce effectiveness
+- Provides personalized insights based on YOUR unique patterns
+- Takes the guesswork out of when and how to use active ingredients
+
 ### Product Impact Tracking (Latest)
 The Insights page now features intelligent product impact analysis that shows how each product affects your skin:
 

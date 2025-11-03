@@ -161,6 +161,9 @@ export interface ShelfProduct {
   imageUri?: string;
   dateAdded: string;
   lastUsed?: string;
+  isOnTrial?: boolean;
+  trialStartDate?: string;
+  trialReactions?: SkinCondition[];
 }
 
 export interface Product {
@@ -256,4 +259,29 @@ export interface RoutineGap {
   priority: "high" | "medium" | "low";
   reason: string;
   recommendedProducts: string[]; // Product IDs
+}
+
+export interface IngredientConflict {
+  ingredient1: ActiveIngredient;
+  ingredient2: ActiveIngredient;
+  severity: "high" | "medium" | "low";
+  reason: string;
+  recommendation: string;
+}
+
+export interface PhaseRoutineIntensity {
+  phase: CyclePhase;
+  phaseName: string;
+  retinoidFrequency: "every_night" | "every_other_night" | "2x_weekly" | "1x_weekly" | "avoid";
+  ahaFrequency: "every_night" | "every_other_night" | "2x_weekly" | "1x_weekly" | "avoid";
+  bhaFrequency: "every_night" | "every_other_night" | "2x_weekly" | "1x_weekly" | "avoid";
+  reasoning: string;
+}
+
+export interface SymptomInsight {
+  symptom: SkinCondition;
+  phase: CyclePhase;
+  frequency: number;
+  insight: string;
+  recommendation: string;
 }
