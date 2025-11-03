@@ -60,17 +60,6 @@ export default function RoutinesScreen() {
                 <Text className="text-black leading-6 mb-3">
                   Your routines are optimized for the {PHASE_NAMES[cycleInfo.phase]} phase
                 </Text>
-
-                {/* Completion Stats */}
-                <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
-                  <View className="flex-row justify-between items-center mb-2">
-                    <Text className="aura-body-small">This Week's Completion</Text>
-                    <Text className="aura-body-small font-semibold text-black">85%</Text>
-                  </View>
-                  <View className="w-full bg-blush-200 rounded-full h-2">
-                    <View className="bg-mystic-500 h-2 rounded-full" style={{ width: '85%' }} />
-                  </View>
-                </View>
               </View>
 
               {/* Phase Recommendations */}
