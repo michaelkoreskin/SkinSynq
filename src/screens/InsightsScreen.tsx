@@ -11,12 +11,12 @@ import { useUserStore } from "../state/userStore";
 import { calculateCycleInfo } from "../utils/cycleCalculations";
 import { AuraBackground } from "../components/ui";
 
-interface LearnScreenProps {
+interface InsightsScreenProps {
   visible?: boolean;
   onClose?: () => void;
 }
 
-export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
+export default function InsightsScreen({ visible, onClose }: InsightsScreenProps) {
   const navigation = useNavigation();
   const profile = useUserStore((state) => state.profile);
   const floatingTabBarHeight = useFloatingTabBarHeight();
@@ -434,7 +434,7 @@ export default function LearnScreen({ visible, onClose }: LearnScreenProps) {
               <Ionicons name="close" size={24} color="#7c3aed" />
             </Pressable>
           )}
-          <Text className="aura-title">Learn</Text>
+          <Text className="aura-title">Insights</Text>
           {!onClose && (
             <Pressable
               onPress={() => (navigation as any).navigate("ProfileMenu")}

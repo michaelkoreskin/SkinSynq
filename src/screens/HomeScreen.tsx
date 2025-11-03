@@ -17,7 +17,7 @@ import {
   TodaysInsightCard
 } from "../components/ui";
 import { calculateCycleInfo } from "../utils/cycleCalculations";
-import LearnScreen from "./LearnScreen";
+import LearnScreen from "./InsightsScreen";
 
 export default function HomeScreen() {
   const navigation = useNavigation();

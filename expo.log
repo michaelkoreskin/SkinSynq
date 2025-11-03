@@ -6,33 +6,74 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 3544ms index.ts (1973 modules)
-iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (1973/1973)
-iOS Bundled 509ms index.ts (1949 modules)
+iOS Bundled 1181ms index.ts (1973 modules)
+Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 47ms index.ts (1 module)
-iOS Bundled 49ms index.ts (1 module)
+iOS Bundled 840ms index.ts (1899 modules)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
- ERROR  Warning: Error: Couldn't find a navigation context. Have you wrapped your app with 'NavigationContainer'? See https://reactnavigation.org/docs/getting-started for setup instructions.
+ LOG  Selected product: cat_cleanser_3
+Unable to resolve "./LearnScreen" from "src/screens/HomeScreen.tsx"
+Unable to resolve "./LearnScreen" from "src/screens/HomeScreen.tsx"
+Unable to resolve "./LearnScreen" from "src/screens/HomeScreen.tsx"
+Unable to resolve "./LearnScreen" from "src/screens/HomeScreen.tsx"
+Unable to resolve "./LearnScreen" from "src/screens/HomeScreen.tsx"
+ ERROR  [Error: UnableToResolveError Unable to resolve module ./LearnScreen from /home/user/workspace/src/screens/HomeScreen.tsx: 
 
-This error is located at:
+None of these files exist:
+  * src/screens/LearnScreen(.ios.ts|.native.ts|.ts|.ios.tsx|.native.tsx|.tsx|.ios.mjs|.native.mjs|.mjs|.ios.js|.native.js|.js|.ios.jsx|.native.jsx|.jsx|.ios.json|.native.json|.json|.ios.cjs|.native.cjs|.cjs|.ios.scss|.native.scss|.scss|.ios.sass|.native.sass|.sass|.ios.css|.native.css|.css|.ios.css|.native.css|.css)
+  * src/screens/LearnScreen
+[0m [90m 18 |[39m } [36mfrom[39m [32m"../components/ui"[39m[33m;[39m
+ [90m 19 |[39m [36mimport[39m { calculateCycleInfo } [36mfrom[39m [32m"../utils/cycleCalculations"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 20 |[39m [36mimport[39m [33mLearnScreen[39m [36mfrom[39m [32m"./LearnScreen"[39m[33m;[39m
+ [90m    |[39m                          [31m[1m^[22m[39m
+ [90m 21 |[39m
+ [90m 22 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mHomeScreen[39m() {
+ [90m 23 |[39m   [36mconst[39m navigation [33m=[39m useNavigation()[33m;[39m[0m]
+ ERROR  [Error: UnableToResolveError Unable to resolve module ./LearnScreen from /home/user/workspace/src/screens/HomeScreen.tsx: 
 
-[0m [90m 20 |[39m
- [90m 21 |[39m [36mexport[39m [36mfunction[39m [33mAuraBackground[39m({
-[31m[1m>[22m[39m[90m 22 |[39m   children[33m,[39m
- [90m    |[39m           [31m[1m^[22m[39m
- [90m 23 |[39m   variant [33m=[39m [32m"main"[39m[33m,[39m
- [90m 24 |[39m   className[33m,[39m
- [90m 25 |[39m   style[0m
+None of these files exist:
+  * src/screens/LearnScreen(.ios.ts|.native.ts|.ts|.ios.tsx|.native.tsx|.tsx|.ios.mjs|.native.mjs|.mjs|.ios.js|.native.js|.js|.ios.jsx|.native.jsx|.jsx|.ios.json|.native.json|.json|.ios.cjs|.native.cjs|.cjs|.ios.scss|.native.scss|.scss|.ios.sass|.native.sass|.sass|.ios.css|.native.css|.css|.ios.css|.native.css|.css)
+  * src/screens/LearnScreen
+[0m [90m 18 |[39m } [36mfrom[39m [32m"../components/ui"[39m[33m;[39m
+ [90m 19 |[39m [36mimport[39m { calculateCycleInfo } [36mfrom[39m [32m"../utils/cycleCalculations"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 20 |[39m [36mimport[39m [33mLearnScreen[39m [36mfrom[39m [32m"./LearnScreen"[39m[33m;[39m
+ [90m    |[39m                          [31m[1m^[22m[39m
+ [90m 21 |[39m
+ [90m 22 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mHomeScreen[39m() {
+ [90m 23 |[39m   [36mconst[39m navigation [33m=[39m useNavigation()[33m;[39m[0m]
+ ERROR  [Error: UnableToResolveError Unable to resolve module ./LearnScreen from /home/user/workspace/src/screens/HomeScreen.tsx: 
 
-Call Stack
-  Wrapper (<anonymous>)
-  RNCSafeAreaView (<anonymous>)
-  AuraBackground (src/components/ui/AuraBackground.tsx:22:11)
-  <global> (src/screens/TrackScreen.tsx:23:46)
-  MainTabNavigator (<anonymous>)
-  ScreenContentWrapper (<anonymous>)
-  RNSScreenStack (<anonymous>)
-  AppNavigator (src/navigation/AppNavigator.tsx:66:31)
-  RNCSafeAreaProvider (<anonymous>)
-  App (App.tsx:37:52)
+None of these files exist:
+  * src/screens/LearnScreen(.ios.ts|.native.ts|.ts|.ios.tsx|.native.tsx|.tsx|.ios.mjs|.native.mjs|.mjs|.ios.js|.native.js|.js|.ios.jsx|.native.jsx|.jsx|.ios.json|.native.json|.json|.ios.cjs|.native.cjs|.cjs|.ios.scss|.native.scss|.scss|.ios.sass|.native.sass|.sass|.ios.css|.native.css|.css|.ios.css|.native.css|.css)
+  * src/screens/LearnScreen
+[0m [90m 18 |[39m } [36mfrom[39m [32m"../components/ui"[39m[33m;[39m
+ [90m 19 |[39m [36mimport[39m { calculateCycleInfo } [36mfrom[39m [32m"../utils/cycleCalculations"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 20 |[39m [36mimport[39m [33mLearnScreen[39m [36mfrom[39m [32m"./LearnScreen"[39m[33m;[39m
+ [90m    |[39m                          [31m[1m^[22m[39m
+ [90m 21 |[39m
+ [90m 22 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mHomeScreen[39m() {
+ [90m 23 |[39m   [36mconst[39m navigation [33m=[39m useNavigation()[33m;[39m[0m]
+ ERROR  [Error: UnableToResolveError Unable to resolve module ./LearnScreen from /home/user/workspace/src/screens/HomeScreen.tsx: 
+
+None of these files exist:
+  * src/screens/LearnScreen(.ios.ts|.native.ts|.ts|.ios.tsx|.native.tsx|.tsx|.ios.mjs|.native.mjs|.mjs|.ios.js|.native.js|.js|.ios.jsx|.native.jsx|.jsx|.ios.json|.native.json|.json|.ios.cjs|.native.cjs|.cjs|.ios.scss|.native.scss|.scss|.ios.sass|.native.sass|.sass|.ios.css|.native.css|.css|.ios.css|.native.css|.css)
+  * src/screens/LearnScreen
+[0m [90m 18 |[39m } [36mfrom[39m [32m"../components/ui"[39m[33m;[39m
+ [90m 19 |[39m [36mimport[39m { calculateCycleInfo } [36mfrom[39m [32m"../utils/cycleCalculations"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 20 |[39m [36mimport[39m [33mLearnScreen[39m [36mfrom[39m [32m"./LearnScreen"[39m[33m;[39m
+ [90m    |[39m                          [31m[1m^[22m[39m
+ [90m 21 |[39m
+ [90m 22 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mHomeScreen[39m() {
+ [90m 23 |[39m   [36mconst[39m navigation [33m=[39m useNavigation()[33m;[39m[0m]
+ ERROR  [Error: UnableToResolveError Unable to resolve module ./LearnScreen from /home/user/workspace/src/screens/HomeScreen.tsx: 
+
+None of these files exist:
+  * src/screens/LearnScreen(.ios.ts|.native.ts|.ts|.ios.tsx|.native.tsx|.tsx|.ios.mjs|.native.mjs|.mjs|.ios.js|.native.js|.js|.ios.jsx|.native.jsx|.jsx|.ios.json|.native.json|.json|.ios.cjs|.native.cjs|.cjs|.ios.scss|.native.scss|.scss|.ios.sass|.native.sass|.sass|.ios.css|.native.css|.css|.ios.css|.native.css|.css)
+  * src/screens/LearnScreen
+[0m [90m 18 |[39m } [36mfrom[39m [32m"../components/ui"[39m[33m;[39m
+ [90m 19 |[39m [36mimport[39m { calculateCycleInfo } [36mfrom[39m [32m"../utils/cycleCalculations"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 20 |[39m [36mimport[39m [33mLearnScreen[39m [36mfrom[39m [32m"./LearnScreen"[39m[33m;[39m
+ [90m    |[39m                          [31m[1m^[22m[39m
+ [90m 21 |[39m
+ [90m 22 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mHomeScreen[39m() {
+ [90m 23 |[39m   [36mconst[39m navigation [33m=[39m useNavigation()[33m;[39m[0m]

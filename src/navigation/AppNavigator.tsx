@@ -13,7 +13,7 @@ import ShopProductsScreen from "../screens/ShopProductsScreen";
 import AddProductScreen from "../screens/AddProductScreen";
 import ProfileMenuScreen from "../screens/ProfileMenuScreen";
 import TrackScreen from "../screens/TrackScreen";
-import LearnScreen from "../screens/LearnScreen";
+import LearnScreen from "../screens/InsightsScreen";
 // Profile Settings Screens
 import ProfileSettingsScreen from "../screens/ProfileSettingsScreen";
 import HealthProfileScreen from "../screens/HealthProfileScreen";
@@ -57,7 +57,7 @@ function MainTabNavigator() {
         }}
       />
       <Tab.Screen name="Products" component={ProductsNavigator} />
-      <Tab.Screen name="Learn" component={LearnScreen} />
+      <Tab.Screen name="Insights" component={LearnScreen} />
     </Tab.Navigator>
   );
 }

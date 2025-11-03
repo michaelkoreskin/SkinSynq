@@ -50,6 +50,7 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
       case "Track": return "track";
       case "Products": return "products";
       case "Learn": return "learn";
+      case "Insights": return "learn";
       default: return "cycle";
     }
   };

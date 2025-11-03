@@ -4,7 +4,35 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Collapsible Cycle Page Sections (Latest)
+### Learn Page Renamed to Insights (Latest)
+The "Learn" tab has been renamed to "Insights" to better reflect the educational and personalized content:
+
+**Changes Made:**
+- **Tab Label:** Now displays "Insights" instead of "Learn" in the navigation bar
+- **Screen Header:** Updated to show "Insights" at the top of the page
+- **File Structure:** Renamed from LearnScreen.tsx to InsightsScreen.tsx
+- **Navigation:** All navigation references updated throughout the app
+- **Component Name:** Updated to InsightsScreen for consistency
+
+**Design:**
+- Maintains all existing functionality and layout
+- Same icon and visual styling in tab bar
+- Seamless transition with no breaking changes
+
+**Technical Details:**
+- File renamed: `LearnScreen.tsx` → `InsightsScreen.tsx`
+- Component renamed: `LearnScreen` → `InsightsScreen`
+- Tab name updated in AppNavigator
+- Icon mapping updated in FloatingTabBar
+- All imports updated across the codebase
+
+**Files Modified:**
+- `/src/screens/InsightsScreen.tsx` - Renamed and updated component
+- `/src/navigation/AppNavigator.tsx` - Updated tab name and imports
+- `/src/components/ui/FloatingTabBar.tsx` - Added "Insights" icon mapping
+- `/src/screens/HomeScreen.tsx` - Updated import reference
+
+### Collapsible Cycle Page Sections
 The cycle page information cards now feature collapsible sections to reduce scrolling and improve readability:
 
 **Key Features:**
