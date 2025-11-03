@@ -23,8 +23,8 @@
         }
       ],
       "expo-asset",
-      "expo-barcode-scanner",
       "expo-build-properties",
+      "expo-camera",
       "expo-font",
       "expo-mail-composer",
       "expo-secure-store",

@@ -4,7 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
-import { BarCodeScanner, BarCodeScannerResult } from 'expo-barcode-scanner';
+import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useShelfStore } from "../state/shelfStore";
 import { ProductStep, ActiveIngredient, ShelfProduct } from "../types";
 import { AuraBackground } from "../components/ui";
@@ -56,18 +56,12 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
   const [notes, setNotes] = useState(existingProduct?.notes || "");
   const [imageUri, setImageUri] = useState(existingProduct?.imageUri || "");
   const [showScanner, setShowScanner] = useState(false);
-  const [hasPermission, setHasPermission] = useState<boolean | null>(null);
+  const [permission, requestPermission] = useCameraPermissions();
 
   const addProduct = useShelfStore((state) => state.addProduct);
   const updateProduct = useShelfStore((state) => state.updateProduct);
 
-  const requestCameraPermission = async () => {
-    const { status } = await BarCodeScanner.requestPermissionsAsync();
-    setHasPermission(status === 'granted');
-    return status === 'granted';
-  };
-
-  const handleBarCodeScanned = ({ type, data }: BarCodeScannerResult) => {
+  const handleBarCodeScanned = ({ type, data }: { type: string; data: string }) => {
     setShowScanner(false);
     Alert.alert(
       "Barcode Scanned",
@@ -79,12 +73,20 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
   };
 
   const handleScanBarcode = async () => {
-    const granted = await requestCameraPermission();
-    if (granted) {
-      setShowScanner(true);
-    } else {
-      Alert.alert("Permission Denied", "Camera permission is required to scan barcodes.");
+    if (!permission) {
+      // Camera permissions are still loading
+      return;
     }
+
+    if (!permission.granted) {
+      const { granted } = await requestPermission();
+      if (!granted) {
+        Alert.alert("Permission Denied", "Camera permission is required to scan barcodes.");
+        return;
+      }
+    }
+
+    setShowScanner(true);
   };
 
   const toggleActive = (active: ActiveIngredient) => {
@@ -407,9 +409,13 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
         <View className="flex-1 bg-black">
           <SafeAreaView className="flex-1">
             <View className="flex-1">
-              <BarCodeScanner
-                onBarCodeScanned={handleBarCodeScanned}
+              <CameraView
                 style={{ flex: 1 }}
+                facing="back"
+                barcodeScannerSettings={{
+                  barcodeTypes: ["qr", "ean13", "ean8", "upc_a", "upc_e", "code128", "code39"],
+                }}
+                onBarcodeScanned={handleBarCodeScanned}
               />
               <View className="absolute top-4 left-0 right-0 px-6">
                 <View className="bg-white rounded-xl p-4">
