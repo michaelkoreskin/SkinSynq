@@ -17,8 +17,7 @@ import {
   DaysUntilPeriodCard,
   SkinAnalyticsCard,
   PredictiveInsightsCard,
-  DayDetailModal,
-  CuratedEditButton
+  DayDetailModal
 } from "../components/ui";
 
 import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculations";
@@ -112,7 +111,6 @@ export default function CycleScreen() {
         {cycleInfo && (
           <View className="px-6 mb-6">
             <TodaysInsightCard phase={cycleInfo.phase} />
-            <CuratedEditButton phase={cycleInfo.phase} />
           </View>
         )}
 
