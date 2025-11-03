@@ -122,14 +122,14 @@ export default function TrackScreen() {
       </View>
 
       <View className="bg-white rounded-xl p-5">
-        <View className="flex-row flex-wrap gap-3">
+        <View className="flex-row flex-wrap gap-2">
           {skinConditions.map((condition) => {
             const isSelected = selectedSkinConditions.includes(condition.id);
             return (
               <Pressable
                 key={condition.id}
                 onPress={() => handleSkinConditionToggle(condition.id)}
-                className={`flex-1 min-w-[100px] p-4 rounded-2xl border-2 items-center min-h-[90px] justify-center ${
+                className={`w-[30%] aspect-square p-3 rounded-xl border-2 items-center justify-center ${
                   isSelected
                     ? "border-aura-400 bg-aura-50 shadow-lg"
                     : "border-stone-200 bg-white"
@@ -137,9 +137,9 @@ export default function TrackScreen() {
               >
                 <Ionicons
                   name={condition.icon as any}
-                  size={32}
+                  size={28}
                   color={isSelected ? condition.color : "#78716c"}
-                  style={{ marginBottom: 8 }}
+                  style={{ marginBottom: 6 }}
                 />
                 <Text className={`text-sm font-medium text-center ${
                   isSelected ? "text-aura-700" : "text-black"
