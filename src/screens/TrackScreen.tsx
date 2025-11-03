@@ -6,7 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { format } from "date-fns";
 import { useTrackingStore } from "../state/trackingStore";
-import { SkinCondition, MoodLevel, FlowLevel } from "../types";
+import { SkinCondition, MoodLevel, FlowLevel, PMSSymptom } from "../types";
 import { TrackingAnalyticsCard, AuraBackground } from "../components/ui";
 
 const skinConditions: { id: SkinCondition; label: string; color: string; icon: string }[] = [
@@ -33,22 +33,42 @@ const flowLevels: { id: FlowLevel; label: string; color: string; dots: number }[
   { id: "heavy", label: "Heavy", color: "#dc2626", dots: 4 },
 ];
 
+const pmsSymptoms: { id: PMSSymptom; label: string; icon: string }[] = [
+  { id: "acne", label: "Acne", icon: "alert-circle" },
+  { id: "bloating", label: "Bloating", icon: "body" },
+  { id: "mood_changes", label: "Mood Swings", icon: "happy" },
+  { id: "fatigue", label: "Fatigue", icon: "bed" },
+  { id: "cramps", label: "Cramps", icon: "pulse" },
+  { id: "breast_tenderness", label: "Breast Tenderness", icon: "heart-dislike" },
+  { id: "cravings", label: "Cravings", icon: "fast-food" },
+  { id: "sleep_changes", label: "Sleep Issues", icon: "moon" },
+];
+
 export default function TrackScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const floatingTabBarHeight = useFloatingTabBarHeight();
   const today = format(new Date(), "yyyy-MM-dd");
-  
-  const { 
-    getEntriesForDate, 
+
+  const {
+    entries,
+    getEntriesForDate,
     logSkinConditions,
-    logMood, 
-    logFlow, 
-    addEntry 
+    logMood,
+    logFlow,
+    logPMSSymptoms,
+    logEnergyLevel,
+    logSleepQuality,
+    logWaterIntake,
+    logExercise,
+    logStressLevel,
+    addEntry
   } = useTrackingStore();
-  
+
   const [notes, setNotes] = useState("");
   const [selectedSkinConditions, setSelectedSkinConditions] = useState<SkinCondition[]>([]);
+  const [selectedPMSSymptoms, setSelectedPMSSymptoms] = useState<PMSSymptom[]>([]);
+  const [waterGlasses, setWaterGlasses] = useState(0);
   const todayEntries = getEntriesForDate(today);
   const todayEntry = todayEntries[0];
 
@@ -60,15 +80,32 @@ export default function TrackScreen() {
       // Backward compatibility
       setSelectedSkinConditions([todayEntry.skinCondition]);
     }
+
+    if (todayEntry?.pmsSymptoms) {
+      setSelectedPMSSymptoms(todayEntry.pmsSymptoms);
+    }
+
+    if (todayEntry?.waterIntake) {
+      setWaterGlasses(todayEntry.waterIntake);
+    }
   }, [todayEntry]);
 
   const handleSkinConditionToggle = (condition: SkinCondition) => {
     const newConditions = selectedSkinConditions.includes(condition)
       ? selectedSkinConditions.filter(c => c !== condition)
       : [...selectedSkinConditions, condition];
-    
+
     setSelectedSkinConditions(newConditions);
     logSkinConditions(today, newConditions);
+  };
+
+  const handlePMSSymptomToggle = (symptom: PMSSymptom) => {
+    const newSymptoms = selectedPMSSymptoms.includes(symptom)
+      ? selectedPMSSymptoms.filter(s => s !== symptom)
+      : [...selectedPMSSymptoms, symptom];
+
+    setSelectedPMSSymptoms(newSymptoms);
+    logPMSSymptoms(today, newSymptoms);
   };
 
   const handleMoodSelect = (mood: MoodLevel) => {
@@ -246,6 +283,214 @@ export default function TrackScreen() {
     </View>
   );
 
+  const renderPMSSymptomSelector = () => (
+    <View className="aura-card mb-8">
+      <Text className="aura-title-small mb-6">
+        PMS Symptoms (Optional)
+      </Text>
+      <Text className="text-sm text-black mb-4">
+        Track any symptoms you're experiencing
+      </Text>
+      <View className="flex-row flex-wrap gap-2">
+        {pmsSymptoms.map((symptom) => {
+          const isSelected = selectedPMSSymptoms.includes(symptom.id);
+          return (
+            <Pressable
+              key={symptom.id}
+              onPress={() => handlePMSSymptomToggle(symptom.id)}
+              className={`flex-row items-center px-3 py-2 rounded-full border ${
+                isSelected
+                  ? "border-aura-400 bg-aura-50"
+                  : "border-mystic-200 bg-white"
+              }`}
+            >
+              <Ionicons
+                name={symptom.icon as any}
+                size={16}
+                color={isSelected ? "#7d7a75" : "#a8a29e"}
+              />
+              <Text className={`ml-2 text-sm ${
+                isSelected ? "text-black font-medium" : "text-black"
+              }`}>
+                {symptom.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+
+  const renderLifestyleTrackers = () => (
+    <View className="aura-card mb-8">
+      <Text className="aura-title-small mb-6">
+        Lifestyle & Wellness
+      </Text>
+
+      {/* Energy Level */}
+      <View className="mb-6">
+        <Text className="text-base font-medium text-black mb-3">
+          Energy Level
+        </Text>
+        <View className="flex-row justify-between">
+          {[1, 2, 3, 4, 5].map((level) => {
+            const isSelected = todayEntry?.energyLevel === level;
+            return (
+              <Pressable
+                key={level}
+                onPress={() => logEnergyLevel(today, level as 1 | 2 | 3 | 4 | 5)}
+                className={`w-14 h-14 rounded-2xl border-2 items-center justify-center ${
+                  isSelected
+                    ? "border-aura-400 bg-aura-50 shadow-lg"
+                    : "border-mystic-200 bg-white"
+                }`}
+              >
+                <Ionicons
+                  name={level <= 2 ? "battery-dead" : level === 3 ? "battery-half" : "battery-full"}
+                  size={20}
+                  color={isSelected ? "#7d7a75" : "#a8a29e"}
+                />
+              </Pressable>
+            );
+          })}
+        </View>
+        <View className="flex-row justify-between mt-2">
+          <Text className="text-xs text-black">Exhausted</Text>
+          <Text className="text-xs text-black">Energized</Text>
+        </View>
+      </View>
+
+      {/* Sleep Quality */}
+      <View className="mb-6">
+        <Text className="text-base font-medium text-black mb-3">
+          Sleep Quality
+        </Text>
+        <View className="flex-row justify-between">
+          {[1, 2, 3, 4, 5].map((level) => {
+            const isSelected = todayEntry?.sleepQuality === level;
+            return (
+              <Pressable
+                key={level}
+                onPress={() => logSleepQuality(today, level as 1 | 2 | 3 | 4 | 5)}
+                className={`w-14 h-14 rounded-2xl border-2 items-center justify-center ${
+                  isSelected
+                    ? "border-aura-400 bg-aura-50 shadow-lg"
+                    : "border-mystic-200 bg-white"
+                }`}
+              >
+                <Ionicons
+                  name="moon"
+                  size={20}
+                  color={isSelected ? "#7d7a75" : "#a8a29e"}
+                />
+              </Pressable>
+            );
+          })}
+        </View>
+        <View className="flex-row justify-between mt-2">
+          <Text className="text-xs text-black">Terrible</Text>
+          <Text className="text-xs text-black">Excellent</Text>
+        </View>
+      </View>
+
+      {/* Stress Level */}
+      <View className="mb-6">
+        <Text className="text-base font-medium text-black mb-3">
+          Stress Level
+        </Text>
+        <View className="flex-row justify-between">
+          {[1, 2, 3, 4, 5].map((level) => {
+            const isSelected = todayEntry?.stressLevel === level;
+            return (
+              <Pressable
+                key={level}
+                onPress={() => logStressLevel(today, level as 1 | 2 | 3 | 4 | 5)}
+                className={`w-14 h-14 rounded-2xl border-2 items-center justify-center ${
+                  isSelected
+                    ? "border-aura-400 bg-aura-50 shadow-lg"
+                    : "border-mystic-200 bg-white"
+                }`}
+              >
+                <Ionicons
+                  name={level <= 2 ? "happy" : level === 3 ? "remove-circle" : "sad"}
+                  size={20}
+                  color={isSelected ? "#7d7a75" : "#a8a29e"}
+                />
+              </Pressable>
+            );
+          })}
+        </View>
+        <View className="flex-row justify-between mt-2">
+          <Text className="text-xs text-black">Calm</Text>
+          <Text className="text-xs text-black">Very Stressed</Text>
+        </View>
+      </View>
+
+      {/* Water Intake */}
+      <View className="mb-6">
+        <Text className="text-base font-medium text-black mb-3">
+          Water Intake (glasses)
+        </Text>
+        <View className="flex-row items-center justify-between">
+          <Pressable
+            onPress={() => {
+              const newValue = Math.max(0, waterGlasses - 1);
+              setWaterGlasses(newValue);
+              logWaterIntake(today, newValue);
+            }}
+            className="w-12 h-12 bg-mystic-200 rounded-full items-center justify-center"
+          >
+            <Ionicons name="remove" size={24} color="#013220" />
+          </Pressable>
+          <View className="flex-row items-center">
+            <Ionicons name="water" size={24} color="#3b82f6" />
+            <Text className="text-3xl font-semibold text-black mx-4">
+              {waterGlasses}
+            </Text>
+          </View>
+          <Pressable
+            onPress={() => {
+              const newValue = Math.min(20, waterGlasses + 1);
+              setWaterGlasses(newValue);
+              logWaterIntake(today, newValue);
+            }}
+            className="w-12 h-12 bg-aura-400 rounded-full items-center justify-center"
+          >
+            <Ionicons name="add" size={24} color="white" />
+          </Pressable>
+        </View>
+      </View>
+
+      {/* Exercise */}
+      <View>
+        <Pressable
+          onPress={() => logExercise(today, !todayEntry?.exercised)}
+          className={`flex-row items-center justify-between p-4 rounded-xl border-2 ${
+            todayEntry?.exercised
+              ? "border-aura-400 bg-aura-50"
+              : "border-mystic-200 bg-white"
+          }`}
+        >
+          <View className="flex-row items-center">
+            <Ionicons
+              name="fitness"
+              size={24}
+              color={todayEntry?.exercised ? "#7d7a75" : "#a8a29e"}
+            />
+            <Text className={`ml-3 text-base font-medium ${
+              todayEntry?.exercised ? "text-black" : "text-black"
+            }`}>
+              Exercised Today
+            </Text>
+          </View>
+          {todayEntry?.exercised && (
+            <Ionicons name="checkmark-circle" size={24} color="#7d7a75" />
+          )}
+        </Pressable>
+      </View>
+    </View>
+  );
+
   const renderNotesSection = () => (
     <View className="aura-card mb-8">
       <Text className="aura-title-small mb-6">
@@ -319,16 +564,22 @@ export default function TrackScreen() {
         {/* 2. Period Flow Today */}
         {renderFlowSelector()}
 
-        {/* 3. How Are You Feeling */}
+        {/* 3. PMS Symptoms */}
+        {renderPMSSymptomSelector()}
+
+        {/* 4. How Are You Feeling */}
         {renderMoodSelector()}
 
-        {/* 4. Weekly Rhythms - Analytics Card */}
+        {/* 5. Lifestyle & Wellness */}
+        {renderLifestyleTrackers()}
+
+        {/* 6. Weekly Rhythms - Analytics Card */}
         <TrackingAnalyticsCard
-          entries={useTrackingStore.getState().entries || []}
+          entries={entries || []}
           className="mb-8"
         />
 
-        {/* 5. Notes and Observations */}
+        {/* 7. Notes and Observations */}
         {renderNotesSection()}
       </ScrollView>
     </SafeAreaView>

@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { TrackingEntry, SkinCondition, MoodLevel, FlowLevel } from "../types";
+import { TrackingEntry, SkinCondition, MoodLevel, FlowLevel, PMSSymptom } from "../types";
 
 interface TrackingState {
   entries: TrackingEntry[];
@@ -13,6 +13,12 @@ interface TrackingState {
   logSkinConditions: (date: string, conditions: SkinCondition[]) => void;
   logMood: (date: string, mood: MoodLevel) => void;
   logFlow: (date: string, flow: FlowLevel) => void;
+  logPMSSymptoms: (date: string, symptoms: PMSSymptom[]) => void;
+  logEnergyLevel: (date: string, level: 1 | 2 | 3 | 4 | 5) => void;
+  logSleepQuality: (date: string, quality: 1 | 2 | 3 | 4 | 5) => void;
+  logWaterIntake: (date: string, glasses: number) => void;
+  logExercise: (date: string, exercised: boolean) => void;
+  logStressLevel: (date: string, level: 1 | 2 | 3 | 4 | 5) => void;
   logPeriodStart: (date: string) => void;
   logPeriodEnd: (date: string) => void;
   getTrackingDataForMonth: (year: number, month: number) => TrackingEntry[];
@@ -89,11 +95,77 @@ export const useTrackingStore = create<TrackingState>()(
       logFlow: (date, flow) => {
         const existingEntries = get().getEntriesForDate(date);
         const existingEntry = existingEntries[0];
-        
+
         if (existingEntry) {
           get().updateEntry(existingEntry.id, { flow });
         } else {
           get().addEntry({ date, flow });
+        }
+      },
+
+      logPMSSymptoms: (date, symptoms) => {
+        const existingEntries = get().getEntriesForDate(date);
+        const existingEntry = existingEntries[0];
+
+        if (existingEntry) {
+          get().updateEntry(existingEntry.id, { pmsSymptoms: symptoms });
+        } else {
+          get().addEntry({ date, pmsSymptoms: symptoms });
+        }
+      },
+
+      logEnergyLevel: (date, level) => {
+        const existingEntries = get().getEntriesForDate(date);
+        const existingEntry = existingEntries[0];
+
+        if (existingEntry) {
+          get().updateEntry(existingEntry.id, { energyLevel: level });
+        } else {
+          get().addEntry({ date, energyLevel: level });
+        }
+      },
+
+      logSleepQuality: (date, quality) => {
+        const existingEntries = get().getEntriesForDate(date);
+        const existingEntry = existingEntries[0];
+
+        if (existingEntry) {
+          get().updateEntry(existingEntry.id, { sleepQuality: quality });
+        } else {
+          get().addEntry({ date, sleepQuality: quality });
+        }
+      },
+
+      logWaterIntake: (date, glasses) => {
+        const existingEntries = get().getEntriesForDate(date);
+        const existingEntry = existingEntries[0];
+
+        if (existingEntry) {
+          get().updateEntry(existingEntry.id, { waterIntake: glasses });
+        } else {
+          get().addEntry({ date, waterIntake: glasses });
+        }
+      },
+
+      logExercise: (date, exercised) => {
+        const existingEntries = get().getEntriesForDate(date);
+        const existingEntry = existingEntries[0];
+
+        if (existingEntry) {
+          get().updateEntry(existingEntry.id, { exercised });
+        } else {
+          get().addEntry({ date, exercised });
+        }
+      },
+
+      logStressLevel: (date, level) => {
+        const existingEntries = get().getEntriesForDate(date);
+        const existingEntry = existingEntries[0];
+
+        if (existingEntry) {
+          get().updateEntry(existingEntry.id, { stressLevel: level });
+        } else {
+          get().addEntry({ date, stressLevel: level });
         }
       },
       

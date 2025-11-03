@@ -127,6 +127,12 @@ export interface TrackingEntry {
   skinConditions?: SkinCondition[]; // New field for multiple conditions
   mood?: MoodLevel;
   flow?: FlowLevel;
+  pmsSymptoms?: PMSSymptom[]; // Track PMS symptoms
+  energyLevel?: 1 | 2 | 3 | 4 | 5; // 1=exhausted, 5=energized
+  sleepQuality?: 1 | 2 | 3 | 4 | 5; // 1=terrible, 5=excellent
+  waterIntake?: number; // glasses of water
+  exercised?: boolean;
+  stressLevel?: 1 | 2 | 3 | 4 | 5; // 1=calm, 5=very stressed
   notes?: string;
 }
 

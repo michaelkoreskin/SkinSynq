@@ -4,7 +4,69 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Intelligent Logic System (Latest)
+### Comprehensive Symptom & Lifestyle Tracking (Latest)
+The Track page now features extensive tracking capabilities for complete health monitoring:
+
+**Fixed:**
+- Resolved crash when clicking the green "+" button in the tab bar
+- Fixed `useTrackingStore` state access issue that prevented Track screen from loading
+
+**New Tracking Features:**
+
+1. **PMS Symptoms Tracking**
+   - Track 8 common PMS symptoms: Acne, Bloating, Mood Swings, Fatigue, Cramps, Breast Tenderness, Cravings, Sleep Issues
+   - Multi-select interface with intuitive icons
+   - Helps identify patterns across your cycle
+
+2. **Energy Level Tracking**
+   - 5-point scale from "Exhausted" to "Energized"
+   - Visual battery icons for quick input
+   - Correlate energy with cycle phases
+
+3. **Sleep Quality Tracking**
+   - 5-point scale from "Terrible" to "Excellent"
+   - Track sleep patterns across your cycle
+   - Identify when hormones affect rest
+
+4. **Stress Level Tracking**
+   - 5-point scale from "Calm" to "Very Stressed"
+   - Monitor stress patterns throughout the month
+   - Understand stress-hormone-skin connections
+
+5. **Water Intake Tracking**
+   - Simple counter interface (glasses per day)
+   - Quick +/- buttons for easy logging
+   - Supports up to 20 glasses
+   - Helps maintain hydration for skin health
+
+6. **Exercise Tracking**
+   - Simple toggle for daily exercise
+   - Track movement patterns
+   - Correlate activity with skin and mood
+
+**Enhanced Data Model:**
+- Extended `TrackingEntry` type with new fields: `pmsSymptoms`, `energyLevel`, `sleepQuality`, `waterIntake`, `exercised`, `stressLevel`
+- Added new store methods: `logPMSSymptoms`, `logEnergyLevel`, `logSleepQuality`, `logWaterIntake`, `logExercise`, `logStressLevel`
+- All data persists in AsyncStorage
+
+**Benefits:**
+- Comprehensive health tracking in one place
+- Identify patterns between lifestyle factors and skin health
+- Better understand how hormones affect your entire wellbeing
+- Make data-driven decisions about your routine and lifestyle
+
+**Technical Details:**
+- Updated `/src/types/index.ts` with new tracking fields
+- Enhanced `/src/state/trackingStore.ts` with new logging functions
+- Redesigned `/src/screens/TrackScreen.tsx` with 7 tracking sections
+- Maintains backward compatibility with existing tracking data
+
+**Files Modified:**
+- `/src/types/index.ts` - Extended TrackingEntry interface
+- `/src/state/trackingStore.ts` - Added new tracking methods
+- `/src/screens/TrackScreen.tsx` - Added comprehensive tracking UI
+
+### Intelligent Logic System
 The app now features a comprehensive data-powered logic system that personalizes your skincare routine based on your cycle, symptoms, and products:
 
 **Data Sources:**
