@@ -154,8 +154,8 @@ export function TodaysRoutineCard({ className = "" }: TodaysRoutineCardProps) {
             <View
               className="w-6 h-6 rounded-full border-2 mr-3 items-center justify-center"
               style={{
-                borderColor: isStepCompleted(routine, step) ? '#7c3aed' : '#d1d5db',
-                backgroundColor: isStepCompleted(routine, step) ? '#7c3aed' : 'transparent'
+                borderColor: isStepCompleted(routine, step) ? '#013220' : '#d1d5db',
+                backgroundColor: isStepCompleted(routine, step) ? '#013220' : 'transparent'
               }}
             >
               {isStepCompleted(routine, step) && (
