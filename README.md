@@ -4,7 +4,79 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Routine Consistency Score (Latest)
+### Product Impact Tracking (Latest)
+The Insights page now features intelligent product impact analysis that shows how each product affects your skin:
+
+**Key Features:**
+- **Before/After Analysis:** Compares skin scores 7-14 days before vs 7-21 days after starting a product
+- **Smart Impact Detection:** Automatically detects if products are helping, hurting, or neutral
+- **Personalized Messages:** Shows clear, actionable insights for each product
+- **Active Ingredient Highlighting:** Displays the key active ingredient (Niacinamide, Retinoid, etc.)
+- **Score Change Tracking:** Shows exact before/after scores and the difference
+- **Priority Sorting:** Positive impacts shown first, then negative, then neutral
+
+**Impact Categories:**
+1. **Positive (Green):**
+   - Score improved by 2+ points: "Your skin improved after starting [Product] — this product works for you."
+   - Score improved by 1 point: "[Product] shows slight improvement — keep using to see more results."
+
+2. **Negative (Red):**
+   - Score worsened by 2+ points: "Your skin worsened after starting [Product] — consider adjusting usage or removing."
+
+3. **Neutral (Gray):**
+   - Score changed by 1 point down or no change: "[Product] shows minimal impact so far — keep tracking for better insights."
+   - No change: "[Product] hasn't shown significant impact yet — continue tracking."
+
+**Skin Score Calculation (1-10 scale):**
+- Clear = 10 (Excellent)
+- Oily = 7 (Good)
+- Dry = 6 (Good)
+- Sensitive = 5 (Fair)
+- Breakout = 3 (Poor)
+- Irritated = 2 (Very Poor)
+
+**Smart Data Requirements:**
+- Product must be added at least 7 days ago
+- Needs skin tracking data before and after product was added
+- "Before" period: 7-14 days before adding product
+- "After" period: 7-21 days after adding product
+- Automatically skips products without sufficient data
+
+**Design:**
+- Main card with sparkle icon and green header
+- Individual product cards with colored icons (trending-up, trending-down, or neutral)
+- Score metrics shown: Before, After, and Change
+- Product details: Brand name, active ingredient badge, date added, days tracked
+- Shows up to 4 products at once
+- Empty states for new users and insufficient data
+
+**Trust Building:**
+- Transparent methodology - shows exact scores
+- Data-driven recommendations based on YOUR skin
+- Helps identify which products work and which don't
+- Encourages informed decisions about product usage
+
+**Technical Details:**
+- Reads from ShelfStore (products with dateAdded)
+- Analyzes TrackingStore entries for skin conditions
+- Calculates average skin scores across date ranges
+- Uses date-fns for date manipulation
+- Handles multiple skin conditions per day (averages scores)
+- Type-safe with full TypeScript support
+- Efficient memoization to prevent unnecessary recalculations
+
+**Data Sources:**
+- `ShelfProduct.dateAdded` - When product was added to shelf
+- `ShelfProduct.actives` - Active ingredients for display
+- `TrackingEntry.skinConditions` - Daily skin condition tracking
+
+**Files:**
+- `/src/components/ui/ProductImpact.tsx` - New product impact component
+- `/src/screens/InsightsScreen.tsx` - Updated to include as fifth element
+- `/src/components/ui/index.ts` - Exports the new component
+- `/src/state/shelfStore.ts` - Product shelf data source
+
+### Routine Consistency Score
 The Insights page now features a gamified habit tracking component showing your routine consistency:
 
 **Key Features:**

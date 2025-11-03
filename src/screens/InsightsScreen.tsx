@@ -9,8 +9,9 @@ import { educationalContent, getContentByCategory } from "../data/educationalCon
 import { LearnCard } from "../types";
 import { useUserStore } from "../state/userStore";
 import { useTrackingStore } from "../state/trackingStore";
+import { useShelfStore } from "../state/shelfStore";
 import { calculateCycleInfo } from "../utils/cycleCalculations";
-import { AuraBackground, SkinTrendGraph, CorrelationInsights, HormoneSymptomCorrelations, RoutineConsistencyScore } from "../components/ui";
+import { AuraBackground, SkinTrendGraph, CorrelationInsights, HormoneSymptomCorrelations, RoutineConsistencyScore, ProductImpact } from "../components/ui";
 
 interface InsightsScreenProps {
   visible?: boolean;
@@ -21,6 +22,7 @@ export default function InsightsScreen({ visible, onClose }: InsightsScreenProps
   const navigation = useNavigation();
   const profile = useUserStore((state) => state.profile);
   const trackingEntries = useTrackingStore((state) => state.entries);
+  const shelfProducts = useShelfStore((state) => state.products);
   const floatingTabBarHeight = useFloatingTabBarHeight();
   const [selectedCard, setSelectedCard] = useState<LearnCard | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -480,6 +482,11 @@ export default function InsightsScreen({ visible, onClose }: InsightsScreenProps
           {/* Routine Consistency Score - Fourth element */}
           <View className="px-6 mb-6">
             <RoutineConsistencyScore />
+          </View>
+
+          {/* Product Impact - Fifth element */}
+          <View className="px-6 mb-6">
+            <ProductImpact entries={trackingEntries} products={shelfProducts} />
           </View>
 
           {/* Hero Section */}
