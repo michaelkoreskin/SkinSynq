@@ -4,7 +4,69 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Correlation Insights Component (Latest)
+### Hormone/Symptom Correlation Boxes (Latest)
+The Insights page now features quick, easy-to-scan correlation boxes showing hormone-symptom connections:
+
+**Key Features:**
+- **Quick-Scan Format:** Simple "Symptom = Correlation" format for instant understanding
+- **Color-Coded Boxes:** Each correlation has its own color and icon for quick identification
+- **Personalized Patterns:** Shows only correlations found in YOUR data
+- **Up to 6 Correlations:** Displays the most relevant hormone-symptom connections
+
+**Detected Correlations:**
+1. **Chin/Jawline Acne = Hormonal Breakout Days**
+   - Detects breakouts during luteal phase (classic hormonal pattern)
+   - Red icon with alert symbol
+
+2. **More Dryness = During Reboot**
+   - Tracks increased dryness during menstrual phase
+   - Blue icon with water drop
+
+3. **Extra Sensitivity = During Reboot**
+   - Identifies when skin becomes more sensitive/irritated
+   - Orange/yellow warning icon
+
+4. **Increased Oil = During Rescue**
+   - Tracks oil production increases during luteal phase
+   - Purple icon with water symbol
+
+5. **Clearest Skin = During Radiance**
+   - Celebrates when your skin is at its best (ovulatory phase)
+   - Green icon with checkmark
+
+6. **Skin Resilience = During Reset**
+   - Identifies clear skin patterns during follicular phase
+   - Green icon with shield
+
+7. **Skin Irritation = During [Phase]**
+   - Tracks which phase has most irritation
+   - Red flame icon
+
+8. **Pre-Ovulation Acne = Estrogen Surge Timing**
+   - Detects breakouts in late follicular phase (days 11-13)
+   - Orange trending-up icon
+
+**Design:**
+- Full-width boxes with colored backgrounds
+- Icon badge on the left
+- Bold symptom name on top
+- "= Correlation" format below
+- Minimum data requirement: 5 tracked days
+- Empty state: "Track for a few more days to discover your hormone-symptom patterns"
+
+**Technical Details:**
+- Analyzes entries by cycle phase
+- Counts occurrences of each condition per phase
+- Detects phase-specific patterns (2+ occurrences)
+- Shows up to 6 most relevant correlations
+- Color-coded by symptom type (red for warnings, green for positive, blue/purple/orange for observations)
+
+**Files:**
+- `/src/components/ui/HormoneSymptomCorrelations.tsx` - New correlation boxes component
+- `/src/screens/InsightsScreen.tsx` - Updated to include as third element
+- `/src/components/ui/index.ts` - Exports the new component
+
+### Correlation Insights Component
 The Insights page now includes intelligent pattern analysis that discovers personalized correlations in your skin data:
 
 **Key Features:**

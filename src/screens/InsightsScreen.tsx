@@ -10,7 +10,7 @@ import { LearnCard } from "../types";
 import { useUserStore } from "../state/userStore";
 import { useTrackingStore } from "../state/trackingStore";
 import { calculateCycleInfo } from "../utils/cycleCalculations";
-import { AuraBackground, SkinTrendGraph, CorrelationInsights } from "../components/ui";
+import { AuraBackground, SkinTrendGraph, CorrelationInsights, HormoneSymptomCorrelations } from "../components/ui";
 
 interface InsightsScreenProps {
   visible?: boolean;
@@ -462,6 +462,15 @@ export default function InsightsScreen({ visible, onClose }: InsightsScreenProps
           {/* Correlation Insights - Second element */}
           <View className="px-6 mb-6">
             <CorrelationInsights
+              entries={trackingEntries}
+              lastPeriodDate={profile?.lastPeriodDate}
+              averageCycleLength={profile?.averageCycleLength}
+            />
+          </View>
+
+          {/* Hormone Symptom Correlations - Third element */}
+          <View className="px-6 mb-6">
+            <HormoneSymptomCorrelations
               entries={trackingEntries}
               lastPeriodDate={profile?.lastPeriodDate}
               averageCycleLength={profile?.averageCycleLength}

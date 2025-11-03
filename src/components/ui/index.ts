@@ -39,4 +39,5 @@ export { FloatingTabBar } from "./FloatingTabBar";
 export { SkincareTabIcon } from "./SkincareTabIcons";
 export { SkinTrendGraph } from "./SkinTrendGraph";
 export { CorrelationInsights } from "./CorrelationInsights";
+export { HormoneSymptomCorrelations } from "./HormoneSymptomCorrelations";
 export type { CyclePhase } from "./PhaseIndicator";
