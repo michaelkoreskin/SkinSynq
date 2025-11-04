@@ -6,7 +6,7 @@ import { FloatingTabBar } from "../components/ui";
 
 // Import screens
 import OnboardingNavigator from "./OnboardingNavigator";
-import HomeScreen from "../screens/HomeScreen";
+import NewHomeScreen from "../screens/NewHomeScreen";
 import CycleScreen from "../screens/CycleScreen";
 import RoutinesScreen from "../screens/RoutinesScreen";
 import ShopProductsScreen from "../screens/ShopProductsScreen";
@@ -16,7 +16,6 @@ import TrackScreen from "../screens/TrackScreen";
 import TrackSymptomsScreen from "../screens/TrackSymptomsScreen";
 import TrackSkinScreen from "../screens/TrackSkinScreen";
 import TrackPeriodScreen from "../screens/TrackPeriodScreen";
-import LearnScreen from "../screens/InsightsScreen";
 // Profile Settings Screens
 import ProfileSettingsScreen from "../screens/ProfileSettingsScreen";
 import HealthProfileScreen from "../screens/HealthProfileScreen";
@@ -50,17 +49,17 @@ function MainTabNavigator() {
         headerShown: false,
       }}
     >
-      <Tab.Screen name="Cycle" component={CycleScreen} />
+      <Tab.Screen name="Home" component={NewHomeScreen} />
       <Tab.Screen name="Routine" component={RoutinesScreen} />
-      <Tab.Screen 
-        name="Track" 
+      <Tab.Screen
+        name="Track"
         component={TrackScreen}
         options={{
           tabBarLabel: "",
         }}
       />
+      <Tab.Screen name="Cycle" component={CycleScreen} />
       <Tab.Screen name="Shelf" component={ProductsNavigator} />
-      <Tab.Screen name="Insights" component={LearnScreen} />
     </Tab.Navigator>
   );
 }
@@ -76,7 +75,6 @@ export default function AppNavigator() {
       ) : (
         <>
           <Stack.Screen name="Main" component={MainTabNavigator} />
-          <Stack.Screen name="Home" component={HomeScreen} />
           <Stack.Screen
             name="ProfileMenu"
             component={ProfileMenuScreen}

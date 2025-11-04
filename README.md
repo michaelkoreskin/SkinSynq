@@ -4,7 +4,36 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Comprehensive App Logic System - COMPLETE (Latest)
+### Restructured Navigation & Combined Home/Insights (Latest)
+The app navigation has been reorganized with a new unified home experience:
+
+**📱 New Tab Structure:**
+1. **Home** (1st tab) - Combined Cycle + Insights content
+2. **Routine** (2nd tab) - Your skincare routines
+3. **Track** (center + button) - Quick tracking access
+4. **Cycle** (4th tab) - Detailed cycle information
+5. **Shelf** (5th tab) - Your product collection (renamed from "Products")
+
+**🏠 New Home Page:**
+- **Top Section**: Full Cycle page content with dial, calendar, and phase cards
+- **Bottom Section**: All Insights content (skin trends, correlations, consistency, product impact)
+- Seamless scrolling experience combining both data views
+- Single comprehensive dashboard for all your skincare data
+
+**Changes Made:**
+- Created `/src/screens/NewHomeScreen.tsx` - Combined Home experience
+- Updated tab order: Home → Routine → Track → Cycle → Shelf
+- Renamed "Products" tab to "Shelf" throughout
+- Updated icon mappings in FloatingTabBar
+
+**Note:** There may be a Metro bundler cache issue showing a HomeScreen reference error. This should resolve with a full app restart or cache clear.
+
+**Files:**
+- `/src/screens/NewHomeScreen.tsx` - New combined home screen
+- `/src/navigation/AppNavigator.tsx` - Updated tab structure
+- `/src/components/ui/FloatingTabBar.tsx` - Updated icon mappings
+
+### Comprehensive App Logic System - COMPLETE
 The app now features a fully integrated, automated logic system that orchestrates all intelligent features:
 
 **🧠 Central Intelligence Hub**

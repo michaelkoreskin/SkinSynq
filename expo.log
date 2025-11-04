@@ -6,7 +6,45 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1718ms index.ts (1981 modules)
-iOS ./index.ts ▓▓▓░░░░░░░░░░░░░ 24.4% ( 546/1106)
-iOS Bundled 734ms index.ts (1975 modules)
+iOS Bundled 1450ms index.ts (1979 modules)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (1981/1981)
+iOS Bundled 709ms index.ts (1981 modules)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 74ms index.ts (1 module)
+ LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 116ms index.ts (1 module)
+ LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+ ERROR  Warning: ReferenceError: Property 'HomeScreen' doesn't exist
+
+This error is located at:
+
+[0m [90m 66 |[39m
+ [90m 67 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mAppNavigator[39m() {
+[31m[1m>[22m[39m[90m 68 |[39m   [36mconst[39m profile [33m=[39m useUserStore((state) [33m=>[39m state[33m.[39mprofile)[33m;[39m
+ [90m    |[39m                               [31m[1m^[22m[39m
+ [90m 69 |[39m   [36mconst[39m hasCompletedOnboarding [33m=[39m profile[33m?[39m[33m.[39mhasCompletedOnboarding [33m?[39m[33m?[39m [36mfalse[39m[33m;[39m
+ [90m 70 |[39m
+ [90m 71 |[39m   [36mreturn[39m ([0m
+
+Call Stack
+  AppNavigator (src/navigation/AppNavigator.tsx:68:31)
+  RNCSafeAreaProvider (<anonymous>)
+  App (App.tsx:43:52)
+ ERROR  Warning: ReferenceError: Property 'HomeScreen' doesn't exist
+
+This error is located at:
+
+[0m [90m 66 |[39m
+ [90m 67 |[39m [36mexport[39m [36mdefault[39m [36mfunction[39m [33mAppNavigator[39m() {
+[31m[1m>[22m[39m[90m 68 |[39m   [36mconst[39m profile [33m=[39m useUserStore((state) [33m=>[39m state[33m.[39mprofile)[33m;[39m
+ [90m    |[39m                               [31m[1m^[22m[39m
+ [90m 69 |[39m   [36mconst[39m hasCompletedOnboarding [33m=[39m profile[33m?[39m[33m.[39mhasCompletedOnboarding [33m?[39m[33m?[39m [36mfalse[39m[33m;[39m
+ [90m 70 |[39m
+ [90m 71 |[39m   [36mreturn[39m ([0m
+
+Call Stack
+  AppNavigator (src/navigation/AppNavigator.tsx:68:31)
+  RNCSafeAreaProvider (<anonymous>)
+  App (App.tsx:43:52)

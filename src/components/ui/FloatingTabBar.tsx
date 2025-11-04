@@ -45,6 +45,7 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
 
   const getTabIconType = (routeName: string): "cycle" | "routine" | "track" | "products" | "learn" => {
     switch (routeName) {
+      case "Home": return "cycle";
       case "Cycle": return "cycle";
       case "Routine": return "routine";
       case "Track": return "track";
