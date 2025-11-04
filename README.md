@@ -4,7 +4,88 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Focused Home Page - Action-First Design (Latest)
+### Checklist Routine Page - Finishable & Focused (Latest)
+The Routine page has been completely redesigned as a simple, finishable checklist focused on completing your daily routine:
+
+**🎯 Design Goal:**
+- **Checklist-focused** - Tap to check off each step
+- **Finishable** - Clear completion state with reward
+- **No shopping** - Only shows products you already own
+- **No analytics** - Pure routine completion experience
+
+**📋 Page Structure:**
+
+1. **AM/PM Toggle** (Auto-detects based on time)
+   - Morning routine: 5 AM - 5 PM
+   - Evening routine: 5 PM - 5 AM
+   - Manual toggle available
+
+2. **Routine Steps** (Organized by order)
+   - Cleanser → Treatment → Moisturizer → SPF
+   - Shows only your shelf products
+   - Auto-organized by step type
+   - Checkbox for each product
+
+3. **Progress Bar**
+   - Visual indicator: X/Y steps completed
+   - Updates in real-time as you check items
+
+4. **Ingredient Conflict Warning** (if detected)
+   - Shows ONE warning banner at top
+   - "Retinoid + AHA should be separated"
+   - Routine auto-organized AM/PM based on conflicts
+
+5. **Mark Routine Complete Button**
+   - Enabled only when all steps checked
+   - Grayed out until complete
+
+6. **Reward System**
+   - 🎉 Confetti animation on completion
+   - Streak counter display
+   - Emojis: 🏆 (14+ days), 🔥 (7+ days), ⭐ (3+ days)
+
+**✨ Key Features:**
+- **Smart conflict handling** - Auto-separates conflicting ingredients into AM/PM
+- **Persistent progress** - Saves checkmarks throughout the day
+- **Streak tracking** - Counts consecutive days of completion
+- **Haptic feedback** - Tactile response on check/completion
+- **Empty state** - Directs to Shelf if no products
+- **Clean design** - White cards on soft background
+
+**🚫 What's NOT on This Page:**
+- No product shopping links
+- No analytics or graphs
+- No recommendations
+- No educational content
+- Only what you already own
+
+**💾 Data Persistence:**
+- Daily progress saved per AM/PM
+- Completion history stored in AsyncStorage
+- Streak calculated from history
+- Resets each new day
+
+**🎨 Visual Design:**
+- Checklist with circular checkboxes
+- Strike-through text when completed
+- Green progress bar
+- Confetti animation (Animated API)
+- Streak badge with emoji
+
+**📁 Files:**
+- `/src/screens/ChecklistRoutineScreen.tsx` - New checklist routine page
+- `/src/navigation/AppNavigator.tsx` - Updated to use ChecklistRoutineScreen
+
+**Technical Details:**
+- Uses `useIngredientConflicts()` hook for smart separation
+- Animated confetti with spring animation
+- AsyncStorage for progress and streak
+- Haptic feedback with expo-haptics
+- Real-time progress calculation
+
+**Note:** Metro bundler may show cache warnings about RoutinesScreen. App restart will clear these.
+
+### Focused Home Page - Action-First Design
 The Home page has been completely redesigned to show users **exactly what matters today** with minimal scrolling and zero essays:
 
 **🎯 Design Philosophy:**
