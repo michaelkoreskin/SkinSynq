@@ -4,7 +4,100 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Checklist Routine Page - Finishable & Focused (Latest)
+### My Shelf - Smart Product Management (Latest)
+The Shelf page has been redesigned to focus on product management with smart conflict detection and minimal recommendations:
+
+**🎯 Design Goal:**
+- **My Shelf** - Manage products you already own
+- **Discover** - 2-3 phase-specific recommendations max
+- **Conflict detection** - Automatic warning on product add
+- **Auto-separate** - One-tap AM/PM organization
+
+**📋 Page Structure:**
+
+**1. Tab Toggle** (My Shelf / Discover)
+- My Shelf: View and manage your products
+- Discover: See phase-specific recommendations
+
+**2. My Shelf Tab**
+- Products grouped by category (Cleansers, Treatments, Moisturizers, SPF)
+- Each product shows: Brand, name, active ingredients
+- Tap to edit, swipe/tap trash to delete
+- Add product button at bottom
+- Conflict warning banner if conflicts exist
+
+**3. Discover Tab**
+- Phase-specific banner: "Perfect for your [phase] phase"
+- **Max 3 recommendations** (never more)
+- Each shows: Brand, name, price, why recommended, actives
+- "Add to Shelf" button
+- Updates based on cycle phase
+
+**4. Conflict Detection (On Add)**
+- Detects conflicts when adding new product
+- Shows modal: "⚠️ Retinoid + AHA = irritation"
+- Explains the conflict in simple terms
+- Offers "Auto-Separate into AM/PM" button
+- Cancel option available
+
+**5. Conflict Warning Banner**
+- Shows at top of My Shelf if conflicts exist
+- Simple warning: "⚠️ Retinoid + AHA = irritation"
+- Explanation text
+- "View AM/PM Separation" button → links to Routine page
+
+**✨ Key Features:**
+- **Smart conflict detection** - Checks all actives when adding product
+- **Modal warning** - Full-screen modal with conflict explanation
+- **Auto-separate button** - One tap to organize AM/PM
+- **Max 3 recommendations** - Never overloads discover page
+- **Phase-aware** - Recommendations change by cycle phase
+- **Grouped categories** - Easy to find products
+- **Clean design** - White cards on soft background
+
+**🚫 What's NOT on This Page:**
+- No overwhelming product catalogs
+- No more than 3 recommendations
+- No upsells or ads
+- No complex shopping features
+
+**💡 Conflict Detection Logic:**
+```typescript
+// On product add:
+1. Extract all actives from existing products
+2. Add new product's actives
+3. Run detectConflicts()
+4. If conflicts found → show modal
+5. User taps "Auto-Separate" → adds product + organizes routine
+```
+
+**Phase Recommendations (2-3 items each):**
+- **Reboot (Menstrual)**: Gentle cleanser, soothing moisturizer
+- **Reset (Follicular)**: Retinoid, AHA, hydrating moisturizer
+- **Radiance (Ovulatory)**: Vitamin C serum, SPF 50
+- **Rescue (Luteal)**: BHA liquid, foaming cleanser, spot treatment
+
+**🎨 Visual Design:**
+- Tab toggle with green selection
+- Product cards: White with shadow
+- Ingredient badges: Green pill-shaped tags
+- Conflict modal: Full-screen with orange warning
+- Discover cards: White with prominent CTA
+
+**📁 Files:**
+- `/src/screens/MyShelfScreen.tsx` - New shelf page with tabs
+- `/src/navigation/AppNavigator.tsx` - Updated to use MyShelfScreen
+
+**Technical Details:**
+- Uses `useIngredientConflicts()` for live conflict detection
+- Modal with `transparent` background and `slide` animation
+- Phase recommendations hard-coded (max 3 per phase)
+- Haptic feedback on add/delete
+- AsyncStorage for persistence (via stores)
+
+**Note:** ESLint warnings are project config issues. TypeScript compiles successfully.
+
+### Checklist Routine Page - Finishable & Focused
 The Routine page has been completely redesigned as a simple, finishable checklist focused on completing your daily routine:
 
 **🎯 Design Goal:**

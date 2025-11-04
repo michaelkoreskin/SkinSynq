@@ -9,7 +9,7 @@ import OnboardingNavigator from "./OnboardingNavigator";
 import FocusedHomeScreen from "../screens/FocusedHomeScreen";
 import CycleScreen from "../screens/CycleScreen";
 import ChecklistRoutineScreen from "../screens/ChecklistRoutineScreen";
-import ShopProductsScreen from "../screens/ShopProductsScreen";
+import MyShelfScreen from "../screens/MyShelfScreen";
 import AddProductScreen from "../screens/AddProductScreen";
 import ProfileMenuScreen from "../screens/ProfileMenuScreen";
 import TrackScreen from "../screens/TrackScreen";
@@ -34,7 +34,7 @@ const ProductsStack = createNativeStackNavigator();
 function ProductsNavigator() {
   return (
     <ProductsStack.Navigator screenOptions={{ headerShown: false }}>
-      <ProductsStack.Screen name="ProductsMain" component={ShopProductsScreen} />
+      <ProductsStack.Screen name="ProductsMain" component={MyShelfScreen} />
       <ProductsStack.Screen name="AddProduct" component={AddProductScreen} />
       <ProductsStack.Screen name="EditProduct" component={AddProductScreen} />
     </ProductsStack.Navigator>
