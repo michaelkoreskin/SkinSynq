@@ -6,7 +6,7 @@ import { FloatingTabBar } from "../components/ui";
 
 // Import screens
 import OnboardingNavigator from "./OnboardingNavigator";
-import NewHomeScreen from "../screens/NewHomeScreen";
+import FocusedHomeScreen from "../screens/FocusedHomeScreen";
 import CycleScreen from "../screens/CycleScreen";
 import RoutinesScreen from "../screens/RoutinesScreen";
 import ShopProductsScreen from "../screens/ShopProductsScreen";
@@ -49,7 +49,7 @@ function MainTabNavigator() {
         headerShown: false,
       }}
     >
-      <Tab.Screen name="Home" component={NewHomeScreen} />
+      <Tab.Screen name="Home" component={FocusedHomeScreen} />
       <Tab.Screen name="Routine" component={RoutinesScreen} />
       <Tab.Screen
         name="Track"

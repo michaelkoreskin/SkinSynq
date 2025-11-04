@@ -4,7 +4,73 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Restructured Navigation & Combined Home/Insights (Latest)
+### Focused Home Page - Action-First Design (Latest)
+The Home page has been completely redesigned to show users **exactly what matters today** with minimal scrolling and zero essays:
+
+**🎯 Design Philosophy:**
+- **Max 3 bullets per section** - No essays, micro-coaching only
+- **Action-first** - Tell users what to do, not just information
+- **Minimal scrolling** - Everything important fits in ~2 screens
+
+**📋 New Home Page Order:**
+
+1. **Today's Focus** (with Cycle Dial)
+   - Phase label: "Rescue · Day 27/30"
+   - 1-sentence guidance based on phase
+   - "Start Routine" CTA button
+
+2. **Do This Today** (3 action bullets max)
+   - Specific actions based on current phase
+   - Examples: "Use BHA tonight", "Skip actives today", "Double up on hydration"
+
+3. **Heads-Up** (What's coming)
+   - Period warning if within 3 days
+   - Next phase transition preview
+   - Max 2 items shown
+
+4. **Your Skin Story** (1-sentence pattern)
+   - Simple insight: "Your breakouts peak during Rescue phase"
+   - No long explanations, just the pattern
+   - Link to Cycle page for details
+
+5. **Routine Streak** (Consistency)
+   - Current streak with emoji (🏆 for 14+, 🔥 for 7+, ⭐ for 3+)
+   - Simple encouragement message
+
+6. **Why This Phase Matters?** (Optional learn link)
+   - Tappable link to full Cycle page education
+
+**✨ Key Features:**
+- Cycle dial prominently displayed at top
+- Every section has max 3 bullets (strict rule)
+- No paragraphs or long text blocks
+- Action-oriented language throughout
+- Clean, minimal card design
+- Smart logic integration (uses app logic hooks)
+
+**🎨 Visual Design:**
+- White and cream cards on soft background
+- Color-coded icons for each section
+- Generous padding and spacing
+- Easy to scan at a glance
+- No clutter or information overload
+
+**📁 New Components:**
+- `/src/components/ui/TodaysFocus.tsx` - Hero section with dial
+- `/src/components/ui/DoThisToday.tsx` - 3 action bullets
+- `/src/components/ui/HeadsUp.tsx` - What's coming next
+- `/src/components/ui/SkinStory.tsx` - Simple pattern insight
+- `/src/components/ui/RoutineStreak.tsx` - Streak counter
+- `/src/components/ui/WhyThisPhaseLink.tsx` - Learn more link
+
+**📄 Files:**
+- `/src/screens/FocusedHomeScreen.tsx` - New focused home page
+- `/src/navigation/AppNavigator.tsx` - Updated to use FocusedHomeScreen
+- `/src/components/ui/index.ts` - Export new components
+
+**Note:** Metro bundler may show cache warnings about old screen names. App restart will clear these.
+
+### Restructured Navigation & Combined Home/Insights
 The app navigation has been reorganized with a new unified home experience:
 
 **📱 New Tab Structure:**
