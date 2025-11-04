@@ -4,7 +4,91 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Revamped Tracking System with Dedicated Screens (Latest)
+### Comprehensive App Logic System - COMPLETE (Latest)
+The app now features a fully integrated, automated logic system that orchestrates all intelligent features:
+
+**🧠 Central Intelligence Hub**
+- **New File**: `/src/utils/appLogic.ts` - Core orchestrator that ties everything together
+- **New Hook**: `/src/hooks/useAppLogic.ts` - React hooks to access app logic in components
+
+**🔄 Complete Logic Flow:**
+
+1. **Cycle → Phase Determination**
+   - Automatically calculates current phase: Reboot, Reset, Radiance, or Rescue
+   - Tracks cycle day and days until next phase
+   - Uses `calculateCycleInfo()` from `/src/utils/cycleCalculations.ts`
+
+2. **Phase → Routine Intensity**
+   - Adjusts active ingredient frequency based on current phase
+   - Reboot: Minimal actives (1x/week retinoids, avoid AHAs)
+   - Reset: Maximum actives (every other night retinoids, 2x/week AHAs)
+   - Radiance: Moderate actives (maintain glow)
+   - Rescue: Targeted actives (oil control focus)
+   - Uses `getPhaseRoutineIntensity()` from `/src/utils/routineIntensity.ts`
+
+3. **Symptom Logging → Insight Generation**
+   - Analyzes tracking patterns by cycle phase
+   - Identifies symptom correlations (e.g., "Breakouts peak during Rescue phase")
+   - Generates personalized insights with hormonal explanations
+   - Triggers warnings for 3+ consecutive days of irritation
+   - Uses `analyzeSymptomPatterns()` from `/src/utils/symptomInsights.ts`
+
+4. **Conflicting Ingredients → Auto-Separation**
+   - Detects incompatible active ingredients
+   - Automatically separates into AM/PM routines
+   - High severity: Retinoid + AHA/BHA/BPO
+   - Medium severity: AHA + BHA, AHA + Vitamin C
+   - Smart rules: Retinoids PM, Vitamin C AM, BPO AM
+   - Uses `detectConflicts()` and `suggestRoutineSeparation()` from `/src/utils/ingredientConflicts.ts`
+
+**🎯 How to Use the App Logic:**
+
+```tsx
+// In any component:
+import { useAppLogic } from '../hooks/useAppLogic';
+
+function MyComponent() {
+  const logic = useAppLogic();
+
+  if (!logic) return null; // No cycle data yet
+
+  console.log(logic.phaseName); // "Reboot", "Reset", "Radiance", or "Rescue"
+  console.log(logic.cycleDay); // Current day in cycle
+  console.log(logic.hasConflicts); // true/false
+  console.log(logic.routineSeparation); // { am: [...], pm: [...] }
+  console.log(logic.symptomInsights); // Array of insights
+  console.log(logic.shouldUseRetinoidToday); // true/false
+}
+
+// Specialized hooks:
+const phase = useCurrentPhase(); // Just phase info
+const conflicts = useIngredientConflicts(); // Just conflict detection
+const insights = useSymptomInsights(); // Just symptom insights
+const actives = useShouldUseActivesToday(); // Active recommendations
+```
+
+**📊 Complete Data Integration:**
+- Reads from: `useUserStore` (cycle dates), `useTrackingStore` (symptoms), `useShelfStore` (products)
+- Processes through: Central `runAppLogic()` orchestrator
+- Returns: Comprehensive `AppLogicResult` with all insights
+
+**✨ Key Features:**
+- Real-time phase calculation based on menstrual cycle
+- Automatic routine intensity adjustment (no manual configuration)
+- Pattern recognition across all tracking data
+- Proactive warnings for skin irritation
+- Smart product recommendations by phase
+- Conflict-free routine building
+
+**📁 Files:**
+- `/src/utils/appLogic.ts` - Main orchestrator (500+ lines)
+- `/src/hooks/useAppLogic.ts` - React integration hooks
+- `/src/utils/cycleCalculations.ts` - Phase determination logic
+- `/src/utils/routineIntensity.ts` - Active frequency rules
+- `/src/utils/ingredientConflicts.ts` - Conflict detection
+- `/src/utils/symptomInsights.ts` - Pattern analysis
+
+### Revamped Tracking System with Dedicated Screens
 The tracking system has been completely redesigned with a menu-driven approach for better user experience:
 
 **What's New:**
