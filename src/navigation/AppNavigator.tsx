@@ -59,7 +59,7 @@ function MainTabNavigator() {
           tabBarLabel: "",
         }}
       />
-      <Tab.Screen name="Products" component={ProductsNavigator} />
+      <Tab.Screen name="Shelf" component={ProductsNavigator} />
       <Tab.Screen name="Insights" component={LearnScreen} />
     </Tab.Navigator>
   );
