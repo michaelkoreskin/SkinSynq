@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { View, Text, ScrollView, Pressable, Animated } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFloatingTabBarHeight } from "../hooks/useFloatingTabBarHeight";
@@ -9,6 +9,7 @@ import { useShelfStore } from "../state/shelfStore";
 import { useIngredientConflicts } from "../hooks/useAppLogic";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
+import ConfettiCannon from "react-native-confetti-cannon";
 
 import { AuraBackground } from "../components/ui";
 import { ShelfProduct } from "../types";
@@ -31,7 +32,7 @@ export default function ChecklistRoutineScreen() {
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [showConfetti, setShowConfetti] = useState(false);
   const [currentStreak, setCurrentStreak] = useState(0);
-  const confettiAnimation = useState(new Animated.Value(0))[0];
+  const confettiRef = useRef<any>(null);
 
   useEffect(() => {
     loadTodayProgress();
@@ -104,7 +105,11 @@ export default function ChecklistRoutineScreen() {
 
   const markComplete = async () => {
     try {
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      // Firework-style haptic feedback
+      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+      setTimeout(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium), 100);
+      setTimeout(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light), 200);
+      setTimeout(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success), 300);
 
       // Save completion
       const today = new Date().toISOString().split("T")[0];
@@ -113,21 +118,14 @@ export default function ChecklistRoutineScreen() {
       history[today] = true;
       await AsyncStorage.setItem("routine-completion-history", JSON.stringify(history));
 
-      // Show confetti
+      // Trigger confetti
       setShowConfetti(true);
-      Animated.sequence([
-        Animated.timing(confettiAnimation, {
-          toValue: 1,
-          duration: 600,
-          useNativeDriver: true,
-        }),
-        Animated.timing(confettiAnimation, {
-          toValue: 0,
-          duration: 400,
-          delay: 1000,
-          useNativeDriver: true,
-        }),
-      ]).start(() => setShowConfetti(false));
+      confettiRef.current?.start();
+
+      // Hide confetti after 3 seconds
+      setTimeout(() => {
+        setShowConfetti(false);
+      }, 3000);
 
       // Reload streak
       await loadStreak();
@@ -390,23 +388,14 @@ export default function ChecklistRoutineScreen() {
 
         {/* Confetti Overlay */}
         {showConfetti && (
-          <View className="absolute inset-0 pointer-events-none items-center justify-center">
-            <Animated.View
-              style={{
-                opacity: confettiAnimation,
-                transform: [
-                  {
-                    scale: confettiAnimation.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [0.5, 1],
-                    }),
-                  },
-                ],
-              }}
-            >
-              <Text style={{ fontSize: 120 }}>🎉</Text>
-            </Animated.View>
-          </View>
+          <ConfettiCannon
+            ref={confettiRef}
+            count={200}
+            origin={{ x: -10, y: 0 }}
+            autoStart={false}
+            fadeOut={true}
+            fallSpeed={3000}
+          />
         )}
       </SafeAreaView>
     </AuraBackground>
