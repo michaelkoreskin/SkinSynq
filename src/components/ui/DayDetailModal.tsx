@@ -71,7 +71,7 @@ const dischargeOptions: { id: Discharge; label: string; icon: string; descriptio
   { id: "none", label: "None", icon: "close-circle-outline", description: "No discharge" },
   { id: "sticky", label: "Sticky", icon: "water-outline", description: "Thick, sticky" },
   { id: "creamy", label: "Creamy", icon: "ellipse-outline", description: "Lotion-like" },
-  { id: "eggwhite", label: "Egg White", icon: "fitness-outline", description: "Clear, stretchy" },
+  { id: "eggwhite", label: "Egg White", icon: "egg-outline", description: "Clear, stretchy" },
   { id: "atypical", label: "Atypical", icon: "alert-circle-outline", description: "Unusual" },
 ];
 
