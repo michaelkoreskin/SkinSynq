@@ -215,15 +215,11 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
               onPress={handleSave}
               className={`px-4 py-2 rounded-full ${
                 hasChanges || selectedSkinCondition || selectedMood || selectedFlow || notes.trim() || isPeriodStart || painLevel > 0 || painLocation || feelings.length > 0 || hasHotFlash || digestion.length > 0 || discharge
-                  ? "bg-aura-400"
+                  ? "bg-green-500"
                   : "bg-stone-300"
               }`}
             >
-              <Text className={`font-semibold ${
-                hasChanges || selectedSkinCondition || selectedMood || selectedFlow || notes.trim() || isPeriodStart || painLevel > 0 || painLocation || feelings.length > 0 || hasHotFlash || digestion.length > 0 || discharge
-                  ? "text-white"
-                  : "text-stone-500"
-              }`}>
+              <Text className="font-semibold text-black">
                 Save
               </Text>
             </Pressable>
@@ -350,7 +346,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                     }}
                     className={`flex-1 min-w-[100px] p-4 rounded-xl border-2 items-center ${
                       selectedSkinCondition === condition.id
-                        ? "border-aura-400 bg-aura-50"
+                        ? "border-green-500 bg-green-50"
                         : "border-stone-200 bg-stone-50"
                     }`}
                   >
@@ -361,7 +357,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                       style={{ marginBottom: 8 }}
                     />
                     <Text className={`text-sm font-medium text-center ${
-                      selectedSkinCondition === condition.id ? "text-aura-700" : "text-black"
+                      selectedSkinCondition === condition.id ? "text-green-700" : "text-black"
                     }`}>
                       {condition.label}
                     </Text>
