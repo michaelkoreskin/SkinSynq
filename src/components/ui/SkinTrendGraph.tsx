@@ -146,7 +146,7 @@ export function SkinTrendGraph({ entries, className = "" }: SkinTrendGraphProps)
           Skin Score Over Time
         </Text>
         <Text className="text-sm text-black/60">
-          Based on your tracked skin conditions
+          How your habits & hormones have affected your skin
         </Text>
       </View>
 

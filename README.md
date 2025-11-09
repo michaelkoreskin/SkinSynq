@@ -4,7 +4,20 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Unified Sub-Box Styling in Routine Consistency (Latest)
+### Updated Skin Score Over Time Subtitle (Latest)
+The Skin Score Over Time card now has a more descriptive subtitle:
+
+**Changes Made:**
+- **Updated Subtitle:** Changed from "Based on your tracked skin conditions" to "How your habits & hormones have affected your skin"
+- Provides clearer context about what the score represents
+
+**Technical Details:**
+- Modified `SkinTrendGraph.tsx` subtitle text to better reflect the holistic nature of skin tracking
+
+**Files:**
+- `/src/components/ui/SkinTrendGraph.tsx` - Updated subtitle text
+
+### Unified Sub-Box Styling in Routine Consistency
 The Routine Consistency component now uses consistent neutral styling for all sub-boxes:
 
 **Changes Made:**
