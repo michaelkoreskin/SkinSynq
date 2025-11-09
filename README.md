@@ -4,7 +4,50 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### My Shelf - Smart Product Management (Latest)
+### Product Search Feature (Latest)
+The Shelf page now includes a comprehensive product search feature that allows users to find and add skincare products:
+
+**Key Features:**
+- **Product Database:** 50+ curated skincare products from trusted brands (CeraVe, The Ordinary, Paula's Choice, La Roche-Posay, etc.)
+- **Smart Search:** Search by product name, brand name, category, or active ingredient
+- **Real-time Results:** Instant search results as you type
+- **Detailed Product Info:** View full product details including:
+  - Brand and product name
+  - Price
+  - Description and key benefits
+  - Active ingredients
+  - Product attributes (fragrance-free, non-comedogenic, pregnancy-safe)
+  - Category (cleanser, treatment, moisturizer, SPF)
+- **One-Tap Add to Shelf:** Add products directly to your shelf from search results
+- **Beautiful Product Cards:** Clean, easy-to-scan product cards with icons and ingredient badges
+
+**How to Use:**
+1. Navigate to the Shelf tab
+2. Tap the search icon in the header or the "Search Products" button
+3. Search for products by typing name, brand, or ingredient (e.g., "retinol", "CeraVe", "vitamin C")
+4. Tap any product to view full details
+5. Tap "Add to My Shelf" to add the product to your collection
+
+**Product Categories:**
+- **Cleansers:** Hydrating, foaming, and gentle formulas
+- **Treatments:** Retinoids, AHAs, BHAs, Vitamin C, Niacinamide, Azelaic Acid, Benzoyl Peroxide
+- **Moisturizers:** Ceramide-rich, peptide-based, and lightweight gels
+- **SPF:** Mineral and chemical sunscreens with various finishes
+
+**Technical Implementation:**
+- `/src/screens/ProductSearchScreen.tsx` - Product search screen with real-time search
+- `/src/data/productDatabase.ts` - Comprehensive product database with 50+ products
+- Integrated into ProductsNavigator stack
+- Search icon added to Shelf page header
+- Product details modal with full information display
+
+**Files:**
+- `/src/screens/ProductSearchScreen.tsx` - New search screen
+- `/src/data/productDatabase.ts` - Product database
+- `/src/navigation/AppNavigator.tsx` - Updated with search route
+- `/src/screens/MyShelfScreen.tsx` - Added search button
+
+### My Shelf - Smart Product Management
 The Shelf page has been redesigned to focus on product management with smart conflict detection and minimal recommendations:
 
 **🎯 Design Goal:**

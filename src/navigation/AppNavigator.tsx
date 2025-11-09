@@ -11,6 +11,7 @@ import CycleScreen from "../screens/CycleScreen";
 import ChecklistRoutineScreen from "../screens/ChecklistRoutineScreen";
 import MyShelfScreen from "../screens/MyShelfScreen";
 import AddProductScreen from "../screens/AddProductScreen";
+import ProductSearchScreen from "../screens/ProductSearchScreen";
 import ProfileMenuScreen from "../screens/ProfileMenuScreen";
 import TrackScreen from "../screens/TrackScreen";
 import TrackSymptomsScreen from "../screens/TrackSymptomsScreen";
@@ -35,6 +36,7 @@ function ProductsNavigator() {
   return (
     <ProductsStack.Navigator screenOptions={{ headerShown: false }}>
       <ProductsStack.Screen name="ProductsMain" component={MyShelfScreen} />
+      <ProductsStack.Screen name="ProductSearch" component={ProductSearchScreen} />
       <ProductsStack.Screen name="AddProduct" component={AddProductScreen} />
       <ProductsStack.Screen name="EditProduct" component={AddProductScreen} />
     </ProductsStack.Navigator>

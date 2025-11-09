@@ -169,6 +169,10 @@ export default function MyShelfScreen() {
     (navigation as any).navigate("AddProduct");
   };
 
+  const handleSearchProducts = () => {
+    (navigation as any).navigate("ProductSearch");
+  };
+
   const handleDeleteProduct = (product: ShelfProduct) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     Alert.alert(
@@ -370,12 +374,25 @@ export default function MyShelfScreen() {
 
       {/* Add Product Button */}
       <Pressable
+        onPress={handleSearchProducts}
+        className="bg-white rounded-2xl p-6 items-center mb-3 shadow-card"
+      >
+        <Ionicons name="search-circle-outline" size={32} color="#013220" />
+        <Text className="text-base font-semibold text-[#013220] mt-2">
+          Search Products
+        </Text>
+        <Text className="text-sm text-black/60 mt-1">
+          Find products by name, brand, or ingredient
+        </Text>
+      </Pressable>
+
+      <Pressable
         onPress={handleAddProduct}
         className="bg-white border-2 border-dashed border-black/20 rounded-2xl p-6 items-center mb-6"
       >
         <Ionicons name="add-circle-outline" size={32} color="#013220" />
         <Text className="text-base font-semibold text-[#013220] mt-2">
-          Add Product to Shelf
+          Add Product Manually
         </Text>
       </Pressable>
     </View>
@@ -454,12 +471,20 @@ export default function MyShelfScreen() {
         <View className="px-6 py-4">
           <View className="flex-row items-center justify-between mb-4">
             <Text className="text-3xl font-bold text-[#013220]">Shelf</Text>
-            <Pressable
-              onPress={() => (navigation as any).navigate("ProfileMenu")}
-              className="p-2"
-            >
-              <Ionicons name="reorder-two-outline" size={24} color="#013220" />
-            </Pressable>
+            <View className="flex-row items-center">
+              <Pressable
+                onPress={handleSearchProducts}
+                className="p-2 mr-2"
+              >
+                <Ionicons name="search" size={24} color="#013220" />
+              </Pressable>
+              <Pressable
+                onPress={() => (navigation as any).navigate("ProfileMenu")}
+                className="p-2"
+              >
+                <Ionicons name="reorder-two-outline" size={24} color="#013220" />
+              </Pressable>
+            </View>
           </View>
 
           {/* Tab Toggle */}
