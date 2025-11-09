@@ -68,7 +68,7 @@ export default function NewHomeScreen() {
           <Text className="aura-body-small mb-2">
             {format(new Date(), "EEEE, MMMM d")}
           </Text>
-          <Text className="brand-logo">
+          <Text className="brand-logo" style={{ fontFamily: 'Butler-Medium' }}>
             köre SkinSync
           </Text>
         </View>
