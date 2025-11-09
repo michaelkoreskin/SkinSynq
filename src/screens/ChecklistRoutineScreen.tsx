@@ -382,7 +382,7 @@ export default function ChecklistRoutineScreen() {
         {/* Elegant Confetti Celebration */}
         {showConfetti && (
           <ElegantConfetti
-            count={200}
+            count={80}
             duration={4000}
             onComplete={() => setShowConfetti(false)}
           />

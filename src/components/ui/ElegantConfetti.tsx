@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Animated, Dimensions, Easing, StyleSheet } from 'react-native';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -47,15 +47,15 @@ interface ElegantConfettiProps {
 }
 
 export default function ElegantConfetti({
-  count = 200,
+  count = 80, // Reduced from 200 for better performance
   duration = 4000,
   onComplete
 }: ElegantConfettiProps) {
-  const particles = useRef<ConfettiParticle[]>([]);
+  const [particles, setParticles] = useState<ConfettiParticle[]>([]);
 
   useEffect(() => {
     // Generate particles with randomized properties
-    particles.current = Array.from({ length: count }, (_, i) => {
+    const newParticles = Array.from({ length: count }, (_, i) => {
       const startX = Math.random() * SCREEN_WIDTH;
       const drift = (Math.random() - 0.5) * 100; // Horizontal drift
       const particleDuration = duration + (Math.random() - 0.5) * 1000; // Vary duration slightly
@@ -76,8 +76,10 @@ export default function ElegantConfetti({
       };
     });
 
+    setParticles(newParticles);
+
     // Animate all particles
-    const animations = particles.current.map((particle) => {
+    const animations = newParticles.map((particle) => {
       return Animated.parallel([
         // Fade in
         Animated.timing(particle.opacity, {
@@ -135,11 +137,11 @@ export default function ElegantConfetti({
     Animated.parallel(animations).start(() => {
       if (onComplete) onComplete();
     });
-  }, [count, duration, onComplete]);
+  }, []); // Empty deps - only run once on mount
 
   return (
     <View style={styles.container} pointerEvents="none">
-      {particles.current.map((particle) => (
+      {particles.map((particle: ConfettiParticle) => (
         <Animated.View
           key={particle.id}
           style={[
