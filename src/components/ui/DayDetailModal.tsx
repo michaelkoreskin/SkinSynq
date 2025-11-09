@@ -37,7 +37,7 @@ const flowLevels: { id: FlowLevel; label: string; color: string; dots: number }[
   { id: "heavy", label: "Heavy", color: "#dc2626", dots: 4 },
 ];
 
-const painLocations: { id: PainLocation; label: string; icon: string }[] = [
+const painLocationOptions: { id: PainLocation; label: string; icon: string }[] = [
   { id: "head", label: "Head", icon: "skull-outline" },
   { id: "chest", label: "Chest", icon: "heart-outline" },
   { id: "abdomen", label: "Abdomen", icon: "body-outline" },
@@ -76,7 +76,7 @@ const dischargeOptions: { id: Discharge; label: string; icon: string; descriptio
 ];
 
 export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) {
-  const [selectedSkinCondition, setSelectedSkinCondition] = useState<SkinCondition | undefined>();
+  const [selectedSkinConditions, setSelectedSkinConditions] = useState<SkinCondition[]>([]);
   const [selectedMood, setSelectedMood] = useState<MoodLevel | undefined>();
   const [selectedFlow, setSelectedFlow] = useState<FlowLevel | undefined>();
   const [isPeriodStart, setIsPeriodStart] = useState(false);
@@ -85,7 +85,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
 
   // New symptom tracking state
   const [painLevel, setPainLevel] = useState<PainLevel>(0);
-  const [painLocation, setPainLocation] = useState<PainLocation | undefined>();
+  const [painLocations, setPainLocations] = useState<PainLocation[]>([]);
   const [feelings, setFeelings] = useState<Feeling[]>([]);
   const [hasHotFlash, setHasHotFlash] = useState(false);
   const [digestion, setDigestion] = useState<Digestion[]>([]);
@@ -100,12 +100,12 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
   // Load existing data when modal opens
   useEffect(() => {
     if (visible && existingEntry) {
-      setSelectedSkinCondition(existingEntry.skinCondition);
+      setSelectedSkinConditions(existingEntry.skinConditions || (existingEntry.skinCondition ? [existingEntry.skinCondition] : []));
       setSelectedMood(existingEntry.mood);
       setSelectedFlow(existingEntry.flow);
       setNotes(existingEntry.notes || "");
       setPainLevel(existingEntry.painLevel || 0);
-      setPainLocation(existingEntry.painLocation);
+      setPainLocations(existingEntry.painLocation ? [existingEntry.painLocation] : []);
       setFeelings(existingEntry.feelings || []);
       setHasHotFlash(existingEntry.hasHotFlash || false);
       setDigestion(existingEntry.digestion || []);
@@ -114,12 +114,12 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
       setHasChanges(false);
     } else if (visible) {
       // Reset form for new entry
-      setSelectedSkinCondition(undefined);
+      setSelectedSkinConditions([]);
       setSelectedMood(undefined);
       setSelectedFlow(undefined);
       setNotes("");
       setPainLevel(0);
-      setPainLocation(undefined);
+      setPainLocations([]);
       setFeelings([]);
       setHasHotFlash(false);
       setDigestion([]);
@@ -134,11 +134,13 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
 
     const entryData = {
       date: dateString,
-      skinCondition: selectedSkinCondition,
+      skinCondition: selectedSkinConditions[0], // For backward compatibility
+      skinConditions: selectedSkinConditions,
       mood: selectedMood,
       flow: selectedFlow,
       painLevel,
-      painLocation,
+      painLocation: painLocations[0], // For backward compatibility
+      painLocations,
       feelings,
       hasHotFlash,
       digestion,
@@ -167,6 +169,24 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
 
   const markChange = () => {
     setHasChanges(true);
+  };
+
+  const toggleSkinCondition = (conditionId: SkinCondition) => {
+    setSelectedSkinConditions(prev =>
+      prev.includes(conditionId)
+        ? prev.filter(c => c !== conditionId)
+        : [...prev, conditionId]
+    );
+    markChange();
+  };
+
+  const togglePainLocation = (locationId: PainLocation) => {
+    setPainLocations(prev =>
+      prev.includes(locationId)
+        ? prev.filter(l => l !== locationId)
+        : [...prev, locationId]
+    );
+    markChange();
   };
 
   const toggleFeeling = (feelingId: Feeling) => {
@@ -214,7 +234,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
             <Pressable
               onPress={handleSave}
               className={`px-4 py-2 rounded-full ${
-                hasChanges || selectedSkinCondition || selectedMood || selectedFlow || notes.trim() || isPeriodStart || painLevel > 0 || painLocation || feelings.length > 0 || hasHotFlash || digestion.length > 0 || discharge
+                hasChanges || selectedSkinConditions.length > 0 || selectedMood || selectedFlow || notes.trim() || isPeriodStart || painLevel > 0 || painLocations.length > 0 || feelings.length > 0 || hasHotFlash || digestion.length > 0 || discharge
                   ? "bg-green-500"
                   : "bg-stone-300"
               }`}
@@ -338,14 +358,9 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                 {skinConditions.map((condition) => (
                   <Pressable
                     key={condition.id}
-                    onPress={() => {
-                      setSelectedSkinCondition(
-                        selectedSkinCondition === condition.id ? undefined : condition.id
-                      );
-                      markChange();
-                    }}
+                    onPress={() => toggleSkinCondition(condition.id)}
                     className={`flex-1 min-w-[100px] p-4 rounded-xl border-2 items-center ${
-                      selectedSkinCondition === condition.id
+                      selectedSkinConditions.includes(condition.id)
                         ? "border-green-500 bg-green-50"
                         : "border-stone-200 bg-stone-50"
                     }`}
@@ -357,7 +372,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                       style={{ marginBottom: 8 }}
                     />
                     <Text className={`text-sm font-medium text-center ${
-                      selectedSkinCondition === condition.id ? "text-green-700" : "text-black"
+                      selectedSkinConditions.includes(condition.id) ? "text-green-700" : "text-black"
                     }`}>
                       {condition.label}
                     </Text>
@@ -381,7 +396,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                     }}
                     className={`w-16 h-16 rounded-xl border-2 items-center justify-center ${
                       selectedMood === mood.level
-                        ? "border-aura-400 bg-aura-50"
+                        ? "border-green-500 bg-green-50"
                         : "border-stone-200 bg-stone-50"
                     }`}
                   >
@@ -442,15 +457,12 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                   Pain Location
                 </Text>
                 <View className="flex-row flex-wrap gap-3">
-                  {painLocations.map((location) => (
+                  {painLocationOptions.map((location) => (
                     <Pressable
                       key={location.id}
-                      onPress={() => {
-                        setPainLocation(painLocation === location.id ? undefined : location.id);
-                        markChange();
-                      }}
+                      onPress={() => togglePainLocation(location.id)}
                       className={`flex-1 min-w-[100px] p-4 rounded-xl border-2 items-center ${
-                        painLocation === location.id
+                        painLocations.includes(location.id)
                           ? "border-green-500 bg-green-50"
                           : "border-stone-200 bg-stone-50"
                       }`}
@@ -458,10 +470,10 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                       <Ionicons
                         name={location.icon as any}
                         size={24}
-                        color={painLocation === location.id ? "#10b981" : "#78716c"}
+                        color={painLocations.includes(location.id) ? "#10b981" : "#78716c"}
                       />
                       <Text className={`text-sm font-medium text-center mt-2 ${
-                        painLocation === location.id ? "text-green-700" : "text-black"
+                        painLocations.includes(location.id) ? "text-green-700" : "text-black"
                       }`}>
                         {location.label}
                       </Text>
