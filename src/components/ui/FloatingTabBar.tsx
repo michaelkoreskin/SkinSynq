@@ -43,9 +43,9 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
     });
   }, [state.index]);
 
-  const getTabIconType = (routeName: string): "cycle" | "routine" | "track" | "products" | "learn" => {
+  const getTabIconType = (routeName: string): "cycle" | "routine" | "track" | "products" | "learn" | "home" => {
     switch (routeName) {
-      case "Home": return "cycle";
+      case "Home": return "home";
       case "Cycle": return "cycle";
       case "Routine": return "routine";
       case "Track": return "track";
@@ -53,7 +53,7 @@ export function FloatingTabBar({ state, navigation }: FloatingTabBarProps) {
       case "Shelf": return "products";
       case "Learn": return "learn";
       case "Insights": return "learn";
-      default: return "cycle";
+      default: return "home";
     }
   };
 

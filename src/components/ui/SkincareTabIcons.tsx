@@ -2,7 +2,7 @@ import React from "react";
 import Svg, { Path, Circle, Ellipse, Line, Defs, LinearGradient, Stop } from "react-native-svg";
 
 interface SkincareTabIconProps {
-  type: "cycle" | "routine" | "track" | "products" | "learn";
+  type: "cycle" | "routine" | "track" | "products" | "learn" | "home";
   focused: boolean;
   size?: number;
   color: string;
@@ -256,7 +256,50 @@ export function SkincareTabIcon({
     </Svg>
   );
 
+  const renderHomeIcon = () => (
+    <Svg width={size} height={size} viewBox={viewBox} fill="none">
+      <Defs>
+        <LinearGradient id="homeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <Stop offset="0%" stopColor={color} stopOpacity="0.08" />
+          <Stop offset="100%" stopColor={color} stopOpacity="0.03" />
+        </LinearGradient>
+      </Defs>
+
+      {/* House roof */}
+      <Path
+        d="M3 12L12 3L21 12"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* House body */}
+      <Path
+        d="M5 10V19C5 19.6 5.4 20 6 20H18C18.6 20 19 19.6 19 19V10"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        fill={focused ? "url(#homeGradient)" : "none"}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Door */}
+      <Path
+        d="M9 20V14C9 13.4 9.4 13 10 13H14C14.6 13 15 13.4 15 14V20"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        fill={focused ? color : "none"}
+        opacity={focused ? 0.3 : 1}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+
   switch (type) {
+    case "home":
+      return renderHomeIcon();
     case "cycle":
       return renderCycleIcon();
     case "routine":
