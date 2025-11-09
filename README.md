@@ -4,7 +4,54 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Consistent Green Theme Across Settings Pages (Latest)
+### Dark Forest Green Theme Applied Globally (Latest)
+All green UI elements throughout the entire app now use the dark forest green color `#013220` for consistent branding:
+
+**Global Changes:**
+- **All Settings Screens:** Changed from light green to dark forest green (`#013220`)
+  - SkinTypeConcernsScreen, GoalsPreferencesScreen, HealthProfileScreen
+  - ActivesToleranceScreen, BirthControlScreen, ProfileSettingsScreen
+  - All selected states, buttons, icons, and checkmarks
+
+- **Tracking Screens:** Updated all green highlights and selections
+  - TrackSkinScreen - "OK" condition now uses `#013220`
+  - TrackSymptomsScreen - "Happy" and "Calm" feelings use `#013220`, digestion selections updated
+  - TrackPeriodScreen - Selection highlights changed to dark green
+  - TrackScreen - All green UI elements updated
+
+- **UI Components:** Batch updated 15+ components
+  - DayDetailModal, SkinTrackingCard, PhaseKitBuilder
+  - ProductRecommendationCard, ProductCompatibilityCard, ProductDetailModal
+  - HormonalEducationHub, SkinGoalsProgress, CycleCalendar, Button
+  - All other components with green color usage
+
+- **Onboarding Screens:** All onboarding flows updated to use `#013220`
+- **Shop & Shelf Screens:** Product selection and highlight colors updated
+
+**Color Scheme:**
+- Primary green: `#013220` (dark forest green) - replaces `#059669`, `#10b981`, `emerald-*`, `green-*`
+- Selected backgrounds: `#013220` with 10% opacity (`#01322015`)
+- Borders: `border-[#013220]`
+- Text: `text-[#013220]`
+- Icons: `color="#013220"`
+- Button backgrounds: `bg-[#013220]` with **white text** for optimal contrast
+- Switch tracks: `trackColor: "#013220"` with white thumbs when active
+
+**Design Consistency:**
+- All selected states use dark forest green instead of light green
+- Button text changed to white for better readability (was black on light green)
+- Unselected items remain gray for clear visual hierarchy
+- Matches the "Start Routine" button and overall app branding perfectly
+- No more light green anywhere in the app - full dark forest green theme
+
+**Implementation:**
+- Batch replaced all instances of `#059669`, `#10b981`, `emerald-600/700`, `green-50/500/600/700/800`
+- Updated 40+ files across settings, tracking, shop, onboarding, and UI directories
+- Used sed for efficient batch replacements across components
+
+**Files Modified:** 40+ TypeScript files including all settings screens, tracking screens, UI components, onboarding flows, and shop/shelf screens
+
+### Consistent Green Theme Across Settings Pages
 All menu settings pages now use the dark forest green color theme matching the home screen buttons:
 
 **Changes Made:**

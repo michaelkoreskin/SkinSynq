@@ -146,7 +146,7 @@ export function ProductDetailModal({
               <View className="flex-row flex-wrap">
                 {product.isFragranceFree && (
                   <View className="bg-green-100 rounded-full px-3 py-2 mr-2 mb-2">
-                    <Text className="text-sm font-medium text-green-700">
+                    <Text className="text-sm font-medium text-[#013220]">
                       Fragrance-Free
                     </Text>
                   </View>

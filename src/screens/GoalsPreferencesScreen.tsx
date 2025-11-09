@@ -68,18 +68,18 @@ export default function GoalsPreferencesScreen() {
                 onPress={() => toggleGoal(goal.id)}
                 className={`rounded-full px-4 py-3 flex-row items-center border-2 ${
                   selectedGoals.includes(goal.id)
-                    ? "bg-green-50 border-green-500"
+                    ? "bg-[#013220]/10 border-[#013220]"
                     : "bg-stone-100 border-stone-300"
                 }`}
               >
                 <Ionicons
                   name={goal.icon as any}
                   size={16}
-                  color={selectedGoals.includes(goal.id) ? "#059669" : "#78716c"}
+                  color={selectedGoals.includes(goal.id) ? "#013220" : "#78716c"}
                   className="mr-2"
                 />
                 <Text className={`text-sm font-medium ml-2 ${
-                  selectedGoals.includes(goal.id) ? "text-green-700" : "text-stone-500"
+                  selectedGoals.includes(goal.id) ? "text-[#013220]" : "text-stone-500"
                 }`}>
                   {goal.name}
                 </Text>
@@ -105,8 +105,8 @@ export default function GoalsPreferencesScreen() {
               <Switch
                 value={fragranceFree}
                 onValueChange={setFragranceFree}
-                trackColor={{ false: "#d6d3d1", true: "#d1fae5" }}
-                thumbColor={fragranceFree ? "#059669" : "#f4f4f5"}
+                trackColor={{ false: "#d6d3d1", true: "#013220" }}
+                thumbColor={fragranceFree ? "#ffffff" : "#f4f4f5"}
               />
             </View>
 
@@ -122,17 +122,17 @@ export default function GoalsPreferencesScreen() {
               <Switch
                 value={pregnancySafe}
                 onValueChange={setPregnancySafe}
-                trackColor={{ false: "#d6d3d1", true: "#d1fae5" }}
-                thumbColor={pregnancySafe ? "#059669" : "#f4f4f5"}
+                trackColor={{ false: "#d6d3d1", true: "#013220" }}
+                thumbColor={pregnancySafe ? "#ffffff" : "#f4f4f5"}
               />
             </View>
           </View>
 
           {/* Info Card */}
-          <View className="bg-green-50 border border-green-200 rounded-xl p-4 mt-6">
+          <View className="bg-[#013220]/10 border border-[#013220] rounded-xl p-4 mt-6">
             <View className="flex-row items-start">
-              <Ionicons name="information-circle-outline" size={20} color="#059669" />
-              <Text className="text-sm text-green-800 flex-1 ml-2">
+              <Ionicons name="information-circle-outline" size={20} color="#013220" />
+              <Text className="text-sm text-[#013220] flex-1 ml-2">
                 Your goals and preferences help us recommend the best products and routines for your unique needs.
               </Text>
             </View>
@@ -145,9 +145,9 @@ export default function GoalsPreferencesScreen() {
         style={{ paddingBottom: insets.bottom + 16 }}>
         <Pressable
           onPress={handleSave}
-          className="bg-emerald-600 rounded-full py-4 items-center shadow-lg"
+          className="bg-[#013220] rounded-full py-4 items-center shadow-lg"
         >
-          <Text className="font-semibold text-black text-base">Save Changes</Text>
+          <Text className="font-semibold text-white text-base">Save Changes</Text>
         </Pressable>
       </View>
     </SafeAreaView>

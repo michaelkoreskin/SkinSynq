@@ -78,7 +78,7 @@ export function AppLogicDemo() {
           <View className="flex-row items-center justify-between">
             <Text className="text-gray-700">Retinoid</Text>
             <View className={`px-3 py-1 rounded-full ${logic.shouldUseRetinoidToday ? 'bg-green-100' : 'bg-gray-100'}`}>
-              <Text className={logic.shouldUseRetinoidToday ? 'text-green-700' : 'text-gray-600'}>
+              <Text className={logic.shouldUseRetinoidToday ? 'text-[#013220]' : 'text-gray-600'}>
                 {logic.shouldUseRetinoidToday ? 'Yes' : 'Not today'}
               </Text>
             </View>
@@ -86,7 +86,7 @@ export function AppLogicDemo() {
           <View className="flex-row items-center justify-between">
             <Text className="text-gray-700">AHA</Text>
             <View className={`px-3 py-1 rounded-full ${logic.shouldUseAHAToday ? 'bg-green-100' : 'bg-gray-100'}`}>
-              <Text className={logic.shouldUseAHAToday ? 'text-green-700' : 'text-gray-600'}>
+              <Text className={logic.shouldUseAHAToday ? 'text-[#013220]' : 'text-gray-600'}>
                 {logic.shouldUseAHAToday ? 'Yes' : 'Not today'}
               </Text>
             </View>
@@ -94,7 +94,7 @@ export function AppLogicDemo() {
           <View className="flex-row items-center justify-between">
             <Text className="text-gray-700">BHA</Text>
             <View className={`px-3 py-1 rounded-full ${logic.shouldUseBHAToday ? 'bg-green-100' : 'bg-gray-100'}`}>
-              <Text className={logic.shouldUseBHAToday ? 'text-green-700' : 'text-gray-600'}>
+              <Text className={logic.shouldUseBHAToday ? 'text-[#013220]' : 'text-gray-600'}>
                 {logic.shouldUseBHAToday ? 'Yes' : 'Not today'}
               </Text>
             </View>

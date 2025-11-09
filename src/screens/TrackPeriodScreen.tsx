@@ -79,11 +79,11 @@ export default function TrackPeriodScreen() {
                     key={option.id}
                     onPress={() => setDischarge(option.id)}
                     style={{
-                      backgroundColor: isSelected ? "#10b98115" : "white",
+                      backgroundColor: isSelected ? "#01322015" : "white",
                       borderRadius: 12,
                       padding: 16,
                       borderWidth: 2,
-                      borderColor: isSelected ? "#10b981" : "#e5e5e5",
+                      borderColor: isSelected ? "#013220" : "#e5e5e5",
                       flexDirection: "row",
                       alignItems: "center",
                     }}
@@ -93,7 +93,7 @@ export default function TrackPeriodScreen() {
                         width: 48,
                         height: 48,
                         borderRadius: 24,
-                        backgroundColor: isSelected ? "#10b981" : "#f5f5f5",
+                        backgroundColor: isSelected ? "#013220" : "#f5f5f5",
                         alignItems: "center",
                         justifyContent: "center",
                         marginRight: 16,
@@ -114,7 +114,7 @@ export default function TrackPeriodScreen() {
                       </Text>
                     </View>
                     {isSelected && (
-                      <Ionicons name="checkmark-circle" size={24} color="#10b981" />
+                      <Ionicons name="checkmark-circle" size={24} color="#013220" />
                     )}
                   </Pressable>
                 );

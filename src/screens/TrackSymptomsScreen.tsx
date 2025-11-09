@@ -34,13 +34,13 @@ export default function TrackSymptomsScreen() {
   ];
 
   const feelingsOptions: { id: Feeling; label: string; icon: string; color: string }[] = [
-    { id: "happy", label: "Happy", icon: "happy-outline", color: "#10b981" },
+    { id: "happy", label: "Happy", icon: "happy-outline", color: "#013220" },
     { id: "sad", label: "Sad", icon: "sad-outline", color: "#3b82f6" },
     { id: "anxious", label: "Anxious", icon: "alert-circle-outline", color: "#f59e0b" },
     { id: "irritable", label: "Irritable", icon: "flame-outline", color: "#ef4444" },
     { id: "tired", label: "Tired", icon: "moon-outline", color: "#6366f1" },
     { id: "energized", label: "Energized", icon: "flash-outline", color: "#eab308" },
-    { id: "calm", label: "Calm", icon: "leaf-outline", color: "#059669" },
+    { id: "calm", label: "Calm", icon: "leaf-outline", color: "#013220" },
     { id: "stressed", label: "Stressed", icon: "warning-outline", color: "#dc2626" },
   ];
 
@@ -240,9 +240,9 @@ export default function TrackSymptomsScreen() {
                     paddingHorizontal: 16,
                     paddingVertical: 10,
                     borderRadius: 20,
-                    backgroundColor: digestion.includes(dig.id) ? "#10b98115" : "white",
+                    backgroundColor: digestion.includes(dig.id) ? "#01322015" : "white",
                     borderWidth: 2,
-                    borderColor: digestion.includes(dig.id) ? "#10b981" : "#e5e5e5",
+                    borderColor: digestion.includes(dig.id) ? "#013220" : "#e5e5e5",
                     flexDirection: "row",
                     alignItems: "center",
                   }}
@@ -250,10 +250,10 @@ export default function TrackSymptomsScreen() {
                   <Ionicons
                     name={dig.icon as any}
                     size={16}
-                    color={digestion.includes(dig.id) ? "#10b981" : "#78716c"}
+                    color={digestion.includes(dig.id) ? "#013220" : "#78716c"}
                     style={{ marginRight: 6 }}
                   />
-                  <Text style={{ fontSize: 14, fontWeight: "500", color: digestion.includes(dig.id) ? "#10b981" : "#013220" }}>
+                  <Text style={{ fontSize: 14, fontWeight: "500", color: digestion.includes(dig.id) ? "#013220" : "#013220" }}>
                     {dig.label}
                   </Text>
                 </Pressable>

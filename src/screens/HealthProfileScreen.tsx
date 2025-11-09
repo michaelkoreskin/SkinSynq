@@ -50,8 +50,8 @@ export default function HealthProfileScreen() {
       className="bg-white rounded-xl p-4 mb-4 flex-row items-center justify-between"
     >
       <View className="flex-row items-center flex-1">
-        <View className="w-10 h-10 rounded-full bg-green-50 items-center justify-center mr-3">
-          <Ionicons name={icon} size={20} color="#059669" />
+        <View className="w-10 h-10 rounded-full bg-[#013220]/10 items-center justify-center mr-3">
+          <Ionicons name={icon} size={20} color="#013220" />
         </View>
         <View className="flex-1">
           <Text className="text-sm text-stone-600 mb-1">{title}</Text>
@@ -194,9 +194,9 @@ export default function HealthProfileScreen() {
           {/* Save Button */}
           <Pressable
             onPress={handleSave}
-            className="bg-emerald-600 rounded-full py-4 items-center shadow-lg mt-6"
+            className="bg-[#013220] rounded-full py-4 items-center shadow-lg mt-6"
           >
-            <Text className="font-semibold text-black text-base">Save Changes</Text>
+            <Text className="font-semibold text-white text-base">Save Changes</Text>
           </Pressable>
         </View>
       </ScrollView>
@@ -215,9 +215,9 @@ export default function HealthProfileScreen() {
                   setSkinType(option.id);
                   setShowSkinTypeModal(false);
                 }}
-                className={`p-4 rounded-xl mb-2 ${skinType === option.id ? "bg-green-50 border-2 border-green-500" : "bg-stone-50"}`}
+                className={`p-4 rounded-xl mb-2 ${skinType === option.id ? "bg-[#013220]/10 border-2 border-[#013220]" : "bg-stone-50"}`}
               >
-                <Text className={`font-medium ${skinType === option.id ? "text-green-700" : "text-black"}`}>
+                <Text className={`font-medium ${skinType === option.id ? "text-[#013220]" : "text-black"}`}>
                   {option.label}
                 </Text>
               </Pressable>
@@ -242,9 +242,9 @@ export default function HealthProfileScreen() {
                     setFitzpatrickType(option.id);
                     setShowFitzpatrickModal(false);
                   }}
-                  className={`p-4 rounded-xl mb-2 ${fitzpatrickType === option.id ? "bg-green-50 border-2 border-green-500" : "bg-stone-50"}`}
+                  className={`p-4 rounded-xl mb-2 ${fitzpatrickType === option.id ? "bg-[#013220]/10 border-2 border-[#013220]" : "bg-stone-50"}`}
                 >
-                  <Text className={`font-semibold mb-1 ${fitzpatrickType === option.id ? "text-green-700" : "text-black"}`}>
+                  <Text className={`font-semibold mb-1 ${fitzpatrickType === option.id ? "text-[#013220]" : "text-black"}`}>
                     {option.label}
                   </Text>
                   <Text className="text-sm text-stone-600">{option.description}</Text>
@@ -274,20 +274,20 @@ export default function HealthProfileScreen() {
                       : [...prev, option.id]
                   );
                 }}
-                className={`p-4 rounded-xl mb-2 flex-row items-center ${skinConcerns.includes(option.id) ? "bg-green-50 border-2 border-green-500" : "bg-stone-50"}`}
+                className={`p-4 rounded-xl mb-2 flex-row items-center ${skinConcerns.includes(option.id) ? "bg-[#013220]/10 border-2 border-[#013220]" : "bg-stone-50"}`}
               >
-                <View className={`w-6 h-6 rounded-full border-2 mr-3 items-center justify-center ${skinConcerns.includes(option.id) ? "border-green-500 bg-green-500" : "border-stone-400"}`}>
+                <View className={`w-6 h-6 rounded-full border-2 mr-3 items-center justify-center ${skinConcerns.includes(option.id) ? "border-[#013220] bg-[#013220]" : "border-stone-400"}`}>
                   {skinConcerns.includes(option.id) && (
                     <Ionicons name="checkmark" size={16} color="white" />
                   )}
                 </View>
-                <Text className={`font-medium ${skinConcerns.includes(option.id) ? "text-green-700" : "text-black"}`}>
+                <Text className={`font-medium ${skinConcerns.includes(option.id) ? "text-[#013220]" : "text-black"}`}>
                   {option.label}
                 </Text>
               </Pressable>
             ))}
-            <Pressable onPress={() => setShowSkinConcernsModal(false)} className="mt-4 p-4 bg-green-500 rounded-xl">
-              <Text className="text-center font-semibold text-black">Done</Text>
+            <Pressable onPress={() => setShowSkinConcernsModal(false)} className="mt-4 p-4 bg-[#013220] rounded-xl">
+              <Text className="text-center font-semibold text-white">Done</Text>
             </Pressable>
           </View>
         </View>
@@ -305,9 +305,9 @@ export default function HealthProfileScreen() {
                   setHormoneContext(option.id);
                   setShowHormoneContextModal(false);
                 }}
-                className={`p-4 rounded-xl mb-2 ${hormoneContext === option.id ? "bg-green-50 border-2 border-green-500" : "bg-stone-50"}`}
+                className={`p-4 rounded-xl mb-2 ${hormoneContext === option.id ? "bg-[#013220]/10 border-2 border-[#013220]" : "bg-stone-50"}`}
               >
-                <Text className={`font-medium ${hormoneContext === option.id ? "text-green-700" : "text-black"}`}>
+                <Text className={`font-medium ${hormoneContext === option.id ? "text-[#013220]" : "text-black"}`}>
                   {option.label}
                 </Text>
               </Pressable>
@@ -329,18 +329,18 @@ export default function HealthProfileScreen() {
                 setSteadyHormoneMode(false);
                 setShowSteadyHormoneModeModal(false);
               }}
-              className={`p-4 rounded-xl mb-2 ${!steadyHormoneMode ? "bg-green-50 border-2 border-green-500" : "bg-stone-50"}`}
+              className={`p-4 rounded-xl mb-2 ${!steadyHormoneMode ? "bg-[#013220]/10 border-2 border-[#013220]" : "bg-stone-50"}`}
             >
-              <Text className={`font-medium ${!steadyHormoneMode ? "text-green-700" : "text-black"}`}>Disabled</Text>
+              <Text className={`font-medium ${!steadyHormoneMode ? "text-[#013220]" : "text-black"}`}>Disabled</Text>
             </Pressable>
             <Pressable
               onPress={() => {
                 setSteadyHormoneMode(true);
                 setShowSteadyHormoneModeModal(false);
               }}
-              className={`p-4 rounded-xl mb-2 ${steadyHormoneMode ? "bg-green-50 border-2 border-green-500" : "bg-stone-50"}`}
+              className={`p-4 rounded-xl mb-2 ${steadyHormoneMode ? "bg-[#013220]/10 border-2 border-[#013220]" : "bg-stone-50"}`}
             >
-              <Text className={`font-medium ${steadyHormoneMode ? "text-green-700" : "text-black"}`}>Enabled</Text>
+              <Text className={`font-medium ${steadyHormoneMode ? "text-[#013220]" : "text-black"}`}>Enabled</Text>
             </Pressable>
             <Pressable onPress={() => setShowSteadyHormoneModeModal(false)} className="mt-4 p-4 bg-stone-200 rounded-xl">
               <Text className="text-center font-semibold text-black">Cancel</Text>
@@ -359,18 +359,18 @@ export default function HealthProfileScreen() {
                 setIsRegularCycle(true);
                 setShowCycleRegularityModal(false);
               }}
-              className={`p-4 rounded-xl mb-2 ${isRegularCycle ? "bg-green-50 border-2 border-green-500" : "bg-stone-50"}`}
+              className={`p-4 rounded-xl mb-2 ${isRegularCycle ? "bg-[#013220]/10 border-2 border-[#013220]" : "bg-stone-50"}`}
             >
-              <Text className={`font-medium ${isRegularCycle ? "text-green-700" : "text-black"}`}>Regular</Text>
+              <Text className={`font-medium ${isRegularCycle ? "text-[#013220]" : "text-black"}`}>Regular</Text>
             </Pressable>
             <Pressable
               onPress={() => {
                 setIsRegularCycle(false);
                 setShowCycleRegularityModal(false);
               }}
-              className={`p-4 rounded-xl mb-2 ${!isRegularCycle ? "bg-green-50 border-2 border-green-500" : "bg-stone-50"}`}
+              className={`p-4 rounded-xl mb-2 ${!isRegularCycle ? "bg-[#013220]/10 border-2 border-[#013220]" : "bg-stone-50"}`}
             >
-              <Text className={`font-medium ${!isRegularCycle ? "text-green-700" : "text-black"}`}>Irregular</Text>
+              <Text className={`font-medium ${!isRegularCycle ? "text-[#013220]" : "text-black"}`}>Irregular</Text>
             </Pressable>
             <Pressable onPress={() => setShowCycleRegularityModal(false)} className="mt-4 p-4 bg-stone-200 rounded-xl">
               <Text className="text-center font-semibold text-black">Cancel</Text>

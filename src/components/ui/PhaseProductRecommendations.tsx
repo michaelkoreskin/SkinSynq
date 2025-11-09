@@ -145,7 +145,7 @@ export function PhaseProductRecommendations({
         {categorizedProducts.optimal.length > 0 && (
           <View className="mb-6">
             <View className="flex-row items-center mb-4 px-1">
-              <Ionicons name="checkmark-circle" size={20} color="#10b981" />
+              <Ionicons name="checkmark-circle" size={20} color="#013220" />
               <Text className="font-bold text-black ml-3">Perfect for Now ({categorizedProducts.optimal.length})</Text>
             </View>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
@@ -159,7 +159,7 @@ export function PhaseProductRecommendations({
                     <View className="flex-row flex-wrap">
                       {product.actives.slice(0, 2).map(active => (
                         <View key={active} className="bg-green-100 rounded-full px-2 py-1 mr-1 mb-1">
-                          <Text className="text-xs text-green-700">
+                          <Text className="text-xs text-[#013220]">
                             {active.replace('_', ' ')}
                           </Text>
                         </View>

@@ -147,7 +147,7 @@ export default function ShelfScreen() {
           <View className="flex-row flex-wrap">
             {product.fragranceFree && (
               <View className="bg-green-100 rounded-full px-2 py-1 mr-2 mb-1">
-                <Text className="text-green-700 text-xs">Fragrance-free</Text>
+                <Text className="text-[#013220] text-xs">Fragrance-free</Text>
               </View>
             )}
             {product.nonComedogenic && (

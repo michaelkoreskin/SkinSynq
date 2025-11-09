@@ -128,7 +128,7 @@ export function ProductRecommendationCard({
       <View className="flex-row flex-wrap mb-3">
         {product.isFragranceFree && (
           <View className="bg-green-100 rounded-full px-2 py-1 mr-2 mb-1">
-            <Text className="text-xs font-medium text-green-700">
+            <Text className="text-xs font-medium text-[#013220]">
               Fragrance-Free
             </Text>
           </View>

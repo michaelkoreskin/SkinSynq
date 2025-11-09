@@ -14,7 +14,7 @@ interface DayDetailModalProps {
 }
 
 const skinConditions: { id: SkinCondition; label: string; color: string; icon: string }[] = [
-  { id: "clear", label: "Clear", color: "#10b981", icon: "sparkles" },
+  { id: "clear", label: "Clear", color: "#013220", icon: "sparkles" },
   { id: "breakout", label: "Breakout", color: "#ef4444", icon: "alert-circle" },
   { id: "dry", label: "Dry", color: "#f59e0b", icon: "snow-outline" },
   { id: "oily", label: "Oily", color: "#3b82f6", icon: "water" },
@@ -26,8 +26,8 @@ const moodLevels: { level: MoodLevel; label: string; color: string; icon: string
   { level: 1, label: "Terrible", color: "#dc2626", icon: "skull" },
   { level: 2, label: "Poor", color: "#f97316", icon: "sad" },
   { level: 3, label: "Okay", color: "#f59e0b", icon: "remove-circle" },
-  { level: 4, label: "Good", color: "#10b981", icon: "happy" },
-  { level: 5, label: "Great", color: "#059669", icon: "heart" },
+  { level: 4, label: "Good", color: "#013220", icon: "happy" },
+  { level: 5, label: "Great", color: "#013220", icon: "heart" },
 ];
 
 const flowLevels: { id: FlowLevel; label: string; color: string; dots: number }[] = [
@@ -48,13 +48,13 @@ const painLocationOptions: { id: PainLocation; label: string; icon: string }[] =
 ];
 
 const feelingsOptions: { id: Feeling; label: string; icon: string; color: string }[] = [
-  { id: "happy", label: "Happy", icon: "happy-outline", color: "#10b981" },
+  { id: "happy", label: "Happy", icon: "happy-outline", color: "#013220" },
   { id: "sad", label: "Sad", icon: "sad-outline", color: "#3b82f6" },
   { id: "anxious", label: "Anxious", icon: "alert-circle-outline", color: "#f59e0b" },
   { id: "irritable", label: "Irritable", icon: "flame-outline", color: "#ef4444" },
   { id: "tired", label: "Tired", icon: "moon-outline", color: "#6366f1" },
   { id: "energized", label: "Energized", icon: "flash-outline", color: "#eab308" },
-  { id: "calm", label: "Calm", icon: "leaf-outline", color: "#059669" },
+  { id: "calm", label: "Calm", icon: "leaf-outline", color: "#013220" },
   { id: "stressed", label: "Stressed", icon: "warning-outline", color: "#dc2626" },
 ];
 
@@ -235,7 +235,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
               onPress={handleSave}
               className={`px-4 py-2 rounded-full ${
                 hasChanges || selectedSkinConditions.length > 0 || selectedMood || selectedFlow || notes.trim() || isPeriodStart || painLevel > 0 || painLocations.length > 0 || feelings.length > 0 || hasHotFlash || digestion.length > 0 || discharge
-                  ? "bg-green-500"
+                  ? "bg-[#013220]/100"
                   : "bg-stone-300"
               }`}
             >
@@ -361,7 +361,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                     onPress={() => toggleSkinCondition(condition.id)}
                     className={`flex-1 min-w-[100px] p-4 rounded-xl border-2 items-center ${
                       selectedSkinConditions.includes(condition.id)
-                        ? "border-green-500 bg-green-50"
+                        ? "border-[#013220]/100 bg-[#013220]/10"
                         : "border-stone-200 bg-stone-50"
                     }`}
                   >
@@ -372,7 +372,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                       style={{ marginBottom: 8 }}
                     />
                     <Text className={`text-sm font-medium text-center ${
-                      selectedSkinConditions.includes(condition.id) ? "text-green-700" : "text-black"
+                      selectedSkinConditions.includes(condition.id) ? "text-[#013220]" : "text-black"
                     }`}>
                       {condition.label}
                     </Text>
@@ -396,7 +396,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                     }}
                     className={`w-16 h-16 rounded-xl border-2 items-center justify-center ${
                       selectedMood === mood.level
-                        ? "border-green-500 bg-green-50"
+                        ? "border-[#013220]/100 bg-[#013220]/10"
                         : "border-stone-200 bg-stone-50"
                     }`}
                   >
@@ -436,12 +436,12 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                     }}
                     className={`w-8 h-12 rounded-xl border-2 items-center justify-center ${
                       painLevel === i
-                        ? "border-green-500 bg-green-50"
+                        ? "border-[#013220]/100 bg-[#013220]/10"
                         : "border-stone-200 bg-stone-50"
                     }`}
                   >
                     <Text className={`text-sm font-semibold ${
-                      painLevel === i ? "text-green-700" : "text-black/50"
+                      painLevel === i ? "text-[#013220]" : "text-black/50"
                     }`}>
                       {i}
                     </Text>
@@ -463,17 +463,17 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                       onPress={() => togglePainLocation(location.id)}
                       className={`flex-1 min-w-[100px] p-4 rounded-xl border-2 items-center ${
                         painLocations.includes(location.id)
-                          ? "border-green-500 bg-green-50"
+                          ? "border-[#013220]/100 bg-[#013220]/10"
                           : "border-stone-200 bg-stone-50"
                       }`}
                     >
                       <Ionicons
                         name={location.icon as any}
                         size={24}
-                        color={painLocations.includes(location.id) ? "#10b981" : "#78716c"}
+                        color={painLocations.includes(location.id) ? "#013220" : "#78716c"}
                       />
                       <Text className={`text-sm font-medium text-center mt-2 ${
-                        painLocations.includes(location.id) ? "text-green-700" : "text-black"
+                        painLocations.includes(location.id) ? "text-[#013220]" : "text-black"
                       }`}>
                         {location.label}
                       </Text>

@@ -18,7 +18,7 @@ export default function TrackSkinScreen() {
   );
 
   const skinConditions: { id: SkinCondition; label: string; icon: string; color: string }[] = [
-    { id: "clear", label: "OK", icon: "checkmark-circle", color: "#10b981" },
+    { id: "clear", label: "OK", icon: "checkmark-circle", color: "#013220" },
     { id: "dry", label: "Dry", icon: "thermometer-outline", color: "#f59e0b" },
     { id: "oily", label: "Oily", icon: "water", color: "#3b82f6" },
     { id: "breakout", label: "Breaking Out", icon: "alert-circle", color: "#ef4444" },

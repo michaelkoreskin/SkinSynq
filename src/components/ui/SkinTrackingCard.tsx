@@ -24,7 +24,7 @@ export function SkinTrackingCard({ phase, className = "" }: SkinTrackingCardProp
       id: "clear" as SkinCondition, 
       label: "Clear", 
       emoji: "✨", 
-      color: "#10b981",
+      color: "#013220",
       description: "Skin looks healthy and radiant"
     },
     { 

@@ -168,8 +168,8 @@ export function HormonalEducationHub({ phase, className = "" }: HormonalEducatio
             </Text>
           </View>
           <View>
-            <Text className="text-sm font-medium text-green-700 mb-2" style={{ fontFamily: 'HelveticaNeue-Medium' }}>Truth:</Text>
-            <Text className="text-sm text-green-600" style={{ fontFamily: 'HelveticaNeue' }}>
+            <Text className="text-sm font-medium text-[#013220] mb-2" style={{ fontFamily: 'HelveticaNeue-Medium' }}>Truth:</Text>
+            <Text className="text-sm text-[#013220]" style={{ fontFamily: 'HelveticaNeue' }}>
               {phaseEducation.mythBuster.truth}
             </Text>
           </View>

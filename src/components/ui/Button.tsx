@@ -23,7 +23,7 @@ export function Button({
     primary: "bg-blush-400 shadow-card",
     secondary: "bg-white border border-pearl-200 shadow-card",
     ghost: "bg-transparent",
-    evergreen: "bg-evergreen-500 shadow-card",
+    evergreen: "bg-ever[#013220] shadow-card",
   };
 
   const sizeClasses = {

@@ -167,7 +167,7 @@ export function CycleCalendar({
               width: 4,
               height: 4,
               borderRadius: 2,
-              backgroundColor: entry.mood >= 4 ? "#10b981" : 
+              backgroundColor: entry.mood >= 4 ? "#013220" : 
                               entry.mood === 3 ? "#f59e0b" : "#ef4444",
               zIndex: 1,
             }}

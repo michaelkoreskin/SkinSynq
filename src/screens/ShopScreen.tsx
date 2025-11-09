@@ -95,7 +95,7 @@ export default function ShopScreen() {
             <View className="flex-row items-center mb-2">
               <View className={`w-3 h-3 rounded-full mr-2 ${
                 gap.priority === "high" ? "bg-red-500" : 
-                gap.priority === "medium" ? "bg-amber-500" : "bg-green-500"
+                gap.priority === "medium" ? "bg-amber-500" : "bg-[#013220]/100"
               }`} />
               <Text className="text-lg font-semibold text-amber-800 capitalize">
                 Missing: {gap.step}

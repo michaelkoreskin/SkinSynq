@@ -22,7 +22,7 @@ export default function TrackScreen() {
       title: "Skin",
       description: "Log skin condition & appearance",
       icon: "sparkles-outline",
-      color: "#10b981",
+      color: "#013220",
       route: "TrackSkin"
     },
     {

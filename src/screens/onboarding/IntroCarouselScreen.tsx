@@ -842,7 +842,7 @@ function ChecklistItem({ item }: { item: any }) {
 
         {/* Checkmark */}
         <Animated.View style={[checkStyle]} className="ml-3">
-          <View className="w-8 h-8 bg-green-500 rounded-full items-center justify-center shadow-md">
+          <View className="w-8 h-8 bg-[#013220] rounded-full items-center justify-center shadow-md">
             <Text className="text-black font-bold text-lg">✓</Text>
           </View>
         </Animated.View>

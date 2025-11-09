@@ -24,7 +24,7 @@ export function SkinGoalsProgress({
       clear_breakouts: {
         emoji: "✨",
         title: "Clear Breakouts",
-        color: "#10b981",
+        color: "#013220",
         gradient: ["#f0fdf4", "#dcfce7"],
         metric: "Clear skin days"
       },
@@ -268,7 +268,7 @@ export function SkinGoalsProgress({
                       } 
                       size={14} 
                       color={
-                        progress.trend === "improving" ? "#10b981" : 
+                        progress.trend === "improving" ? "#013220" : 
                         progress.trend === "declining" ? "#ef4444" : "#6b7280"
                       } 
                     />
@@ -310,7 +310,7 @@ export function SkinGoalsProgress({
         <Text className="text-lg font-bold text-black mb-4">Overall Progress</Text>
         <View className="flex-row justify-between">
           <View className="items-center">
-            <Text className="text-2xl font-bold text-green-600">
+            <Text className="text-2xl font-bold text-[#013220]">
               {Math.round(skinGoals.reduce((acc, goal) => 
                 acc + calculateGoalProgress(goal, trackingEntries).progress, 0) / skinGoals.length)}%
             </Text>

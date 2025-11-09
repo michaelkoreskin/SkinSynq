@@ -13,13 +13,13 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
   const compatibility = checkProductCompatibility(products);
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return "text-green-600";
+    if (score >= 80) return "text-[#013220]";
     if (score >= 60) return "text-yellow-600";
     return "text-red-600";
   };
 
   const getScoreBackground = (score: number) => {
-    if (score >= 80) return "bg-green-50";
+    if (score >= 80) return "bg-[#013220]/10";
     if (score >= 60) return "bg-yellow-50";
     return "bg-red-50";
   };
@@ -37,7 +37,7 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
     switch (type) {
       case 'avoid': return '#ef4444';
       case 'caution': return '#f59e0b';
-      case 'synergy': return '#10b981';
+      case 'synergy': return '#013220';
       default: return '#6b7280';
     }
   };
@@ -80,7 +80,7 @@ export function ProductCompatibilityCard({ products, className = "" }: ProductCo
           <Ionicons 
             name={compatibility.compatible ? "checkmark-circle" : "warning"} 
             size={20} 
-            color={compatibility.compatible ? "#10b981" : "#f59e0b"} 
+            color={compatibility.compatible ? "#013220" : "#f59e0b"} 
           />
           <Text className="font-semibold text-black ml-2">
             {compatibility.compatible ? "Generally Compatible" : "Needs Attention"}

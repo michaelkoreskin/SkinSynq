@@ -22,7 +22,7 @@ const STEP_LABELS: Record<ProductStep, string> = {
 
 const PHASE_COLORS = {
   menstrual: "bg-red-50 border-red-200",
-  follicular: "bg-green-50 border-green-200", 
+  follicular: "bg-[#013220]/10 border-green-200", 
   ovulatory: "bg-yellow-50 border-yellow-200",
   luteal: "bg-purple-50 border-purple-200",
 };
@@ -44,7 +44,7 @@ export function PhaseKitBuilder({ phase, onProductSelect }: PhaseKitBuilderProps
   if (!phaseKit) return null;
 
   const getFitScoreColor = (score: number) => {
-    if (score >= 1.5) return "text-green-600";
+    if (score >= 1.5) return "text-[#013220]";
     if (score >= 1.0) return "text-yellow-600";
     return "text-red-600";
   };
@@ -174,7 +174,7 @@ function SuggestedProductCard({ product, onSelect }: SuggestedProductCardProps) 
           <View className="flex-row flex-wrap mt-2">
             {product.pregnancySafe && (
               <View className="bg-green-100 rounded-full px-2 py-1 mr-1 mb-1">
-                <Text className="text-green-700 text-xs">Pregnancy-safe</Text>
+                <Text className="text-[#013220] text-xs">Pregnancy-safe</Text>
               </View>
             )}
             {product.fragranceFree && (

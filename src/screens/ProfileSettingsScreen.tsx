@@ -87,7 +87,7 @@ export default function ProfileSettingsScreen() {
               </View>
             )}
             <Pressable className="py-2" onPress={handlePickImage}>
-              <Text className="text-emerald-600 font-medium">Change Photo</Text>
+              <Text className="text-[#013220] font-medium">Change Photo</Text>
             </Pressable>
           </View>
 
@@ -158,9 +158,9 @@ export default function ProfileSettingsScreen() {
               />
               <Pressable
                 onPress={() => setShowDatePicker(false)}
-                className="bg-green-500 rounded-full py-3 items-center mt-2"
+                className="bg-[#013220] rounded-full py-3 items-center mt-2"
               >
-                <Text className="font-semibold text-black">Done</Text>
+                <Text className="font-semibold text-white">Done</Text>
               </Pressable>
             </View>
           )}
@@ -233,9 +233,9 @@ export default function ProfileSettingsScreen() {
           {hasChanges && (
             <Pressable
               onPress={handleSave}
-              className="bg-emerald-600 rounded-full py-4 items-center shadow-lg"
+              className="bg-[#013220] rounded-full py-4 items-center shadow-lg"
             >
-              <Text className="font-semibold text-black text-base">Save Changes</Text>
+              <Text className="font-semibold text-white text-base">Save Changes</Text>
             </Pressable>
           )}
         </View>

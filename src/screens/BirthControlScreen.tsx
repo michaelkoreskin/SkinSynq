@@ -67,10 +67,10 @@ export default function BirthControlScreen() {
 
         <View className="px-6 pt-6">
           {/* Info Card */}
-          <View className="bg-green-50 border border-green-200 rounded-xl p-4 mb-6">
+          <View className="bg-[#013220]/10 border border-[#013220] rounded-xl p-4 mb-6">
             <View className="flex-row items-start">
-              <Ionicons name="information-circle-outline" size={20} color="#059669" className="mr-2" />
-              <Text className="text-sm text-green-800 flex-1 ml-2">
+              <Ionicons name="information-circle-outline" size={20} color="#013220" className="mr-2" />
+              <Text className="text-sm text-[#013220] flex-1 ml-2">
                 Hormonal birth control can affect your skin and cycle. Let us know what you're using to get better recommendations.
               </Text>
             </View>
@@ -86,27 +86,27 @@ export default function BirthControlScreen() {
               key={method.id}
               onPress={() => handleSelectMethod(method.id)}
               className={`bg-white rounded-xl p-4 mb-3 flex-row items-center justify-between border-2 ${
-                selectedMethod === method.id ? "border-emerald-600" : "border-transparent"
+                selectedMethod === method.id ? "border-[#013220]" : "border-transparent"
               }`}
             >
               <View className="flex-row items-center flex-1">
                 <View className={`w-10 h-10 rounded-full items-center justify-center mr-3 ${
-                  selectedMethod === method.id ? "bg-green-50" : "bg-stone-100"
+                  selectedMethod === method.id ? "bg-[#013220]/10" : "bg-stone-100"
                 }`}>
                   <Ionicons
                     name={method.icon as any}
                     size={20}
-                    color={selectedMethod === method.id ? "#059669" : "#78716c"}
+                    color={selectedMethod === method.id ? "#013220" : "#78716c"}
                   />
                 </View>
                 <Text className={`text-base font-medium ${
-                  selectedMethod === method.id ? "text-emerald-700" : "text-black"
+                  selectedMethod === method.id ? "text-[#013220]" : "text-black"
                 }`}>
                   {method.name}
                 </Text>
               </View>
               {selectedMethod === method.id && (
-                <Ionicons name="checkmark-circle" size={24} color="#059669" />
+                <Ionicons name="checkmark-circle" size={24} color="#013220" />
               )}
             </Pressable>
           ))}

@@ -169,7 +169,7 @@ export default function ShopProductsScreen() {
             <View className="flex-row items-center mb-2">
               <View className={`w-3 h-3 rounded-full mr-2 ${
                 gap.priority === "high" ? "bg-red-500" : 
-                gap.priority === "medium" ? "bg-amber-500" : "bg-green-500"
+                gap.priority === "medium" ? "bg-amber-500" : "bg-[#013220]/100"
               }`} />
               <Text className="text-lg font-semibold text-amber-800 capitalize">
                 Missing: {gap.step}
@@ -293,7 +293,7 @@ export default function ShopProductsScreen() {
           <View className="flex-row flex-wrap">
             {product.fragranceFree && (
               <View className="bg-green-100 rounded-full px-2 py-1 mr-2 mb-1">
-                <Text className="text-green-700 text-xs">Fragrance-free</Text>
+                <Text className="text-[#013220] text-xs">Fragrance-free</Text>
               </View>
             )}
             {product.nonComedogenic && (
