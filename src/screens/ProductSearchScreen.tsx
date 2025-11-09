@@ -59,6 +59,8 @@ export default function ProductSearchScreen() {
   const [showBarcodeScanner, setShowBarcodeScanner] = useState(false);
   const [searchStartTime, setSearchStartTime] = useState<number>(0);
   const [permission, requestPermission] = useCameraPermissions();
+  const [scannedBarcode, setScannedBarcode] = useState<string | null>(null);
+  const [isScanning, setIsScanning] = useState(true);
 
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -145,11 +147,26 @@ export default function ProductSearchScreen() {
       }
     }
 
+    setScannedBarcode(null);
+    setIsScanning(true);
     setShowBarcodeScanner(true);
   };
 
   const handleBarcodeScan = async (result: any) => {
-    if (!result?.data) return;
+    if (!result?.data || !isScanning) return;
+
+    // Prevent multiple scans
+    if (scannedBarcode === result.data) return;
+
+    setIsScanning(false);
+    setScannedBarcode(result.data);
+
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+
+    console.log(`[Scanner] Scanned barcode: ${result.data}`);
+
+    // Brief delay to show feedback
+    await new Promise(resolve => setTimeout(resolve, 500));
 
     setShowBarcodeScanner(false);
     setIsLoading(true);
@@ -158,21 +175,50 @@ export default function ProductSearchScreen() {
       const product = await productEnrichmentService.searchByBarcode(result.data);
 
       if (product) {
+        // Success - show product details with option to add to shelf AND routine
         setSelectedProduct(product);
         setShowDetailsModal(true);
       } else {
         Alert.alert(
           "Product Not Found",
-          `No product found for barcode ${result.data}. Would you like to add it manually?`,
+          `No product found for barcode ${result.data}.\n\nThis barcode might not be in our database yet. Would you like to add it manually?`,
           [
             { text: "Cancel", style: "cancel" },
-            { text: "Add Manually", onPress: handleAddManually },
+            {
+              text: "Add Manually",
+              onPress: () => {
+                // Pre-fill barcode in manual entry if possible
+                handleAddManually();
+              }
+            },
+            {
+              text: "Try Again",
+              onPress: () => {
+                setScannedBarcode(null);
+                setIsScanning(true);
+                setShowBarcodeScanner(true);
+              }
+            }
           ]
         );
       }
     } catch (error) {
       console.error("Barcode scan error:", error);
-      Alert.alert("Error", "Failed to lookup barcode. Please try again.");
+      Alert.alert(
+        "Lookup Error",
+        "Failed to lookup barcode. Please check your internet connection and try again.",
+        [
+          { text: "Cancel", style: "cancel" },
+          {
+            text: "Try Again",
+            onPress: () => {
+              setScannedBarcode(null);
+              setIsScanning(true);
+              setShowBarcodeScanner(true);
+            }
+          }
+        ]
+      );
     } finally {
       setIsLoading(false);
     }
@@ -194,11 +240,32 @@ export default function ProductSearchScreen() {
 
     addProduct(newProduct);
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    setShowDetailsModal(false);
-    setSelectedProduct(null);
 
-    // Navigate back to shelf
-    (navigation as any).navigate("ProductsMain");
+    // Show confirmation with option to add to routine
+    Alert.alert(
+      "Added to Shelf! ✓",
+      `${selectedProduct.brand} ${selectedProduct.name} has been added to your shelf.\n\nWould you like to add it to your daily routine?`,
+      [
+        {
+          text: "Not Now",
+          style: "cancel",
+          onPress: () => {
+            setShowDetailsModal(false);
+            setSelectedProduct(null);
+            (navigation as any).navigate("ProductsMain");
+          }
+        },
+        {
+          text: "Add to Routine",
+          onPress: () => {
+            setShowDetailsModal(false);
+            setSelectedProduct(null);
+            // Navigate to routine page
+            (navigation as any).navigate("Routine");
+          }
+        }
+      ]
+    );
   };
 
   const renderSkeletonCard = () => (
@@ -412,7 +479,11 @@ export default function ProductSearchScreen() {
         visible={showBarcodeScanner}
         transparent
         animationType="slide"
-        onRequestClose={() => setShowBarcodeScanner(false)}
+        onRequestClose={() => {
+          setShowBarcodeScanner(false);
+          setScannedBarcode(null);
+          setIsScanning(true);
+        }}
       >
         <View className="flex-1 bg-black">
           <CameraView
@@ -421,24 +492,95 @@ export default function ProductSearchScreen() {
             barcodeScannerSettings={{
               barcodeTypes: ["qr", "ean13", "ean8", "upc_a", "upc_e", "code128", "code39"],
             }}
-            onBarcodeScanned={handleBarcodeScan}
+            onBarcodeScanned={isScanning ? handleBarcodeScan : undefined}
           />
+
+          {/* Scanning Overlay */}
+          <View className="absolute inset-0" pointerEvents="none">
+            {/* Dark overlay with transparent center */}
+            <View className="flex-1">
+              {/* Top overlay */}
+              <View className="flex-1 bg-black/60" />
+
+              {/* Center scanning area */}
+              <View className="flex-row h-48">
+                <View className="flex-1 bg-black/60" />
+
+                {/* Transparent scanning window */}
+                <View className="w-72 border-2 border-white rounded-2xl">
+                  {/* Corner guides */}
+                  <View className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-green-400 rounded-tl-2xl" />
+                  <View className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-green-400 rounded-tr-2xl" />
+                  <View className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-green-400 rounded-bl-2xl" />
+                  <View className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-green-400 rounded-br-2xl" />
+
+                  {/* Scanning line animation indicator */}
+                  {isScanning && (
+                    <View className="absolute top-1/2 left-0 right-0 h-0.5 bg-green-400 opacity-70" />
+                  )}
+
+                  {/* Success indicator */}
+                  {scannedBarcode && (
+                    <View className="absolute inset-0 bg-green-400/20 items-center justify-center">
+                      <View className="w-16 h-16 bg-green-400 rounded-full items-center justify-center">
+                        <Ionicons name="checkmark" size={32} color="white" />
+                      </View>
+                    </View>
+                  )}
+                </View>
+
+                <View className="flex-1 bg-black/60" />
+              </View>
+
+              {/* Bottom overlay */}
+              <View className="flex-1 bg-black/60" />
+            </View>
+          </View>
+
           <SafeAreaView className="absolute top-0 left-0 right-0">
             <View className="px-6 py-4">
               <Pressable
-                onPress={() => setShowBarcodeScanner(false)}
+                onPress={() => {
+                  setShowBarcodeScanner(false);
+                  setScannedBarcode(null);
+                  setIsScanning(true);
+                }}
                 className="self-end bg-white/20 rounded-full p-3"
               >
                 <Ionicons name="close" size={24} color="white" />
               </Pressable>
             </View>
-            <View className="items-center mt-8">
-              <Text className="text-white text-xl font-bold mb-2">Scan Product Barcode</Text>
-              <Text className="text-white/80 text-center px-6">
-                Position the barcode within the frame
+            <View className="items-center mt-4">
+              <Text className="text-white text-xl font-bold mb-2">
+                {isScanning ? "Scan Product Barcode" : "Processing..."}
               </Text>
+              <Text className="text-white/80 text-center px-6 leading-6">
+                {isScanning
+                  ? "Position the barcode within the frame\nSupports UPC, EAN, and QR codes"
+                  : "Looking up product..."}
+              </Text>
+              {scannedBarcode && (
+                <View className="mt-4 bg-white/10 rounded-xl px-4 py-2">
+                  <Text className="text-white/80 text-sm">Code: {scannedBarcode}</Text>
+                </View>
+              )}
             </View>
           </SafeAreaView>
+
+          {/* Bottom tips */}
+          <View className="absolute bottom-0 left-0 right-0 pb-12">
+            <View className="bg-black/40 mx-6 rounded-2xl p-4">
+              <View className="flex-row items-start mb-2">
+                <Ionicons name="bulb-outline" size={18} color="#fbbf24" />
+                <Text className="text-yellow-300 text-sm font-semibold ml-2">Scanning Tips:</Text>
+              </View>
+              <Text className="text-white/80 text-xs ml-7 leading-5">
+                • Hold steady and ensure good lighting{"\n"}
+                • Keep barcode flat and in focus{"\n"}
+                • Try different angles if not scanning
+              </Text>
+            </View>
+          </View>
         </View>
       </Modal>
 

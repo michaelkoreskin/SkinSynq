@@ -87,33 +87,55 @@ export class ProductEnrichmentService {
   }
 
   /**
-   * Search by barcode (UPC/EAN)
+   * Search by barcode (UPC/EAN) with enhanced error handling
    */
   async searchByBarcode(barcode: string): Promise<EnrichedProduct | null> {
     // Check cache
     const cacheKey = `barcode:${barcode}`;
     const cached = this.getCached(cacheKey);
     if (cached && cached.length > 0) {
+      console.log(`[Barcode] Cache hit for ${barcode}`);
       return cached[0];
     }
+
+    console.log(`[Barcode] Looking up ${barcode}...`);
 
     // Try Open Beauty Facts
     try {
       const response = await axios.get(
         `${OPEN_BEAUTY_FACTS_API}/product/${barcode}.json`,
-        { timeout: 5000 }
+        {
+          timeout: 8000, // Increased timeout for better reliability
+          headers: {
+            'User-Agent': 'Kore-Skincare-App/1.0',
+          }
+        }
       );
 
-      if (response.data?.product) {
+      console.log(`[Barcode] API response status: ${response.data?.status}`);
+
+      if (response.data?.product && response.data.status === 1) {
         const enriched = this.mapOpenBeautyFactsProduct(response.data.product);
         if (enriched) {
+          console.log(`[Barcode] Found product: ${enriched.brand} ${enriched.name}`);
           this.cacheResults(cacheKey, [enriched]);
           return enriched;
         }
       }
     } catch (error) {
-      console.error("Barcode lookup error:", error);
+      if (axios.isAxiosError(error)) {
+        console.error(`[Barcode] API error: ${error.message}`);
+        if (error.response?.status === 404) {
+          console.log(`[Barcode] Product not found in database`);
+        }
+      } else {
+        console.error("[Barcode] Lookup error:", error);
+      }
     }
+
+    // Log failed barcode lookup
+    await this.logZeroResult(`barcode:${barcode}`);
+    console.log(`[Barcode] No product found for ${barcode}`);
 
     return null;
   }

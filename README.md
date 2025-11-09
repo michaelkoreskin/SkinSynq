@@ -29,9 +29,15 @@ The Shelf page now features a professional-grade search system with multi-source
 
 **Barcode Scanning:**
 - **Camera Integration:** Built-in barcode scanner using expo-camera
+- **Visual Feedback:** Professional scanning overlay with target frame and corner guides
+- **Success Indicators:** Green checkmark and haptic feedback on successful scan
+- **Duplicate Prevention:** Prevents multiple scans of the same barcode
+- **Enhanced Error Handling:** Detailed logging and user-friendly error messages
 - **UPC/EAN Support:** Scans standard product barcodes (EAN13, EAN8, UPC-A, UPC-E, Code128, Code39)
-- **Instant Lookup:** <2s barcode resolution with caching
-- **Fallback Flow:** If not found, offers manual entry
+- **Instant Lookup:** <2s barcode resolution with caching (8s timeout for reliability)
+- **Scanning Tips:** Built-in overlay with helpful scanning guidance
+- **Retry Options:** Easy retry flow with "Try Again" button
+- **Automatic Integration:** After adding to shelf, prompts to add to daily routine
 - **Permission Handling:** Graceful camera permission requests
 
 **Enhanced No-Result UX:**
@@ -66,11 +72,14 @@ The Shelf page now features a professional-grade search system with multi-source
    - External enrichment happens automatically if needed
 4. **Option B - Barcode Scan:**
    - Tap barcode icon or "Scan Barcode" button
-   - Point camera at product barcode
+   - Point camera at product barcode within the green frame
+   - Get visual feedback: green checkmark on success
    - Instant lookup with product details
+   - Product automatically added to shelf with routine prompt
 5. Tap any result to view full details
 6. Tap "Add to My Shelf" to save product
-7. If no results: Use Add Manually, Scan Barcode, or Check Again
+7. Choose to add to daily routine (automatic flow)
+8. If no results: Use Add Manually, Scan Barcode, or Try Again
 
 **Technical Architecture:**
 
