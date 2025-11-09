@@ -4,7 +4,40 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Medicube Product Catalog System with Web Scraping (Latest)
+### Consistent Green Theme Across Settings Pages (Latest)
+All menu settings pages now use the dark forest green color theme matching the home screen buttons:
+
+**Changes Made:**
+- **SkinTypeConcernsScreen:** Changed skin type selections from purple to green (`border-emerald-600`, `text-emerald-700`, checkmarks `#059669`), updated skin concerns buttons to green theme (`bg-green-50 border-green-500`), save button now `bg-emerald-600` with black text
+- **GoalsPreferencesScreen:** Updated goals buttons to green theme (`bg-green-50 border-green-500`, icons `#059669`), save button changed to `bg-emerald-600`
+- **HealthProfileScreen:** All selections updated to green theme for consistency
+- **ActivesToleranceScreen:** Info card changed to green theme (`bg-green-50 border-green-200`, icon `#059669`), save button updated to `bg-emerald-600` with black text
+- **BirthControlScreen:** Info card changed to green theme, method selections updated (`border-emerald-600`, `bg-green-50`, icons `#059669`, checkmarks `#059669`), selected text changed to `text-emerald-700`
+- **ProfileSettingsScreen:** "Change Photo" link changed to `text-emerald-600`, save button updated to `bg-emerald-600` with black text
+
+**Color Scheme:**
+- Dark forest green: `#059669` (icons, checkmarks)
+- Button backgrounds: `bg-emerald-600` or `bg-green-500`
+- Selected backgrounds: `bg-green-50`
+- Selected borders: `border-green-500` or `border-emerald-600`
+- Selected text: `text-emerald-700` or `text-green-700`
+- Unselected items: Gray (`bg-stone-100`, `text-stone-500`)
+
+**Design Consistency:**
+- All selected states now use green instead of purple (`aura-*` colors)
+- Button text changed from white to black for better readability on green backgrounds
+- Unselected items remain gray for clear contrast
+- Matches the "Start Routine" button color on home screen
+
+**Files Modified:**
+- `/src/screens/SkinTypeConcernsScreen.tsx`
+- `/src/screens/GoalsPreferencesScreen.tsx`
+- `/src/screens/HealthProfileScreen.tsx`
+- `/src/screens/ActivesToleranceScreen.tsx`
+- `/src/screens/BirthControlScreen.tsx`
+- `/src/screens/ProfileSettingsScreen.tsx`
+
+### Medicube Product Catalog System with Web Scraping
 Implemented a complete product catalog infrastructure with automated web scraping, barcode lookup, and real-time database:
 
 **Architecture:**

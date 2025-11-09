@@ -62,10 +62,10 @@ export default function ActivesToleranceScreen() {
 
         <View className="px-6 pt-6">
           {/* Info Card */}
-          <View className="bg-aura-50 border border-aura-100 rounded-xl p-4 mb-6">
+          <View className="bg-green-50 border border-green-200 rounded-xl p-4 mb-6">
             <View className="flex-row items-start">
-              <Ionicons name="warning-outline" size={20} color="#a855f7" />
-              <Text className="text-sm text-aura-900 flex-1 ml-2">
+              <Ionicons name="warning-outline" size={20} color="#059669" />
+              <Text className="text-sm text-green-800 flex-1 ml-2">
                 Active ingredients can be powerful but may cause irritation. Let us know what to avoid.
               </Text>
             </View>
@@ -133,9 +133,9 @@ export default function ActivesToleranceScreen() {
         style={{ paddingBottom: insets.bottom + 16 }}>
         <Pressable
           onPress={handleSave}
-          className="bg-aura-600 rounded-full py-4 items-center shadow-lg"
+          className="bg-emerald-600 rounded-full py-4 items-center shadow-lg"
         >
-          <Text className="text-white font-semibold text-base">Save Changes</Text>
+          <Text className="font-semibold text-black text-base">Save Changes</Text>
         </Pressable>
       </View>
     </SafeAreaView>

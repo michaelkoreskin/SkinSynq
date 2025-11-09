@@ -75,20 +75,20 @@ export default function SkinTypeConcernsScreen() {
               key={type.id}
               onPress={() => setSelectedType(type.id)}
               className={`bg-white rounded-xl p-4 mb-3 border-2 ${
-                selectedType === type.id ? "border-aura-400" : "border-transparent"
+                selectedType === type.id ? "border-emerald-600" : "border-transparent"
               }`}
             >
               <View className="flex-row items-center justify-between">
                 <View className="flex-1">
                   <Text className={`text-base font-semibold ${
-                    selectedType === type.id ? "text-aura-900" : "text-black"
+                    selectedType === type.id ? "text-emerald-700" : "text-black"
                   }`}>
                     {type.name}
                   </Text>
                   <Text className="text-sm text-stone-600 mt-1">{type.description}</Text>
                 </View>
                 {selectedType === type.id && (
-                  <Ionicons name="checkmark-circle" size={24} color="#a855f7" />
+                  <Ionicons name="checkmark-circle" size={24} color="#059669" />
                 )}
               </View>
             </Pressable>
@@ -106,18 +106,18 @@ export default function SkinTypeConcernsScreen() {
                 onPress={() => toggleConcern(concern.id)}
                 className={`rounded-full px-4 py-3 flex-row items-center border-2 ${
                   selectedConcerns.includes(concern.id)
-                    ? "bg-aura-50 border-aura-400"
-                    : "bg-white border-stone-200"
+                    ? "bg-green-50 border-green-500"
+                    : "bg-stone-100 border-stone-300"
                 }`}
               >
                 <Ionicons
                   name={concern.icon as any}
                   size={16}
-                  color={selectedConcerns.includes(concern.id) ? "#a855f7" : "#78716c"}
+                  color={selectedConcerns.includes(concern.id) ? "#059669" : "#78716c"}
                   className="mr-2"
                 />
                 <Text className={`text-sm font-medium ml-2 ${
-                  selectedConcerns.includes(concern.id) ? "text-aura-900" : "text-black"
+                  selectedConcerns.includes(concern.id) ? "text-green-700" : "text-stone-500"
                 }`}>
                   {concern.name}
                 </Text>
@@ -132,9 +132,9 @@ export default function SkinTypeConcernsScreen() {
         style={{ paddingBottom: insets.bottom + 16 }}>
         <Pressable
           onPress={handleSave}
-          className="bg-aura-600 rounded-full py-4 items-center shadow-lg"
+          className="bg-emerald-600 rounded-full py-4 items-center shadow-lg"
         >
-          <Text className="text-white font-semibold text-base">Save Changes</Text>
+          <Text className="font-semibold text-black text-base">Save Changes</Text>
         </Pressable>
       </View>
     </SafeAreaView>
