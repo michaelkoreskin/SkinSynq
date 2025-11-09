@@ -390,15 +390,17 @@ export default function ChecklistRoutineScreen() {
 
         {/* Confetti Overlay */}
         {showConfetti && (
-          <ConfettiCannon
-            ref={confettiRef}
-            count={200}
-            origin={{ x: width / 2, y: 0 }}
-            autoStart={false}
-            fadeOut={true}
-            fallSpeed={3000}
-            explosionSpeed={350}
-          />
+          <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, pointerEvents: 'none' }}>
+            <ConfettiCannon
+              ref={confettiRef}
+              count={200}
+              origin={{ x: width / 2, y: 0 }}
+              autoStart={false}
+              fadeOut={true}
+              fallSpeed={3000}
+              explosionSpeed={350}
+            />
+          </View>
         )}
       </SafeAreaView>
     </AuraBackground>
