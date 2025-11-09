@@ -1,9 +1,11 @@
 import React, { useState } from "react";
-import { View, Text, ScrollView, Pressable, TextInput, Alert, Image } from "react-native";
+import { View, Text, ScrollView, Pressable, TextInput, Alert, Image, Platform } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import * as ImagePicker from "expo-image-picker";
+import DateTimePicker from "@react-native-community/datetimepicker";
+import { format } from "date-fns";
 import { useUserStore } from "../state/userStore";
 
 export default function ProfileSettingsScreen() {
@@ -14,7 +16,8 @@ export default function ProfileSettingsScreen() {
   const [name, setName] = useState(profile?.name || "");
   const [photoUri, setPhotoUri] = useState(profile?.photoUri || "");
   const [email, setEmail] = useState("");
-  const [dateOfBirth, setDateOfBirth] = useState("");
+  const [dateOfBirth, setDateOfBirth] = useState<Date | undefined>(undefined);
+  const [showDatePicker, setShowDatePicker] = useState(false);
   const [location, setLocation] = useState("");
   const [hasChanges, setHasChanges] = useState(false);
 
@@ -35,6 +38,20 @@ export default function ProfileSettingsScreen() {
     if (!result.canceled) {
       setPhotoUri(result.assets[0].uri);
       setHasChanges(true);
+    }
+  };
+
+  const handleDateChange = (event: any, selectedDate?: Date) => {
+    if (Platform.OS === "android") {
+      setShowDatePicker(false);
+    }
+
+    if (selectedDate) {
+      setDateOfBirth(selectedDate);
+      setHasChanges(true);
+      if (Platform.OS === "ios") {
+        setShowDatePicker(false);
+      }
     }
   };
 
@@ -123,15 +140,27 @@ export default function ProfileSettingsScreen() {
           <View className="mb-4">
             <Text className="text-sm font-semibold text-black mb-2">Date of Birth</Text>
             <Pressable
-              onPress={() => Alert.alert("Date Picker", "Date picker coming soon")}
+              onPress={() => setShowDatePicker(true)}
               className="bg-white border border-stone-200 rounded-xl px-4 py-3 flex-row items-center justify-between"
             >
               <Text className={dateOfBirth ? "text-base text-black" : "text-base text-stone-400"}>
-                {dateOfBirth || "Select your date of birth"}
+                {dateOfBirth ? format(dateOfBirth, "MMMM d, yyyy") : "Select your date of birth"}
               </Text>
               <Ionicons name="calendar-outline" size={20} color="#78716c" />
             </Pressable>
           </View>
+
+          {/* Date Picker */}
+          {showDatePicker && (
+            <DateTimePicker
+              value={dateOfBirth || new Date(2000, 0, 1)}
+              mode="date"
+              display={Platform.OS === "ios" ? "spinner" : "default"}
+              onChange={handleDateChange}
+              maximumDate={new Date()}
+              minimumDate={new Date(1900, 0, 1)}
+            />
+          )}
 
           {/* Location */}
           <View className="mb-6">
