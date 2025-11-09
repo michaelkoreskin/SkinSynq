@@ -13,7 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
-import { BarCodeScanner } from "expo-barcode-scanner";
+import { CameraView, useCameraPermissions } from "expo-camera";
 
 import { AuraBackground } from "../components/ui";
 import { useShelfStore } from "../state/shelfStore";
@@ -57,18 +57,10 @@ export default function ProductSearchScreen() {
   const [selectedProduct, setSelectedProduct] = useState<EnrichedProduct | null>(null);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
   const [showBarcodeScanner, setShowBarcodeScanner] = useState(false);
-  const [hasPermission, setHasPermission] = useState<boolean | null>(null);
   const [searchStartTime, setSearchStartTime] = useState<number>(0);
+  const [permission, requestPermission] = useCameraPermissions();
 
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Request camera permission
-  useEffect(() => {
-    (async () => {
-      const { status } = await BarCodeScanner.requestPermissionsAsync();
-      setHasPermission(status === "granted");
-    })();
-  }, []);
 
   // Debounced search
   useEffect(() => {
@@ -136,29 +128,34 @@ export default function ProductSearchScreen() {
   };
 
   const handleScanBarcode = async () => {
-    if (hasPermission === null) {
+    if (!permission) {
       Alert.alert("Permission Required", "Requesting camera permission...");
       return;
     }
 
-    if (hasPermission === false) {
-      Alert.alert(
-        "Permission Denied",
-        "Camera permission is required to scan barcodes. Please enable it in settings.",
-        [{ text: "OK" }]
-      );
-      return;
+    if (!permission.granted) {
+      const result = await requestPermission();
+      if (!result.granted) {
+        Alert.alert(
+          "Permission Denied",
+          "Camera permission is required to scan barcodes. Please enable it in settings.",
+          [{ text: "OK" }]
+        );
+        return;
+      }
     }
 
     setShowBarcodeScanner(true);
   };
 
-  const handleBarcodeScan = async ({ data }: { data: string }) => {
+  const handleBarcodeScan = async (result: any) => {
+    if (!result?.data) return;
+
     setShowBarcodeScanner(false);
     setIsLoading(true);
 
     try {
-      const product = await productEnrichmentService.searchByBarcode(data);
+      const product = await productEnrichmentService.searchByBarcode(result.data);
 
       if (product) {
         setSelectedProduct(product);
@@ -166,7 +163,7 @@ export default function ProductSearchScreen() {
       } else {
         Alert.alert(
           "Product Not Found",
-          `No product found for barcode ${data}. Would you like to add it manually?`,
+          `No product found for barcode ${result.data}. Would you like to add it manually?`,
           [
             { text: "Cancel", style: "cancel" },
             { text: "Add Manually", onPress: handleAddManually },
@@ -418,9 +415,13 @@ export default function ProductSearchScreen() {
         onRequestClose={() => setShowBarcodeScanner(false)}
       >
         <View className="flex-1 bg-black">
-          <BarCodeScanner
-            onBarCodeScanned={handleBarcodeScan}
+          <CameraView
             style={{ flex: 1 }}
+            facing="back"
+            barcodeScannerSettings={{
+              barcodeTypes: ["qr", "ean13", "ean8", "upc_a", "upc_e", "code128", "code39"],
+            }}
+            onBarcodeScanned={handleBarcodeScan}
           />
           <SafeAreaView className="absolute top-0 left-0 right-0">
             <View className="px-6 py-4">

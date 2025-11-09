@@ -28,8 +28,8 @@ The Shelf page now features a professional-grade search system with multi-source
 - **Zero-Result Logging:** Automatically tracks failed searches for analysis
 
 **Barcode Scanning:**
-- **Camera Integration:** Built-in barcode scanner using expo-barcode-scanner
-- **UPC/EAN Support:** Scans standard product barcodes
+- **Camera Integration:** Built-in barcode scanner using expo-camera
+- **UPC/EAN Support:** Scans standard product barcodes (EAN13, EAN8, UPC-A, UPC-E, Code128, Code39)
 - **Instant Lookup:** <2s barcode resolution with caching
 - **Fallback Flow:** If not found, offers manual entry
 - **Permission Handling:** Graceful camera permission requests
@@ -108,16 +108,16 @@ ProductEnrichmentService
 - **API timeout:** 5 seconds
 
 **Files:**
-- `/src/screens/ProductSearchScreen.tsx` - Enhanced search UI with barcode scanner
+- `/src/screens/ProductSearchScreen.tsx` - Enhanced search UI with expo-camera barcode scanner
 - `/src/services/productEnrichmentService.ts` - Multi-source enrichment service
 - `/src/data/productDatabase.ts` - Local database with Fuse.js (55+ products)
 - `/src/navigation/AppNavigator.tsx` - Navigation integration
-- `package.json` - Added: meilisearch, axios, expo-barcode-scanner, xlsx
+- `package.json` - Added: meilisearch, axios, expo-camera, xlsx
 
 **Dependencies Added:**
 - `fuse.js@7.1.0` - Fuzzy search
 - `axios@1.13.2` - HTTP client for APIs
-- `expo-barcode-scanner@13.0.1` - Camera barcode scanning
+- `expo-camera@17.0.9` - Camera with barcode scanning
 - `meilisearch@0.54.0` - Search engine client (future use)
 - `xlsx@0.18.5` - CSV/XLSX parsing (admin import ready)
 
