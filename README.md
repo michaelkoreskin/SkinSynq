@@ -4,7 +4,23 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Unified Card Styling on Home Page (Latest)
+### Unified Sub-Box Styling in Routine Consistency (Latest)
+The Routine Consistency component now uses consistent neutral styling for all sub-boxes:
+
+**Changes Made:**
+- **Longest Streak Box:** Changed from orange tint `rgba(245, 158, 11, 0.1)` to neutral `#FFFFF7`
+- **Total Tracked Box:** Changed from purple tint `rgba(139, 92, 246, 0.1)` to neutral `#FFFFF7`
+- **Light Bulb Motivation Box:** Changed from green tint `rgba(1, 50, 32, 0.05)` to neutral `#FFFFF7`
+- All sub-boxes now match the styling of other UI elements throughout the app
+
+**Technical Details:**
+- Modified `RoutineConsistencyScore.tsx` to use consistent `#FFFFF7` background for all stat boxes
+- Maintains all existing functionality and icons with their original colors
+
+**Files:**
+- `/src/components/ui/RoutineConsistencyScore.tsx` - Updated sub-box styling
+
+### Unified Card Styling on Home Page
 The 'Do This Today' and 'Heads-Up' sections now use consistent card styling throughout the home page:
 
 **Changes Made:**

@@ -275,7 +275,7 @@ export function RoutineConsistencyScore({ className = "" }: RoutineConsistencySc
       {/* Additional Stats Row */}
       <View className="flex-row gap-3 mb-4">
         {/* Longest Streak */}
-        <View className="flex-1 rounded-xl p-3" style={{ backgroundColor: 'rgba(245, 158, 11, 0.1)' }}>
+        <View className="flex-1 rounded-xl p-3" style={{ backgroundColor: '#FFFFF7' }}>
           <Text className="text-xs text-black/60 mb-1">Longest Streak</Text>
           <View className="flex-row items-center">
             <Ionicons name="trending-up" size={14} color="#f59e0b" />
@@ -287,7 +287,7 @@ export function RoutineConsistencyScore({ className = "" }: RoutineConsistencySc
         </View>
 
         {/* Total Days */}
-        <View className="flex-1 rounded-xl p-3" style={{ backgroundColor: 'rgba(139, 92, 246, 0.1)' }}>
+        <View className="flex-1 rounded-xl p-3" style={{ backgroundColor: '#FFFFF7' }}>
           <Text className="text-xs text-black/60 mb-1">Total Tracked</Text>
           <View className="flex-row items-center">
             <Ionicons name="checkmark-circle" size={14} color="#8b5cf6" />
@@ -300,7 +300,7 @@ export function RoutineConsistencyScore({ className = "" }: RoutineConsistencySc
       </View>
 
       {/* Motivation Footer */}
-      <View className="rounded-xl p-4" style={{ backgroundColor: 'rgba(1, 50, 32, 0.05)' }}>
+      <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
         <View className="flex-row items-center">
           <Ionicons name="bulb" size={16} color="#f59e0b" />
           <Text className="text-xs text-black/70 ml-2 flex-1">
