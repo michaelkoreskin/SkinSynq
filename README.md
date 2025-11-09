@@ -8,17 +8,19 @@ A premium skincare tracking and routine management application built with React 
 The cycle dial on the home page has been refined for a cleaner, more elegant look:
 
 **Changes Made:**
-- **Removed Repetitive Header:** Eliminated the "Reboot Phase" title and "Day 3/30" box that appeared in the center of the dial, as this information is already shown in the dial itself
-- **Cleaner Center Design:** Only the phase description text now appears in the center, creating a more minimal and focused look
+- **Removed "TODAY" Header:** Eliminated the header text above the dial that displayed "TODAY" and "Reboot · Day 3/30" for a cleaner appearance
+- **Removed Box Around Day Number:** Eliminated the rounded capsule box with border/shadow around the "Day 3/30" text in the center of the dial for a more minimal appearance
 - **Updated Comet Animation:** The gradient animation on the loading line now has the darkest part positioned over the progress dot, with the gradient descending to 0 opacity as it goes backward along the trail
 
 **Technical Details:**
-- Modified `CycleDial.tsx` to remove center header and day capsule box
+- Modified `TodaysFocus.tsx` to remove phase label header above the dial
+- Modified `CycleDial.tsx` center content to remove bordered capsule styling from day display
 - Reversed comet trail gradient direction for proper visual effect (darkest at 100% offset, transparent at 0%)
 - Maintains all existing functionality including phase preview on swipe
 
 **Files:**
-- `/src/components/ui/CycleDial.tsx` - Updated center content and gradient direction
+- `/src/components/ui/TodaysFocus.tsx` - Removed TODAY header section
+- `/src/components/ui/CycleDial.tsx` - Updated center content styling and gradient direction
 
 ### Multi-Source Product Search with External API Integration
 The Shelf page now features a professional-grade search system with multi-source data enrichment, barcode scanning, and external API integration:

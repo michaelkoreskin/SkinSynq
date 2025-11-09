@@ -28,16 +28,6 @@ export function TodaysFocus({ phase, cycleDay, cycleLength, lastPeriodDate }: To
 
   return (
     <View className="bg-white rounded-3xl p-6 shadow-card mx-6 mb-6">
-      {/* Phase Label */}
-      <View className="mb-4">
-        <Text className="text-sm font-medium text-black/60 uppercase tracking-wide">
-          Today
-        </Text>
-        <Text className="text-2xl font-bold text-[#013220] mt-1">
-          {phaseName} · Day {cycleDay}/{cycleLength}
-        </Text>
-      </View>
-
       {/* Cycle Dial - Matching cycle screen */}
       <View className="items-center justify-center my-6" style={{ minHeight: Math.round(width * 0.75) }}>
         <CycleDial

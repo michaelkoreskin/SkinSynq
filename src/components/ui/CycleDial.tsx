@@ -567,6 +567,26 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
           height: radius * 1.2
         }}
       >
+        <Text className="aura-heading mb-3 text-center">
+          {phaseLabels[displayPhase]} Phase
+          {isPreviewMode && (
+            <Text className="text-sm text-gray-500 font-normal"> (Preview)</Text>
+          )}
+        </Text>
+
+        {/* Day Display - No Box */}
+        <View className="mb-4">
+          <Text
+            className="text-lg font-medium text-center"
+            style={{
+              color: phaseGradients[displayPhase].accent,
+              opacity: isPreviewMode ? 0.8 : 1
+            }}
+          >
+            Day {displayDay} of {cycleLength}
+          </Text>
+        </View>
+
         {showDescription && (
           <Text
             className="aura-body text-center leading-6"
