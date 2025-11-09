@@ -133,20 +133,10 @@ export default function CycleScreen() {
         {/* Coming Up Card */}
         {cycleInfo && (
           <View className="px-6 mb-6">
-            <PredictiveInsightsCard 
+            <PredictiveInsightsCard
               currentPhase={cycleInfo.phase}
               daysUntilNextPhase={cycleInfo.daysUntilNextPhase}
               nextPhase={cycleInfo.nextPhase}
-            />
-          </View>
-        )}
-
-        {/* Skin Analytics Card */}
-        {cycleInfo && trackingEntries.length > 0 && (
-          <View className="px-6 mb-6">
-            <SkinAnalyticsCard 
-              entries={trackingEntries}
-              currentPhase={cycleInfo.phase}
             />
           </View>
         )}
