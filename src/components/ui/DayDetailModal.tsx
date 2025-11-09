@@ -455,17 +455,17 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                       }}
                       className={`flex-1 min-w-[100px] p-4 rounded-xl border-2 items-center ${
                         painLocation === location.id
-                          ? "border-aura-400 bg-aura-50"
+                          ? "border-green-500 bg-green-50"
                           : "border-stone-200 bg-stone-50"
                       }`}
                     >
                       <Ionicons
                         name={location.icon as any}
                         size={24}
-                        color={painLocation === location.id ? "#9c6fe4" : "#78716c"}
+                        color={painLocation === location.id ? "#10b981" : "#78716c"}
                       />
                       <Text className={`text-sm font-medium text-center mt-2 ${
-                        painLocation === location.id ? "text-aura-700" : "text-black"
+                        painLocation === location.id ? "text-green-700" : "text-black"
                       }`}>
                         {location.label}
                       </Text>
