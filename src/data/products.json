@@ -1498,5 +1498,165 @@
     "image": "https://images.ulta.com/is/image/Ulta/2645360",
     "price": 20.90,
     "link": "https://www.ulta.com/p/collagen-night-wrapping-mask-pimprod2053542"
+  },
+  {
+    "id": "medicube-zero-pore-pad-mild",
+    "name": "Zero Pore Pad Mild",
+    "brand": "Medicube",
+    "category": "Treatment",
+    "keyIngredients": ["Madecassoside", "Centella Asiatica", "Panthenol", "Hyaluronic Acid"],
+    "image": "https://medicube.us/cdn/shop/products/zero-pore-pad-mild.jpg",
+    "price": 21.00,
+    "link": "https://medicube.us/products/zero-pore-pads-mild"
+  },
+  {
+    "id": "medicube-age-r-booster-pro",
+    "name": "AGE-R Booster Pro",
+    "brand": "Medicube",
+    "category": "Treatment",
+    "keyIngredients": ["LED Light Therapy", "Microcurrent", "EMS", "Electroporation"],
+    "image": "https://images.ulta.com/is/image/Ulta/2645355",
+    "price": 220.00,
+    "link": "https://www.ulta.com/p/booster-pro-pimprod2053433"
+  },
+  {
+    "id": "medicube-age-r-booster-h",
+    "name": "AGE-R Booster-H",
+    "brand": "Medicube",
+    "category": "Treatment",
+    "keyIngredients": ["Microcurrent", "EMS", "Galvanic", "LED Therapy"],
+    "image": "https://medicube.us/cdn/shop/products/booster-h.jpg",
+    "price": 170.00,
+    "link": "https://medicube.us/products/age-r-booster-h"
+  },
+  {
+    "id": "medicube-age-r-ussera-deep-shot",
+    "name": "AGE-R Ussera Deep Shot",
+    "brand": "Medicube",
+    "category": "Treatment",
+    "keyIngredients": ["Ultrasound", "Galvanic Ion", "EMS", "LED"],
+    "image": "https://medicube.us/cdn/shop/products/ussera-deep-shot.jpg",
+    "price": 330.00,
+    "link": "https://medicube.us/products/age-r-ussera-deep-shot"
+  },
+  {
+    "id": "medicube-red-lacto-collagen-clear",
+    "name": "Red Lacto Collagen Clear",
+    "brand": "Medicube",
+    "category": "Serum",
+    "keyIngredients": ["Collagen", "Lactobacillus", "Niacinamide", "Tranexamic Acid"],
+    "image": "https://medicube.us/cdn/shop/products/red-lacto-collagen-clear.jpg",
+    "price": 28.00,
+    "link": "https://medicube.us/products/red-lacto-collagen-clear"
+  },
+  {
+    "id": "medicube-red-lacto-collagen-toner-pad",
+    "name": "Red Lacto Collagen Toner Pad",
+    "brand": "Medicube",
+    "category": "Treatment",
+    "keyIngredients": ["Collagen", "Lactobacillus", "Niacinamide", "Hyaluronic Acid"],
+    "image": "https://medicube.us/cdn/shop/products/red-toner-pad.jpg",
+    "price": 26.00,
+    "link": "https://medicube.us/products/red-lacto-collagen-toner-pad-4-0"
+  },
+  {
+    "id": "medicube-red-lacto-collagen-cream",
+    "name": "Red Lacto Collagen Cream",
+    "brand": "Medicube",
+    "category": "Moisturizer",
+    "keyIngredients": ["Collagen", "Lactobacillus", "Ceramides", "Peptides"],
+    "image": "https://medicube.us/cdn/shop/products/red-cream.jpg",
+    "price": 30.00,
+    "link": "https://medicube.us/products/red-lacto-collagen-cream"
+  },
+  {
+    "id": "medicube-pdrn-pink-collagen-gel-cream",
+    "name": "PDRN Pink Collagen Gel Cream",
+    "brand": "Medicube",
+    "category": "Moisturizer",
+    "keyIngredients": ["PDRN", "Collagen", "Niacinamide", "Ceramides"],
+    "image": "https://medicube.us/cdn/shop/products/pdrn-gel-cream.jpg",
+    "price": 32.00,
+    "link": "https://medicube.us/products/pdrn-pink-collagen-gel-cream"
+  },
+  {
+    "id": "medicube-triple-collagen-toner-pad",
+    "name": "Triple Collagen Toner Pad 4.0",
+    "brand": "Medicube",
+    "category": "Treatment",
+    "keyIngredients": ["Collagen", "Hyaluronic Acid", "Panthenol", "Ceramides"],
+    "image": "https://medicube.us/cdn/shop/products/triple-collagen-pad.jpg",
+    "price": 24.00,
+    "link": "https://medicube.us/products/triple-collagen-toner-pad-4-0"
+  },
+  {
+    "id": "medicube-collagen-glow-booster-serum",
+    "name": "Collagen Glow Booster Serum",
+    "brand": "Medicube",
+    "category": "Serum",
+    "keyIngredients": ["Collagen", "Niacinamide", "Peptides", "Hyaluronic Acid"],
+    "image": "https://medicube.us/cdn/shop/products/collagen-booster.jpg",
+    "price": 26.00,
+    "link": "https://medicube.us/products/collagen-glow-booster-serum"
+  },
+  {
+    "id": "medicube-vitamin-golden-boba-capsule-cream",
+    "name": "Vitamin Golden Boba Capsule Cream",
+    "brand": "Medicube",
+    "category": "Moisturizer",
+    "keyIngredients": ["Vitamin C", "Vitamin E", "Niacinamide", "Peptides"],
+    "image": "https://medicube.us/cdn/shop/products/golden-boba.jpg",
+    "price": 28.00,
+    "link": "https://medicube.us/products/vitamin-golden-boba-capsule-cream"
+  },
+  {
+    "id": "medicube-zero-pore-one-day-serum",
+    "name": "Zero Pore One Day Serum",
+    "brand": "Medicube",
+    "category": "Serum",
+    "keyIngredients": ["Niacinamide", "Zinc PCA", "Witch Hazel", "Tea Tree"],
+    "image": "https://medicube.us/cdn/shop/products/zero-pore-serum.jpg",
+    "price": 24.00,
+    "link": "https://medicube.us/products/zero-pore-one-day-serum"
+  },
+  {
+    "id": "medicube-zero-pore-serum-2-0",
+    "name": "Zero Pore Serum 2.0",
+    "brand": "Medicube",
+    "category": "Serum",
+    "keyIngredients": ["Niacinamide", "Salicylic Acid", "Zinc PCA", "Tea Tree"],
+    "image": "https://medicube.us/cdn/shop/products/zero-pore-serum-2.jpg",
+    "price": 26.00,
+    "link": "https://medicube.us/products/zero-pore-serum-2-0"
+  },
+  {
+    "id": "medicube-zero-sulfur-mask",
+    "name": "Zero Sulfur Mask",
+    "brand": "Medicube",
+    "category": "Treatment",
+    "keyIngredients": ["Sulfur", "Kaolin Clay", "Niacinamide", "Centella Asiatica"],
+    "image": "https://medicube.us/cdn/shop/products/sulfur-mask.jpg",
+    "price": 22.00,
+    "link": "https://medicube.us/products/zero-sulfur-mask"
+  },
+  {
+    "id": "medicube-derma-aha-bha-pha-gel-cleanser",
+    "name": "Derma AHA BHA PHA Gel Cleanser",
+    "brand": "Medicube",
+    "category": "Cleanser",
+    "keyIngredients": ["AHA", "BHA", "PHA", "Centella Asiatica"],
+    "image": "https://medicube.us/cdn/shop/products/gel-cleanser.jpg",
+    "price": 18.00,
+    "link": "https://medicube.us/products/derma-aha-bha-pha-gel-cleanser"
+  },
+  {
+    "id": "medicube-pore-tightening-deep-cleansing-foam",
+    "name": "Pore Tightening Deep Cleansing Foam",
+    "brand": "Medicube",
+    "category": "Cleanser",
+    "keyIngredients": ["Kaolin Clay", "Niacinamide", "Centella Asiatica", "Tea Tree"],
+    "image": "https://medicube.us/cdn/shop/products/cleansing-foam.jpg",
+    "price": 16.00,
+    "link": "https://medicube.us/products/pore-tightening-cleansing-foam"
   }
 ]
