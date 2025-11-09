@@ -45,6 +45,10 @@ export default function ProductSearchScreen() {
     setShowDetailsModal(true);
   };
 
+  const handleAddManually = () => {
+    (navigation as any).navigate("AddProduct");
+  };
+
   const handleAddToShelf = () => {
     if (!selectedProduct) return;
 
@@ -169,11 +173,26 @@ export default function ProductSearchScreen() {
           ) : searchResults.length === 0 ? (
             <View className="bg-white rounded-2xl p-8 items-center shadow-card mt-4">
               <Ionicons name="sad-outline" size={48} color="#b8b5b0" />
-              <Text className="text-center font-semibold text-black mt-4 mb-2">
+              <Text className="text-center font-semibold text-black mt-4 mb-2 text-lg">
                 No products found
               </Text>
-              <Text className="text-center text-black/60">
-                Try adjusting your search term
+              <Text className="text-center text-black/60 mb-6">
+                We couldn't find any products matching "{searchQuery}"
+              </Text>
+
+              {/* Add Manually Button */}
+              <Pressable
+                onPress={handleAddManually}
+                className="bg-[#013220] rounded-xl py-4 px-6 flex-row items-center"
+              >
+                <Ionicons name="add-circle-outline" size={24} color="white" />
+                <Text className="text-white font-bold ml-2 text-base">
+                  Add Product Manually
+                </Text>
+              </Pressable>
+
+              <Text className="text-center text-black/50 mt-4 text-sm">
+                Can't find your product? Add it manually with custom details
               </Text>
             </View>
           ) : (

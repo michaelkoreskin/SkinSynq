@@ -1,3 +1,4 @@
+import Fuse from "fuse.js";
 import { ActiveIngredient, ProductStep } from "../types";
 
 export interface ProductDatabaseEntry {
@@ -12,6 +13,8 @@ export interface ProductDatabaseEntry {
   nonComedogenic: boolean;
   pregnancySafe: boolean;
   keyBenefits: string[];
+  // Additional fields for better search
+  searchTerms?: string; // Combined search terms for fuzzy matching
 }
 
 // Comprehensive skincare product database
@@ -555,29 +558,153 @@ export const PRODUCT_DATABASE: ProductDatabaseEntry[] = [
     pregnancySafe: true,
     keyBenefits: ["Mineral", "Antioxidants", "Sheer finish"],
   },
+
+  // Additional Popular Brands
+  {
+    id: "treat-021",
+    brand: "Medicube",
+    name: "AGE-R Booster Pro",
+    category: "treatment",
+    actives: ["peptides", "niacinamide"],
+    description: "A professional-grade device serum that helps improve skin texture and firmness with peptides and niacinamide.",
+    price: "$89",
+    fragranceFree: true,
+    nonComedogenic: true,
+    pregnancySafe: true,
+    keyBenefits: ["Firming", "Texture improvement", "Professional-grade"],
+  },
+  {
+    id: "treat-022",
+    brand: "Medicube",
+    name: "Zero Pore Pad 2.0",
+    category: "treatment",
+    actives: ["bha", "aha"],
+    description: "Dual-sided exfoliating pads with BHA and AHA that clear pores and smooth skin texture.",
+    price: "$28",
+    fragranceFree: true,
+    nonComedogenic: true,
+    pregnancySafe: false,
+    keyBenefits: ["Pore clearing", "Exfoliation", "Convenient pads"],
+  },
+  {
+    id: "cleanse-006",
+    brand: "Medicube",
+    name: "Deep Vita C Pads",
+    category: "cleanser",
+    actives: ["vitc"],
+    description: "Vitamin C-infused cleansing pads that brighten and refresh skin while gently exfoliating.",
+    price: "$24",
+    fragranceFree: true,
+    nonComedogenic: true,
+    pregnancySafe: true,
+    keyBenefits: ["Brightening", "Convenient", "Vitamin C"],
+  },
+  {
+    id: "treat-023",
+    brand: "Beauty of Joseon",
+    name: "Glow Serum",
+    category: "treatment",
+    actives: ["niacinamide"],
+    description: "A lightweight serum with propolis and niacinamide that brightens and balances skin.",
+    price: "$17",
+    fragranceFree: false,
+    nonComedogenic: true,
+    pregnancySafe: true,
+    keyBenefits: ["Brightening", "Balancing", "K-beauty favorite"],
+  },
+  {
+    id: "treat-024",
+    brand: "Anua",
+    name: "Heartleaf 77% Soothing Toner",
+    category: "treatment",
+    actives: [],
+    description: "A gentle, soothing toner with 77% heartleaf extract that calms irritation and hydrates.",
+    price: "$19",
+    fragranceFree: true,
+    nonComedogenic: true,
+    pregnancySafe: true,
+    keyBenefits: ["Soothing", "Calming", "Hydrating"],
+  },
 ];
 
+// Configure Fuse.js for fuzzy search
+const fuseOptions = {
+  keys: [
+    { name: "brand", weight: 2 }, // Brand is most important
+    { name: "name", weight: 2 }, // Product name is equally important
+    { name: "category", weight: 1 },
+    { name: "actives", weight: 1.5 },
+    { name: "description", weight: 0.5 },
+    { name: "keyBenefits", weight: 0.5 },
+  ],
+  threshold: 0.4, // 0 = perfect match, 1 = match anything (0.4 is good balance)
+  distance: 100, // How far to search for matches
+  minMatchCharLength: 2,
+  includeScore: true,
+  ignoreLocation: true, // Don't penalize matches based on location
+};
+
+// Initialize Fuse instance
+let fuseInstance: Fuse<ProductDatabaseEntry> | null = null;
+
+function getFuseInstance(): Fuse<ProductDatabaseEntry> {
+  if (!fuseInstance) {
+    fuseInstance = new Fuse(PRODUCT_DATABASE, fuseOptions);
+  }
+  return fuseInstance;
+}
+
+// Search cache to speed up repeated lookups
+interface SearchCache {
+  [query: string]: ProductDatabaseEntry[];
+}
+
+const searchCache: SearchCache = {};
+const CACHE_MAX_SIZE = 50; // Limit cache size
+
 /**
- * Search products by name, brand, or category
+ * Search products with fuzzy matching (supports typos and partial matches)
+ * Examples: "Medicube", "medi cube", "cube" will all return Medicube products
  */
 export function searchProducts(query: string): ProductDatabaseEntry[] {
-  const lowercaseQuery = query.toLowerCase().trim();
+  const trimmedQuery = query.trim();
 
-  if (!lowercaseQuery) {
+  // Return all products if query is empty
+  if (!trimmedQuery) {
     return PRODUCT_DATABASE;
   }
 
-  return PRODUCT_DATABASE.filter((product) => {
-    const matchesName = product.name.toLowerCase().includes(lowercaseQuery);
-    const matchesBrand = product.brand.toLowerCase().includes(lowercaseQuery);
-    const matchesCategory = product.category.toLowerCase().includes(lowercaseQuery);
-    const matchesActives = product.actives.some((active) =>
-      active.toLowerCase().includes(lowercaseQuery)
-    );
-    const matchesDescription = product.description.toLowerCase().includes(lowercaseQuery);
+  // Check cache first
+  const cacheKey = trimmedQuery.toLowerCase();
+  if (searchCache[cacheKey]) {
+    return searchCache[cacheKey];
+  }
 
-    return matchesName || matchesBrand || matchesCategory || matchesActives || matchesDescription;
-  });
+  // Perform fuzzy search using Fuse.js
+  const fuse = getFuseInstance();
+  const results = fuse.search(trimmedQuery);
+
+  // Extract products from Fuse results
+  const matchedProducts = results.map((result) => result.item);
+
+  // Cache the results
+  if (Object.keys(searchCache).length >= CACHE_MAX_SIZE) {
+    // Clear oldest cache entries when limit reached
+    const firstKey = Object.keys(searchCache)[0];
+    if (firstKey) {
+      delete searchCache[firstKey];
+    }
+  }
+  searchCache[cacheKey] = matchedProducts;
+
+  return matchedProducts;
+}
+
+/**
+ * Clear search cache (useful for testing or memory management)
+ */
+export function clearSearchCache(): void {
+  Object.keys(searchCache).forEach((key) => delete searchCache[key]);
 }
 
 /**
