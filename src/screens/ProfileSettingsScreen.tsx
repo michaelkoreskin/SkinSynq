@@ -42,16 +42,9 @@ export default function ProfileSettingsScreen() {
   };
 
   const handleDateChange = (event: any, selectedDate?: Date) => {
-    if (Platform.OS === "android") {
-      setShowDatePicker(false);
-    }
-
     if (selectedDate) {
       setDateOfBirth(selectedDate);
       setHasChanges(true);
-      if (Platform.OS === "ios") {
-        setShowDatePicker(false);
-      }
     }
   };
 
