@@ -1,10 +1,11 @@
-import React, { useState } from "react";
-import { View, Text, ScrollView, Pressable, TextInput, Switch, Alert, Modal } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, ScrollView, Pressable, TextInput, Switch, Alert, Modal, Platform } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { CameraView, useCameraPermissions } from 'expo-camera';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { useShelfStore } from "../state/shelfStore";
 import { ProductStep, ActiveIngredient, ShelfProduct } from "../types";
 import { AuraBackground } from "../components/ui";
@@ -32,6 +33,13 @@ const ACTIVE_INGREDIENTS: { id: ActiveIngredient; label: string }[] = [
   { id: "licorice", label: "Licorice Root" },
 ];
 
+const PAO_OPTIONS = [
+  { value: 3, label: "3 months" },
+  { value: 6, label: "6 months" },
+  { value: 12, label: "12 months" },
+  { value: 24, label: "24 months" },
+];
+
 interface AddProductScreenProps {
   route?: {
     params?: {
@@ -57,6 +65,25 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
   const [imageUri, setImageUri] = useState(existingProduct?.imageUri || "");
   const [showScanner, setShowScanner] = useState(false);
   const [permission, requestPermission] = useCameraPermissions();
+
+  // PAO fields
+  const [openedOn, setOpenedOn] = useState<Date | undefined>(
+    existingProduct?.openedOn ? new Date(existingProduct.openedOn) : undefined
+  );
+  const [selectedPao, setSelectedPao] = useState<number | undefined>(existingProduct?.pao);
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [calculatedExpiration, setCalculatedExpiration] = useState<string | undefined>(existingProduct?.expirationDate);
+
+  // Calculate expiration date whenever openedOn or PAO changes
+  useEffect(() => {
+    if (openedOn && selectedPao) {
+      const expirationDate = new Date(openedOn);
+      expirationDate.setMonth(expirationDate.getMonth() + selectedPao);
+      setCalculatedExpiration(expirationDate.toISOString());
+    } else {
+      setCalculatedExpiration(undefined);
+    }
+  }, [openedOn, selectedPao]);
 
   const addProduct = useShelfStore((state) => state.addProduct);
   const updateProduct = useShelfStore((state) => state.updateProduct);
@@ -133,6 +160,9 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
       pregnancySafe,
       notes: notes.trim() || undefined,
       imageUri: imageUri || undefined,
+      openedOn: openedOn?.toISOString(),
+      pao: selectedPao,
+      expirationDate: calculatedExpiration,
     };
 
     if (isEditing && existingProduct) {
@@ -301,6 +331,95 @@ export default function AddProductScreen({ route }: AddProductScreenProps) {
                 );
               })}
             </View>
+          </View>
+
+          {/* PAO / Expiration Section */}
+          <View className="mb-6">
+            <Text className="text-lg font-medium text-black mb-3">
+              Expiration / PAO (Optional)
+            </Text>
+            <Text className="text-sm text-black mb-4">
+              Track when your product expires
+            </Text>
+
+            {/* Opened On Date Picker */}
+            <View className="mb-4">
+              <Text className="text-base font-medium text-black mb-2">
+                Opened On
+              </Text>
+              <Pressable
+                onPress={() => setShowDatePicker(true)}
+                className="bg-white rounded-xl p-4 border border-stone-300 flex-row items-center justify-between"
+              >
+                <Text className={openedOn ? "text-black" : "text-stone-400"}>
+                  {openedOn ? openedOn.toLocaleDateString() : "Select date opened"}
+                </Text>
+                <Ionicons name="calendar-outline" size={20} color="#78716c" />
+              </Pressable>
+            </View>
+
+            {showDatePicker && (
+              <DateTimePicker
+                value={openedOn || new Date()}
+                mode="date"
+                display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+                onChange={(event, selectedDate) => {
+                  setShowDatePicker(Platform.OS === 'ios');
+                  if (selectedDate) {
+                    setOpenedOn(selectedDate);
+                  }
+                }}
+                maximumDate={new Date()}
+              />
+            )}
+
+            {/* PAO Dropdown */}
+            <View className="mb-4">
+              <Text className="text-base font-medium text-black mb-2">
+                PAO (Period After Opening)
+              </Text>
+              <View className="flex-row flex-wrap -mx-1">
+                {PAO_OPTIONS.map((option) => {
+                  const isSelected = selectedPao === option.value;
+                  return (
+                    <Pressable
+                      key={option.value}
+                      onPress={() => setSelectedPao(option.value)}
+                      className="w-1/2 px-1 mb-2"
+                    >
+                      <View className={`p-3 rounded-xl border ${
+                        isSelected
+                          ? "border-terracotta-400 bg-terracotta-50"
+                          : "border-stone-300 bg-white"
+                      }`}>
+                        <Text className={`text-center font-medium ${
+                          isSelected ? "text-black" : "text-black"
+                        }`}>
+                          {option.label}
+                        </Text>
+                      </View>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+
+            {/* Calculated Expiration Display */}
+            {calculatedExpiration && (
+              <View className="bg-amber-50 rounded-xl p-4 border border-amber-200">
+                <View className="flex-row items-center">
+                  <Ionicons name="time-outline" size={20} color="#f59e0b" />
+                  <View className="ml-3 flex-1">
+                    <Text className="text-sm font-medium text-black mb-1">
+                      Expiration Date
+                    </Text>
+                    <Text className="text-base font-bold text-black">
+                      {new Date(calculatedExpiration).toLocaleDateString()}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            )}
           </View>
 
           {/* Strength */}

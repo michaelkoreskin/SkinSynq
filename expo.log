@@ -6,116 +6,19 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1318ms index.ts (1990 modules)
-iOS Bundled 624ms index.ts (1989 modules)
-iOS Bundled 622ms index.ts (1 module)
-iOS Bundled 657ms index.ts (1 module)
+iOS Bundled 1338ms index.ts (1990 modules)
+iOS Bundled 652ms index.ts (1959 modules)
+iOS Bundled 647ms index.ts (1 module)
+iOS Bundled 503ms index.ts (1 module)
+Web ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web ./index.ts ▓▓░░░░░░░░░░░░░░ 18.2% (153/371)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
+Web ./index.ts ▓▓▓▓▓▓▓░░░░░░░░░ 47.8% (599/866)
+Web ./index.ts ▓▓▓▓▓▓▓▓▓▓░░░░░░ 67.5% (1042/1296)
+Web ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░ 82.3% (1308/1442)
+Web Bundling failed 16791ms index.ts (1627 modules)
+ ERROR  node_modules/react-native-css-interop/.cache/web.css: Loading PostCSS "autoprefixer" plugin failed: Cannot find module 'autoprefixer'
+Require stack:
+- /home/user/workspace/noop.js
+
+(@node_modules/react-native-css-interop/.cache/web.css)

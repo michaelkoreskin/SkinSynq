@@ -188,6 +188,10 @@ export interface ShelfProduct {
   isOnTrial?: boolean;
   trialStartDate?: string;
   trialReactions?: SkinCondition[];
+  // PAO (Period After Opening) fields
+  openedOn?: string; // ISO date string when product was opened
+  pao?: number; // Period After Opening in months (3, 6, 12, or 24)
+  expirationDate?: string; // ISO date string calculated from openedOn + pao
 }
 
 export interface Product {
