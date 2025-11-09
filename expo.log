@@ -6,21 +6,38 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1905ms index.ts (1954 modules)
+iOS Bundled 1346ms index.ts (1985 modules)
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 933ms index.ts (1983 modules)
-iOS Bundled 49ms index.ts (1 module)
-iOS Bundled 52ms index.ts (1 module)
-Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
+iOS Bundled 601ms index.ts (1990 modules)
+ LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 62ms index.ts (1 module)
+ LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 55ms index.ts (1 module)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 54ms index.ts (1 module)
+iOS Bundled 47ms index.ts (1 module)
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
 iOS Bundled 52ms index.ts (1 module)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 61ms index.ts (1 module)
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 2240ms index.ts (1 module)
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 197ms index.ts (1 module)
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 58ms index.ts (1 module)
- LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+Unable to resolve "expo-barcode-scanner" from "src/screens/ProductSearchScreen.tsx"
+Unable to resolve "expo-barcode-scanner" from "src/screens/ProductSearchScreen.tsx"
+ ERROR  [Error: UnableToResolveError Unable to resolve module expo-barcode-scanner from /home/user/workspace/src/screens/ProductSearchScreen.tsx: expo-barcode-scanner could not be found within the project or in these directories:
+  node_modules
+[0m [90m 14 |[39m [36mimport[39m { useNavigation } [36mfrom[39m [32m"@react-navigation/native"[39m[33m;[39m
+ [90m 15 |[39m [36mimport[39m [33m*[39m [36mas[39m [33mHaptics[39m [36mfrom[39m [32m"expo-haptics"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 16 |[39m [36mimport[39m { [33mBarCodeScanner[39m } [36mfrom[39m [32m"expo-barcode-scanner"[39m[33m;[39m
+ [90m    |[39m                                 [31m[1m^[22m[39m
+ [90m 17 |[39m
+ [90m 18 |[39m [36mimport[39m { [33mAuraBackground[39m } [36mfrom[39m [32m"../components/ui"[39m[33m;[39m
+ [90m 19 |[39m [36mimport[39m { useShelfStore } [36mfrom[39m [32m"../state/shelfStore"[39m[33m;[39m[0m]
+ ERROR  [Error: UnableToResolveError Unable to resolve module expo-barcode-scanner from /home/user/workspace/src/screens/ProductSearchScreen.tsx: expo-barcode-scanner could not be found within the project or in these directories:
+  node_modules
+[0m [90m 14 |[39m [36mimport[39m { useNavigation } [36mfrom[39m [32m"@react-navigation/native"[39m[33m;[39m
+ [90m 15 |[39m [36mimport[39m [33m*[39m [36mas[39m [33mHaptics[39m [36mfrom[39m [32m"expo-haptics"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 16 |[39m [36mimport[39m { [33mBarCodeScanner[39m } [36mfrom[39m [32m"expo-barcode-scanner"[39m[33m;[39m
+ [90m    |[39m                                 [31m[1m^[22m[39m
+ [90m 17 |[39m
+ [90m 18 |[39m [36mimport[39m { [33mAuraBackground[39m } [36mfrom[39m [32m"../components/ui"[39m[33m;[39m
+ [90m 19 |[39m [36mimport[39m { useShelfStore } [36mfrom[39m [32m"../state/shelfStore"[39m[33m;[39m[0m]
