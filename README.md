@@ -4,7 +4,49 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Birth Control Settings Auto-Save Fix (Latest)
+### Profile Customization - Name and Photo (Latest)
+Users can now personalize their profile with a custom name and photo:
+
+**Features:**
+1. **Custom Profile Name:**
+   - Users can change their profile name from the default "Köre Profile"
+   - Name input field on Profile Settings screen
+   - Name displays throughout the app (Profile Menu, etc.)
+   - First letter of custom name used for avatar initial
+
+2. **Profile Photo Upload:**
+   - Camera roll integration using expo-image-picker
+   - Photo cropping with 1:1 aspect ratio
+   - Permission handling with user-friendly alerts
+   - Displays custom photo or colored circle with initial
+
+3. **Save Functionality:**
+   - Both name and photo save together via "Save Changes" button
+   - Changes persist across app sessions
+   - Success alert confirms save
+   - Changes hasChanges tracking to enable/disable save button
+
+**User Experience:**
+- Profile Settings screen shows current name and photo
+- "Change Photo" button launches image picker
+- Name input field with real-time updates
+- Profile Menu screen displays saved custom name and photo
+- Falls back to "Köre Profile" and "K" initial if not customized
+
+**Technical Implementation:**
+- Added `name` and `photoUri` fields to UserProfile type in `/src/types/index.ts`
+- Updated ProfileSettingsScreen with image picker and state management
+- Updated ProfileMenuScreen to display saved name and photo
+- Uses expo-image-picker for photo selection
+- Stores photo URI and name in UserProfile via Zustand store
+- Automatic initial generation from first letter of name
+
+**Files Modified:**
+- `/src/types/index.ts` - Added name and photoUri to UserProfile interface
+- `/src/screens/ProfileSettingsScreen.tsx` - Added image picker, name input, and save logic
+- `/src/screens/ProfileMenuScreen.tsx` - Updated to display custom name and photo
+
+### Birth Control Settings Auto-Save Fix
 The birth control settings menu now properly saves changes when users update their birth control method:
 
 **What Was Fixed:**

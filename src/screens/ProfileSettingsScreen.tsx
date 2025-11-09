@@ -1,25 +1,48 @@
 import React, { useState } from "react";
-import { View, Text, ScrollView, Pressable, TextInput, Alert } from "react-native";
+import { View, Text, ScrollView, Pressable, TextInput, Alert, Image } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
+import * as ImagePicker from "expo-image-picker";
 import { useUserStore } from "../state/userStore";
 
 export default function ProfileSettingsScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { profile, updateProfile } = useUserStore();
-  
-  const [name, setName] = useState("");
+
+  const [name, setName] = useState(profile?.name || "");
+  const [photoUri, setPhotoUri] = useState(profile?.photoUri || "");
   const [email, setEmail] = useState("");
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [location, setLocation] = useState("");
   const [hasChanges, setHasChanges] = useState(false);
 
+  const handlePickImage = async () => {
+    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (status !== "granted") {
+      Alert.alert("Permission needed", "Please grant camera roll permissions to change your photo.");
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.8,
+    });
+
+    if (!result.canceled) {
+      setPhotoUri(result.assets[0].uri);
+      setHasChanges(true);
+    }
+  };
+
   const handleSave = () => {
     // Save profile updates
     updateProfile({
-      // name field will be added back to UserProfile type if needed
+      name: name.trim() || undefined,
+      photoUri: photoUri || undefined,
     });
     Alert.alert("Success", "Your profile has been updated");
     setHasChanges(false);
@@ -41,12 +64,19 @@ export default function ProfileSettingsScreen() {
         <View className="px-6 pt-6">
           {/* Profile Picture */}
           <View className="items-center mb-8">
-            <View className="w-24 h-24 rounded-full bg-blush-100 items-center justify-center mb-4">
-              <Text className="text-4xl font-medium text-black">
-                {name ? name.charAt(0).toUpperCase() : "K"}
-              </Text>
-            </View>
-            <Pressable className="py-2">
+            {photoUri ? (
+              <Image
+                source={{ uri: photoUri }}
+                className="w-24 h-24 rounded-full mb-4"
+              />
+            ) : (
+              <View className="w-24 h-24 rounded-full bg-blush-100 items-center justify-center mb-4">
+                <Text className="text-4xl font-medium text-black">
+                  {name ? name.charAt(0).toUpperCase() : "K"}
+                </Text>
+              </View>
+            )}
+            <Pressable className="py-2" onPress={handlePickImage}>
               <Text className="text-aura-600 font-medium">Change Photo</Text>
             </Pressable>
           </View>

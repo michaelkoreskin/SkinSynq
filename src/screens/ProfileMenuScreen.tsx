@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, ScrollView, Pressable, Alert } from "react-native";
+import { View, Text, ScrollView, Pressable, Alert, Image } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -109,14 +109,21 @@ export default function ProfileMenuScreen() {
         {/* Profile Info */}
         <View className="px-6 py-6 bg-white mx-6 rounded-xl mb-6 shadow-sm">
           <View className="flex-row items-center">
-            <View className="w-16 h-16 rounded-full bg-blush-100 items-center justify-center mr-4">
-              <Text className="text-2xl font-medium text-black">
-                K
-              </Text>
-            </View>
+            {profile?.photoUri ? (
+              <Image
+                source={{ uri: profile.photoUri }}
+                className="w-16 h-16 rounded-full mr-4"
+              />
+            ) : (
+              <View className="w-16 h-16 rounded-full bg-blush-100 items-center justify-center mr-4">
+                <Text className="text-2xl font-medium text-black">
+                  {profile?.name ? profile.name.charAt(0).toUpperCase() : "K"}
+                </Text>
+              </View>
+            )}
             <View className="flex-1">
               <Text className="text-xl font-semibold text-black">
-                Köre Profile
+                {profile?.name || "Köre Profile"}
               </Text>
               <Text className="text-sm text-stone-600 mt-1">
                 {profile?.lastPeriodDate ? "Cycle tracking active" : "Set up your cycle"}

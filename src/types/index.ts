@@ -76,6 +76,9 @@ export type PMSSymptom =
   | "sleep_changes";
 
 export interface UserProfile {
+  // Profile customization
+  name?: string; // User's display name
+  photoUri?: string; // Profile photo URI
   // Onboarding fields
   skinGoals: SkinGoal[];
   skinType: SkinType;
