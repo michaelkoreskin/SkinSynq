@@ -4,7 +4,36 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Product PAO (Period After Opening) Tracking System (Latest)
+### Birth Control Settings Auto-Save Fix (Latest)
+The birth control settings menu now properly saves changes when users update their birth control method:
+
+**What Was Fixed:**
+- Birth control method selection now saves immediately to user profile
+- Changes persist after closing the menu
+- Selected method is loaded correctly from saved profile data
+- Proper mapping between UI method selections and HormoneContext values
+
+**Technical Implementation:**
+- Added `hormoneContext` property to each birth control method option
+- Method IDs map to HormoneContext types: `pill_patch_ring`, `hormonal_iud`, `implant_shot`, `none`
+- State initialization from existing `profile.hormoneContext` value
+- Automatic save via `updateProfile()` when method is selected
+- useEffect hook syncs UI with profile changes
+
+**Mapping:**
+- Pill → `pill_patch_ring`
+- Patch → `pill_patch_ring`
+- Ring → `pill_patch_ring`
+- IUD → `hormonal_iud`
+- Implant → `implant_shot`
+- Injection → `implant_shot`
+- None → `none`
+- Other → `none`
+
+**Files:**
+- `/src/screens/BirthControlScreen.tsx` - Added auto-save logic and proper state management
+
+### Product PAO (Period After Opening) Tracking System
 The shelf page now includes comprehensive PAO tracking to help users know when their products expire:
 
 **Features:**

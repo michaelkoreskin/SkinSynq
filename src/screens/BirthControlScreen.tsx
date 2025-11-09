@@ -1,31 +1,56 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View, Text, ScrollView, Pressable, Alert } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { useUserStore } from "../state/userStore";
+import { HormoneContext } from "../types";
 
 const birthControlMethods = [
-  { id: "none", name: "None", icon: "close-circle-outline" },
-  { id: "pill", name: "Birth Control Pill", icon: "medical-outline" },
-  { id: "iud", name: "IUD", icon: "shield-outline" },
-  { id: "implant", name: "Implant", icon: "remove-circle-outline" },
-  { id: "patch", name: "Patch", icon: "bandage-outline" },
-  { id: "ring", name: "Ring", icon: "ellipse-outline" },
-  { id: "injection", name: "Injection", icon: "fitness-outline" },
-  { id: "other", name: "Other", icon: "apps-outline" },
+  { id: "none", name: "None", icon: "close-circle-outline", hormoneContext: "none" as HormoneContext },
+  { id: "pill", name: "Birth Control Pill", icon: "medical-outline", hormoneContext: "pill_patch_ring" as HormoneContext },
+  { id: "iud", name: "IUD", icon: "shield-outline", hormoneContext: "hormonal_iud" as HormoneContext },
+  { id: "implant", name: "Implant", icon: "remove-circle-outline", hormoneContext: "implant_shot" as HormoneContext },
+  { id: "patch", name: "Patch", icon: "bandage-outline", hormoneContext: "pill_patch_ring" as HormoneContext },
+  { id: "ring", name: "Ring", icon: "ellipse-outline", hormoneContext: "pill_patch_ring" as HormoneContext },
+  { id: "injection", name: "Injection", icon: "fitness-outline", hormoneContext: "implant_shot" as HormoneContext },
+  { id: "other", name: "Other", icon: "apps-outline", hormoneContext: "none" as HormoneContext },
 ];
 
 export default function BirthControlScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { profile, updateProfile } = useUserStore();
-  
-  const [selectedMethod, setSelectedMethod] = useState<string>("none");
+
+  // Initialize selected method from profile's hormoneContext
+  const [selectedMethod, setSelectedMethod] = useState<string>(() => {
+    if (!profile?.hormoneContext) return "none";
+
+    // Find the method that matches the current hormoneContext
+    const method = birthControlMethods.find(m => m.hormoneContext === profile.hormoneContext);
+    return method?.id || "none";
+  });
+
+  // Update selected method when profile changes
+  useEffect(() => {
+    if (profile?.hormoneContext) {
+      const method = birthControlMethods.find(m => m.hormoneContext === profile.hormoneContext);
+      if (method) {
+        setSelectedMethod(method.id);
+      }
+    }
+  }, [profile?.hormoneContext]);
 
   const handleSelectMethod = (methodId: string) => {
     setSelectedMethod(methodId);
-    Alert.alert("Success", "Birth control method updated");
+
+    // Find the method and get its hormoneContext
+    const method = birthControlMethods.find(m => m.id === methodId);
+    if (method) {
+      // Save to profile immediately
+      updateProfile({ hormoneContext: method.hormoneContext });
+      Alert.alert("Success", "Birth control method updated");
+    }
   };
 
   return (

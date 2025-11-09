@@ -6,26 +6,11 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1342ms index.ts (1990 modules)
-iOS Bundled 634ms index.ts (1996 modules)
-iOS Bundled 671ms index.ts (1 module)
-iOS Bundled 697ms index.ts (1 module)
+iOS Bundled 1347ms index.ts (1992 modules)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 973ms index.ts (1996 modules)
+iOS Bundled 983ms index.ts (1 module)
+iOS Bundled 984ms index.ts (1 module)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
- ERROR  Error: /home/user/workspace/src/data/productDatabase.ts: Identifier 'externalProducts' has already been declared. (733:6)
-
-  731 |
-  732 | // Merge base database with external products from products.json
-> 733 | const externalProducts = convertExternalProductsToDatabase();
-      |       ^
-  734 | export const PRODUCT_DATABASE: ProductDatabaseEntry[] = [
-  735 |   ...BASE_PRODUCT_DATABASE,
-  736 |   ...externalProducts,
- ERROR  [Error: TransformError Error: /home/user/workspace/src/data/productDatabase.ts: Identifier 'externalProducts' has already been declared. (733:6)
-
-  731 |
-  732 | // Merge base database with external products from products.json
-> 733 | const externalProducts = convertExternalProductsToDatabase();
-      |       ^
-  734 | export const PRODUCT_DATABASE: ProductDatabaseEntry[] = [
-  735 |   ...BASE_PRODUCT_DATABASE,
-  736 |   ...externalProducts,]
+ LOG  Search completed in 1ms
+ LOG  Search completed in 0ms
