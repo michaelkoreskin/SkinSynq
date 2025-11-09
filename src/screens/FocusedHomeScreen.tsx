@@ -17,6 +17,7 @@ import {
   SkinStory,
   RoutineStreak,
   WhyThisPhaseLink,
+  SkinTrendGraph,
 } from "../components/ui";
 
 import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculations";
@@ -102,7 +103,12 @@ export default function NewHomeScreen() {
             />
           )}
 
-          {/* 6. Optional: Learn Link */}
+          {/* 4. Skin Score Over Time */}
+          <View className="px-6 mb-6">
+            <SkinTrendGraph entries={trackingEntries} />
+          </View>
+
+          {/* 5. Optional: Learn Link */}
           <WhyThisPhaseLink phase={cycleInfo.phase} />
         </ScrollView>
       </SafeAreaView>
