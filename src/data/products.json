@@ -1458,5 +1458,45 @@
     "image": "https://cdn.example.com/huxley-essence.jpg",
     "price": 45.00,
     "link": "https://www.huxley.com/essence-like-oil-like"
+  },
+  {
+    "id": "medicube-zero-pore-pad",
+    "name": "Zero Pore Pad",
+    "brand": "Medicube",
+    "category": "Treatment",
+    "keyIngredients": ["Salicylic Acid", "Lactic Acid", "Hyaluronic Acid", "Panthenol"],
+    "image": "https://images.ulta.com/is/image/Ulta/2645351",
+    "price": 21.00,
+    "link": "https://www.ulta.com/p/zero-pore-pad-pimprod2053434"
+  },
+  {
+    "id": "medicube-deep-vita-c-capsule-cream",
+    "name": "Deep Vita C Capsule Cream",
+    "brand": "Medicube",
+    "category": "Moisturizer",
+    "keyIngredients": ["Vitamin C", "Niacinamide", "Ferulic Acid", "Hyaluronic Acid"],
+    "image": "https://images.ulta.com/is/image/Ulta/2645371",
+    "price": 22.00,
+    "link": "https://www.ulta.com/p/deep-vita-c-capsule-cream-pimprod2053652"
+  },
+  {
+    "id": "medicube-collagen-niacinamide-jelly-cream",
+    "name": "Collagen Niacinamide Jelly Cream",
+    "brand": "Medicube",
+    "category": "Moisturizer",
+    "keyIngredients": ["Niacinamide", "Collagen", "Squalane", "Hyaluronic Acid"],
+    "image": "https://images.ulta.com/is/image/Ulta/2645369",
+    "price": 22.00,
+    "link": "https://www.ulta.com/p/collagen-niacinamide-jelly-cream-pimprod2053650"
+  },
+  {
+    "id": "medicube-collagen-night-wrapping-mask",
+    "name": "Collagen Night Wrapping Mask",
+    "brand": "Medicube",
+    "category": "Treatment",
+    "keyIngredients": ["Collagen", "Niacinamide", "Hyaluronic Acid", "Ceramides"],
+    "image": "https://images.ulta.com/is/image/Ulta/2645360",
+    "price": 20.90,
+    "link": "https://www.ulta.com/p/collagen-night-wrapping-mask-pimprod2053542"
   }
 ]
