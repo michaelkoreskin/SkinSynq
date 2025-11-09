@@ -18,6 +18,9 @@ import {
   RoutineStreak,
   WhyThisPhaseLink,
   SkinTrendGraph,
+  CorrelationInsights,
+  HormoneSymptomCorrelations,
+  RoutineConsistencyScore,
 } from "../components/ui";
 
 import { calculateCycleInfo, getDaysUntilPeriod } from "../utils/cycleCalculations";
@@ -108,7 +111,30 @@ export default function NewHomeScreen() {
             <SkinTrendGraph entries={trackingEntries} />
           </View>
 
-          {/* 5. Optional: Learn Link */}
+          {/* 5. Your Skin Insights */}
+          <View className="px-6 mb-6">
+            <CorrelationInsights
+              entries={trackingEntries}
+              lastPeriodDate={profile?.lastPeriodDate}
+              averageCycleLength={profile?.averageCycleLength}
+            />
+          </View>
+
+          {/* 6. Hormone Connections */}
+          <View className="px-6 mb-6">
+            <HormoneSymptomCorrelations
+              entries={trackingEntries}
+              lastPeriodDate={profile?.lastPeriodDate}
+              averageCycleLength={profile?.averageCycleLength}
+            />
+          </View>
+
+          {/* 7. Routine Consistency */}
+          <View className="px-6 mb-6">
+            <RoutineConsistencyScore />
+          </View>
+
+          {/* 8. Optional: Learn Link */}
           <WhyThisPhaseLink phase={cycleInfo.phase} />
         </ScrollView>
       </SafeAreaView>
