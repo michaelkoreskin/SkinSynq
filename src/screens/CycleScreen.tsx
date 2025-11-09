@@ -93,20 +93,6 @@ export default function CycleScreen() {
             </Text>
           </View>
 
-        {/* Cycle Dial - Optimized size for text readability */}
-        {cycleInfo && (
-          <View className="items-center justify-center mb-6" style={{ minHeight: Math.round(width * 0.75) }}>
-            <CycleDial
-              phase={cycleInfo.phase}
-              day={cycleInfo.day}
-              size={dialSize}
-              showDescription={true}
-              cycleLength={profile?.averageCycleLength || 28}
-              lastPeriodDate={profile?.lastPeriodDate}
-            />
-          </View>
-        )}
-
         {/* Today's Insight Editorial Card */}
         {cycleInfo && (
           <View className="px-6 mb-6">
