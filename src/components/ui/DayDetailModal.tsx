@@ -3,7 +3,7 @@ import { View, Text, Pressable, Modal, ScrollView, TextInput } from "react-nativ
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { format } from "date-fns";
-import { SkinCondition, MoodLevel, FlowLevel, PainLevel, PainLocation, Feeling, Digestion } from "../../types";
+import { SkinCondition, MoodLevel, FlowLevel, PainLevel, PainLocation, Feeling, Digestion, Discharge } from "../../types";
 import { useTrackingStore } from "../../state/trackingStore";
 import { useUserStore } from "../../state/userStore";
 
@@ -67,6 +67,14 @@ const digestionOptions: { id: Digestion; label: string; icon: string }[] = [
   { id: "diarrhea", label: "Diarrhea", icon: "water-outline" },
 ];
 
+const dischargeOptions: { id: Discharge; label: string; icon: string; description: string }[] = [
+  { id: "none", label: "None", icon: "close-circle-outline", description: "No discharge" },
+  { id: "sticky", label: "Sticky", icon: "water-outline", description: "Thick, sticky" },
+  { id: "creamy", label: "Creamy", icon: "ellipse-outline", description: "Lotion-like" },
+  { id: "eggwhite", label: "Egg White", icon: "fitness-outline", description: "Clear, stretchy" },
+  { id: "atypical", label: "Atypical", icon: "alert-circle-outline", description: "Unusual" },
+];
+
 export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) {
   const [selectedSkinCondition, setSelectedSkinCondition] = useState<SkinCondition | undefined>();
   const [selectedMood, setSelectedMood] = useState<MoodLevel | undefined>();
@@ -81,6 +89,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
   const [feelings, setFeelings] = useState<Feeling[]>([]);
   const [hasHotFlash, setHasHotFlash] = useState(false);
   const [digestion, setDigestion] = useState<Digestion[]>([]);
+  const [discharge, setDischarge] = useState<Discharge | undefined>();
 
   const { getEntriesForDate, addEntry, updateEntry, logPeriodStart } = useTrackingStore();
   const { setLastPeriodDate } = useUserStore();
@@ -100,6 +109,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
       setFeelings(existingEntry.feelings || []);
       setHasHotFlash(existingEntry.hasHotFlash || false);
       setDigestion(existingEntry.digestion || []);
+      setDischarge(existingEntry.discharge);
       setIsPeriodStart(false); // Reset period start flag
       setHasChanges(false);
     } else if (visible) {
@@ -113,6 +123,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
       setFeelings([]);
       setHasHotFlash(false);
       setDigestion([]);
+      setDischarge(undefined);
       setIsPeriodStart(false);
       setHasChanges(false);
     }
@@ -131,6 +142,7 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
       feelings,
       hasHotFlash,
       digestion,
+      discharge,
       notes: notes.trim() || undefined,
     };
 
@@ -202,13 +214,13 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
             <Pressable
               onPress={handleSave}
               className={`px-4 py-2 rounded-full ${
-                hasChanges || selectedSkinCondition || selectedMood || selectedFlow || notes.trim() || isPeriodStart || painLevel > 0 || painLocation || feelings.length > 0 || hasHotFlash || digestion.length > 0
+                hasChanges || selectedSkinCondition || selectedMood || selectedFlow || notes.trim() || isPeriodStart || painLevel > 0 || painLocation || feelings.length > 0 || hasHotFlash || digestion.length > 0 || discharge
                   ? "bg-aura-400"
                   : "bg-stone-300"
               }`}
             >
               <Text className={`font-semibold ${
-                hasChanges || selectedSkinCondition || selectedMood || selectedFlow || notes.trim() || isPeriodStart || painLevel > 0 || painLocation || feelings.length > 0 || hasHotFlash || digestion.length > 0
+                hasChanges || selectedSkinCondition || selectedMood || selectedFlow || notes.trim() || isPeriodStart || painLevel > 0 || painLocation || feelings.length > 0 || hasHotFlash || digestion.length > 0 || discharge
                   ? "text-white"
                   : "text-stone-500"
               }`}>
@@ -257,8 +269,8 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                       markChange();
                     }}
                     className={`flex-row items-center p-3 rounded-xl ${
-                      selectedFlow === flow.id 
-                        ? "bg-red-50 border-2 border-red-200" 
+                      selectedFlow === flow.id
+                        ? "bg-red-50 border-2 border-red-200"
                         : "bg-stone-50 border-2 border-stone-200"
                     }`}
                   >
@@ -277,6 +289,44 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                       selectedFlow === flow.id ? "text-red-700" : "text-black"
                     }`}>
                       {flow.label}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+
+              {/* Discharge */}
+              <Text className="font-semibold text-black mb-3 mt-6">Discharge</Text>
+              <View className="space-y-3">
+                {dischargeOptions.map((option) => (
+                  <Pressable
+                    key={option.id}
+                    onPress={() => {
+                      setDischarge(discharge === option.id ? undefined : option.id);
+                      markChange();
+                    }}
+                    className={`flex-row items-center justify-between p-3 rounded-xl ${
+                      discharge === option.id
+                        ? "bg-aura-50 border-2 border-aura-200"
+                        : "bg-stone-50 border-2 border-stone-200"
+                    }`}
+                  >
+                    <View className="flex-row items-center">
+                      <Ionicons
+                        name={option.icon as any}
+                        size={20}
+                        color={discharge === option.id ? "#9c6fe4" : "#78716c"}
+                        style={{ marginRight: 12 }}
+                      />
+                      <Text className={`font-medium ${
+                        discharge === option.id ? "text-aura-700" : "text-black"
+                      }`}>
+                        {option.label}
+                      </Text>
+                    </View>
+                    <Text className={`text-xs ${
+                      discharge === option.id ? "text-aura-600" : "text-black/50"
+                    }`}>
+                      {option.description}
                     </Text>
                   </Pressable>
                 ))}
