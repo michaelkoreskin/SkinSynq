@@ -88,9 +88,14 @@ export default function CycleScreen() {
             <Text className="aura-body-small mb-2">
               {format(new Date(), "EEEE, MMMM d, yyyy")}
             </Text>
-            <Text className="brand-logo">
-              köre SkinSync
-            </Text>
+            <View className="flex-row items-center">
+              <Text style={{ fontFamily: "Butler-Bold", fontSize: 32, color: "#013220" }}>
+                köre{" "}
+              </Text>
+              <Text style={{ fontFamily: "Butler-Light", fontSize: 32, color: "#013220" }}>
+                SkinSync
+              </Text>
+            </View>
           </View>
 
         {/* Days Until Period Tracker - Moved to top */}
