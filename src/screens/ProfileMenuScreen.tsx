@@ -191,7 +191,7 @@ export default function ProfileMenuScreen() {
             icon="analytics-outline"
             title="Customize Tracking"
             subtitle="What to track and how often"
-            onPress={() => {}}
+            onPress={() => (navigation as any).navigate("CustomizeTracking")}
           />
           <MenuItem
             icon="settings-outline"

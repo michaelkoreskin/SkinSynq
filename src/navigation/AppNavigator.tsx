@@ -24,6 +24,8 @@ import BirthControlScreen from "../screens/BirthControlScreen";
 import SkinTypeConcernsScreen from "../screens/SkinTypeConcernsScreen";
 import GoalsPreferencesScreen from "../screens/GoalsPreferencesScreen";
 import ActivesToleranceScreen from "../screens/ActivesToleranceScreen";
+import NotificationSettingsScreen from "../screens/NotificationSettingsScreen";
+import CustomizeTrackingScreen from "../screens/CustomizeTrackingScreen";
 import SettingsScreen from "../screens/SettingsScreen";
 import SupportScreen from "../screens/SupportScreen";
 import LegalScreen from "../screens/LegalScreen";
@@ -93,6 +95,8 @@ export default function AppNavigator() {
           <Stack.Screen name="SkinTypeConcerns" component={SkinTypeConcernsScreen} />
           <Stack.Screen name="GoalsPreferences" component={GoalsPreferencesScreen} />
           <Stack.Screen name="ActivesTolerance" component={ActivesToleranceScreen} />
+          <Stack.Screen name="NotificationSettings" component={NotificationSettingsScreen} />
+          <Stack.Screen name="CustomizeTracking" component={CustomizeTrackingScreen} />
           <Stack.Screen name="Settings" component={SettingsScreen} />
           <Stack.Screen name="Support" component={SupportScreen} />
           <Stack.Screen name="Legal" component={LegalScreen} />

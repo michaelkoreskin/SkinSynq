@@ -4,7 +4,30 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Dark Forest Green Theme Applied Globally (Latest)
+### Fixed App Settings Navigation (Latest)
+Made all app settings tabs fully functional by fixing navigation and creating missing screens:
+
+**Changes:**
+- **NotificationSettingsScreen**: Added to navigator - "Reminders & Notifications" tab now opens properly
+- **CustomizeTrackingScreen**: Created new screen with tracking preferences
+  - Toggle tracking for: Skin Conditions, Physical Symptoms, Period & Flow, Mood & Feelings, Pain Levels, Digestion
+  - Daily tracking reminders setting
+  - Save preferences button with dark green theme (`#013220`)
+- **Settings Screen**: Now opens correctly from ProfileMenuScreen
+- **ProfileMenuScreen**: Updated empty `onPress` handlers to properly navigate to screens
+
+**Features in CustomizeTrackingScreen:**
+- Switch controls for each tracking category
+- Info card explaining customization options
+- Consistent dark green theme matching app branding
+- Fixed save button at bottom with proper spacing
+
+**Files Modified:**
+- `/src/navigation/AppNavigator.tsx` - Registered NotificationSettings and CustomizeTracking screens
+- `/src/screens/CustomizeTrackingScreen.tsx` - Created new screen
+- `/src/screens/ProfileMenuScreen.tsx` - Fixed navigation handler
+
+### Dark Forest Green Theme Applied Globally
 All green UI elements throughout the entire app now use the dark forest green color `#013220` for consistent branding:
 
 **Global Changes:**
