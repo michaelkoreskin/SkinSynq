@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, ScrollView, Pressable } from "react-native";
+import { View, Text, ScrollView, Pressable, Dimensions } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { format } from "date-fns";
@@ -21,6 +21,8 @@ import LearnScreen from "./InsightsScreen";
 
 export default function HomeScreen() {
   const navigation = useNavigation();
+  const width = Dimensions.get("window").width;
+  const dialSize = Math.round(width * 0.65); // Increased to 65% for better text fit
   const insets = useSafeAreaInsets();
   const [showLearnModal, setShowLearnModal] = useState(false);
   const profile = useUserStore((state) => state.profile);
@@ -56,15 +58,16 @@ export default function HomeScreen() {
             </Text>
           </View>
         
-        {/* Cycle Dial */}
+        {/* Cycle Dial - Optimized size for text readability */}
         {cycleInfo && (
-          <View className="items-center mb-6">
+          <View className="items-center justify-center mb-6" style={{ minHeight: Math.round(width * 0.75) }}>
             <CycleDial
               phase={cycleInfo.phase}
               day={cycleInfo.day}
-              progress={cycleInfo.phaseProgress}
-              size={120}
-              showDescription={false}
+              size={dialSize}
+              showDescription={true}
+              cycleLength={profile?.averageCycleLength || 28}
+              lastPeriodDate={profile?.lastPeriodDate}
             />
           </View>
         )}
