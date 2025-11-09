@@ -194,7 +194,7 @@ export default function HealthProfileScreen() {
           {/* Save Button */}
           <Pressable
             onPress={handleSave}
-            className="bg-green-500 rounded-full py-4 items-center shadow-lg mt-6"
+            className="bg-emerald-600 rounded-full py-4 items-center shadow-lg mt-6"
           >
             <Text className="font-semibold text-black text-base">Save Changes</Text>
           </Pressable>
