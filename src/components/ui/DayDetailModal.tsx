@@ -23,7 +23,7 @@ const skinConditions: { id: SkinCondition; label: string; color: string; icon: s
 ];
 
 const moodLevels: { level: MoodLevel; label: string; color: string; icon: string }[] = [
-  { level: 1, label: "Terrible", color: "#dc2626", icon: "angry" },
+  { level: 1, label: "Terrible", color: "#dc2626", icon: "skull" },
   { level: 2, label: "Poor", color: "#f97316", icon: "sad" },
   { level: 3, label: "Okay", color: "#f59e0b", icon: "remove-circle" },
   { level: 4, label: "Good", color: "#10b981", icon: "happy" },
