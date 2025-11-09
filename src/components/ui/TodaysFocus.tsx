@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, Pressable } from "react-native";
+import { View, Text, Pressable, Dimensions } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { CycleDial } from "./CycleDial";
 import { PHASE_NAMES } from "../../utils/cycleCalculations";
@@ -21,6 +21,8 @@ const PHASE_GUIDANCE = {
 
 export function TodaysFocus({ phase, cycleDay, cycleLength, lastPeriodDate }: TodaysFocusProps) {
   const navigation = useNavigation();
+  const width = Dimensions.get("window").width;
+  const dialSize = Math.round(width * 0.65); // Match cycle screen size
   const phaseName = PHASE_NAMES[phase];
   const guidance = PHASE_GUIDANCE[phase];
 
@@ -36,22 +38,17 @@ export function TodaysFocus({ phase, cycleDay, cycleLength, lastPeriodDate }: To
         </Text>
       </View>
 
-      {/* Cycle Dial */}
-      <View className="items-center my-6">
+      {/* Cycle Dial - Matching cycle screen */}
+      <View className="items-center justify-center my-6" style={{ minHeight: Math.round(width * 0.75) }}>
         <CycleDial
           phase={phase}
           day={cycleDay}
-          size={180}
-          showDescription={false}
+          size={dialSize}
+          showDescription={true}
           cycleLength={cycleLength}
           lastPeriodDate={lastPeriodDate}
         />
       </View>
-
-      {/* Guidance */}
-      <Text className="text-base text-black/80 leading-6 mb-6 text-center">
-        {guidance}
-      </Text>
 
       {/* CTA Button */}
       <Pressable

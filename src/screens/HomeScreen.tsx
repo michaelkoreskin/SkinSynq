@@ -19,7 +19,7 @@ import {
 import { calculateCycleInfo } from "../utils/cycleCalculations";
 import LearnScreen from "./InsightsScreen";
 
-export default function HomeScreen() {
+function HomeScreen() {
   const navigation = useNavigation();
   const width = Dimensions.get("window").width;
   const dialSize = Math.round(width * 0.65); // Increased to 65% for better text fit
@@ -29,7 +29,7 @@ export default function HomeScreen() {
   const { getRoutineForPhase } = useRoutineStore();
   const trackingEntries = useTrackingStore((state) => state.entries);
 
-  console.log("[HomeScreen] Dial size:", dialSize, "Width:", width);
+  console.log("[HomeScreen] UPDATED VERSION - Dial size:", dialSize, "Width:", width);
 
   // Calculate current cycle info
   const cycleInfo = profile?.lastPeriodDate && profile?.averageCycleLength
@@ -225,3 +225,5 @@ export default function HomeScreen() {
     </AuraBackground>
   );
 }
+
+export default HomeScreen;
