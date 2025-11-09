@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
-import { View, Text, ScrollView, Pressable, Animated, Dimensions } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, ScrollView, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFloatingTabBarHeight } from "../hooks/useFloatingTabBarHeight";
 import { Ionicons } from "@expo/vector-icons";
@@ -9,13 +9,11 @@ import { useShelfStore } from "../state/shelfStore";
 import { useIngredientConflicts } from "../hooks/useAppLogic";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
-import ConfettiCannon from "react-native-confetti-cannon";
+import ElegantConfetti from "../components/ui/ElegantConfetti";
 
 import { AuraBackground } from "../components/ui";
 import { ShelfProduct } from "../types";
 import { getIngredientDisplayName } from "../utils/ingredientConflicts";
-
-const { width } = Dimensions.get('window');
 
 type TimeOfDay = "AM" | "PM";
 
@@ -34,7 +32,6 @@ export default function ChecklistRoutineScreen() {
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const [showConfetti, setShowConfetti] = useState(false);
   const [currentStreak, setCurrentStreak] = useState(0);
-  const confettiRef = useRef<any>(null);
 
   useEffect(() => {
     loadTodayProgress();
@@ -122,12 +119,6 @@ export default function ChecklistRoutineScreen() {
 
       // Trigger confetti
       setShowConfetti(true);
-      confettiRef.current?.start();
-
-      // Hide confetti after 3 seconds
-      setTimeout(() => {
-        setShowConfetti(false);
-      }, 3000);
 
       // Reload streak
       await loadStreak();
@@ -388,19 +379,13 @@ export default function ChecklistRoutineScreen() {
           )}
         </ScrollView>
 
-        {/* Confetti Overlay */}
+        {/* Elegant Confetti Celebration */}
         {showConfetti && (
-          <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, pointerEvents: 'none' }}>
-            <ConfettiCannon
-              ref={confettiRef}
-              count={200}
-              origin={{ x: width / 2, y: 0 }}
-              autoStart={false}
-              fadeOut={true}
-              fallSpeed={3000}
-              explosionSpeed={350}
-            />
-          </View>
+          <ElegantConfetti
+            count={200}
+            duration={4000}
+            onComplete={() => setShowConfetti(false)}
+          />
         )}
       </SafeAreaView>
     </AuraBackground>
