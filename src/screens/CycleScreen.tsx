@@ -100,29 +100,8 @@ export default function CycleScreen() {
           </View>
         )}
 
-        {/* Calendar Navigation */}
+        {/* Calendar with integrated navigation */}
         <View className="px-6">
-          <View className="flex-row items-center justify-between mb-4">
-            <Pressable
-              onPress={handlePreviousMonth}
-              className="w-10 h-10 items-center justify-center rounded-full bg-white shadow-soft"
-            >
-              <Ionicons name="chevron-back" size={20} color="#757575" />
-            </Pressable>
-
-            <Text className="text-lg font-semibold text-black">
-              {format(currentMonth, "MMMM yyyy")}
-            </Text>
-
-            <Pressable
-              onPress={handleNextMonth}
-              className="w-10 h-10 items-center justify-center rounded-full bg-white shadow-soft"
-            >
-              <Ionicons name="chevron-forward" size={20} color="#757575" />
-            </Pressable>
-          </View>
-
-          {/* Calendar View */}
           {profile?.lastPeriodDate && profile?.averageCycleLength && (
             <View className="mb-6">
               <CycleCalendar
@@ -130,6 +109,8 @@ export default function CycleScreen() {
                 lastPeriodDate={profile.lastPeriodDate}
                 cycleLength={profile.averageCycleLength}
                 onDatePress={handleDatePress}
+                onPreviousMonth={handlePreviousMonth}
+                onNextMonth={handleNextMonth}
               />
             </View>
           )}

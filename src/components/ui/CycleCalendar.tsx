@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, Pressable } from "react-native";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addDays, subDays } from "date-fns";
+import { Ionicons } from "@expo/vector-icons";
 import { CyclePhase } from "../../types";
 import { getPhaseColor } from "../../utils/cycleCalculations";
 import { useTrackingStore } from "../../state/trackingStore";
@@ -10,13 +11,17 @@ interface CycleCalendarProps {
   lastPeriodDate: string;
   cycleLength: number;
   onDatePress?: (date: Date) => void;
+  onPreviousMonth?: () => void;
+  onNextMonth?: () => void;
 }
 
-export function CycleCalendar({ 
-  currentDate, 
-  lastPeriodDate, 
-  cycleLength, 
-  onDatePress 
+export function CycleCalendar({
+  currentDate,
+  lastPeriodDate,
+  cycleLength,
+  onDatePress,
+  onPreviousMonth,
+  onNextMonth
 }: CycleCalendarProps) {
   const { getEntriesForDate } = useTrackingStore();
   
@@ -175,20 +180,54 @@ export function CycleCalendar({
   const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <View style={{ backgroundColor: "white", borderRadius: 16, padding: 24, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 3 }}>
-      <Text style={{
-        fontSize: 24,
-        fontWeight: "500",
-        color: "#292524",
-        marginBottom: 24,
-        textAlign: "center",
-        fontFamily: "Helvetica Neue"
-      }}>
-        {format(currentDate, "MMMM yyyy")}
-      </Text>
+    <View style={{ backgroundColor: "white", borderRadius: 16, padding: 16, shadowColor: "#000", shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 3 }}>
+      {/* Month navigation header */}
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
+        {onPreviousMonth && (
+          <Pressable
+            onPress={onPreviousMonth}
+            style={{
+              width: 32,
+              height: 32,
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: 16,
+              backgroundColor: "rgba(1, 50, 32, 0.08)",
+            }}
+          >
+            <Ionicons name="chevron-back" size={18} color="#013220" />
+          </Pressable>
+        )}
+
+        <Text style={{
+          fontSize: 18,
+          fontWeight: "600",
+          color: "#292524",
+          textAlign: "center",
+          fontFamily: "Helvetica Neue"
+        }}>
+          {format(currentDate, "MMMM yyyy")}
+        </Text>
+
+        {onNextMonth && (
+          <Pressable
+            onPress={onNextMonth}
+            style={{
+              width: 32,
+              height: 32,
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: 16,
+              backgroundColor: "rgba(1, 50, 32, 0.08)",
+            }}
+          >
+            <Ionicons name="chevron-forward" size={18} color="#013220" />
+          </Pressable>
+        )}
+      </View>
 
       {/* Week day headers */}
-      <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 16 }}>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 12 }}>
         {weekDays.map((day) => (
           <View key={day} style={{ width: 40, alignItems: "center" }}>
             <Text style={{
