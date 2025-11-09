@@ -4,6 +4,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { View, StyleSheet, LogBox } from "react-native";
+import { useFonts } from "expo-font";
 import AppNavigator from "./src/navigation/AppNavigator";
 import SplashScreen from "./src/components/SplashScreen";
 import { setBackgroundColorAsync } from "expo-system-ui";
@@ -44,6 +45,17 @@ export default function App() {
   const navigationRef = useRef(null);
   const [showSplash, setShowSplash] = useState(true);
 
+  // Load Butler fonts
+  const [fontsLoaded] = useFonts({
+    "Butler-UltraLight": require("./assets/fonts/Butler_Ultra_Light.otf"),
+    "Butler-Light": require("./assets/fonts/Butler_Light.otf"),
+    "Butler-Regular": require("./assets/fonts/Butler_Regular.otf"),
+    "Butler-Medium": require("./assets/fonts/Butler_Medium.otf"),
+    "Butler-Bold": require("./assets/fonts/Butler_Bold.otf"),
+    "Butler-ExtraBold": require("./assets/fonts/Butler_ExtraBold.otf"),
+    "Butler-Black": require("./assets/fonts/Butler_Black.otf"),
+  });
+
   useEffect(() => {
     // Initialize mock routines if none exist
     if (routines.length === 0) {
@@ -73,6 +85,11 @@ export default function App() {
   const handleSplashFinish = () => {
     setShowSplash(false);
   };
+
+  // Don't render until fonts are loaded
+  if (!fontsLoaded) {
+    return null;
+  }
 
   return (
     <View style={styles.container}>

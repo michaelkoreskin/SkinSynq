@@ -14,13 +14,20 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        'sans': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
-        'serif': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
-        'display': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
-        'wordmark': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
-        'heading': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
-        'black-mango': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
-        'giaza': ['HelveticaNeue-Light', 'Helvetica Neue Light', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        'sans': ['Butler-Regular', 'sans-serif'],
+        'serif': ['Butler-Regular', 'serif'],
+        'display': ['Butler-Bold', 'sans-serif'],
+        'wordmark': ['Butler-Medium', 'sans-serif'],
+        'heading': ['Butler-Bold', 'sans-serif'],
+        'butler': {
+          'ultralight': ['Butler-UltraLight', 'sans-serif'],
+          'light': ['Butler-Light', 'sans-serif'],
+          'regular': ['Butler-Regular', 'sans-serif'],
+          'medium': ['Butler-Medium', 'sans-serif'],
+          'bold': ['Butler-Bold', 'sans-serif'],
+          'extrabold': ['Butler-ExtraBold', 'sans-serif'],
+          'black': ['Butler-Black', 'sans-serif'],
+        },
       },
       colors: {
         ivory: "#f9f7f4",
