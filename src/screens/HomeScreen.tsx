@@ -58,7 +58,7 @@ export default function HomeScreen() {
             </Text>
           </View>
         
-        {/* Cycle Dial - Optimized size for text readability */}
+        {/* Cycle Dial - Large format matching cycle page */}
         {cycleInfo && (
           <View className="items-center justify-center mb-6" style={{ minHeight: Math.round(width * 0.75) }}>
             <CycleDial
