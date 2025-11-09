@@ -93,41 +93,10 @@ export default function CycleScreen() {
             </Text>
           </View>
 
-        {/* Today's Insight Editorial Card */}
-        {cycleInfo && (
-          <View className="px-6 mb-6">
-            <TodaysInsightCard phase={cycleInfo.phase} />
-          </View>
-        )}
-
-        {/* Ingredient Spotlight */}
-        {cycleInfo && (
-          <View className="px-6 mb-6">
-            <IngredientSpotlightCard phase={cycleInfo.phase} />
-          </View>
-        )}
-
-        {/* Days Until Period Tracker */}
+        {/* Days Until Period Tracker - Moved to top */}
         {cycleInfo && daysUntilPeriod !== null && (
-          <View className="px-6 mb-6">
+          <View className="px-6 mb-4">
             <DaysUntilPeriodCard daysUntilPeriod={daysUntilPeriod} />
-          </View>
-        )}
-
-        {/* Welcome Message */}
-        {showWelcomeMessage && (
-          <View className="bg-terracotta-50 border border-terracotta-200 rounded-2xl p-4 mb-6 mx-6">
-            <View className="flex-row items-center mb-2">
-              <View className="w-8 h-8 bg-terracotta-400 rounded-full items-center justify-center mr-3">
-                <Ionicons name="checkmark" size={16} color="white" />
-              </View>
-              <Text className="text-black font-medium text-lg">
-                Welcome to köre
-              </Text>
-            </View>
-            <Text className="text-black text-sm leading-5">
-              Your personalized cycle tracking is ready. Track your phases and understand your hormonal patterns.
-            </Text>
           </View>
         )}
 
@@ -140,11 +109,11 @@ export default function CycleScreen() {
             >
               <Ionicons name="chevron-back" size={20} color="#757575" />
             </Pressable>
-            
+
             <Text className="text-lg font-semibold text-black">
               {format(currentMonth, "MMMM yyyy")}
             </Text>
-            
+
             <Pressable
               onPress={handleNextMonth}
               className="w-10 h-10 items-center justify-center rounded-full bg-white shadow-soft"
@@ -165,6 +134,20 @@ export default function CycleScreen() {
             </View>
           )}
         </View>
+
+        {/* Today's Insight Editorial Card */}
+        {cycleInfo && (
+          <View className="px-6 mb-6">
+            <TodaysInsightCard phase={cycleInfo.phase} />
+          </View>
+        )}
+
+        {/* Ingredient Spotlight */}
+        {cycleInfo && (
+          <View className="px-6 mb-6">
+            <IngredientSpotlightCard phase={cycleInfo.phase} />
+          </View>
+        )}
 
         {/* Coming Up Card */}
         {cycleInfo && (

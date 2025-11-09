@@ -47,27 +47,24 @@ export function DaysUntilPeriodCard({ daysUntilPeriod, className = "" }: DaysUnt
   const statusInfo = getStatusInfo(daysUntilPeriod);
 
   return (
-    <View className={`rounded-2xl p-6 shadow-elevated ${className}`} style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
-      <View className="mb-4">
-        <Text className="text-xl font-medium text-black text-center">
-          {statusInfo.title}
-        </Text>
-      </View>
-
-      <View className="rounded-xl p-4" style={{ backgroundColor: '#FFFFF7' }}>
-        <View className="flex-row items-center justify-center">
-          <View className="items-center">
-            <Text className="text-4xl font-bold text-black mb-2">
-              {Math.max(0, daysUntilPeriod)}
-            </Text>
-            <Text className="text-lg text-black text-center">
-              {daysUntilPeriod <= 0 ? "Period started" :
-               daysUntilPeriod === 1 ? "day until period" : "days until period"}
-            </Text>
-            <Text className="text-sm text-black/60 text-center mt-2">
-              {statusInfo.subtitle}
-            </Text>
-          </View>
+    <View className={`rounded-2xl p-4 shadow-card ${className}`} style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
+      <View className="flex-row items-center justify-between">
+        <View className="flex-1">
+          <Text className="text-sm font-medium text-black/60 mb-1">
+            {statusInfo.title}
+          </Text>
+          <Text className="text-xs text-black/60">
+            {statusInfo.subtitle}
+          </Text>
+        </View>
+        <View className="items-center ml-4">
+          <Text className="text-3xl font-bold text-black">
+            {Math.max(0, daysUntilPeriod)}
+          </Text>
+          <Text className="text-xs text-black/60 text-center mt-1">
+            {daysUntilPeriod <= 0 ? "started" :
+             daysUntilPeriod === 1 ? "day left" : "days left"}
+          </Text>
         </View>
       </View>
     </View>
