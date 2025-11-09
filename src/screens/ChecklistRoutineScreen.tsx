@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, ScrollView, Pressable, Animated } from "react-native";
+import { View, Text, ScrollView, Pressable, Animated, Dimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFloatingTabBarHeight } from "../hooks/useFloatingTabBarHeight";
 import { Ionicons } from "@expo/vector-icons";
@@ -14,6 +14,8 @@ import ConfettiCannon from "react-native-confetti-cannon";
 import { AuraBackground } from "../components/ui";
 import { ShelfProduct } from "../types";
 import { getIngredientDisplayName } from "../utils/ingredientConflicts";
+
+const { width } = Dimensions.get('window');
 
 type TimeOfDay = "AM" | "PM";
 
@@ -391,10 +393,11 @@ export default function ChecklistRoutineScreen() {
           <ConfettiCannon
             ref={confettiRef}
             count={200}
-            origin={{ x: -10, y: 0 }}
+            origin={{ x: width / 2, y: 0 }}
             autoStart={false}
             fadeOut={true}
             fallSpeed={3000}
+            explosionSpeed={350}
           />
         )}
       </SafeAreaView>
