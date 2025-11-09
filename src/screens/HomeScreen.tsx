@@ -29,6 +29,8 @@ export default function HomeScreen() {
   const { getRoutineForPhase } = useRoutineStore();
   const trackingEntries = useTrackingStore((state) => state.entries);
 
+  console.log("[HomeScreen] Dial size:", dialSize, "Width:", width);
+
   // Calculate current cycle info
   const cycleInfo = profile?.lastPeriodDate && profile?.averageCycleLength
     ? calculateCycleInfo(profile.lastPeriodDate, profile.averageCycleLength)
