@@ -102,16 +102,6 @@ export default function NewHomeScreen() {
             />
           )}
 
-          {/* 4. Skin Story - Simple Pattern Insight */}
-          <SkinStory
-            entries={trackingEntries}
-            lastPeriodDate={profile.lastPeriodDate}
-            cycleLength={profile.averageCycleLength}
-          />
-
-          {/* 5. Routine Streak - Consistency */}
-          <RoutineStreak />
-
           {/* 6. Optional: Learn Link */}
           <WhyThisPhaseLink phase={cycleInfo.phase} />
         </ScrollView>
