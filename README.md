@@ -4,7 +4,73 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Profile Customization - Name and Photo (Latest)
+### Medicube Product Catalog System with Web Scraping (Latest)
+Implemented a complete product catalog infrastructure with automated web scraping, barcode lookup, and real-time database:
+
+**Architecture:**
+1. **Supabase Backend:**
+   - PostgreSQL database with comprehensive product schema
+   - Full-text search with GIN indexes
+   - Row-level security for public read access
+   - Change tracking and audit logs
+   - Views for missing data and stock status
+
+2. **Web Scraping Service:**
+   - Automated crawlers for medicube.us, medicube.my, themedicube.com.sg
+   - Respects robots.txt and rate limiting (2s between requests)
+   - Extracts: name, variants, prices, ingredients (INCI), barcodes, images, descriptions
+   - Smart deduplication across regional sites
+   - HTML checksum for change detection
+
+3. **Product Data Model:**
+   - Product lines/collections (Zero Pore, Red Lacto Collagen, PDRN, AGE-R devices)
+   - Multiple variants per product (sizes, colors) with SKUs
+   - Barcode IDs (EAN/UPC/GTIN) for scanner integration
+   - Concern tags (acne, pores, anti-aging, brightening, etc.)
+   - Regional pricing (USD/MYR/SGD)
+
+4. **Scheduled Crawling:**
+   - Daily incremental crawls (detect price/availability changes)
+   - Weekly full crawls (discover new products)
+   - Crawl logs with success/error tracking
+   - Alert system for schema changes or anomalies
+
+5. **Mobile App Integration:**
+   - Fetches products from Supabase instead of static JSON
+   - Real-time barcode scanning with instant lookup
+   - Fuzzy search with ingredient matching
+   - Offline caching for performance
+
+**APIs Implemented:**
+- `searchProducts(query, options)` - Full-text search with filters
+- `resolveBarcode(barcode)` - UPC/EAN/GTIN lookup
+- `getProductById(id)` - Individual product fetch
+- `getAllMedicubeProducts()` - Complete catalog
+- `getProductsByCategory(category)` - Filter by type
+- `getProductsByLine(line)` - Filter by collection
+
+**Files Created:**
+- `/src/lib/supabase.ts` - Supabase client and API functions
+- `/src/services/medicubeScraper.ts` - Web scraping service
+- `/supabase/schema.sql` - Database schema and indexes
+- `/MEDICUBE_SETUP_GUIDE.md` - Complete deployment guide
+
+**Next Steps:**
+1. Set up Supabase project and run schema.sql
+2. Deploy scraper as Edge Function
+3. Configure scheduled crawls (cron)
+4. Add environment variables (SUPABASE_URL, SUPABASE_ANON_KEY)
+5. Test barcode scanning with real products
+
+**Cost:** Free tier supports up to 500 products, 50K users, suitable for MVP
+
+**Dependencies Added:**
+- `@supabase/supabase-js@2.80.0` - Database client
+- `cheerio@1.1.2` - HTML parsing for web scraping
+
+See `/MEDICUBE_SETUP_GUIDE.md` for complete setup instructions.
+
+### Profile Customization - Name and Photo
 Users can now personalize their profile with a custom name and photo:
 
 **Features:**
