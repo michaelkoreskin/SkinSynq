@@ -13,21 +13,21 @@ interface DayDetailModalProps {
   onClose: () => void;
 }
 
-const skinConditions: { id: SkinCondition; label: string; color: string; emoji: string }[] = [
-  { id: "clear", label: "Clear", color: "#10b981", emoji: "" },
-  { id: "breakout", label: "Breakout", color: "#ef4444", emoji: "" },
-  { id: "dry", label: "Dry", color: "#f59e0b", emoji: "" },
-  { id: "oily", label: "Oily", color: "#3b82f6", emoji: "" },
-  { id: "sensitive", label: "Sensitive", color: "#f97316", emoji: "" },
-  { id: "irritated", label: "Irritated", color: "#dc2626", emoji: "" },
+const skinConditions: { id: SkinCondition; label: string; color: string; icon: string }[] = [
+  { id: "clear", label: "Clear", color: "#10b981", icon: "sparkles" },
+  { id: "breakout", label: "Breakout", color: "#ef4444", icon: "alert-circle" },
+  { id: "dry", label: "Dry", color: "#f59e0b", icon: "snow-outline" },
+  { id: "oily", label: "Oily", color: "#3b82f6", icon: "water" },
+  { id: "sensitive", label: "Sensitive", color: "#f97316", icon: "warning" },
+  { id: "irritated", label: "Irritated", color: "#dc2626", icon: "flame" },
 ];
 
-const moodLevels: { level: MoodLevel; label: string; color: string; emoji: string }[] = [
-  { level: 1, label: "Terrible", color: "#dc2626", emoji: "" },
-  { level: 2, label: "Poor", color: "#f97316", emoji: "" },
-  { level: 3, label: "Okay", color: "#f59e0b", emoji: "" },
-  { level: 4, label: "Good", color: "#10b981", emoji: "" },
-  { level: 5, label: "Great", color: "#059669", emoji: "" },
+const moodLevels: { level: MoodLevel; label: string; color: string; icon: string }[] = [
+  { level: 1, label: "Terrible", color: "#dc2626", icon: "sad" },
+  { level: 2, label: "Poor", color: "#f97316", icon: "frown" },
+  { level: 3, label: "Okay", color: "#f59e0b", icon: "remove-circle" },
+  { level: 4, label: "Good", color: "#10b981", icon: "happy" },
+  { level: 5, label: "Great", color: "#059669", icon: "heart" },
 ];
 
 const flowLevels: { id: FlowLevel; label: string; color: string; dots: number }[] = [
@@ -354,7 +354,12 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                         : "border-stone-200 bg-stone-50"
                     }`}
                   >
-                    <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: condition.color, marginBottom: 8 }} />
+                    <Ionicons
+                      name={condition.icon as any}
+                      size={24}
+                      color={condition.color}
+                      style={{ marginBottom: 8 }}
+                    />
                     <Text className={`text-sm font-medium text-center ${
                       selectedSkinCondition === condition.id ? "text-aura-700" : "text-black"
                     }`}>
@@ -384,7 +389,11 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                         : "border-stone-200 bg-stone-50"
                     }`}
                   >
-                    <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: mood.color }} />
+                    <Ionicons
+                      name={mood.icon as any}
+                      size={28}
+                      color={mood.color}
+                    />
                   </Pressable>
                 ))}
               </View>
