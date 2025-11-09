@@ -152,14 +152,24 @@ export default function ProfileSettingsScreen() {
 
           {/* Date Picker */}
           {showDatePicker && (
-            <DateTimePicker
-              value={dateOfBirth || new Date(2000, 0, 1)}
-              mode="date"
-              display={Platform.OS === "ios" ? "spinner" : "default"}
-              onChange={handleDateChange}
-              maximumDate={new Date()}
-              minimumDate={new Date(1900, 0, 1)}
-            />
+            <View className="bg-white rounded-xl p-4 mb-4 border border-stone-200">
+              <DateTimePicker
+                value={dateOfBirth || new Date(2000, 0, 1)}
+                mode="date"
+                display="spinner"
+                onChange={handleDateChange}
+                maximumDate={new Date()}
+                minimumDate={new Date(1900, 0, 1)}
+                textColor="#000000"
+                style={{ backgroundColor: "white" }}
+              />
+              <Pressable
+                onPress={() => setShowDatePicker(false)}
+                className="bg-green-500 rounded-full py-3 items-center mt-2"
+              >
+                <Text className="font-semibold text-black">Done</Text>
+              </Pressable>
+            </View>
           )}
 
           {/* Location */}
