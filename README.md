@@ -4,7 +4,87 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Updated Skin Score Over Time Subtitle (Latest)
+### Product PAO (Period After Opening) Tracking System (Latest)
+The shelf page now includes comprehensive PAO tracking to help users know when their products expire:
+
+**Features:**
+1. **PAO Input Section:** When adding products, users can specify:
+   - **Opened On Date:** Date picker to select when the product was first opened
+   - **PAO Duration:** Dropdown with options: 3, 6, 12, or 24 months
+   - **Auto-Calculated Expiration:** System automatically calculates expiration date
+
+2. **Expiration Management:**
+   - Expiration date is stored in the product object
+   - System can display notifications when products are expiring within 30 days
+   - Example notification: "Your vitamin C expires in 18 days"
+
+3. **User Experience:**
+   - Clean, intuitive date picker interface
+   - Visual display of calculated expiration date
+   - Amber-colored box shows expiration date once PAO is selected
+
+**Technical Details:**
+- Added `openedOn`, `pao`, and `expirationDate` fields to `ShelfProduct` type
+- Integrated `@react-native-community/datetimepicker` for date selection
+- Automatic expiration calculation using JavaScript Date methods
+- PAO section appears below Active Ingredients in the add product flow
+
+**Files:**
+- `/src/types/index.ts` - Updated ShelfProduct interface
+- `/src/screens/AddProductScreen.tsx` - Added PAO input section with date picker
+- `/src/utils/productExpiration.ts` - Expiration notification utilities (created)
+
+### Expanded Product Database with 200+ Products
+The product search now includes an extensive catalog of 200+ real skincare products from major brands:
+
+**Product Coverage:**
+- **Major Brands:** CeraVe, The Ordinary, Drunk Elephant, Tatcha, SkinCeuticals, Paula's Choice, COSRX, Innisfree, Laneige, Beauty of Joseon, and many more
+- **Categories:** Cleansers, Serums, Moisturizers, Sunscreens, Toners, Essences, Treatments, Masks, Eye Creams, Exfoliants
+- **Price Range:** From drugstore ($6) to luxury ($300) options
+- **Kore-Branded Products:** Includes Kore Skin Essentials branded products
+
+**Search Functionality:**
+- **Local-First:** All 200+ products searchable instantly from local JSON
+- **Smart Matching:** Searches by product name, brand, category, and key ingredients
+- **Instant Results:** No network delay for local product lookups
+- **Fallback Handling:** If no local results found, displays gentle message with console logging
+- **Performance:** Search results limited to top 50 matches for optimal performance
+
+**Data Structure:**
+```json
+{
+  "id": "unique-id",
+  "name": "Vitamin C Brightening Serum",
+  "brand": "Kore Skin Essentials",
+  "category": "Serum",
+  "keyIngredients": ["Vitamin C", "Niacinamide", "Hyaluronic Acid"],
+  "image": "https://cdn.kore.app/products/vitamin-c-serum.jpg",
+  "price": 32.00,
+  "link": "https://koreskin.com/products/vitamin-c-serum"
+}
+```
+
+**Technical Implementation:**
+- Products stored in `/src/data/products.json`
+- Converter utility in `/src/utils/productSearch.ts` transforms JSON to ProductDatabaseEntry format
+- Intelligent ingredient mapping (e.g., "Vitamin C" → "vitc", "Retinol" → "retinoid")
+- Automatic property inference (fragrance-free, non-comedogenic, pregnancy-safe)
+- Merged with existing PRODUCT_DATABASE for comprehensive coverage
+
+**Testing:**
+Test searches work for common terms:
+- "retinol" → Returns retinol serums from The Ordinary, Neutrogena, Sunday Riley, etc.
+- "niacinamide" → Returns niacinamide products from The Ordinary, CeraVe, Paula's Choice, etc.
+- "sunscreen" → Returns SPF products from La Roche-Posay, EltaMD, Supergoop, Beauty of Joseon, etc.
+- "cleanser" → Returns cleansers from CeraVe, Tatcha, Youth To The People, etc.
+- "vitamin c" → Returns vitamin C serums from Kore, SkinCeuticals, Drunk Elephant, etc.
+
+**Files:**
+- `/src/data/products.json` - 200+ product database (new)
+- `/src/utils/productSearch.ts` - Search utilities and converters (new)
+- `/src/data/productDatabase.ts` - Updated to merge external products
+
+### Updated Skin Score Over Time Subtitle
 The Skin Score Over Time card now has a more descriptive subtitle:
 
 **Changes Made:**

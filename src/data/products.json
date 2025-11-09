@@ -1,0 +1,1462 @@
+[
+  {
+    "id": "kore-vitamin-c-serum",
+    "name": "Vitamin C Brightening Serum",
+    "brand": "Kore Skin Essentials",
+    "category": "Serum",
+    "keyIngredients": ["Vitamin C", "Niacinamide", "Hyaluronic Acid"],
+    "image": "https://cdn.kore.app/products/vitamin-c-serum.jpg",
+    "price": 32.00,
+    "link": "https://koreskin.com/products/vitamin-c-serum"
+  },
+  {
+    "id": "kore-retinol-night-cream",
+    "name": "Retinol Night Renewal Cream",
+    "brand": "Kore Skin Essentials",
+    "category": "Moisturizer",
+    "keyIngredients": ["Retinol", "Ceramides", "Peptides"],
+    "image": "https://cdn.kore.app/products/retinol-cream.jpg",
+    "price": 45.00,
+    "link": "https://koreskin.com/products/retinol-cream"
+  },
+  {
+    "id": "kore-gentle-cleanser",
+    "name": "Gentle Foaming Cleanser",
+    "brand": "Kore Skin Essentials",
+    "category": "Cleanser",
+    "keyIngredients": ["Glycerin", "Ceramides", "Niacinamide"],
+    "image": "https://cdn.kore.app/products/gentle-cleanser.jpg",
+    "price": 22.00,
+    "link": "https://koreskin.com/products/gentle-cleanser"
+  },
+  {
+    "id": "kore-hyaluronic-serum",
+    "name": "Hyaluronic Acid Hydration Serum",
+    "brand": "Kore Skin Essentials",
+    "category": "Serum",
+    "keyIngredients": ["Hyaluronic Acid", "Glycerin", "Panthenol"],
+    "image": "https://cdn.kore.app/products/hyaluronic-serum.jpg",
+    "price": 28.00,
+    "link": "https://koreskin.com/products/hyaluronic-serum"
+  },
+  {
+    "id": "kore-mineral-spf-50",
+    "name": "Mineral SPF 50 Sunscreen",
+    "brand": "Kore Skin Essentials",
+    "category": "Sunscreen",
+    "keyIngredients": ["Zinc Oxide", "Titanium Dioxide", "Niacinamide"],
+    "image": "https://cdn.kore.app/products/mineral-spf.jpg",
+    "price": 35.00,
+    "link": "https://koreskin.com/products/mineral-spf"
+  },
+  {
+    "id": "cerave-foaming-cleanser",
+    "name": "Foaming Facial Cleanser",
+    "brand": "CeraVe",
+    "category": "Cleanser",
+    "keyIngredients": ["Ceramides", "Niacinamide", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/cerave-foaming.jpg",
+    "price": 14.99,
+    "link": "https://www.cerave.com/skincare/cleansers/foaming-facial-cleanser"
+  },
+  {
+    "id": "cerave-hydrating-cleanser",
+    "name": "Hydrating Facial Cleanser",
+    "brand": "CeraVe",
+    "category": "Cleanser",
+    "keyIngredients": ["Ceramides", "Hyaluronic Acid", "Glycerin"],
+    "image": "https://cdn.example.com/cerave-hydrating.jpg",
+    "price": 14.99,
+    "link": "https://www.cerave.com/skincare/cleansers/hydrating-facial-cleanser"
+  },
+  {
+    "id": "cerave-pm-moisturizer",
+    "name": "PM Facial Moisturizing Lotion",
+    "brand": "CeraVe",
+    "category": "Moisturizer",
+    "keyIngredients": ["Ceramides", "Niacinamide", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/cerave-pm.jpg",
+    "price": 16.99,
+    "link": "https://www.cerave.com/skincare/moisturizers/pm-facial-moisturizing-lotion"
+  },
+  {
+    "id": "ordinary-niacinamide",
+    "name": "Niacinamide 10% + Zinc 1%",
+    "brand": "The Ordinary",
+    "category": "Serum",
+    "keyIngredients": ["Niacinamide", "Zinc PCA"],
+    "image": "https://cdn.example.com/ordinary-niacinamide.jpg",
+    "price": 6.00,
+    "link": "https://theordinary.com/en-us/niacinamide-10-zinc-1-serum-100436.html"
+  },
+  {
+    "id": "ordinary-retinol-1",
+    "name": "Retinol 1% in Squalane",
+    "brand": "The Ordinary",
+    "category": "Serum",
+    "keyIngredients": ["Retinol", "Squalane"],
+    "image": "https://cdn.example.com/ordinary-retinol.jpg",
+    "price": 7.00,
+    "link": "https://theordinary.com/en-us/retinol-1-in-squalane-serum-100439.html"
+  },
+  {
+    "id": "ordinary-aha-bha-peel",
+    "name": "AHA 30% + BHA 2% Peeling Solution",
+    "brand": "The Ordinary",
+    "category": "Treatment",
+    "keyIngredients": ["Glycolic Acid", "Lactic Acid", "Salicylic Acid"],
+    "image": "https://cdn.example.com/ordinary-peel.jpg",
+    "price": 8.00,
+    "link": "https://theordinary.com/en-us/aha-30-bha-2-peeling-solution-100441.html"
+  },
+  {
+    "id": "ordinary-hyaluronic-acid",
+    "name": "Hyaluronic Acid 2% + B5",
+    "brand": "The Ordinary",
+    "category": "Serum",
+    "keyIngredients": ["Hyaluronic Acid", "Vitamin B5"],
+    "image": "https://cdn.example.com/ordinary-ha.jpg",
+    "price": 7.50,
+    "link": "https://theordinary.com/en-us/hyaluronic-acid-2-b5-hydration-serum-100423.html"
+  },
+  {
+    "id": "ordinary-buffet",
+    "name": "Buffet Multi-Technology Peptide Serum",
+    "brand": "The Ordinary",
+    "category": "Serum",
+    "keyIngredients": ["Peptides", "Hyaluronic Acid", "Amino Acids"],
+    "image": "https://cdn.example.com/ordinary-buffet.jpg",
+    "price": 17.00,
+    "link": "https://theordinary.com/en-us/buffet-multi-peptide-serum-100440.html"
+  },
+  {
+    "id": "ordinary-vitc-suspension",
+    "name": "Vitamin C Suspension 23% + HA Spheres 2%",
+    "brand": "The Ordinary",
+    "category": "Serum",
+    "keyIngredients": ["Vitamin C", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/ordinary-vitc.jpg",
+    "price": 6.00,
+    "link": "https://theordinary.com/en-us/vitamin-c-suspension-23-ha-spheres-2-serum-100419.html"
+  },
+  {
+    "id": "lrp-toleriane-cleanser",
+    "name": "Toleriane Hydrating Gentle Cleanser",
+    "brand": "La Roche-Posay",
+    "category": "Cleanser",
+    "keyIngredients": ["Glycerin", "Niacinamide", "Ceramides"],
+    "image": "https://cdn.example.com/lrp-cleanser.jpg",
+    "price": 14.99,
+    "link": "https://www.laroche-posay.us/face-and-body-skin-care/face-products/face-wash/toleriane-hydrating-gentle-cleanser-3337875545792.html"
+  },
+  {
+    "id": "lrp-cicaplast-baume",
+    "name": "Cicaplast Baume B5 Soothing Cream",
+    "brand": "La Roche-Posay",
+    "category": "Moisturizer",
+    "keyIngredients": ["Panthenol", "Madecassoside", "Copper-Zinc-Manganese"],
+    "image": "https://cdn.example.com/lrp-cicaplast.jpg",
+    "price": 15.99,
+    "link": "https://www.laroche-posay.us/face-and-body-skin-care/body-care/body-lotion/cicaplast-baume-b5-for-dry-skin-irritations-3606000437449.html"
+  },
+  {
+    "id": "lrp-anthelios-spf50",
+    "name": "Anthelios Melt-in Milk Sunscreen SPF 50",
+    "brand": "La Roche-Posay",
+    "category": "Sunscreen",
+    "keyIngredients": ["Avobenzone", "Homosalate", "Octisalate"],
+    "image": "https://cdn.example.com/lrp-anthelios.jpg",
+    "price": 35.99,
+    "link": "https://www.laroche-posay.us/sunscreen/body-sunscreen/anthelios-melt-in-milk-sunscreen-spf-60-3337875549028.html"
+  },
+  {
+    "id": "neutrogena-hydro-boost",
+    "name": "Hydro Boost Water Gel",
+    "brand": "Neutrogena",
+    "category": "Moisturizer",
+    "keyIngredients": ["Hyaluronic Acid", "Glycerin"],
+    "image": "https://cdn.example.com/neutrogena-hydroboost.jpg",
+    "price": 18.99,
+    "link": "https://www.neutrogena.com/products/skincare/hydro-boost-water-gel-moisturizer/6811047.html"
+  },
+  {
+    "id": "neutrogena-oil-free-acne",
+    "name": "Oil-Free Acne Wash",
+    "brand": "Neutrogena",
+    "category": "Cleanser",
+    "keyIngredients": ["Salicylic Acid"],
+    "image": "https://cdn.example.com/neutrogena-acnewash.jpg",
+    "price": 7.99,
+    "link": "https://www.neutrogena.com/products/skincare/oil-free-acne-wash/6802403.html"
+  },
+  {
+    "id": "neutrogena-rapid-wrinkle",
+    "name": "Rapid Wrinkle Repair Retinol Serum",
+    "brand": "Neutrogena",
+    "category": "Serum",
+    "keyIngredients": ["Retinol", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/neutrogena-retinol.jpg",
+    "price": 24.99,
+    "link": "https://www.neutrogena.com/products/skincare/rapid-wrinkle-repair-retinol-serum/6811068.html"
+  },
+  {
+    "id": "drunk-elephant-protini",
+    "name": "Protini Polypeptide Cream",
+    "brand": "Drunk Elephant",
+    "category": "Moisturizer",
+    "keyIngredients": ["Peptides", "Amino Acids", "Pygmy Waterlily"],
+    "image": "https://cdn.example.com/de-protini.jpg",
+    "price": 68.00,
+    "link": "https://www.drunkelephant.com/products/protini-polypeptide-cream"
+  },
+  {
+    "id": "drunk-elephant-tlc-framboos",
+    "name": "T.L.C. Framboos Glycolic Night Serum",
+    "brand": "Drunk Elephant",
+    "category": "Serum",
+    "keyIngredients": ["Glycolic Acid", "Lactic Acid", "Salicylic Acid"],
+    "image": "https://cdn.example.com/de-framboos.jpg",
+    "price": 90.00,
+    "link": "https://www.drunkelephant.com/products/tlc-framboos-glycolic-night-serum"
+  },
+  {
+    "id": "drunk-elephant-c-firma",
+    "name": "C-Firma Fresh Day Serum",
+    "brand": "Drunk Elephant",
+    "category": "Serum",
+    "keyIngredients": ["Vitamin C", "Pumpkin Ferment", "Pomegranate"],
+    "image": "https://cdn.example.com/de-cfirma.jpg",
+    "price": 78.00,
+    "link": "https://www.drunkelephant.com/products/c-firma-fresh-day-serum"
+  },
+  {
+    "id": "drunk-elephant-beste-cleanser",
+    "name": "Beste No. 9 Jelly Cleanser",
+    "brand": "Drunk Elephant",
+    "category": "Cleanser",
+    "keyIngredients": ["Glycerin", "Marula Oil", "Cantaloupe Extract"],
+    "image": "https://cdn.example.com/de-beste.jpg",
+    "price": 32.00,
+    "link": "https://www.drunkelephant.com/products/beste-no-9-jelly-cleanser"
+  },
+  {
+    "id": "tatcha-rice-wash",
+    "name": "The Rice Wash Soft Cream Cleanser",
+    "brand": "Tatcha",
+    "category": "Cleanser",
+    "keyIngredients": ["Rice Powder", "Papaya Enzymes", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/tatcha-rice.jpg",
+    "price": 38.00,
+    "link": "https://www.tatcha.com/product/the-rice-wash-soft-cream-cleanser/TC02101.html"
+  },
+  {
+    "id": "tatcha-water-cream",
+    "name": "The Water Cream Oil-Free Pore Minimizing Moisturizer",
+    "brand": "Tatcha",
+    "category": "Moisturizer",
+    "keyIngredients": ["Japanese Wild Rose", "Hadasei-3", "Anti-Pollution Complex"],
+    "image": "https://cdn.example.com/tatcha-water.jpg",
+    "price": 69.00,
+    "link": "https://www.tatcha.com/product/the-water-cream-oil-free-pore-minimizing-moisturizer/TM03101.html"
+  },
+  {
+    "id": "tatcha-dewy-serum",
+    "name": "The Dewy Serum Resurfacing & Plumping Treatment",
+    "brand": "Tatcha",
+    "category": "Serum",
+    "keyIngredients": ["AHA", "Hadasei-3", "Squalane"],
+    "image": "https://cdn.example.com/tatcha-dewy.jpg",
+    "price": 88.00,
+    "link": "https://www.tatcha.com/product/the-dewy-serum-resurfacing-plumping-treatment/TS01101.html"
+  },
+  {
+    "id": "skinceuticals-ce-ferulic",
+    "name": "C E Ferulic Antioxidant Serum",
+    "brand": "SkinCeuticals",
+    "category": "Serum",
+    "keyIngredients": ["Vitamin C", "Vitamin E", "Ferulic Acid"],
+    "image": "https://cdn.example.com/skinceuticals-cefer.jpg",
+    "price": 169.00,
+    "link": "https://www.skinceuticals.com/c-e-ferulic-635494263008.html"
+  },
+  {
+    "id": "skinceuticals-blemish-age",
+    "name": "Blemish + Age Defense Serum",
+    "brand": "SkinCeuticals",
+    "category": "Serum",
+    "keyIngredients": ["Salicylic Acid", "Glycolic Acid", "Dioic Acid"],
+    "image": "https://cdn.example.com/skinceuticals-blemish.jpg",
+    "price": 108.00,
+    "link": "https://www.skinceuticals.com/blemish-age-defense-635494263152.html"
+  },
+  {
+    "id": "paula-bha-liquid",
+    "name": "Skin Perfecting 2% BHA Liquid Exfoliant",
+    "brand": "Paula's Choice",
+    "category": "Treatment",
+    "keyIngredients": ["Salicylic Acid", "Green Tea Extract"],
+    "image": "https://cdn.example.com/paula-bha.jpg",
+    "price": 32.00,
+    "link": "https://www.paulaschoice.com/skin-perfecting-2pct-bha-liquid-exfoliant/201.html"
+  },
+  {
+    "id": "paula-aha-gel",
+    "name": "Skin Perfecting 8% AHA Gel Exfoliant",
+    "brand": "Paula's Choice",
+    "category": "Treatment",
+    "keyIngredients": ["Glycolic Acid", "Chamomile"],
+    "image": "https://cdn.example.com/paula-aha.jpg",
+    "price": 32.00,
+    "link": "https://www.paulaschoice.com/skin-perfecting-8pct-aha-gel-exfoliant/190.html"
+  },
+  {
+    "id": "cosrx-snail-mucin",
+    "name": "Advanced Snail 96 Mucin Power Essence",
+    "brand": "COSRX",
+    "category": "Essence",
+    "keyIngredients": ["Snail Secretion Filtrate", "Betaine", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/cosrx-snail.jpg",
+    "price": 25.00,
+    "link": "https://www.cosrx.com/products/advanced-snail-96-mucin-power-essence"
+  },
+  {
+    "id": "cosrx-low-ph-cleanser",
+    "name": "Low pH Good Morning Gel Cleanser",
+    "brand": "COSRX",
+    "category": "Cleanser",
+    "keyIngredients": ["Tea Tree Oil", "BHA", "Allantoin"],
+    "image": "https://cdn.example.com/cosrx-cleanser.jpg",
+    "price": 12.00,
+    "link": "https://www.cosrx.com/products/low-ph-good-morning-gel-cleanser"
+  },
+  {
+    "id": "cosrx-bha-blackhead",
+    "name": "BHA Blackhead Power Liquid",
+    "brand": "COSRX",
+    "category": "Treatment",
+    "keyIngredients": ["Salicylic Acid", "Willow Bark", "Niacinamide"],
+    "image": "https://cdn.example.com/cosrx-bha.jpg",
+    "price": 25.00,
+    "link": "https://www.cosrx.com/products/bha-blackhead-power-liquid"
+  },
+  {
+    "id": "sunday-riley-good-genes",
+    "name": "Good Genes All-In-One Lactic Acid Treatment",
+    "brand": "Sunday Riley",
+    "category": "Serum",
+    "keyIngredients": ["Lactic Acid", "Licorice", "Lemongrass"],
+    "image": "https://cdn.example.com/sr-goodgenes.jpg",
+    "price": 85.00,
+    "link": "https://www.sundayriley.com/products/good-genes-lactic-acid-treatment"
+  },
+  {
+    "id": "sunday-riley-luna",
+    "name": "Luna Sleeping Night Oil",
+    "brand": "Sunday Riley",
+    "category": "Treatment",
+    "keyIngredients": ["Retinol", "Blue Tansy", "Chia Seed Oil"],
+    "image": "https://cdn.example.com/sr-luna.jpg",
+    "price": 105.00,
+    "link": "https://www.sundayriley.com/products/luna-sleeping-night-oil"
+  },
+  {
+    "id": "sunday-riley-ceo",
+    "name": "C.E.O. Vitamin C Rich Hydration Cream",
+    "brand": "Sunday Riley",
+    "category": "Moisturizer",
+    "keyIngredients": ["Vitamin C", "Turmeric", "Advanced Moisture Complex"],
+    "image": "https://cdn.example.com/sr-ceo.jpg",
+    "price": 65.00,
+    "link": "https://www.sundayriley.com/products/ceo-vitamin-c-rich-hydration-cream"
+  },
+  {
+    "id": "innisfree-green-tea-cleanser",
+    "name": "Green Tea Foam Cleanser",
+    "brand": "Innisfree",
+    "category": "Cleanser",
+    "keyIngredients": ["Green Tea Extract", "Salicylic Acid"],
+    "image": "https://cdn.example.com/innisfree-cleanser.jpg",
+    "price": 10.00,
+    "link": "https://www.innisfree.com/us/en/product-green-tea-foam-cleanser.html"
+  },
+  {
+    "id": "innisfree-green-tea-serum",
+    "name": "Green Tea Seed Serum",
+    "brand": "Innisfree",
+    "category": "Serum",
+    "keyIngredients": ["Green Tea Seed Oil", "Green Tea Extract", "Amino Acids"],
+    "image": "https://cdn.example.com/innisfree-serum.jpg",
+    "price": 26.00,
+    "link": "https://www.innisfree.com/us/en/product-green-tea-seed-serum.html"
+  },
+  {
+    "id": "laneige-water-bank",
+    "name": "Water Bank Blue Hyaluronic Cream Moisturizer",
+    "brand": "Laneige",
+    "category": "Moisturizer",
+    "keyIngredients": ["Hyaluronic Acid", "Squalane", "Green Mineral Water"],
+    "image": "https://cdn.example.com/laneige-water.jpg",
+    "price": 39.00,
+    "link": "https://www.laneige.com/us/en/product/moisturize/water-bank-blue-hyaluronic-cream-moisturizer.html"
+  },
+  {
+    "id": "laneige-sleeping-mask",
+    "name": "Water Sleeping Mask",
+    "brand": "Laneige",
+    "category": "Mask",
+    "keyIngredients": ["Hydro Ionized Mineral Water", "Apricot Extract", "Chestnut Extract"],
+    "image": "https://cdn.example.com/laneige-sleeping.jpg",
+    "price": 32.00,
+    "link": "https://www.laneige.com/us/en/product/moisturize/water-sleeping-mask.html"
+  },
+  {
+    "id": "glow-recipe-watermelon",
+    "name": "Watermelon Glow Niacinamide Dew Drops",
+    "brand": "Glow Recipe",
+    "category": "Serum",
+    "keyIngredients": ["Niacinamide", "Watermelon Extract", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/glow-watermelon.jpg",
+    "price": 34.00,
+    "link": "https://www.glowrecipe.com/products/watermelon-glow-niacinamide-dew-drops"
+  },
+  {
+    "id": "glow-recipe-plum-plump",
+    "name": "Plum Plump Hyaluronic Serum",
+    "brand": "Glow Recipe",
+    "category": "Serum",
+    "keyIngredients": ["Hyaluronic Acid", "Plum Extract", "Vegan Collagen"],
+    "image": "https://cdn.example.com/glow-plum.jpg",
+    "price": 49.00,
+    "link": "https://www.glowrecipe.com/products/plum-plump-hyaluronic-serum"
+  },
+  {
+    "id": "farmacy-green-clean",
+    "name": "Green Clean Makeup Meltaway Cleansing Balm",
+    "brand": "Farmacy",
+    "category": "Cleanser",
+    "keyIngredients": ["Moringa Extract", "Papaya Extract", "Sunflower Oil"],
+    "image": "https://cdn.example.com/farmacy-green.jpg",
+    "price": 36.00,
+    "link": "https://www.farmacybeauty.com/products/green-clean"
+  },
+  {
+    "id": "farmacy-honeymoon-glow",
+    "name": "Honeymoon Glow AHA Resurfacing Night Serum",
+    "brand": "Farmacy",
+    "category": "Serum",
+    "keyIngredients": ["Glycolic Acid", "Lactic Acid", "Honey"],
+    "image": "https://cdn.example.com/farmacy-honeymoon.jpg",
+    "price": 58.00,
+    "link": "https://www.farmacybeauty.com/products/honeymoon-glow"
+  },
+  {
+    "id": "youth-to-the-people-cleanser",
+    "name": "Superfood Antioxidant Cleanser",
+    "brand": "Youth To The People",
+    "category": "Cleanser",
+    "keyIngredients": ["Kale", "Spinach", "Green Tea"],
+    "image": "https://cdn.example.com/yttp-cleanser.jpg",
+    "price": 36.00,
+    "link": "https://www.youthtothepeople.com/products/superfood-cleanser"
+  },
+  {
+    "id": "youth-to-the-people-retinol",
+    "name": "Retinol + Niacinamide Youth Serum",
+    "brand": "Youth To The People",
+    "category": "Serum",
+    "keyIngredients": ["Retinol", "Niacinamide", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/yttp-retinol.jpg",
+    "price": 68.00,
+    "link": "https://www.youthtothepeople.com/products/retinol-serum"
+  },
+  {
+    "id": "first-aid-beauty-cleanser",
+    "name": "Pure Skin Face Cleanser",
+    "brand": "First Aid Beauty",
+    "category": "Cleanser",
+    "keyIngredients": ["Glycerin", "Allantoin", "Antioxidant Booster"],
+    "image": "https://cdn.example.com/fab-cleanser.jpg",
+    "price": 24.00,
+    "link": "https://www.firstaidbeauty.com/skin-care-products/cleansers/pure-skin-face-cleanser"
+  },
+  {
+    "id": "first-aid-beauty-ultra-repair",
+    "name": "Ultra Repair Cream Intense Hydration",
+    "brand": "First Aid Beauty",
+    "category": "Moisturizer",
+    "keyIngredients": ["Colloidal Oatmeal", "Shea Butter", "Ceramides"],
+    "image": "https://cdn.example.com/fab-ultra.jpg",
+    "price": 34.00,
+    "link": "https://www.firstaidbeauty.com/skin-care-products/moisturizers/ultra-repair-cream"
+  },
+  {
+    "id": "aveeno-calm-restore",
+    "name": "Calm + Restore Oat Gel Moisturizer",
+    "brand": "Aveeno",
+    "category": "Moisturizer",
+    "keyIngredients": ["Colloidal Oatmeal", "Feverfew Extract"],
+    "image": "https://cdn.example.com/aveeno-calm.jpg",
+    "price": 17.99,
+    "link": "https://www.aveeno.com/products/calm-restore-oat-gel-moisturizer"
+  },
+  {
+    "id": "aveeno-positively-radiant",
+    "name": "Positively Radiant Daily Moisturizer SPF 30",
+    "brand": "Aveeno",
+    "category": "Sunscreen",
+    "keyIngredients": ["Soy Extract", "SPF 30"],
+    "image": "https://cdn.example.com/aveeno-radiant.jpg",
+    "price": 15.99,
+    "link": "https://www.aveeno.com/products/positively-radiant-daily-moisturizer-spf-30"
+  },
+  {
+    "id": "vanicream-gentle-cleanser",
+    "name": "Gentle Facial Cleanser",
+    "brand": "Vanicream",
+    "category": "Cleanser",
+    "keyIngredients": ["Glycerin", "Cetyl Alcohol"],
+    "image": "https://cdn.example.com/vanicream-cleanser.jpg",
+    "price": 8.99,
+    "link": "https://www.vanicream.com/product/vanicream-gentle-facial-cleanser"
+  },
+  {
+    "id": "vanicream-daily-moisturizer",
+    "name": "Daily Facial Moisturizer SPF 30",
+    "brand": "Vanicream",
+    "category": "Sunscreen",
+    "keyIngredients": ["Zinc Oxide", "Hyaluronic Acid", "Ceramides"],
+    "image": "https://cdn.example.com/vanicream-spf.jpg",
+    "price": 15.99,
+    "link": "https://www.vanicream.com/product/vanicream-facial-moisturizer-broad-spectrum-spf-30"
+  },
+  {
+    "id": "elta-md-uv-clear",
+    "name": "UV Clear Broad-Spectrum SPF 46",
+    "brand": "EltaMD",
+    "category": "Sunscreen",
+    "keyIngredients": ["Zinc Oxide", "Niacinamide", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/elta-uvclear.jpg",
+    "price": 39.00,
+    "link": "https://eltamd.com/products/uv-clear-broad-spectrum-spf-46"
+  },
+  {
+    "id": "elta-md-uv-daily",
+    "name": "UV Daily Broad-Spectrum SPF 40",
+    "brand": "EltaMD",
+    "category": "Sunscreen",
+    "keyIngredients": ["Zinc Oxide", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/elta-uvdaily.jpg",
+    "price": 37.00,
+    "link": "https://eltamd.com/products/uv-daily-broad-spectrum-spf-40"
+  },
+  {
+    "id": "supergoop-unseen",
+    "name": "Unseen Sunscreen SPF 40",
+    "brand": "Supergoop!",
+    "category": "Sunscreen",
+    "keyIngredients": ["Red Algae", "Meadowfoam Seed"],
+    "image": "https://cdn.example.com/supergoop-unseen.jpg",
+    "price": 36.00,
+    "link": "https://supergoop.com/products/unseen-sunscreen-spf-40"
+  },
+  {
+    "id": "supergoop-glowscreen",
+    "name": "Glowscreen SPF 40",
+    "brand": "Supergoop!",
+    "category": "Sunscreen",
+    "keyIngredients": ["Hyaluronic Acid", "Niacinamide", "Vitamin B5"],
+    "image": "https://cdn.example.com/supergoop-glow.jpg",
+    "price": 38.00,
+    "link": "https://supergoop.com/products/glowscreen-spf-40"
+  },
+  {
+    "id": "biossance-squalane-vitamin-c",
+    "name": "Squalane + Vitamin C Rose Oil",
+    "brand": "Biossance",
+    "category": "Serum",
+    "keyIngredients": ["Squalane", "Vitamin C", "Rose Oil"],
+    "image": "https://cdn.example.com/biossance-vitc.jpg",
+    "price": 62.00,
+    "link": "https://biossance.com/products/squalane-vitamin-c-rose-oil"
+  },
+  {
+    "id": "biossance-peptide-eye-gel",
+    "name": "Squalane + Marine Algae Eye Cream",
+    "brand": "Biossance",
+    "category": "Eye Cream",
+    "keyIngredients": ["Squalane", "Marine Algae", "Peptides"],
+    "image": "https://cdn.example.com/biossance-eye.jpg",
+    "price": 54.00,
+    "link": "https://biossance.com/products/squalane-peptide-eye-gel"
+  },
+  {
+    "id": "kiehl-ultra-facial-cream",
+    "name": "Ultra Facial Cream",
+    "brand": "Kiehl's",
+    "category": "Moisturizer",
+    "keyIngredients": ["Squalane", "Glacial Glycoprotein", "Desert Plant Extract"],
+    "image": "https://cdn.example.com/kiehls-ultra.jpg",
+    "price": 32.00,
+    "link": "https://www.kiehls.com/skincare/face-moisturizers/ultra-facial-cream/622.html"
+  },
+  {
+    "id": "kiehl-calendula-toner",
+    "name": "Calendula Herbal-Extract Toner",
+    "brand": "Kiehl's",
+    "category": "Toner",
+    "keyIngredients": ["Calendula Extract", "Allantoin"],
+    "image": "https://cdn.example.com/kiehls-calendula.jpg",
+    "price": 31.00,
+    "link": "https://www.kiehls.com/skincare/toners-and-essences/calendula-herbal-extract-toner/253.html"
+  },
+  {
+    "id": "origins-mega-mushroom",
+    "name": "Dr. Andrew Weil for Origins Mega-Mushroom Relief & Resilience Soothing Treatment Lotion",
+    "brand": "Origins",
+    "category": "Essence",
+    "keyIngredients": ["Reishi Mushroom", "Fermented Chaga", "Sea Buckthorn"],
+    "image": "https://cdn.example.com/origins-mushroom.jpg",
+    "price": 40.00,
+    "link": "https://www.origins.com/product/15348/11673/skincare/moisturize/treatment-lotions/dr-andrew-weil-for-origins/mega-mushroom-relief-resilience-soothing-treatment-lotion"
+  },
+  {
+    "id": "origins-ginzing",
+    "name": "GinZing Energy-Boosting Gel Moisturizer",
+    "brand": "Origins",
+    "category": "Moisturizer",
+    "keyIngredients": ["Coffee", "Ginseng", "Niacinamide"],
+    "image": "https://cdn.example.com/origins-ginzing.jpg",
+    "price": 35.00,
+    "link": "https://www.origins.com/product/15348/41738/skincare/moisturize/gels/ginzing/energy-boosting-gel-moisturizer"
+  },
+  {
+    "id": "fresh-soy-cleanser",
+    "name": "Soy Face Cleanser",
+    "brand": "Fresh",
+    "category": "Cleanser",
+    "keyIngredients": ["Soy Proteins", "Rosewater", "Cucumber"],
+    "image": "https://cdn.example.com/fresh-soy.jpg",
+    "price": 38.00,
+    "link": "https://www.fresh.com/us/cleansers/soy-face-cleanser-H00000926.html"
+  },
+  {
+    "id": "fresh-rose-mask",
+    "name": "Rose Face Mask",
+    "brand": "Fresh",
+    "category": "Mask",
+    "keyIngredients": ["Rose Petals", "Rose Water", "Rose Hip Seed Oil"],
+    "image": "https://cdn.example.com/fresh-rose.jpg",
+    "price": 64.00,
+    "link": "https://www.fresh.com/us/masks-scrubs/rose-face-mask-H00000897.html"
+  },
+  {
+    "id": "belif-aqua-bomb",
+    "name": "The True Cream Aqua Bomb",
+    "brand": "Belif",
+    "category": "Moisturizer",
+    "keyIngredients": ["Lady's Mantle", "Antioxidant Complex", "Napiers Aqua Formula"],
+    "image": "https://cdn.example.com/belif-aqua.jpg",
+    "price": 38.00,
+    "link": "https://www.belifusa.com/products/the-true-cream-aqua-bomb"
+  },
+  {
+    "id": "belif-moisturizing-bomb",
+    "name": "The True Cream Moisturizing Bomb",
+    "brand": "Belif",
+    "category": "Moisturizer",
+    "keyIngredients": ["Shea Butter", "Apothecary Herbs", "Napiers Moisture Formula"],
+    "image": "https://cdn.example.com/belif-moist.jpg",
+    "price": 38.00,
+    "link": "https://www.belifusa.com/products/the-true-cream-moisturizing-bomb"
+  },
+  {
+    "id": "summer-fridays-jet-lag",
+    "name": "Jet Lag Mask",
+    "brand": "Summer Fridays",
+    "category": "Mask",
+    "keyIngredients": ["Vitamin C", "Vitamin E", "Niacinamide"],
+    "image": "https://cdn.example.com/sf-jetlag.jpg",
+    "price": 48.00,
+    "link": "https://www.summerfridays.com/products/jet-lag-mask"
+  },
+  {
+    "id": "summer-fridays-cloud-dew",
+    "name": "Cloud Dew Gel Cream Moisturizer",
+    "brand": "Summer Fridays",
+    "category": "Moisturizer",
+    "keyIngredients": ["Hyaluronic Acid", "Niacinamide", "Wild Butterfly Ginger Root"],
+    "image": "https://cdn.example.com/sf-cloud.jpg",
+    "price": 40.00,
+    "link": "https://www.summerfridays.com/products/cloud-dew-gel-cream-moisturizer"
+  },
+  {
+    "id": "dermalogica-daily-microfoliant",
+    "name": "Daily Microfoliant",
+    "brand": "Dermalogica",
+    "category": "Exfoliant",
+    "keyIngredients": ["Rice Enzymes", "Salicylic Acid", "Colloidal Oatmeal"],
+    "image": "https://cdn.example.com/dermalogica-micro.jpg",
+    "price": 62.00,
+    "link": "https://www.dermalogica.com/products/daily-microfoliant"
+  },
+  {
+    "id": "dermalogica-special-cleansing-gel",
+    "name": "Special Cleansing Gel",
+    "brand": "Dermalogica",
+    "category": "Cleanser",
+    "keyIngredients": ["Balm Mint", "Lavender", "Quillaja Saponaria"],
+    "image": "https://cdn.example.com/dermalogica-gel.jpg",
+    "price": 46.00,
+    "link": "https://www.dermalogica.com/products/special-cleansing-gel"
+  },
+  {
+    "id": "murad-aha-bha",
+    "name": "AHA/BHA Exfoliating Cleanser",
+    "brand": "Murad",
+    "category": "Cleanser",
+    "keyIngredients": ["Salicylic Acid", "Glycolic Acid", "Lactic Acid"],
+    "image": "https://cdn.example.com/murad-aha.jpg",
+    "price": 38.00,
+    "link": "https://www.murad.com/product/aha-bha-exfoliating-cleanser/"
+  },
+  {
+    "id": "murad-retinol-youth-renewal",
+    "name": "Retinol Youth Renewal Serum",
+    "brand": "Murad",
+    "category": "Serum",
+    "keyIngredients": ["Retinol", "Hyaluronic Acid", "Swertia Flower Extract"],
+    "image": "https://cdn.example.com/murad-retinol.jpg",
+    "price": 89.00,
+    "link": "https://www.murad.com/product/retinol-youth-renewal-serum/"
+  },
+  {
+    "id": "peach-lily-glass-skin",
+    "name": "Glass Skin Refining Serum",
+    "brand": "Peach & Lily",
+    "category": "Serum",
+    "keyIngredients": ["Niacinamide", "Madecassoside", "Peptides"],
+    "image": "https://cdn.example.com/peachlily-glass.jpg",
+    "price": 39.00,
+    "link": "https://www.peachandlily.com/products/glass-skin-refining-serum"
+  },
+  {
+    "id": "peach-lily-matcha-pudding",
+    "name": "Matcha Pudding Antioxidant Cream",
+    "brand": "Peach & Lily",
+    "category": "Moisturizer",
+    "keyIngredients": ["Matcha", "Centella Asiatica", "Peptides"],
+    "image": "https://cdn.example.com/peachlily-matcha.jpg",
+    "price": 43.00,
+    "link": "https://www.peachandlily.com/products/matcha-pudding-antioxidant-cream"
+  },
+  {
+    "id": "herbivore-bakuchiol",
+    "name": "Bakuchiol Retinol Alternative Serum",
+    "brand": "Herbivore Botanicals",
+    "category": "Serum",
+    "keyIngredients": ["Bakuchiol", "Tremella Mushroom", "White Shiitake Mushroom"],
+    "image": "https://cdn.example.com/herbivore-bakuchiol.jpg",
+    "price": 54.00,
+    "link": "https://www.herbivorebotanicals.com/products/bakuchiol-retinol-alternative-serum"
+  },
+  {
+    "id": "herbivore-prism",
+    "name": "Prism 20% AHA + 5% BHA Exfoliating Glow Serum",
+    "brand": "Herbivore Botanicals",
+    "category": "Serum",
+    "keyIngredients": ["Glycolic Acid", "Lactic Acid", "Salicylic Acid"],
+    "image": "https://cdn.example.com/herbivore-prism.jpg",
+    "price": 54.00,
+    "link": "https://www.herbivorebotanicals.com/products/prism-exfoliating-glow-serum"
+  },
+  {
+    "id": "tula-so-polished",
+    "name": "So Polished Exfoliating Sugar Scrub",
+    "brand": "TULA",
+    "category": "Exfoliant",
+    "keyIngredients": ["Sugar", "Probiotics", "Blueberry Extract"],
+    "image": "https://cdn.example.com/tula-polished.jpg",
+    "price": 34.00,
+    "link": "https://www.tula.com/products/so-polished-exfoliating-sugar-scrub"
+  },
+  {
+    "id": "tula-glow-hour",
+    "name": "Glow Hour Face Mask with Probiotic Extract",
+    "brand": "TULA",
+    "category": "Mask",
+    "keyIngredients": ["Probiotics", "Blueberry Extract", "Turmeric"],
+    "image": "https://cdn.example.com/tula-glow.jpg",
+    "price": 38.00,
+    "link": "https://www.tula.com/products/glow-hour-mask"
+  },
+  {
+    "id": "olehenriksen-truth-serum",
+    "name": "Truth Serum Vitamin C Serum",
+    "brand": "Ole Henriksen",
+    "category": "Serum",
+    "keyIngredients": ["Vitamin C", "Collagen", "Green Tea Extract"],
+    "image": "https://cdn.example.com/ole-truth.jpg",
+    "price": 48.00,
+    "link": "https://www.olehenriksen.com/shop-by-category/serums/truth-serum/20116.html"
+  },
+  {
+    "id": "olehenriksen-banana-bright",
+    "name": "Banana Bright Eye Cream",
+    "brand": "Ole Henriksen",
+    "category": "Eye Cream",
+    "keyIngredients": ["Vitamin C", "Collagen", "Banana Powder"],
+    "image": "https://cdn.example.com/ole-banana.jpg",
+    "price": 42.00,
+    "link": "https://www.olehenriksen.com/shop-by-category/eye-treatments/banana-bright-eye-creme/20135.html"
+  },
+  {
+    "id": "peter-roth-retinol-pm",
+    "name": "Retinol Fusion PM Night Serum",
+    "brand": "Peter Thomas Roth",
+    "category": "Serum",
+    "keyIngredients": ["Retinol", "Vitamin E", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/ptr-retinol.jpg",
+    "price": 65.00,
+    "link": "https://www.peterthomasroth.com/retinol-fusion-pm-night-serum.html"
+  },
+  {
+    "id": "peter-roth-irish-moor-mud",
+    "name": "Irish Moor Mud Purifying Black Mask",
+    "brand": "Peter Thomas Roth",
+    "category": "Mask",
+    "keyIngredients": ["Irish Moor Mud", "Volcanic Ash", "Activated Charcoal"],
+    "image": "https://cdn.example.com/ptr-mud.jpg",
+    "price": 58.00,
+    "link": "https://www.peterthomasroth.com/irish-moor-mud-purifying-black-mask.html"
+  },
+  {
+    "id": "perricone-md-face-finishing",
+    "name": "Face Finishing Moisturizer",
+    "brand": "Perricone MD",
+    "category": "Moisturizer",
+    "keyIngredients": ["DMAE", "Alpha Lipoic Acid", "Vitamin C Ester"],
+    "image": "https://cdn.example.com/perricone-finish.jpg",
+    "price": 75.00,
+    "link": "https://www.perriconemd.com/face-finishing-moisturizer.html"
+  },
+  {
+    "id": "perricone-md-vitamin-c-ester",
+    "name": "Vitamin C Ester Brightening Serum",
+    "brand": "Perricone MD",
+    "category": "Serum",
+    "keyIngredients": ["Vitamin C Ester", "DMAE", "Alpha Lipoic Acid"],
+    "image": "https://cdn.example.com/perricone-vitc.jpg",
+    "price": 110.00,
+    "link": "https://www.perriconemd.com/vitamin-c-ester-brightening-serum.html"
+  },
+  {
+    "id": "pixi-glow-tonic",
+    "name": "Glow Tonic Exfoliating Toner",
+    "brand": "Pixi",
+    "category": "Toner",
+    "keyIngredients": ["Glycolic Acid", "Aloe Vera", "Ginseng"],
+    "image": "https://cdn.example.com/pixi-glow.jpg",
+    "price": 15.00,
+    "link": "https://www.pixibeauty.com/products/glow-tonic"
+  },
+  {
+    "id": "pixi-retinol-tonic",
+    "name": "Retinol Tonic",
+    "brand": "Pixi",
+    "category": "Toner",
+    "keyIngredients": ["Retinol", "Peptides", "Jasmine Flower"],
+    "image": "https://cdn.example.com/pixi-retinol.jpg",
+    "price": 18.00,
+    "link": "https://www.pixibeauty.com/products/retinol-tonic"
+  },
+  {
+    "id": "korres-wild-rose-vitc",
+    "name": "Wild Rose Vitamin C Active Brightening Oil",
+    "brand": "Korres",
+    "category": "Serum",
+    "keyIngredients": ["Vitamin C", "Wild Rose Oil", "Sea Fennel"],
+    "image": "https://cdn.example.com/korres-rose.jpg",
+    "price": 54.00,
+    "link": "https://www.korres.com/wild-rose-vitamin-c-active-brightening-oil"
+  },
+  {
+    "id": "ren-evercalm",
+    "name": "Evercalm Global Protection Day Cream",
+    "brand": "REN Clean Skincare",
+    "category": "Moisturizer",
+    "keyIngredients": ["Beta-Glucan", "Blackcurrant Seed Oil", "Borage Oil"],
+    "image": "https://cdn.example.com/ren-evercalm.jpg",
+    "price": 48.00,
+    "link": "https://www.renskincare.com/products/evercalm-global-protection-day-cream"
+  },
+  {
+    "id": "ren-glycol-lactic-renewal",
+    "name": "Glycol Lactic Radiance Renewal Mask",
+    "brand": "REN Clean Skincare",
+    "category": "Mask",
+    "keyIngredients": ["Glycolic Acid", "Lactic Acid", "Passion Fruit"],
+    "image": "https://cdn.example.com/ren-glycol.jpg",
+    "price": 55.00,
+    "link": "https://www.renskincare.com/products/glycol-lactic-radiance-renewal-mask"
+  },
+  {
+    "id": "caudalie-vinoperfect-serum",
+    "name": "Vinoperfect Radiance Dark Spot Serum",
+    "brand": "Caudalie",
+    "category": "Serum",
+    "keyIngredients": ["Viniferine", "Niacinamide", "Papaya Enzymes"],
+    "image": "https://cdn.example.com/caudalie-vino.jpg",
+    "price": 79.00,
+    "link": "https://us.caudalie.com/vinoperfect-radiance-serum-30ml.html"
+  },
+  {
+    "id": "caudalie-vinosource-sos",
+    "name": "Vinosource-Hydra SOS Intense Moisturizing Cream",
+    "brand": "Caudalie",
+    "category": "Moisturizer",
+    "keyIngredients": ["Grape Water", "Organic Chamomile", "Squalane"],
+    "image": "https://cdn.example.com/caudalie-sos.jpg",
+    "price": 39.00,
+    "link": "https://us.caudalie.com/vinosource-hydra-sos-intense-moisturizing-cream.html"
+  },
+  {
+    "id": "clarins-double-serum",
+    "name": "Double Serum Complete Age Control Concentrate",
+    "brand": "Clarins",
+    "category": "Serum",
+    "keyIngredients": ["Turmeric", "Oat Sugars", "Plant Extracts"],
+    "image": "https://cdn.example.com/clarins-double.jpg",
+    "price": 99.00,
+    "link": "https://www.clarinsusa.com/en/double-serum/80084968.html"
+  },
+  {
+    "id": "clarins-gentle-foaming",
+    "name": "Gentle Foaming Cleanser",
+    "brand": "Clarins",
+    "category": "Cleanser",
+    "keyIngredients": ["Moringa Extract", "Alpine Herbs", "Shea Butter"],
+    "image": "https://cdn.example.com/clarins-gentle.jpg",
+    "price": 30.00,
+    "link": "https://www.clarinsusa.com/en/gentle-foaming-cleanser-combination-oily-skin/80051992.html"
+  },
+  {
+    "id": "lancome-genifique",
+    "name": "Advanced Génifique Youth Activating Serum",
+    "brand": "Lancôme",
+    "category": "Serum",
+    "keyIngredients": ["Bifidus Extract", "Hyaluronic Acid", "Vitamin C"],
+    "image": "https://cdn.example.com/lancome-genifique.jpg",
+    "price": 115.00,
+    "link": "https://www.lancome-usa.com/skincare/advanced-genifique-youth-activating-concentrate/1000263.html"
+  },
+  {
+    "id": "estee-lauder-anr",
+    "name": "Advanced Night Repair Synchronized Multi-Recovery Complex",
+    "brand": "Estée Lauder",
+    "category": "Serum",
+    "keyIngredients": ["Bifidus Extract", "Hyaluronic Acid", "Tripeptide-32"],
+    "image": "https://cdn.example.com/estee-anr.jpg",
+    "price": 105.00,
+    "link": "https://www.esteelauder.com/product/681/11730/product-catalog/skincare/advanced-night-repair/synchronized-multi-recovery-complex"
+  },
+  {
+    "id": "shiseido-ultimune",
+    "name": "Ultimune Power Infusing Concentrate",
+    "brand": "Shiseido",
+    "category": "Serum",
+    "keyIngredients": ["ImuGeneration Technology", "Reishi Mushroom", "Iris Root Extract"],
+    "image": "https://cdn.example.com/shiseido-ultimune.jpg",
+    "price": 95.00,
+    "link": "https://www.shiseido.com/us/en/ultimune-power-infusing-concentrate-0729238107311.html"
+  },
+  {
+    "id": "sk2-facial-treatment-essence",
+    "name": "Facial Treatment Essence",
+    "brand": "SK-II",
+    "category": "Essence",
+    "keyIngredients": ["Pitera", "Vitamins", "Amino Acids"],
+    "image": "https://cdn.example.com/sk2-essence.jpg",
+    "price": 185.00,
+    "link": "https://www.sk-ii.com/en-us/products/facial-treatment-essence-230ml.html"
+  },
+  {
+    "id": "missha-time-revolution",
+    "name": "Time Revolution The First Treatment Essence",
+    "brand": "Missha",
+    "category": "Essence",
+    "keyIngredients": ["Fermented Yeast Extract", "Niacinamide"],
+    "image": "https://cdn.example.com/missha-time.jpg",
+    "price": 39.00,
+    "link": "https://www.misshaus.com/time-revolution-the-first-treatment-essence.html"
+  },
+  {
+    "id": "some-by-mi-toner",
+    "name": "AHA BHA PHA 30 Days Miracle Toner",
+    "brand": "Some By Mi",
+    "category": "Toner",
+    "keyIngredients": ["AHA", "BHA", "PHA", "Tea Tree"],
+    "image": "https://cdn.example.com/somebymi-toner.jpg",
+    "price": 18.00,
+    "link": "https://www.somebymi.com/aha-bha-pha-30-days-miracle-toner"
+  },
+  {
+    "id": "benton-snail-bee-essence",
+    "name": "Snail Bee High Content Essence",
+    "brand": "Benton",
+    "category": "Essence",
+    "keyIngredients": ["Snail Secretion Filtrate", "Bee Venom", "Niacinamide"],
+    "image": "https://cdn.example.com/benton-snail.jpg",
+    "price": 18.00,
+    "link": "https://bentoncosmetic.com/product/snail-bee-high-content-essence/"
+  },
+  {
+    "id": "purito-centella-serum",
+    "name": "Centella Green Level Buffet Serum",
+    "brand": "Purito",
+    "category": "Serum",
+    "keyIngredients": ["Centella Asiatica", "Niacinamide", "Peptides"],
+    "image": "https://cdn.example.com/purito-centella.jpg",
+    "price": 19.90,
+    "link": "https://puritoen.com/product/centella-green-level-buffet-serum/18/"
+  },
+  {
+    "id": "purito-spf50",
+    "name": "Centella Green Level Unscented Sun SPF50+ PA++++",
+    "brand": "Purito",
+    "category": "Sunscreen",
+    "keyIngredients": ["Centella Asiatica", "Niacinamide", "Peptides"],
+    "image": "https://cdn.example.com/purito-sun.jpg",
+    "price": 16.00,
+    "link": "https://puritoen.com/product/centella-green-level-unscented-sun/23/"
+  },
+  {
+    "id": "klairs-vitamin-c-serum",
+    "name": "Freshly Juiced Vitamin C Serum",
+    "brand": "Klairs",
+    "category": "Serum",
+    "keyIngredients": ["Vitamin C", "Centella Asiatica", "Licorice Root"],
+    "image": "https://cdn.example.com/klairs-vitc.jpg",
+    "price": 23.00,
+    "link": "https://www.klairscosmetics.com/freshly-juiced-vitamin-c-serum"
+  },
+  {
+    "id": "klairs-supple-toner",
+    "name": "Supple Preparation Facial Toner",
+    "brand": "Klairs",
+    "category": "Toner",
+    "keyIngredients": ["Hyaluronic Acid", "Centella Asiatica", "Beta-Glucan"],
+    "image": "https://cdn.example.com/klairs-toner.jpg",
+    "price": 22.00,
+    "link": "https://www.klairscosmetics.com/supple-preparation-facial-toner"
+  },
+  {
+    "id": "etude-soon-jung-cleanser",
+    "name": "Soon Jung pH 6.5 Whip Cleanser",
+    "brand": "Etude House",
+    "category": "Cleanser",
+    "keyIngredients": ["Panthenol", "Madecassoside"],
+    "image": "https://cdn.example.com/etude-cleanser.jpg",
+    "price": 12.00,
+    "link": "https://www.etudehouse.com/int/en/skincare/cleanser/soon-jung-ph-6-5-whip-cleanser.html"
+  },
+  {
+    "id": "etude-soon-jung-barrier-cream",
+    "name": "Soon Jung 2x Barrier Intensive Cream",
+    "brand": "Etude House",
+    "category": "Moisturizer",
+    "keyIngredients": ["Panthenol", "Madecassoside", "Shea Butter"],
+    "image": "https://cdn.example.com/etude-barrier.jpg",
+    "price": 18.00,
+    "link": "https://www.etudehouse.com/int/en/skincare/moisturizer/soon-jung-2x-barrier-intensive-cream.html"
+  },
+  {
+    "id": "banila-clean-it-zero",
+    "name": "Clean It Zero Cleansing Balm Original",
+    "brand": "Banila Co",
+    "category": "Cleanser",
+    "keyIngredients": ["Papaya Extract", "Acerola Extract", "Vitamin C"],
+    "image": "https://cdn.example.com/banila-clean.jpg",
+    "price": 19.00,
+    "link": "https://us.banilausa.com/products/clean-it-zero-cleansing-balm-original"
+  },
+  {
+    "id": "hanskin-pore-cleansing-oil",
+    "name": "Pore Cleansing Oil PHA",
+    "brand": "Hanskin",
+    "category": "Cleanser",
+    "keyIngredients": ["PHA", "Blackhead Care Complex", "Centella Asiatica"],
+    "image": "https://cdn.example.com/hanskin-oil.jpg",
+    "price": 24.00,
+    "link": "https://www.hanskincare.com/pore-cleansing-oil-pha"
+  },
+  {
+    "id": "dear-klairs-midnight-blue",
+    "name": "Midnight Blue Calming Cream",
+    "brand": "Klairs",
+    "category": "Moisturizer",
+    "keyIngredients": ["Guaiazulene", "Centella Asiatica", "Jojoba Oil"],
+    "image": "https://cdn.example.com/klairs-blue.jpg",
+    "price": 27.00,
+    "link": "https://www.klairscosmetics.com/midnight-blue-calming-cream"
+  },
+  {
+    "id": "im-from-mugwort-essence",
+    "name": "Mugwort Essence",
+    "brand": "I'm From",
+    "category": "Essence",
+    "keyIngredients": ["Mugwort Extract"],
+    "image": "https://cdn.example.com/imfrom-mugwort.jpg",
+    "price": 29.00,
+    "link": "https://imfrom.global/products/mugwort-essence"
+  },
+  {
+    "id": "im-from-rice-toner",
+    "name": "Rice Toner",
+    "brand": "I'm From",
+    "category": "Toner",
+    "keyIngredients": ["Rice Extract", "Niacinamide"],
+    "image": "https://cdn.example.com/imfrom-rice.jpg",
+    "price": 28.00,
+    "link": "https://imfrom.global/products/rice-toner"
+  },
+  {
+    "id": "beauty-of-joseon-dynasty",
+    "name": "Dynasty Cream",
+    "brand": "Beauty of Joseon",
+    "category": "Moisturizer",
+    "keyIngredients": ["Rice Bran Water", "Ginseng Water", "Niacinamide"],
+    "image": "https://cdn.example.com/boj-dynasty.jpg",
+    "price": 18.00,
+    "link": "https://beautyofjoseon.com/products/dynasty-cream"
+  },
+  {
+    "id": "beauty-of-joseon-glow-serum",
+    "name": "Glow Serum Propolis + Niacinamide",
+    "brand": "Beauty of Joseon",
+    "category": "Serum",
+    "keyIngredients": ["Propolis", "Niacinamide", "Tamanu Oil"],
+    "image": "https://cdn.example.com/boj-glow.jpg",
+    "price": 16.00,
+    "link": "https://beautyofjoseon.com/products/glow-serum-propolis-niacinamide"
+  },
+  {
+    "id": "beauty-of-joseon-relief-sun",
+    "name": "Relief Sun Rice + Probiotics SPF50+ PA++++",
+    "brand": "Beauty of Joseon",
+    "category": "Sunscreen",
+    "keyIngredients": ["Rice Extract", "Grain Fermented Extracts"],
+    "image": "https://cdn.example.com/boj-sun.jpg",
+    "price": 16.00,
+    "link": "https://beautyofjoseon.com/products/relief-sun-rice-probiotics"
+  },
+  {
+    "id": "torriden-dive-in-serum",
+    "name": "Dive-In Low Molecular Hyaluronic Acid Serum",
+    "brand": "Torriden",
+    "category": "Serum",
+    "keyIngredients": ["5D Hyaluronic Acid", "Panthenol", "Allantoin"],
+    "image": "https://cdn.example.com/torriden-dive.jpg",
+    "price": 19.00,
+    "link": "https://www.torriden.com/dive-in-low-molecular-hyaluronic-acid-serum"
+  },
+  {
+    "id": "torriden-dive-in-toner",
+    "name": "Dive-In Low Molecular Hyaluronic Acid Toner",
+    "brand": "Torriden",
+    "category": "Toner",
+    "keyIngredients": ["5D Hyaluronic Acid", "Panthenol", "Allantoin"],
+    "image": "https://cdn.example.com/torriden-toner.jpg",
+    "price": 18.00,
+    "link": "https://www.torriden.com/dive-in-low-molecular-hyaluronic-acid-toner"
+  },
+  {
+    "id": "axis-y-dark-spot",
+    "name": "Dark Spot Correcting Glow Serum",
+    "brand": "AXIS-Y",
+    "category": "Serum",
+    "keyIngredients": ["Niacinamide", "Plant-based Squalane", "Papaya Extract"],
+    "image": "https://cdn.example.com/axisy-dark.jpg",
+    "price": 22.00,
+    "link": "https://axis-y.com/products/dark-spot-correcting-glow-serum"
+  },
+  {
+    "id": "anua-heartleaf-toner",
+    "name": "Heartleaf 77% Soothing Toner",
+    "brand": "Anua",
+    "category": "Toner",
+    "keyIngredients": ["Heartleaf Extract"],
+    "image": "https://cdn.example.com/anua-heartleaf.jpg",
+    "price": 17.00,
+    "link": "https://anuausa.com/products/heartleaf-77-soothing-toner"
+  },
+  {
+    "id": "medicube-aha-bha-pha-toner",
+    "name": "Triple Collagen Toner Pad 4.0",
+    "brand": "Medicube",
+    "category": "Toner",
+    "keyIngredients": ["AHA", "BHA", "PHA", "Collagen"],
+    "image": "https://cdn.example.com/medicube-toner.jpg",
+    "price": 28.00,
+    "link": "https://medicube.us/products/triple-collagen-toner-pad-4-0"
+  },
+  {
+    "id": "medicube-age-r-booster",
+    "name": "AGE-R Booster Pro",
+    "brand": "Medicube",
+    "category": "Treatment",
+    "keyIngredients": ["EMS", "Galvanic", "LED"],
+    "image": "https://cdn.example.com/medicube-booster.jpg",
+    "price": 219.00,
+    "link": "https://medicube.us/products/age-r-booster-pro"
+  },
+  {
+    "id": "round-lab-1025-toner",
+    "name": "1025 Dokdo Toner",
+    "brand": "Round Lab",
+    "category": "Toner",
+    "keyIngredients": ["Deep Sea Water", "Panthenol", "Allantoin"],
+    "image": "https://cdn.example.com/roundlab-dokdo.jpg",
+    "price": 19.00,
+    "link": "https://roundlab.com/products/1025-dokdo-toner"
+  },
+  {
+    "id": "round-lab-birch-juice",
+    "name": "Birch Juice Moisturizing Sunscreen SPF50+ PA++++",
+    "brand": "Round Lab",
+    "category": "Sunscreen",
+    "keyIngredients": ["Birch Sap", "Hyaluronic Acid", "Niacinamide"],
+    "image": "https://cdn.example.com/roundlab-birch.jpg",
+    "price": 18.00,
+    "link": "https://roundlab.com/products/birch-juice-moisturizing-sunscreen"
+  },
+  {
+    "id": "isntree-hyaluronic-toner",
+    "name": "Hyaluronic Acid Toner Plus",
+    "brand": "Isntree",
+    "category": "Toner",
+    "keyIngredients": ["Hyaluronic Acid", "Beta-Glucan"],
+    "image": "https://cdn.example.com/isntree-ha.jpg",
+    "price": 18.00,
+    "link": "https://isntree.com/products/hyaluronic-acid-toner-plus"
+  },
+  {
+    "id": "isntree-green-tea-toner",
+    "name": "Green Tea Fresh Toner",
+    "brand": "Isntree",
+    "category": "Toner",
+    "keyIngredients": ["Green Tea Extract", "Centella Asiatica"],
+    "image": "https://cdn.example.com/isntree-green.jpg",
+    "price": 18.00,
+    "link": "https://isntree.com/products/green-tea-fresh-toner"
+  },
+  {
+    "id": "pyunkang-yul-essence-toner",
+    "name": "Essence Toner",
+    "brand": "Pyunkang Yul",
+    "category": "Toner",
+    "keyIngredients": ["Milk Vetch Root Extract"],
+    "image": "https://cdn.example.com/pky-essence.jpg",
+    "price": 16.00,
+    "link": "https://pyunkangyul.us/products/essence-toner"
+  },
+  {
+    "id": "pyunkang-yul-nutrition-cream",
+    "name": "Nutrition Cream",
+    "brand": "Pyunkang Yul",
+    "category": "Moisturizer",
+    "keyIngredients": ["Shea Butter", "Macadamia Seed Oil", "Jojoba Seed Oil"],
+    "image": "https://cdn.example.com/pky-nutrition.jpg",
+    "price": 22.00,
+    "link": "https://pyunkangyul.us/products/nutrition-cream"
+  },
+  {
+    "id": "numbuzin-no3-toner",
+    "name": "No.3 Skin Softening Serum",
+    "brand": "Numbuzin",
+    "category": "Serum",
+    "keyIngredients": ["Fermented Ingredients", "Bifida Ferment Lysate", "Galactomyces"],
+    "image": "https://cdn.example.com/numbuzin-no3.jpg",
+    "price": 23.00,
+    "link": "https://numbuzin.com/products/no-3-skin-softening-serum"
+  },
+  {
+    "id": "numbuzin-no5-vitamin",
+    "name": "No.5 Vitamin Concentrated Serum",
+    "brand": "Numbuzin",
+    "category": "Serum",
+    "keyIngredients": ["Niacinamide", "Glutathione", "Alpha-Arbutin"],
+    "image": "https://cdn.example.com/numbuzin-no5.jpg",
+    "price": 23.00,
+    "link": "https://numbuzin.com/products/no-5-vitamin-concentrated-serum"
+  },
+  {
+    "id": "haruharu-black-rice-toner",
+    "name": "Wonder Black Rice Hyaluronic Toner",
+    "brand": "Haruharu Wonder",
+    "category": "Toner",
+    "keyIngredients": ["Black Rice Extract", "Hyaluronic Acid", "Beta-Glucan"],
+    "image": "https://cdn.example.com/haruharu-toner.jpg",
+    "price": 19.00,
+    "link": "https://haruharuwonder.com/products/black-rice-hyaluronic-toner"
+  },
+  {
+    "id": "haruharu-black-rice-serum",
+    "name": "Wonder Black Rice Hyaluronic Serum",
+    "brand": "Haruharu Wonder",
+    "category": "Serum",
+    "keyIngredients": ["Black Rice Extract", "Hyaluronic Acid", "Beta-Glucan"],
+    "image": "https://cdn.example.com/haruharu-serum.jpg",
+    "price": 22.00,
+    "link": "https://haruharuwonder.com/products/black-rice-hyaluronic-serum"
+  },
+  {
+    "id": "abib-heartleaf-essence",
+    "name": "Heartleaf Calming Essence",
+    "brand": "Abib",
+    "category": "Essence",
+    "keyIngredients": ["Heartleaf Extract", "Panthenol"],
+    "image": "https://cdn.example.com/abib-heartleaf.jpg",
+    "price": 24.00,
+    "link": "https://abib.com/products/heartleaf-calming-essence"
+  },
+  {
+    "id": "abib-quick-sunstick",
+    "name": "Quick Sunstick Protection Bar SPF50+ PA++++",
+    "brand": "Abib",
+    "category": "Sunscreen",
+    "keyIngredients": ["Centella Asiatica", "Mugwort Extract"],
+    "image": "https://cdn.example.com/abib-sunstick.jpg",
+    "price": 18.00,
+    "link": "https://abib.com/products/quick-sunstick-protection-bar"
+  },
+  {
+    "id": "jumiso-snail-serum",
+    "name": "Snail Nutrition Active Mucin Serum",
+    "brand": "Jumiso",
+    "category": "Serum",
+    "keyIngredients": ["Snail Mucin", "Niacinamide", "Peptides"],
+    "image": "https://cdn.example.com/jumiso-snail.jpg",
+    "price": 19.00,
+    "link": "https://jumiso.com/products/snail-nutrition-active-mucin-serum"
+  },
+  {
+    "id": "jumiso-waterfull-toner",
+    "name": "Super Soothing Cica & Aloe Sunscreen SPF50+ PA++++",
+    "brand": "Jumiso",
+    "category": "Sunscreen",
+    "keyIngredients": ["Centella Asiatica", "Aloe Vera", "Niacinamide"],
+    "image": "https://cdn.example.com/jumiso-sun.jpg",
+    "price": 15.00,
+    "link": "https://jumiso.com/products/super-soothing-cica-aloe-sunscreen"
+  },
+  {
+    "id": "illiyoon-ceramide-cream",
+    "name": "Ceramide Ato Concentrate Cream",
+    "brand": "Illiyoon",
+    "category": "Moisturizer",
+    "keyIngredients": ["Ceramides", "Panthenol", "Beta-Glucan"],
+    "image": "https://cdn.example.com/illiyoon-cream.jpg",
+    "price": 18.00,
+    "link": "https://www.amorepacific.com/illiyoon/ceramide-ato-concentrate-cream.html"
+  },
+  {
+    "id": "aestura-atobarrier-cream",
+    "name": "Atobarrier 365 Cream",
+    "brand": "Aestura",
+    "category": "Moisturizer",
+    "keyIngredients": ["Ceramides", "Cholesterol", "Fatty Acids"],
+    "image": "https://cdn.example.com/aestura-ato.jpg",
+    "price": 30.00,
+    "link": "https://www.aestura.com/atobarrier-365-cream"
+  },
+  {
+    "id": "rovectin-barrier-repair-cream",
+    "name": "Skin Essentials Barrier Repair Cream",
+    "brand": "Rovectin",
+    "category": "Moisturizer",
+    "keyIngredients": ["Ceramides", "Hyaluronic Acid", "Allantoin"],
+    "image": "https://cdn.example.com/rovectin-barrier.jpg",
+    "price": 36.00,
+    "link": "https://rovectin.com/products/skin-essentials-barrier-repair-cream"
+  },
+  {
+    "id": "rovectin-essence-water",
+    "name": "Skin Essentials Activating Treatment Lotion",
+    "brand": "Rovectin",
+    "category": "Essence",
+    "keyIngredients": ["Niacinamide", "Hyaluronic Acid", "Panthenol"],
+    "image": "https://cdn.example.com/rovectin-lotion.jpg",
+    "price": 32.00,
+    "link": "https://rovectin.com/products/skin-essentials-activating-treatment-lotion"
+  },
+  {
+    "id": "dr-jart-ceramidin-cream",
+    "name": "Ceramidin Cream",
+    "brand": "Dr. Jart+",
+    "category": "Moisturizer",
+    "keyIngredients": ["5-Cera Complex", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/drjart-ceramidin.jpg",
+    "price": 48.00,
+    "link": "https://www.drjart.com/product/ceramidin-cream/267.html"
+  },
+  {
+    "id": "dr-jart-cicapair-cream",
+    "name": "Cicapair Tiger Grass Color Correcting Treatment",
+    "brand": "Dr. Jart+",
+    "category": "Treatment",
+    "keyIngredients": ["Centella Asiatica", "Niacinamide"],
+    "image": "https://cdn.example.com/drjart-cicapair.jpg",
+    "price": 52.00,
+    "link": "https://www.drjart.com/product/cicapair-tiger-grass-color-correcting-treatment/149.html"
+  },
+  {
+    "id": "sulwhasoo-first-care",
+    "name": "First Care Activating Serum",
+    "brand": "Sulwhasoo",
+    "category": "Serum",
+    "keyIngredients": ["JAUM Balancing Complex", "Korean Herbal Ingredients"],
+    "image": "https://cdn.example.com/sulwhasoo-first.jpg",
+    "price": 85.00,
+    "link": "https://www.sulwhasoo.com/int/en/products/serum/first-care-activating-serum.html"
+  },
+  {
+    "id": "sulwhasoo-concentrated-ginseng",
+    "name": "Concentrated Ginseng Renewing Cream EX",
+    "brand": "Sulwhasoo",
+    "category": "Moisturizer",
+    "keyIngredients": ["Ginseng", "Korean Herbal Complex"],
+    "image": "https://cdn.example.com/sulwhasoo-ginseng.jpg",
+    "price": 235.00,
+    "link": "https://www.sulwhasoo.com/int/en/products/moisturizer/concentrated-ginseng-renewing-cream-ex.html"
+  },
+  {
+    "id": "whoo-gongjinhyang-cream",
+    "name": "Gongjinhyang Seol Whitening & Anti-Aging Cream",
+    "brand": "The History of Whoo",
+    "category": "Moisturizer",
+    "keyIngredients": ["Deer Antler", "Wild Ginseng", "Gold"],
+    "image": "https://cdn.example.com/whoo-cream.jpg",
+    "price": 300.00,
+    "link": "https://www.thehistoryofwhoo.com/gongjinhyang-seol-whitening-anti-aging-cream.html"
+  },
+  {
+    "id": "huxley-extract-it-toner",
+    "name": "Extract It Toner",
+    "brand": "Huxley",
+    "category": "Toner",
+    "keyIngredients": ["Prickly Pear Seed Oil", "Hyaluronic Acid"],
+    "image": "https://cdn.example.com/huxley-toner.jpg",
+    "price": 32.00,
+    "link": "https://www.huxley.com/extract-it-toner"
+  },
+  {
+    "id": "huxley-oil-essence",
+    "name": "Essence-Like, Oil-Like",
+    "brand": "Huxley",
+    "category": "Essence",
+    "keyIngredients": ["Prickly Pear Seed Oil", "Argania Spinosa Kernel Oil"],
+    "image": "https://cdn.example.com/huxley-essence.jpg",
+    "price": 45.00,
+    "link": "https://www.huxley.com/essence-like-oil-like"
+  }
+]

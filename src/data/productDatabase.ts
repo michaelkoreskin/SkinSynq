@@ -1,5 +1,6 @@
 import Fuse from "fuse.js";
 import { ActiveIngredient, ProductStep } from "../types";
+import { convertExternalProductsToDatabase } from "../utils/productSearch";
 
 export interface ProductDatabaseEntry {
   id: string;
@@ -17,8 +18,8 @@ export interface ProductDatabaseEntry {
   searchTerms?: string; // Combined search terms for fuzzy matching
 }
 
-// Comprehensive skincare product database
-export const PRODUCT_DATABASE: ProductDatabaseEntry[] = [
+// Base product database
+const BASE_PRODUCT_DATABASE: ProductDatabaseEntry[] = [
   // CLEANSERS
   {
     id: "cleanse-001",
@@ -627,6 +628,13 @@ export const PRODUCT_DATABASE: ProductDatabaseEntry[] = [
   },
 ];
 
+// Merge base database with external products from products.json
+const externalProducts = convertExternalProductsToDatabase();
+export const PRODUCT_DATABASE: ProductDatabaseEntry[] = [
+  ...BASE_PRODUCT_DATABASE,
+  ...externalProducts,
+];
+
 // Configure Fuse.js for fuzzy search
 const fuseOptions = {
   keys: [
@@ -718,5 +726,6 @@ export function getProductsByCategory(category: ProductStep): ProductDatabaseEnt
  * Get product by ID
  */
 export function getProductById(id: string): ProductDatabaseEntry | undefined {
-  return PRODUCT_DATABASE.find((product) => product.id === id);
+  return PRODUCT_DATABASE.find((product: ProductDatabaseEntry) => product.id === id);
 }
+
