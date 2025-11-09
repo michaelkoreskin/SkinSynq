@@ -3,7 +3,7 @@ import { View, Text, Pressable, Modal, ScrollView, TextInput } from "react-nativ
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { format } from "date-fns";
-import { SkinCondition, MoodLevel, FlowLevel } from "../../types";
+import { SkinCondition, MoodLevel, FlowLevel, PainLevel, PainLocation, Feeling, Digestion } from "../../types";
 import { useTrackingStore } from "../../state/trackingStore";
 import { useUserStore } from "../../state/userStore";
 
@@ -37,6 +37,36 @@ const flowLevels: { id: FlowLevel; label: string; color: string; dots: number }[
   { id: "heavy", label: "Heavy", color: "#dc2626", dots: 4 },
 ];
 
+const painLocations: { id: PainLocation; label: string; icon: string }[] = [
+  { id: "head", label: "Head", icon: "skull-outline" },
+  { id: "chest", label: "Chest", icon: "heart-outline" },
+  { id: "abdomen", label: "Abdomen", icon: "body-outline" },
+  { id: "back", label: "Back", icon: "person-outline" },
+  { id: "legs", label: "Legs", icon: "walk-outline" },
+  { id: "joints", label: "Joints", icon: "git-compare-outline" },
+  { id: "other", label: "Other", icon: "ellipsis-horizontal" },
+];
+
+const feelingsOptions: { id: Feeling; label: string; icon: string; color: string }[] = [
+  { id: "happy", label: "Happy", icon: "happy-outline", color: "#10b981" },
+  { id: "sad", label: "Sad", icon: "sad-outline", color: "#3b82f6" },
+  { id: "anxious", label: "Anxious", icon: "alert-circle-outline", color: "#f59e0b" },
+  { id: "irritable", label: "Irritable", icon: "flame-outline", color: "#ef4444" },
+  { id: "tired", label: "Tired", icon: "moon-outline", color: "#6366f1" },
+  { id: "energized", label: "Energized", icon: "flash-outline", color: "#eab308" },
+  { id: "calm", label: "Calm", icon: "leaf-outline", color: "#059669" },
+  { id: "stressed", label: "Stressed", icon: "warning-outline", color: "#dc2626" },
+];
+
+const digestionOptions: { id: Digestion; label: string; icon: string }[] = [
+  { id: "ok", label: "OK", icon: "checkmark-circle-outline" },
+  { id: "bloating", label: "Bloating", icon: "balloon-outline" },
+  { id: "heartburn", label: "Heartburn", icon: "flame-outline" },
+  { id: "nausea", label: "Nausea", icon: "color-wand-outline" },
+  { id: "constipation", label: "Constipation", icon: "stop-circle-outline" },
+  { id: "diarrhea", label: "Diarrhea", icon: "water-outline" },
+];
+
 export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) {
   const [selectedSkinCondition, setSelectedSkinCondition] = useState<SkinCondition | undefined>();
   const [selectedMood, setSelectedMood] = useState<MoodLevel | undefined>();
@@ -44,6 +74,13 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
   const [isPeriodStart, setIsPeriodStart] = useState(false);
   const [notes, setNotes] = useState("");
   const [hasChanges, setHasChanges] = useState(false);
+
+  // New symptom tracking state
+  const [painLevel, setPainLevel] = useState<PainLevel>(0);
+  const [painLocation, setPainLocation] = useState<PainLocation | undefined>();
+  const [feelings, setFeelings] = useState<Feeling[]>([]);
+  const [hasHotFlash, setHasHotFlash] = useState(false);
+  const [digestion, setDigestion] = useState<Digestion[]>([]);
 
   const { getEntriesForDate, addEntry, updateEntry, logPeriodStart } = useTrackingStore();
   const { setLastPeriodDate } = useUserStore();
@@ -58,6 +95,11 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
       setSelectedMood(existingEntry.mood);
       setSelectedFlow(existingEntry.flow);
       setNotes(existingEntry.notes || "");
+      setPainLevel(existingEntry.painLevel || 0);
+      setPainLocation(existingEntry.painLocation);
+      setFeelings(existingEntry.feelings || []);
+      setHasHotFlash(existingEntry.hasHotFlash || false);
+      setDigestion(existingEntry.digestion || []);
       setIsPeriodStart(false); // Reset period start flag
       setHasChanges(false);
     } else if (visible) {
@@ -66,6 +108,11 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
       setSelectedMood(undefined);
       setSelectedFlow(undefined);
       setNotes("");
+      setPainLevel(0);
+      setPainLocation(undefined);
+      setFeelings([]);
+      setHasHotFlash(false);
+      setDigestion([]);
       setIsPeriodStart(false);
       setHasChanges(false);
     }
@@ -79,6 +126,11 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
       skinCondition: selectedSkinCondition,
       mood: selectedMood,
       flow: selectedFlow,
+      painLevel,
+      painLocation,
+      feelings,
+      hasHotFlash,
+      digestion,
       notes: notes.trim() || undefined,
     };
 
@@ -105,6 +157,24 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
     setHasChanges(true);
   };
 
+  const toggleFeeling = (feelingId: Feeling) => {
+    setFeelings(prev =>
+      prev.includes(feelingId)
+        ? prev.filter(f => f !== feelingId)
+        : [...prev, feelingId]
+    );
+    markChange();
+  };
+
+  const toggleDigestion = (digestionId: Digestion) => {
+    setDigestion(prev =>
+      prev.includes(digestionId)
+        ? prev.filter(d => d !== digestionId)
+        : [...prev, digestionId]
+    );
+    markChange();
+  };
+
   if (!date) return null;
 
   return (
@@ -129,17 +199,17 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                 {format(date, "EEEE")}
               </Text>
             </View>
-            <Pressable 
+            <Pressable
               onPress={handleSave}
               className={`px-4 py-2 rounded-full ${
-                hasChanges || selectedSkinCondition || selectedMood || selectedFlow || notes.trim() || isPeriodStart
-                  ? "bg-aura-400" 
+                hasChanges || selectedSkinCondition || selectedMood || selectedFlow || notes.trim() || isPeriodStart || painLevel > 0 || painLocation || feelings.length > 0 || hasHotFlash || digestion.length > 0
+                  ? "bg-aura-400"
                   : "bg-stone-300"
               }`}
             >
               <Text className={`font-semibold ${
-                hasChanges || selectedSkinCondition || selectedMood || selectedFlow || notes.trim() || isPeriodStart
-                  ? "text-white" 
+                hasChanges || selectedSkinCondition || selectedMood || selectedFlow || notes.trim() || isPeriodStart || painLevel > 0 || painLocation || feelings.length > 0 || hasHotFlash || digestion.length > 0
+                  ? "text-white"
                   : "text-stone-500"
               }`}>
                 Save
@@ -273,6 +343,170 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                   <Text key={mood.level} className="text-xs text-center w-16 text-black">
                     {mood.label}
                   </Text>
+                ))}
+              </View>
+            </View>
+
+            {/* Pain Level */}
+            <View className="bg-white rounded-2xl p-6 mb-6">
+              <Text className="text-lg font-bold text-black mb-4">
+                Pain Level
+              </Text>
+              <View className="flex-row items-center justify-between mb-4">
+                <Text className="text-sm text-black/70">None</Text>
+                <Text className="text-sm text-black/70">Severe</Text>
+              </View>
+              <View className="flex-row justify-between">
+                {Array.from({ length: 11 }, (_, i) => (
+                  <Pressable
+                    key={i}
+                    onPress={() => {
+                      setPainLevel(i as PainLevel);
+                      markChange();
+                    }}
+                    className={`w-8 h-12 rounded-xl border-2 items-center justify-center ${
+                      painLevel === i
+                        ? "border-aura-400 bg-aura-50"
+                        : "border-stone-200 bg-stone-50"
+                    }`}
+                  >
+                    <Text className={`text-sm font-semibold ${
+                      painLevel === i ? "text-aura-700" : "text-black/50"
+                    }`}>
+                      {i}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+
+            {/* Pain Location (only show if pain level > 0) */}
+            {painLevel > 0 && (
+              <View className="bg-white rounded-2xl p-6 mb-6">
+                <Text className="text-lg font-bold text-black mb-4">
+                  Pain Location
+                </Text>
+                <View className="flex-row flex-wrap gap-3">
+                  {painLocations.map((location) => (
+                    <Pressable
+                      key={location.id}
+                      onPress={() => {
+                        setPainLocation(painLocation === location.id ? undefined : location.id);
+                        markChange();
+                      }}
+                      className={`flex-1 min-w-[100px] p-4 rounded-xl border-2 items-center ${
+                        painLocation === location.id
+                          ? "border-aura-400 bg-aura-50"
+                          : "border-stone-200 bg-stone-50"
+                      }`}
+                    >
+                      <Ionicons
+                        name={location.icon as any}
+                        size={24}
+                        color={painLocation === location.id ? "#9c6fe4" : "#78716c"}
+                      />
+                      <Text className={`text-sm font-medium text-center mt-2 ${
+                        painLocation === location.id ? "text-aura-700" : "text-black"
+                      }`}>
+                        {location.label}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+              </View>
+            )}
+
+            {/* Feelings */}
+            <View className="bg-white rounded-2xl p-6 mb-6">
+              <Text className="text-lg font-bold text-black mb-4">
+                How are you feeling?
+              </Text>
+              <View className="flex-row flex-wrap gap-3">
+                {feelingsOptions.map((feeling) => (
+                  <Pressable
+                    key={feeling.id}
+                    onPress={() => toggleFeeling(feeling.id)}
+                    className={`flex-1 min-w-[100px] p-4 rounded-xl border-2 items-center ${
+                      feelings.includes(feeling.id)
+                        ? "border-aura-400 bg-aura-50"
+                        : "border-stone-200 bg-stone-50"
+                    }`}
+                  >
+                    <Ionicons
+                      name={feeling.icon as any}
+                      size={24}
+                      color={feelings.includes(feeling.id) ? feeling.color : "#78716c"}
+                    />
+                    <Text className={`text-sm font-medium text-center mt-2 ${
+                      feelings.includes(feeling.id) ? "text-aura-700" : "text-black"
+                    }`}>
+                      {feeling.label}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+
+            {/* Hot Flash */}
+            <View className="bg-white rounded-2xl p-6 mb-6">
+              <Text className="text-lg font-bold text-black mb-4">
+                Symptoms
+              </Text>
+              <Pressable
+                onPress={() => {
+                  setHasHotFlash(!hasHotFlash);
+                  markChange();
+                }}
+                className={`flex-row items-center p-4 rounded-xl ${
+                  hasHotFlash ? "bg-orange-50 border-2 border-orange-200" : "bg-stone-50 border-2 border-stone-200"
+                }`}
+              >
+                <View className={`w-6 h-6 rounded-full border-2 mr-3 items-center justify-center ${
+                  hasHotFlash ? "border-orange-400 bg-orange-400" : "border-stone-400"
+                }`}>
+                  {hasHotFlash && (
+                    <Ionicons name="checkmark" size={16} color="white" />
+                  )}
+                </View>
+                <Ionicons
+                  name="flame-outline"
+                  size={24}
+                  color={hasHotFlash ? "#f97316" : "#78716c"}
+                  style={{ marginRight: 8 }}
+                />
+                <Text className={`font-medium ${hasHotFlash ? "text-orange-700" : "text-black"}`}>
+                  Hot Flash
+                </Text>
+              </Pressable>
+            </View>
+
+            {/* Digestion */}
+            <View className="bg-white rounded-2xl p-6 mb-6">
+              <Text className="text-lg font-bold text-black mb-4">
+                Digestion
+              </Text>
+              <View className="flex-row flex-wrap gap-3">
+                {digestionOptions.map((option) => (
+                  <Pressable
+                    key={option.id}
+                    onPress={() => toggleDigestion(option.id)}
+                    className={`flex-1 min-w-[100px] p-4 rounded-xl border-2 items-center ${
+                      digestion.includes(option.id)
+                        ? "border-aura-400 bg-aura-50"
+                        : "border-stone-200 bg-stone-50"
+                    }`}
+                  >
+                    <Ionicons
+                      name={option.icon as any}
+                      size={24}
+                      color={digestion.includes(option.id) ? "#9c6fe4" : "#78716c"}
+                    />
+                    <Text className={`text-sm font-medium text-center mt-2 ${
+                      digestion.includes(option.id) ? "text-aura-700" : "text-black"
+                    }`}>
+                      {option.label}
+                    </Text>
+                  </Pressable>
                 ))}
               </View>
             </View>
