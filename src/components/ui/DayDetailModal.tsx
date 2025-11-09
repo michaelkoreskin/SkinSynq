@@ -425,12 +425,12 @@ export function DayDetailModal({ date, visible, onClose }: DayDetailModalProps) 
                     }}
                     className={`w-8 h-12 rounded-xl border-2 items-center justify-center ${
                       painLevel === i
-                        ? "border-aura-400 bg-aura-50"
+                        ? "border-green-500 bg-green-50"
                         : "border-stone-200 bg-stone-50"
                     }`}
                   >
                     <Text className={`text-sm font-semibold ${
-                      painLevel === i ? "text-aura-700" : "text-black/50"
+                      painLevel === i ? "text-green-700" : "text-black/50"
                     }`}>
                       {i}
                     </Text>
