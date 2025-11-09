@@ -419,11 +419,11 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
           
           {/* Comet trail gradient - darkest at dot (100%), fades counter-clockwise to transparent */}
           <LinearGradient id="cometTrail" x1="0%" y1="0%" x2="100%" y2="0%">
-            <Stop offset="0%" stopColor="#013220" stopOpacity="1" />
-            <Stop offset="40%" stopColor="#013220" stopOpacity="0.85" />
-            <Stop offset="70%" stopColor="rgba(1, 50, 32, 0.6)" stopOpacity="0.6" />
-            <Stop offset="85%" stopColor="rgba(1, 50, 32, 0.3)" stopOpacity="0.3" />
-            <Stop offset="100%" stopColor="rgba(1, 50, 32, 0)" stopOpacity="0" />
+            <Stop offset="0%" stopColor="rgba(1, 50, 32, 0)" stopOpacity="0" />
+            <Stop offset="15%" stopColor="rgba(1, 50, 32, 0.3)" stopOpacity="0.3" />
+            <Stop offset="30%" stopColor="rgba(1, 50, 32, 0.6)" stopOpacity="0.6" />
+            <Stop offset="60%" stopColor="#013220" stopOpacity="0.85" />
+            <Stop offset="100%" stopColor="#013220" stopOpacity="1" />
           </LinearGradient>
 
           {/* Gold outline for day capsule */}
@@ -558,50 +558,19 @@ export function CycleDial({ phase, day, size = 420, showDescription = true, cycl
       </Svg>
       
       {/* Center Content */}
-      <View 
-        className="absolute items-center justify-center px-8" 
-        style={{ 
+      <View
+        className="absolute items-center justify-center px-8"
+        style={{
           left: center - radius * 0.8,
           top: center - radius * 0.6,
           width: radius * 1.6,
           height: radius * 1.2
         }}
       >
-        <Text className="aura-heading mb-3 text-center">
-          {phaseLabels[displayPhase]} Phase
-          {isPreviewMode && (
-            <Text className="text-sm text-gray-500 font-normal"> (Preview)</Text>
-          )}
-        </Text>
-        
-        {/* Chic Day Capsule */}
-        <View 
-          className="mb-4 px-6 py-3 rounded-full bg-white/95"
-          style={{
-            borderWidth: 1,
-            borderColor: phaseGradients[displayPhase].accent,
-            shadowColor: phaseGradients[displayPhase].accent,
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: isPreviewMode ? 0.1 : 0.15,
-            shadowRadius: 8,
-            elevation: 4,
-          }}
-        >
-          <Text 
-            className="text-lg font-medium text-center"
-            style={{ 
-              color: phaseGradients[displayPhase].accent,
-              opacity: isPreviewMode ? 0.8 : 1
-            }}
-          >
-            Day {displayDay} of {cycleLength}
-          </Text>
-        </View>
-        
         {showDescription && (
-          <Text 
+          <Text
             className="aura-body text-center leading-6"
-            style={{ 
+            style={{
               color: isPreviewMode ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,0.8)"
             }}
           >
