@@ -260,8 +260,13 @@ export default function ProductSearchScreen() {
           onPress: () => {
             setShowDetailsModal(false);
             setSelectedProduct(null);
-            // Navigate to routine page
-            (navigation as any).navigate("Routine");
+            // Navigate back to products main first, then to routine tab
+            (navigation as any).navigate("ProductsMain");
+            // Use parent navigation to navigate to Routine tab
+            const parentNav = (navigation as any).getParent();
+            if (parentNav) {
+              parentNav.navigate("Routine");
+            }
           }
         }
       ]
@@ -308,7 +313,9 @@ export default function ProductSearchScreen() {
             <View className="bg-black/5 rounded-full px-2 py-1">
               <Text className="text-xs text-black/60">{STEP_LABELS[product.category]}</Text>
             </View>
-            <Text className="text-sm font-semibold text-black ml-auto">{product.price}</Text>
+            {product.price && (
+              <Text className="text-sm font-semibold text-black ml-auto">{product.price}</Text>
+            )}
           </View>
 
           {/* Active Ingredients */}
