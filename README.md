@@ -4,7 +4,28 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Streamlined Home Page Cycle Dial (Latest)
+### Unified Card Styling on Home Page (Latest)
+The 'Do This Today' and 'Heads-Up' sections now use consistent card styling throughout the home page:
+
+**Changes Made:**
+- **Unified Card Design:** Both sections now use the same card style as 'Skin Score Over Time' cards
+- **Removed Colored Backgrounds:** Replaced green (#FFFFF7) and peach (#FEF7F3) backgrounds with neutral styling
+- **Consistent Styling:** All cards now use:
+  - Background: `rgba(1, 50, 32, 0.12)` (subtle green tint)
+  - Corner radius: `rounded-2xl`
+  - Shadow: `shadow-elevated`
+  - Padding: `p-6`
+
+**Technical Details:**
+- Modified `DoThisToday.tsx` to use neutral card styling matching SkinTrendGraph
+- Modified `HeadsUp.tsx` to use neutral card styling matching SkinTrendGraph
+- Maintains all existing functionality and content
+
+**Files:**
+- `/src/components/ui/DoThisToday.tsx` - Updated card styling
+- `/src/components/ui/HeadsUp.tsx` - Updated card styling
+
+### Streamlined Home Page Cycle Dial
 The cycle dial on the home page has been refined for a cleaner, more elegant look:
 
 **Changes Made:**

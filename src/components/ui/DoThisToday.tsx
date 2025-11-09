@@ -40,7 +40,7 @@ export function DoThisToday({ phase, shouldUseRetinoid, shouldUseAHA, shouldUseB
   const topActions = actions.slice(0, 3);
 
   return (
-    <View className="bg-[#FFFFF7] rounded-3xl p-6 shadow-card mx-6 mb-6">
+    <View className="rounded-2xl p-6 shadow-elevated mx-6 mb-6" style={{ backgroundColor: 'rgba(1, 50, 32, 0.12)' }}>
       {/* Header */}
       <View className="flex-row items-center mb-4">
         <View className="w-8 h-8 bg-[#013220] rounded-full items-center justify-center mr-3">
