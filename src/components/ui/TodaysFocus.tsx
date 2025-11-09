@@ -27,8 +27,8 @@ export function TodaysFocus({ phase, cycleDay, cycleLength, lastPeriodDate }: To
   const guidance = PHASE_GUIDANCE[phase];
 
   return (
-    <View className="bg-white rounded-3xl p-6 shadow-card mx-6 mb-6">
-      {/* Cycle Dial - Matching cycle screen */}
+    <View className="mx-6 mb-6">
+      {/* Cycle Dial - Free floating */}
       <View className="items-center justify-center my-6" style={{ minHeight: Math.round(width * 0.75) }}>
         <CycleDial
           phase={phase}
@@ -40,7 +40,7 @@ export function TodaysFocus({ phase, cycleDay, cycleLength, lastPeriodDate }: To
         />
       </View>
 
-      {/* CTA Button */}
+      {/* CTA Button - Free floating */}
       <Pressable
         onPress={() => (navigation as any).navigate("Routine")}
         className="bg-[#013220] rounded-2xl py-4 px-6 shadow-soft active:opacity-80"

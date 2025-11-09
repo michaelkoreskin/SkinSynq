@@ -6,14 +6,1152 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1727ms index.ts (2006 modules)
-iOS Bundled 661ms index.ts (2000 modules)
-iOS Bundled 696ms index.ts (1 module)
-iOS Bundled 734ms index.ts (1 module)
-iOS Bundled 243ms index.ts (1 module)
-iOS Bundled 48ms index.ts (1 module)
-iOS Bundled 48ms index.ts (1 module)
-iOS Bundled 48ms index.ts (1 module)
-iOS Bundled 48ms index.ts (1 module)
-iOS Bundled 49ms index.ts (1 module)
+iOS Bundled 1638ms index.ts (1971 modules)
+iOS ./index.ts ▓▓▓▓▓░░░░░░░░░░░ 35.5% ( 698/1172)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 695ms index.ts (1971 modules)
+iOS Bundled 684ms index.ts (1 module)
+iOS Bundled 718ms index.ts (1 module)
+iOS Bundled 500ms index.ts (1 module)
+iOS Bundled 536ms index.ts (1 module)
+iOS Bundled 529ms index.ts (1 module)
+iOS Bundled 75ms index.ts (1 module)
+iOS Bundled 115ms index.ts (1 module)
+iOS Bundled 67ms index.ts (1 module)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at processImmediate (node:internal/timers:459:9)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at processImmediate (node:internal/timers:459:9)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at processImmediate (node:internal/timers:459:9)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at processImmediate (node:internal/timers:459:9)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at processImmediate (node:internal/timers:459:9)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
+Error: EISDIR: illegal operation on a directory, read
+    at Object.readFileSync (node:fs:441:20)
+    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
+    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
+  errno: -21,
+  code: 'EISDIR',
+  syscall: 'read'
+}
