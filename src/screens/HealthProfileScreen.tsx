@@ -51,7 +51,7 @@ export default function HealthProfileScreen() {
     >
       <View className="flex-row items-center flex-1">
         <View className="w-10 h-10 rounded-full bg-green-50 items-center justify-center mr-3">
-          <Ionicons name={icon} size={20} color="#10b981" />
+          <Ionicons name={icon} size={20} color="#059669" />
         </View>
         <View className="flex-1">
           <Text className="text-sm text-stone-600 mb-1">{title}</Text>
