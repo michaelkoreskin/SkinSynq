@@ -2,7 +2,35 @@
 
 A premium skincare tracking and routine management application built with React Native and Expo.
 
-## 🧠 AI Learning Model - NEW!
+## Recent Updates
+
+### First Launch Questionnaire Flow (Latest)
+The app now properly handles first-time installations and subsequent logins on new devices:
+
+**Key Features:**
+- **First Launch Detection:** Device-specific tracking to determine if this is the first time opening the app on THIS device
+- **Smart Onboarding:** Questionnaire shows only on the very first launch of the app (new install)
+- **Returning User Experience:** After first launch, splash screen fades directly to home page
+- **Separate from Account Status:** First launch flag is device-specific and independent of user account sync
+
+**How It Works:**
+1. **Brand New Install:** Splash screen shows "Welcome to Kore" → Fades to questionnaire
+2. **Second Launch Onward:** Splash screen shows "Generating your skin insights" → Fades to home page
+3. **New Device Login:** If user already completed onboarding on another device, they go straight to home page (no questionnaire)
+
+**Technical Implementation:**
+- Added `isFirstLaunch` flag to UserStore (persists via AsyncStorage)
+- Updated SplashScreen to show different messages based on first launch status
+- Modified AppNavigator to check both `isFirstLaunch` AND `hasCompletedOnboarding`
+- `markFirstLaunchComplete()` called after splash animation finishes
+
+**Files Modified:**
+- `/src/state/userStore.ts` - Added isFirstLaunch flag and markFirstLaunchComplete method
+- `/src/components/SplashScreen.tsx` - Added shouldShowOnboarding prop for dynamic messaging
+- `/src/navigation/AppNavigator.tsx` - Updated logic to show onboarding only on first launch
+- `/App.tsx` - Integrated first launch detection with splash screen
+
+## 🧠 AI Learning Model
 
 Kore now features a sophisticated **hormone-cycle based machine learning system** that provides personalized skincare recommendations synchronized with your biological rhythms.
 

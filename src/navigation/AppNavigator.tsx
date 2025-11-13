@@ -70,11 +70,15 @@ function MainTabNavigator() {
 
 export default function AppNavigator() {
   const profile = useUserStore((state) => state.profile);
+  const isFirstLaunch = useUserStore((state) => state.isFirstLaunch);
   const hasCompletedOnboarding = profile?.hasCompletedOnboarding ?? false;
+
+  // Show onboarding only on first launch of the app on this device
+  const shouldShowOnboarding = isFirstLaunch && !hasCompletedOnboarding;
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      {!hasCompletedOnboarding ? (
+      {shouldShowOnboarding ? (
         <Stack.Screen name="Onboarding" component={OnboardingNavigator} />
       ) : (
         <>

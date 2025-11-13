@@ -9,6 +9,7 @@ import AppNavigator from "./src/navigation/AppNavigator";
 import SplashScreen from "./src/components/SplashScreen";
 import { setBackgroundColorAsync } from "expo-system-ui";
 import { useRoutineStore } from "./src/state/routineStore";
+import { useUserStore } from "./src/state/userStore";
 import { generateMockRoutines } from "./src/data/mockRoutines";
 import { setupNotificationListeners } from "./src/services/notificationService";
 import "./global.css";
@@ -42,6 +43,7 @@ const openai_api_key = Constants.expoConfig.extra.apikey;
 
 export default function App() {
   const { routines, setRoutines } = useRoutineStore();
+  const { isFirstLaunch, markFirstLaunchComplete } = useUserStore();
   const navigationRef = useRef(null);
   const [showSplash, setShowSplash] = useState(true);
 
@@ -84,6 +86,10 @@ export default function App() {
 
   const handleSplashFinish = () => {
     setShowSplash(false);
+    // Mark first launch as complete after splash finishes
+    if (isFirstLaunch) {
+      markFirstLaunchComplete();
+    }
   };
 
   // Don't render until fonts are loaded
@@ -102,7 +108,12 @@ export default function App() {
         </SafeAreaProvider>
       </GestureHandlerRootView>
 
-      {showSplash && <SplashScreen onFinish={handleSplashFinish} />}
+      {showSplash && (
+        <SplashScreen
+          onFinish={handleSplashFinish}
+          shouldShowOnboarding={isFirstLaunch}
+        />
+      )}
     </View>
   );
 }

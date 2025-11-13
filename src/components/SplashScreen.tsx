@@ -4,9 +4,10 @@ import { Image } from "expo-image";
 
 interface SplashScreenProps {
   onFinish: () => void;
+  shouldShowOnboarding?: boolean;
 }
 
-export default function SplashScreen({ onFinish }: SplashScreenProps) {
+export default function SplashScreen({ onFinish, shouldShowOnboarding = false }: SplashScreenProps) {
   // Animation values
   const logoOpacity = useRef(new Animated.Value(0)).current;
   const textOpacity = useRef(new Animated.Value(0)).current;
@@ -45,7 +46,7 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
       // Animation complete, notify parent
       onFinish();
     });
-  }, [logoOpacity, textOpacity, containerOpacity, onFinish]);
+  }, [logoOpacity, textOpacity, containerOpacity, onFinish, shouldShowOnboarding]);
 
   return (
     <Animated.View
@@ -82,7 +83,9 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
           },
         ]}
       >
-        <Text style={styles.text}>Generating your skin insights</Text>
+        <Text style={styles.text}>
+          {shouldShowOnboarding ? "Welcome to Kore" : "Generating your skin insights"}
+        </Text>
       </Animated.View>
     </Animated.View>
   );
