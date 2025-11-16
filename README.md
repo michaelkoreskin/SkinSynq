@@ -4,7 +4,30 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### Fixed Onboarding Flow for iPhone (Latest)
+### Fixed Sign Out Flow (Latest)
+Fixed the sign out functionality to properly reset all data and show the onboarding questionnaire:
+
+**The Problem:**
+- Sign out only reset the profile data, not all app data
+- `isFirstLaunch` flag wasn't being reset, causing the app to skip onboarding after sign out
+- Other stores (cycle, tracking, shelf, routines) weren't being cleared
+- User would end up on home screen instead of onboarding after signing out
+
+**The Solution:**
+- Reset all stores: profile, cycle, tracking, shelf, and routines
+- Clear AsyncStorage completely to reset `isFirstLaunch` and all persisted data
+- Navigate to onboarding which will now show correctly as a fresh install
+
+**How It Works Now:**
+1. User taps "Sign Out" in Profile Menu
+2. Confirmation alert appears
+3. On confirm: All stores reset → AsyncStorage cleared → Navigate to onboarding
+4. App restarts with completely fresh state, showing questionnaire as if it's a new install
+
+**Files Modified:**
+- `/src/screens/ProfileMenuScreen.tsx` - Added comprehensive reset logic to clear all stores and AsyncStorage
+
+### Fixed Onboarding Flow for iPhone
 Fixed a critical bug where the onboarding questionnaire would be skipped on iPhone but work correctly on iPad:
 
 **The Problem:**

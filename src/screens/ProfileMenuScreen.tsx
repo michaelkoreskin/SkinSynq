@@ -63,6 +63,10 @@ export default function ProfileMenuScreen() {
   const insets = useSafeAreaInsets();
   const profile = useUserStore((state) => state.profile);
   const resetProfile = useUserStore((state) => state.resetProfile);
+  const resetCycleData = useCycleStore((state) => state.resetCycleData);
+  const resetRoutines = useRoutineStore((state) => state.resetRoutines);
+  const resetEntries = useTrackingStore((state) => state.resetEntries);
+  const clearShelf = useShelfStore((state) => state.clearShelf);
 
   const handleClose = () => {
     navigation.goBack();
@@ -80,11 +84,19 @@ export default function ProfileMenuScreen() {
         {
           text: "Sign Out",
           style: "destructive",
-          onPress: () => {
+          onPress: async () => {
             // Reset all stores
             resetProfile();
-            
-            // Navigate back to onboarding
+            resetCycleData();
+            resetRoutines();
+            resetEntries();
+            clearShelf();
+
+            // Clear AsyncStorage completely to reset isFirstLaunch
+            const AsyncStorage = (await import('@react-native-async-storage/async-storage')).default;
+            await AsyncStorage.clear();
+
+            // Navigate back to onboarding - the app will restart with fresh state
             navigation.reset({
               index: 0,
               routes: [{ name: 'Onboarding' as never }],

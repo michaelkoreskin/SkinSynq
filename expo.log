@@ -6,64 +6,11 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1392ms index.ts (2002 modules)
-iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 74.2% (1229/1427)
-iOS Bundled 647ms index.ts (2002 modules)
+iOS Bundled 1372ms index.ts (1930 modules)
 Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 61ms index.ts (1 module)
+iOS Bundled 1134ms index.ts (2002 modules)
  LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
-Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 73ms index.ts (1 module)
- LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
- ERROR  ReanimatedError: Object is not a function, js engine: reanimated
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Error: EISDIR: illegal operation on a directory, read
-    at Object.readFileSync (node:fs:441:20)
-    at getCodeFrame (/home/user/workspace/node_modules/metro/src/Server.js:997:18)
-    at Server._symbolicate (/home/user/workspace/node_modules/metro/src/Server.js:1079:22)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:460:7) {
-  errno: -21,
-  code: 'EISDIR',
-  syscall: 'read'
-}
-Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 60ms index.ts (1 module)
- LOG  [index] Project ID is:  019a410c-2278-70ae-a756-c549007c9ac6
+ ERROR  The action 'RESET' with payload {"index":0,"routes":[{"name":"Onboarding"}]} was not handled by any navigator.
+
+This is a development-only warning and won't be shown in production.
