@@ -15,7 +15,7 @@ export default function CompleteProfileScreen() {
   const [isCompleting, setIsCompleting] = useState(false);
   
   const navigation = useNavigation();
-  const { profile, updateProfile, completeOnboarding } = useUserStore();
+  const { profile, updateProfile, completeOnboarding, markFirstLaunchComplete } = useUserStore();
   const { setCycleData } = useCycleStore();
   const { setRoutines } = useRoutineStore();
   const { updateNotificationSettings } = useSettingsStore();
@@ -75,7 +75,10 @@ export default function CompleteProfileScreen() {
 
       // Complete onboarding
       completeOnboarding();
-      
+
+      // Mark first launch as complete
+      markFirstLaunchComplete();
+
       // Request notification permissions
       try {
         const permissionGranted = await NotificationService.requestPermissions();

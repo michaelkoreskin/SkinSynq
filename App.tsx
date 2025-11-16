@@ -86,10 +86,7 @@ export default function App() {
 
   const handleSplashFinish = () => {
     setShowSplash(false);
-    // Mark first launch as complete after splash finishes
-    if (isFirstLaunch) {
-      markFirstLaunchComplete();
-    }
+    // Don't mark first launch complete here - let onboarding completion handle it
   };
 
   // Don't render until fonts are loaded

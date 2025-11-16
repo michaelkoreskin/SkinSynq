@@ -4,7 +4,30 @@ A premium skincare tracking and routine management application built with React 
 
 ## Recent Updates
 
-### First Launch Questionnaire Flow (Latest)
+### Fixed Onboarding Flow for iPhone (Latest)
+Fixed a critical bug where the onboarding questionnaire would be skipped on iPhone but work correctly on iPad:
+
+**The Problem:**
+- `markFirstLaunchComplete()` was being called immediately after the splash screen finished
+- This happened BEFORE the user completed the onboarding questionnaire
+- On subsequent app launches or renders, the app thought onboarding was already done
+- iPad worked by coincidence due to different timing/rendering behavior
+
+**The Solution:**
+- Removed `markFirstLaunchComplete()` call from splash screen finish handler
+- Added `markFirstLaunchComplete()` to the onboarding completion flow in `CompleteProfileScreen`
+- Now the first launch flag is only marked complete when the user actually finishes onboarding
+
+**How It Works Now:**
+1. **First Launch:** Splash screen → Onboarding questionnaire → User completes all screens → `markFirstLaunchComplete()` called → Home screen
+2. **Subsequent Launches:** Splash screen → Home screen (onboarding skipped)
+3. **Works consistently across all devices:** iPhone, iPad, and Android
+
+**Files Modified:**
+- `/App.tsx` - Removed premature `markFirstLaunchComplete()` call from splash finish handler
+- `/src/screens/onboarding/CompleteProfileScreen.tsx` - Added `markFirstLaunchComplete()` to completion flow
+
+### First Launch Questionnaire Flow
 The app now properly handles first-time installations and subsequent logins on new devices:
 
 **Key Features:**
@@ -13,16 +36,11 @@ The app now properly handles first-time installations and subsequent logins on n
 - **Returning User Experience:** After first launch, splash screen fades directly to home page
 - **Separate from Account Status:** First launch flag is device-specific and independent of user account sync
 
-**How It Works:**
-1. **Brand New Install:** Splash screen shows "Welcome to Kore" → Fades to questionnaire
-2. **Second Launch Onward:** Splash screen shows "Generating your skin insights" → Fades to home page
-3. **New Device Login:** If user already completed onboarding on another device, they go straight to home page (no questionnaire)
-
 **Technical Implementation:**
 - Added `isFirstLaunch` flag to UserStore (persists via AsyncStorage)
 - Updated SplashScreen to show different messages based on first launch status
 - Modified AppNavigator to check both `isFirstLaunch` AND `hasCompletedOnboarding`
-- `markFirstLaunchComplete()` called after splash animation finishes
+- `markFirstLaunchComplete()` called only after onboarding completion
 
 **Files Modified:**
 - `/src/state/userStore.ts` - Added isFirstLaunch flag and markFirstLaunchComplete method
