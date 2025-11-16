@@ -17,14 +17,14 @@ Fixed the sign out functionality to properly reset all data and skip the intro c
 **The Solution:**
 - Reset all stores: profile, cycle, tracking, shelf, and routines
 - Clear AsyncStorage completely to reset `isFirstLaunch` and all persisted data
-- Navigate directly to the questionnaire (SkinConcerns screen), skipping the intro carousel
-- Returning users don't need to see the intro carousel again
+- Use nested navigation state to set SkinConcerns as the initial screen within Onboarding navigator
+- This properly skips the intro carousel while avoiding navigation context errors
 
 **How It Works Now:**
 1. User taps "Sign Out" in Profile Menu
 2. Confirmation alert appears
-3. On confirm: All stores reset → AsyncStorage cleared → Navigate to questionnaire
-4. App goes directly to the SkinConcerns questionnaire screen (skipping intro carousel)
+3. On confirm: All stores reset → AsyncStorage cleared → Navigate to Onboarding navigator
+4. Navigation state is pre-configured to start at SkinConcerns screen (skipping intro carousel)
 5. User can re-enter their information without watching the intro slides
 
 **Files Modified:**

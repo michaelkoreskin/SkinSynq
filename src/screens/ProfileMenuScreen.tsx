@@ -96,19 +96,20 @@ export default function ProfileMenuScreen() {
             const AsyncStorage = (await import('@react-native-async-storage/async-storage')).default;
             await AsyncStorage.clear();
 
-            // Navigate directly to the questionnaire, skipping the intro carousel
-            // Since this is a returning user, they don't need to see the intro again
+            // Navigate to onboarding with SkinConcerns as the initial screen
+            // This skips the intro carousel for returning users
             navigation.reset({
               index: 0,
               routes: [
-                { name: 'Onboarding' as never },
+                {
+                  name: 'Onboarding' as never,
+                  state: {
+                    routes: [{ name: 'SkinConcerns' as never }],
+                    index: 0,
+                  }
+                },
               ],
             });
-
-            // After navigation, immediately navigate to the first questionnaire screen
-            setTimeout(() => {
-              (navigation as any).navigate('SkinConcerns');
-            }, 100);
           }
         }
       ]
