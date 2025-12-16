@@ -36,6 +36,7 @@
     "@supabase/supabase-js": "^2.80.0",
     "@types/cheerio": "^1.0.0",
     "@types/crypto-js": "^4.2.2",
+    "@vibecodeapp/sdk": "^0.4.3",
     "axios": "^1.13.2",
     "cheerio": "^1.1.2",
     "clsx": "^2.1.1",
