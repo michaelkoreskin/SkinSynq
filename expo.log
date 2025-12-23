@@ -1,3 +1,16 @@
 + exec gosu vibecode node node_modules/.bin/expo start --localhost
 env: load .env
 env: export EXPO_PUBLIC_VIBECODE_OPENAI_API_KEY EXPO_PUBLIC_VIBECODE_ANTHROPIC_API_KEY EXPO_PUBLIC_VIBECODE_GROK_API_KEY EXPO_PUBLIC_VIBECODE_GOOGLE_API_KEY EXPO_PUBLIC_VIBECODE_ELEVENLABS_API_KEY
+Starting project at /home/user/workspace
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './src/stores/FileStore' is not defined by "exports" in /home/user/workspace/node_modules/metro-cache/package.json
+Error: Package subpath './src/stores/FileStore' is not defined by "exports" in /home/user/workspace/node_modules/metro-cache/package.json
+    at exportsNotFound (node:internal/modules/esm/resolve:296:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:643:9)
+    at resolveExports (node:internal/modules/cjs/loader:640:36)
+    at Function._findPath (node:internal/modules/cjs/loader:748:31)
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1235:27)
+    at Function._load (node:internal/modules/cjs/loader:1075:27)
+    at TracingChannel.traceSync (node:diagnostics_channel:315:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:218:24)
+    at Module.require (node:internal/modules/cjs/loader:1340:12)
+    at require (node:internal/modules/helpers:141:16)
