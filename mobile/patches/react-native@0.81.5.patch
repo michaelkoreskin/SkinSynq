@@ -1,16 +1,20 @@
+diff --git a/node_modules/react-native/.bun-tag-1fdfe896b252c4b3 b/.bun-tag-1fdfe896b252c4b3
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
 diff --git a/Libraries/Core/ExceptionsManager.js b/Libraries/Core/ExceptionsManager.js
-index 05160ce36285bc27cb7776bff15faf0a20e86354..413f56b2d34e9cabff083bb3121a2ce0834d075e 100644
+index cbf854cdbaf25ea11b60b49e2a9a776a9806f897..285e2f1678ff20a5d5f764d4117b76cfab0c38fc 100644
 --- a/Libraries/Core/ExceptionsManager.js
 +++ b/Libraries/Core/ExceptionsManager.js
-@@ -12,6 +12,7 @@
+@@ -12,6 +12,8 @@
  
  import type {ExtendedError} from './ExtendedError';
  import type {ExceptionData} from './NativeExceptionsManager';
 +import LogBoxLog from '../LogBox/Data/LogBoxLog';
++import { Platform } from 'react-native';
  
  export class SyntheticError extends Error {
    name: string = '';
-@@ -53,6 +54,80 @@ function preprocessException(data: ExceptionData): ExceptionData {
+@@ -53,6 +55,85 @@ function preprocessException(data: ExceptionData): ExceptionData {
    return data;
  }
  
@@ -80,7 +84,12 @@ index 05160ce36285bc27cb7776bff15faf0a20e86354..413f56b2d34e9cabff083bb3121a2ce0
 +        componentStack: componentStack,
 +        stack: stack,
 +        id: logParsed.id,
-+        isFatal: false,
++        isFatal: false
++      }
++
++      if (Platform.OS === 'android') {
++        errorData.isFatal = true;
++        errorData.extraData = null;
 +      }
 +
 +      NativeExceptionsManager.reportException(errorData);
@@ -91,7 +100,7 @@ index 05160ce36285bc27cb7776bff15faf0a20e86354..413f56b2d34e9cabff083bb3121a2ce0
  /**
   * Handles the developer-visible aspect of errors and exceptions
   */
-@@ -104,6 +179,11 @@ function reportException(
+@@ -101,6 +182,11 @@ function reportException(
      extraData,
    });
  
@@ -104,7 +113,7 @@ index 05160ce36285bc27cb7776bff15faf0a20e86354..413f56b2d34e9cabff083bb3121a2ce0
      // we feed back into console.error, to make sure any methods that are
      // monkey patched on top of console.error are called when coming from
 diff --git a/Libraries/LogBox/Data/LogBoxData.js b/Libraries/LogBox/Data/LogBoxData.js
-index 1c11fd4e0b46f5485fcc22cd1274fbbdec01ac19..2fb02a7f642d0789203accaec85e88930619a3ce 100644
+index 37fb35b9f5d3c922c51f1d27f318983fa166cea0..70bcd5c272b2d9af231b4ad1f7755a87daf2c8d7 100644
 --- a/Libraries/LogBox/Data/LogBoxData.js
 +++ b/Libraries/LogBox/Data/LogBoxData.js
 @@ -188,9 +188,10 @@ function appendNewLog(newLog: LogBoxLog) {
@@ -177,7 +186,7 @@ index be475215db88c9ffaa871a1e4ed3bfc64286b0e1..ba3a79d454cfa3d599d9b268b486f6fc
      if (
        this.symbolicated.status !== 'PENDING' &&
 diff --git a/Libraries/LogBox/LogBox.js b/Libraries/LogBox/LogBox.js
-index bc0eb4b3042c5f570be880dd11f94151ab41b199..2d7d57076259ac99fca2eebc7df4bcb70f534466 100644
+index a9bfdd760edc08b76d69730a14d6d1e27ebd8d35..e0fa8e3f6a5dd58b2ac245a9be70c41f6ff822e8 100644
 --- a/Libraries/LogBox/LogBox.js
 +++ b/Libraries/LogBox/LogBox.js
 @@ -34,7 +34,7 @@ interface ILogBox {
@@ -187,8 +196,8 @@ index bc0eb4b3042c5f570be880dd11f94151ab41b199..2d7d57076259ac99fca2eebc7df4bcb7
 -if (__DEV__) {
 +if (false) { // __DEV__
    const LogBoxData = require('./Data/LogBoxData');
-   const {parseLogBoxLog, parseInterpolation} = require('./Data/parseLogBoxLog');
- 
+   const {
+     parseLogBoxLog,
 diff --git a/Libraries/LogBox/UI/LogBoxInspector.js b/Libraries/LogBox/UI/LogBoxInspector.js
 index be889b06fd58e8a93f7e512e2874b2234c728c4f..3b93f5dcaeac90f6d5813b3258332e3cf66ef639 100644
 --- a/Libraries/LogBox/UI/LogBoxInspector.js
@@ -308,7 +317,7 @@ index 768982a9de592ab6296f4cf827f91df49cefea98..f1dbd0b370f65abe4ed59d5d50e0c3b3
   * This is the default RCTURLRequestHandler implementation for HTTP requests.
   */
 diff --git a/Libraries/Network/RCTHTTPRequestHandler.mm b/Libraries/Network/RCTHTTPRequestHandler.mm
-index 4a0353396d7eda980da9d4aef0ee36b557b4a911..ce7d32a885dedad3ad383c24e7b01631634239a2 100644
+index 8f21bf3e2846821040586c89989dcab2da73daaa..f9c9a27603b6df1882de9032762dd6353d0cf83b 100644
 --- a/Libraries/Network/RCTHTTPRequestHandler.mm
 +++ b/Libraries/Network/RCTHTTPRequestHandler.mm
 @@ -20,11 +20,32 @@ @interface RCTHTTPRequestHandler () <NSURLSessionDataDelegate, RCTTurboModule>
@@ -344,7 +353,7 @@ index 4a0353396d7eda980da9d4aef0ee36b557b4a911..ce7d32a885dedad3ad383c24e7b01631
  @implementation RCTHTTPRequestHandler {
    NSMapTable *_delegates;
    NSURLSession *_session;
-@@ -66,6 +87,39 @@ - (BOOL)canHandleRequest:(NSURLRequest *)request
+@@ -66,6 +87,42 @@ - (BOOL)canHandleRequest:(NSURLRequest *)request
  - (NSURLSessionDataTask *)sendRequest:(NSURLRequest *)request withDelegate:(id<RCTURLRequestDelegate>)delegate
  {
    std::lock_guard<std::mutex> lock(_mutex);
@@ -377,6 +386,9 @@ index 4a0353396d7eda980da9d4aef0ee36b557b4a911..ce7d32a885dedad3ad383c24e7b01631
 +      if (modifiedURL) {
 +        mutableRequest.URL = modifiedURL;
 +        NSLog(@"Modified URL: %@", mutableRequest.URL.absoluteString);
++        if (proxyUsername && [proxyUsername length] > 0) {
++          [mutableRequest setValue:proxyUsername forHTTPHeaderField:@"X-Vibecode-Project"];
++        }
 +      }
 +    }
 +  }
@@ -384,7 +396,7 @@ index 4a0353396d7eda980da9d4aef0ee36b557b4a911..ce7d32a885dedad3ad383c24e7b01631
    // Lazy setup
    if (!_session && [self isValid]) {
      // You can override default NSURLSession instance property allowsCellularAccess (default value YES)
-@@ -100,7 +154,7 @@ - (NSURLSessionDataTask *)sendRequest:(NSURLRequest *)request withDelegate:(id<R
+@@ -99,7 +156,7 @@ - (NSURLSessionDataTask *)sendRequest:(NSURLRequest *)request withDelegate:(id<R
                                             valueOptions:NSPointerFunctionsStrongMemory
                                                 capacity:0];
    }
@@ -568,3 +580,329 @@ index fb057b969214ee3d4d691a8530a49c4a8f727c34..0a20ae4ed3dd08fa6ecd5e5efaf98ff4
  }
  
  - (void)redBoxController:(__unused RCTRedBoxController *)redBoxController
+diff --git a/ReactAndroid/src/main/java/com/facebook/react/devsupport/DefaultDevLoadingViewImplementation.kt b/ReactAndroid/src/main/java/com/facebook/react/devsupport/DefaultDevLoadingViewImplementation.kt
+index 9fbf1f8a77812c8eeef6b26c7aa0ebfe4e21ea24..f632d0a89a0613533bfb113868546e596ea7f10b 100644
+--- a/ReactAndroid/src/main/java/com/facebook/react/devsupport/DefaultDevLoadingViewImplementation.kt
++++ b/ReactAndroid/src/main/java/com/facebook/react/devsupport/DefaultDevLoadingViewImplementation.kt
+@@ -11,10 +11,13 @@ import android.content.Context
+ import android.graphics.Rect
+ import android.view.Gravity
+ import android.view.LayoutInflater
++import android.view.View
+ import android.view.ViewGroup
+ import android.view.WindowManager
++import android.widget.FrameLayout
+ import android.widget.PopupWindow
+ import android.widget.TextView
++import androidx.core.view.children
+ import com.facebook.common.logging.FLog
+ import com.facebook.react.R
+ import com.facebook.react.bridge.UiThreadUtil
+@@ -22,15 +25,18 @@ import com.facebook.react.common.ReactConstants
+ import com.facebook.react.devsupport.interfaces.DevLoadingViewManager
+ import java.util.Locale
+ 
++public interface DevLoadingMessageDisplay {
++  public fun showMessage(message: String)
++  public fun hideMessage()
++}
++
+ /**
+  * Default implementation of Dev Loading View Manager to display loading messages on top of the
+  * screen. All methods are thread safe.
+  */
+ public class DefaultDevLoadingViewImplementation(
+-    private val reactInstanceDevHelper: ReactInstanceDevHelper
++  private val reactInstanceDevHelper: ReactInstanceDevHelper
+ ) : DevLoadingViewManager {
+-  private var devLoadingView: TextView? = null
+-  private var devLoadingPopup: PopupWindow? = null
+ 
+   override fun showMessage(message: String) {
+     if (!isEnabled) {
+@@ -45,11 +51,11 @@ public class DefaultDevLoadingViewImplementation(
+     }
+     UiThreadUtil.runOnUiThread {
+       val percentage =
+-          if (done != null && total != null && total > 0)
+-              String.format(Locale.getDefault(), " %.1f%%", done.toFloat() / total * 100)
+-          else ""
+-      devLoadingView?.text =
+-          "${status ?: "Loading"}${percentage}\u2026" // `...` character at the end
++        if (done != null && total != null && total > 0)
++          String.format(Locale.getDefault(), " %.1f%%", done.toFloat() / total * 100)
++        else ""
++      showMessage(
++        "${status ?: "Loading"}${percentage}\u2026") // `...` character at the end
+     }
+   }
+ 
+@@ -60,51 +66,13 @@ public class DefaultDevLoadingViewImplementation(
+   }
+ 
+   private fun showInternal(message: String) {
+-    if (devLoadingPopup?.isShowing == true) {
+-      // already showing
+-      return
+-    }
+-    val currentActivity = reactInstanceDevHelper.currentActivity
+-    if (currentActivity == null) {
+-      FLog.e(
+-          ReactConstants.TAG,
+-          "Unable to display loading message because react " + "activity isn't available")
+-      return
+-    }
+-
+-    // PopupWindow#showAtLocation uses absolute screen position. In order for
+-    // loading view to be placed below status bar (if the status bar is present) we need to pass
+-    // an appropriate Y offset.
+-    try {
+-      val rectangle = Rect()
+-      currentActivity.window.decorView.getWindowVisibleDisplayFrame(rectangle)
+-      val topOffset = rectangle.top
+-      val inflater =
+-          currentActivity.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+-      val view = inflater.inflate(R.layout.dev_loading_view, null) as TextView
+-      view.text = message
+-      val popup =
+-          PopupWindow(
+-              view, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+-      popup.isTouchable = false
+-      popup.showAtLocation(currentActivity.window.decorView, Gravity.NO_GRAVITY, 0, topOffset)
+-      devLoadingView = view
+-      devLoadingPopup = popup
+-      // TODO T164786028: Find out the root cause of the BadTokenException exception here
+-    } catch (e: WindowManager.BadTokenException) {
+-      FLog.e(
+-          ReactConstants.TAG,
+-          "Unable to display loading message because react activity isn't active, message: $message")
+-    }
++    val currentActivity = reactInstanceDevHelper.currentActivity as DevLoadingMessageDisplay
++    currentActivity.showMessage(message)
+   }
+ 
+   private fun hideInternal() {
+-    val popup = devLoadingPopup ?: return
+-    if (popup.isShowing == true) {
+-      popup.dismiss()
+-      devLoadingPopup = null
+-      devLoadingView = null
+-    }
++    val currentActivity = reactInstanceDevHelper.currentActivity as DevLoadingMessageDisplay
++    currentActivity.hideMessage()
+   }
+ 
+   public companion object {
+@@ -115,3 +83,4 @@ public class DefaultDevLoadingViewImplementation(
+     }
+   }
+ }
++
+diff --git a/ReactAndroid/src/main/java/com/facebook/react/devsupport/DevServerHelper.kt b/ReactAndroid/src/main/java/com/facebook/react/devsupport/DevServerHelper.kt
+index 1e5084ef2a8a0be95a064c9e3d087697aeeb3d9a..9298748c50e5d3c75e1474c535432b2d91d0e45c 100644
+--- a/ReactAndroid/src/main/java/com/facebook/react/devsupport/DevServerHelper.kt
++++ b/ReactAndroid/src/main/java/com/facebook/react/devsupport/DevServerHelper.kt
+@@ -273,7 +273,8 @@ public open class DevServerHelper(
+     }
+     return (String.format(
+         Locale.US,
+-        "http://%s/%s.%s?platform=android&dev=%s&lazy=%s&minify=%s&app=%s&modulesOnly=%s&runModule=%s",
++        "%s://%s/%s.%s?platform=android&dev=%s&lazy=%s&minify=%s&app=%s&modulesOnly=%s&runModule=%s",
++        packagerConnectionSettings.debugServerScheme,
+         host,
+         mainModuleID,
+         type.typeID,
+diff --git a/ReactAndroid/src/main/java/com/facebook/react/devsupport/PackagerStatusCheck.kt b/ReactAndroid/src/main/java/com/facebook/react/devsupport/PackagerStatusCheck.kt
+index da82cd9d4c52c38ec44a2e264f11f2a26eb31d26..505c54987c0188cefe5b7623780ba1d1ade06e45 100644
+--- a/ReactAndroid/src/main/java/com/facebook/react/devsupport/PackagerStatusCheck.kt
++++ b/ReactAndroid/src/main/java/com/facebook/react/devsupport/PackagerStatusCheck.kt
+@@ -88,7 +88,7 @@ internal class PackagerStatusCheck {
+   private companion object {
+     private const val PACKAGER_OK_STATUS = "packager-status:running"
+     private const val HTTP_CONNECT_TIMEOUT_MS = 5_000
+-    private const val PACKAGER_STATUS_URL_TEMPLATE = "http://%s/status"
++    private const val PACKAGER_STATUS_URL_TEMPLATE = "https://%s/status"
+ 
+     private fun createPackagerStatusURL(host: String): String =
+         String.format(Locale.US, PACKAGER_STATUS_URL_TEMPLATE, host)
+diff --git a/ReactAndroid/src/main/java/com/facebook/react/packagerconnection/PackagerConnectionSettings.kt b/ReactAndroid/src/main/java/com/facebook/react/packagerconnection/PackagerConnectionSettings.kt
+index a9fa6794773496b0192dc92f8ab7370a66adb0e5..4e6c87adce6fce4fb14def04265bdfe61be6e253 100644
+--- a/ReactAndroid/src/main/java/com/facebook/react/packagerconnection/PackagerConnectionSettings.kt
++++ b/ReactAndroid/src/main/java/com/facebook/react/packagerconnection/PackagerConnectionSettings.kt
+@@ -15,14 +15,29 @@ import android.preference.PreferenceManager
+ import com.facebook.common.logging.FLog
+ import com.facebook.react.modules.systeminfo.AndroidInfoHelpers
+ 
++public interface PackagerConnectionSettingsProvider {
++  public val settings: ConnectionSettings
++}
++
++public interface ConnectionSettings {
++  public val scheme: String
++  public val host: String
++}
++
+ public open class PackagerConnectionSettings(private val appContext: Context) {
++  private val settings = if (appContext is PackagerConnectionSettingsProvider)  appContext.settings else null
+   private val preferences: SharedPreferences =
+       PreferenceManager.getDefaultSharedPreferences(appContext)
+   public val packageName: String = appContext.packageName
+   private val _additionalOptionsForPackager: MutableMap<String, String> = mutableMapOf()
+ 
++  public open var debugServerScheme: String = settings?.scheme?:"http"
++
+   public open var debugServerHost: String
+     get() {
++      if (settings != null) {
++        return settings.host
++      }
+       // Check host setting first. If empty try to detect emulator type and use default
+       // hostname for those
+       val hostFromSettings = preferences.getString(PREFS_DEBUG_SERVER_HOST_KEY, null)
+@@ -41,7 +56,9 @@ public open class PackagerConnectionSettings(private val appContext: Context) {
+       if (host.isEmpty()) {
+         preferences.edit().remove(PREFS_DEBUG_SERVER_HOST_KEY).apply()
+       } else {
+-        preferences.edit().putString(PREFS_DEBUG_SERVER_HOST_KEY, host).apply()
++        if(settings == null) {
++          preferences.edit().putString(PREFS_DEBUG_SERVER_HOST_KEY, host).apply()
++        }
+       }
+     }
+ 
+diff --git a/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.h b/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.h
+index 5d4ea87be9e9fb26a82e406510998653aa769f9b..a02fee2253b772acdfed0fa241f52b597df0ba9f 100644
+--- a/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.h
++++ b/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.h
+@@ -25,6 +25,8 @@ NS_ASSUME_NONNULL_BEGIN
+ RCT_EXTERN NSString *RCTInstanceRuntimeDiagnosticFlags(void);
+ RCT_EXTERN void RCTInstanceSetRuntimeDiagnosticFlags(NSString *_Nullable flags);
+ 
++static NSString * const VibecodeBundleLoadingProgress = @"VibecodeBundleLoadingProgress";
++
+ @class RCTBundleManager;
+ @class RCTInstance;
+ @class RCTJSThreadManager;
+diff --git a/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.mm b/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.mm
+index 7d621ac6bf86c3ad457f4be4dc137f67865c5731..c534a6da46679376bb635e0af8d84c982e9fd047 100644
+--- a/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.mm
++++ b/ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.mm
+@@ -501,13 +501,19 @@ - (void)handleBundleLoadingError:(NSError *)error
+ 
+ - (void)_loadJSBundle:(NSURL *)sourceURL
+ {
+-#if RCT_DEV_MENU && __has_include(<React/RCTDevLoadingViewProtocol.h>)
+-  {
+-    id<RCTDevLoadingViewProtocol> loadingView =
+-        (id<RCTDevLoadingViewProtocol>)[_turboModuleManager moduleForName:"DevLoadingView"];
+-    [loadingView showWithURL:sourceURL];
+-  }
+-#endif
++//#if RCT_DEV_MENU && __has_include(<React/RCTDevLoadingViewProtocol.h>)
++//  {
++//    id<RCTDevLoadingViewProtocol> loadingView =
++//        (id<RCTDevLoadingViewProtocol>)[_turboModuleManager moduleForName:"DevLoadingView"];
++//    [loadingView showWithURL:sourceURL];
++//  }
++//#endif
++
++  // Emit bundle loading started event
++  [[NSNotificationCenter defaultCenter] postNotificationName:VibecodeBundleLoadingProgress
++                                                      object:self
++                                                    userInfo:@{}];
++
+ 
+   __weak __typeof(self) weakSelf = self;
+   [_delegate loadBundleAtURL:sourceURL
+@@ -516,12 +522,30 @@ - (void)_loadJSBundle:(NSURL *)sourceURL
+         if (!strongSelf) {
+           return;
+         }
++        
++        // Emit bundle loading progress event
++        NSMutableDictionary *progressUserInfo = [NSMutableDictionary dictionary];
+ 
+-#if RCT_DEV_MENU && __has_include(<React/RCTDevLoadingViewProtocol.h>)
+-        id<RCTDevLoadingViewProtocol> loadingView =
+-            (id<RCTDevLoadingViewProtocol>)[strongSelf->_turboModuleManager moduleForName:"DevLoadingView"];
+-        [loadingView updateProgress:progressData];
+-#endif
++        if (progressData) {
++          if (progressData.done != nil) {
++            progressUserInfo[@"done"] = progressData.done;
++          }
++          if (progressData.total != nil) {
++            progressUserInfo[@"total"] = progressData.total;
++          }
++          if (progressData.status) {
++            progressUserInfo[@"status"] = progressData.status;
++          }
++        }
++        [[NSNotificationCenter defaultCenter] postNotificationName:VibecodeBundleLoadingProgress
++                                                            object:strongSelf
++                                                          userInfo:progressUserInfo];
++        
++//#if RCT_DEV_MENU && __has_include(<React/RCTDevLoadingViewProtocol.h>)
++//        id<RCTDevLoadingViewProtocol> loadingView =
++//            (id<RCTDevLoadingViewProtocol>)[strongSelf->_turboModuleManager moduleForName:"DevLoadingView"];
++//        [loadingView updateProgress:progressData];
++//#endif
+       }
+       onComplete:^(NSError *error, RCTSource *source) {
+         __typeof(self) strongSelf = weakSelf;
+diff --git a/src/private/devsupport/devmenu/elementinspector/Inspector.js b/src/private/devsupport/devmenu/elementinspector/Inspector.js
+index 98ba78f6b9406e8710031193d4362ee8dbaab2ac..897e8d5b8530115b27fcbee6d4b7603973ac8c33 100644
+--- a/src/private/devsupport/devmenu/elementinspector/Inspector.js
++++ b/src/private/devsupport/devmenu/elementinspector/Inspector.js
+@@ -20,6 +20,7 @@ import type {ReactDevToolsAgent} from '../../../../../Libraries/Types/ReactDevTo
+ 
+ import SafeAreaView from '../../../components/safeareaview/SafeAreaView_INTERNAL_DO_NOT_USE';
+ import * as React from 'react';
++import { requireOptionalNativeModule } from 'expo-modules-core';
+ 
+ const View = require('../../../../../Libraries/Components/View/View').default;
+ const PressabilityDebug = require('../../../../../Libraries/Pressability/PressabilityDebug');
+@@ -72,6 +73,8 @@ function Inspector({
+   const [elementsHierarchy, setElementsHierarchy] =
+     useState<?ElementsHierarchy>(null);
+ 
++  const VibecodeExpoModule = requireOptionalNativeModule('VibecodeExpoModule');
++
+   const setSelection = (i: number) => {
+     const hierarchyItem = elementsHierarchy?.[i];
+     if (hierarchyItem == null) {
+@@ -104,6 +107,16 @@ function Inspector({
+         closestInstance,
+       } = viewData;
+ 
++      if (VibecodeExpoModule && VibecodeExpoModule.sendSelectedElementData) {
++        const elementData = {
++          hierarchy: hierarchy.map(item => item.name),
++          frame,
++          style: props.style,
++        };
++
++        VibecodeExpoModule.sendSelectedElementData(elementData);
++      }
++
+       // Sync the touched view with React DevTools.
+       // Note: This is Paper only. To support Fabric,
+       // DevTools needs to be updated to not rely on view tags.
+@@ -171,7 +184,7 @@ function Inspector({
+         />
+       )}
+ 
+-      <SafeAreaView style={[styles.panelContainer, panelContainerStyle]}>
++      {/* <SafeAreaView style={[styles.panelContainer, panelContainerStyle]}>
+         <InspectorPanel
+           devtoolsIsOpen={!!reactDevToolsAgent}
+           inspecting={selectedTab === 'elements-inspector'}
+@@ -187,7 +200,7 @@ function Inspector({
+           networking={selectedTab === 'network-profiling'}
+           setNetworking={setNetworking}
+         />
+-      </SafeAreaView>
++      </SafeAreaView> */}
+     </View>
+   );
+ }
